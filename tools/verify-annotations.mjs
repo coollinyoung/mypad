@@ -1,0 +1,38 @@
+/**
+ * 檢查註解與排版是否改變 JavaScript 程式結構。
+ * AST（抽象語法樹）會忽略註解、行號與引號排版，仍保留運算子、字串值及控制流程。
+ * 基準來自本次註解前的 v0.2.58；公開版 build.mjs 的去識別化封裝設定另行記錄。
+ * 這不是形式化證明，也不涵蓋 HTML/CSS 或 Google 線上行為，仍須搭配 npm test。
+ */
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { parse } from '@babel/parser';
+
+const base = new URL('../', import.meta.url);
+const report = JSON.parse(await readFile(new URL('docs/annotation-baseline.json', base), 'utf8'));
+const omitted = new Set([
+  'start', 'end', 'loc', 'extra', 'comments', 'leadingComments',
+  'trailingComments', 'innerComments', 'tokens', 'errors',
+]);
+function normalize(value) {
+  if (Array.isArray(value)) return value.map(normalize);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value)
+      .filter(([key]) => !omitted.has(key))
+      .map(([key, item]) => [key, normalize(item)]));
+  }
+  return value;
+}
+const failures = [];
+for (const file of report.files) {
+  const source = await readFile(new URL(file.path, base), 'utf8');
+  const tree = parse(source, { sourceType: 'unambiguous', allowReturnOutsideFunction: true }).program;
+  const hash = createHash('sha256').update(JSON.stringify(normalize(tree))).digest('hex');
+  if (hash !== file.semanticSha256) failures.push(file.path);
+}
+if (failures.length) {
+  console.error('程式結構與註解前基準不同：\n' + failures.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log(`${report.files.length} 個模組通過語法樹比對；註解與排版未改變基準程式結構。`);
+}

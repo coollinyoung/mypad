@@ -1,0 +1,2279 @@
+/**
+ * 【繁體中文註解版】瀏覽器主控制器：把各功能接到實際畫面
+ * Index.html 提供固定元素 ID，本檔以 state 保存目前登入、看板快照、草稿與操作狀態，再把相依函式注入各 setup… 模組。
+ * sendAPI 統一處理 Apps Script RPC；功能模組不直接掌握 Google 密鑰。非同步回應可能晚於登出或切換看板，因此需比對 token、refreshId 或操作代次。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ */
+import { showAccountIdentity } from './account-identity-client.js';
+import { setupBlankBoards } from './board-create-client.js';
+import { setupCoTeachers } from './co-teachers-client.js';
+import { enabledFeature } from './feature-settings.js';
+import { setupStickyBoard } from './sticky-client.js';
+import { createLoginDestination } from './login-navigation.js';
+import { setupLogin } from './login-client.js';
+import { finishLoginRedirect } from './login-redirect.js';
+import { createHostedStorage } from './hosted-storage.js';
+import { setupFullscreen } from './fullscreen.js';
+import { uploadFile, importFile, attachmentBlob } from './transfer-client.js';
+import { setupPostViewer } from './post-viewer.js';
+import { parseYouTube, youtubeVideos, createYouTubePreview } from './youtube.js';
+import { createPdfReader } from './pdf-reader.js';
+import { loadPrivatePdf } from './pdf-runtime.js';
+import { createStudentViewAccess } from './student-view.js';
+import { cleanLink, MAX_FILE_BYTES } from './core.js';
+import { setupWordCloud } from './word-cloud-client.js';
+import { setupLottery } from './lottery-client.js';
+import { setupBoardScroll } from './board-scroll.js';
+import { setupSections } from './section-client.js';
+import { setupPostMovement } from './post-move-client.js';
+import { setupResponses } from './responses-client.js';
+import { createBoardPolling } from './board-polling.js';
+import { setupCopying } from './copy-client.js';
+import { setupBoardCopies } from './board-copy-client.js';
+import { backgroundPhotos } from './background-photos.js';
+import { setupAppearance } from './appearance-client.js';
+import { setupMenu } from './menu-client.js';
+import { setupJoinCode } from './join-code-client.js';
+import { setupSharing } from './share-client.js';
+import { isPhoto, movePhoto, attachmentProblem, MAX_ALBUM_ITEMS } from './photo-album.js';
+import { prepareAlbumPhoto } from './album-photo.js';
+import { setupAlbums } from './album-client.js';
+const embedMode = document.body.dataset.embed || '';
+const boardId = document.body.dataset.board || '';
+const hostedStorage = createHostedStorage(
+  window,
+  document.body.dataset.entryOrigin,
+  document.body.dataset.entryNonce,
+);
+const scopedKey = (k) => (boardId && k !== 'mypad:session' ? k + ':board:' + boardId : k);
+const loginKey = 'mypad:pending-login' + (boardId ? ':board:' + boardId : '');
+// 主要頁面狀態集中在 state；切換帳號時需要一起清理，避免前一位使用者的草稿或權限殘留。
+const $ = (id) => document.getElementById(id),
+  state = {
+    token: null,
+    identity: null,
+    board: null,
+    busy: false,
+    boardIdentity: null,
+    refreshId: 0,
+    failures: 0,
+    attachments: [],
+    photoLayout: 'list',
+    operationId: null,
+    lastFocus: null,
+    stream: null,
+    pickerActive: false,
+  };
+const colorMap = {
+  ink: '#202b29',
+  white: '#fffefa',
+  rose: '#f9dce1',
+  amber: '#ffe9a6',
+  mint: '#d4eadd',
+  blue: '#d6e8f7',
+  violet: '#e8dcf5',
+};
+// session 與草稿優先委託 HTTPS 外殼保存；直接進入 Apps Script 時使用瀏覽器 sessionStorage 備援。
+const store = {
+  get(k) {
+    try {
+      return hostedStorage
+        ? hostedStorage.get('session', scopedKey(k))
+        : sessionStorage.getItem(scopedKey(k));
+    } catch {
+      return null;
+    }
+  },
+  set(k, v) {
+    try {
+      if (hostedStorage) hostedStorage.set('session', scopedKey(k), v);
+      else sessionStorage.setItem(scopedKey(k), v);
+    } catch {}
+  },
+  remove(k) {
+    try {
+      if (hostedStorage) hostedStorage.set('session', scopedKey(k), null);
+      else sessionStorage.removeItem(scopedKey(k));
+    } catch {}
+  },
+};
+const loginStore = {
+  get() {
+    try {
+      return JSON.parse(
+        (hostedStorage ? hostedStorage.get('local', loginKey) : localStorage.getItem(loginKey)) ||
+          'null',
+      );
+    } catch {
+      return state.pendingLogin || null;
+    }
+  },
+  set(v) {
+    state.pendingLogin = v;
+    try {
+      if (hostedStorage) hostedStorage.set('local', loginKey, JSON.stringify(v));
+      else localStorage.setItem(loginKey, JSON.stringify(v));
+    } catch {}
+  },
+  clear() {
+    state.pendingLogin = null;
+    try {
+      if (hostedStorage) hostedStorage.set('local', loginKey, null);
+      else localStorage.removeItem(loginKey);
+    } catch {}
+  },
+};
+const mediaCache = new Map(),
+  mediaSizes = new Map();
+const voting = new Set(),
+  voteMessages = new Map();
+const viewAccess = createStudentViewAccess(sendAPI);
+const api = (name, ...args) => viewAccess.call(name, ...args);
+/**
+ * sendAPI — 把 Google callback 介面包成 Promise。多看板統一交給 boardRpc 路由；本機示範則走 MYPAD_DEMO，不會寫入真實 Drive。
+ */
+function sendAPI(name, ...args) {
+  return new Promise((resolve, reject) => {
+    if (window.MYPAD_DEMO) return window.MYPAD_DEMO.call(name, args).then(resolve, reject);
+    if (!window.google?.script?.run)
+      return reject({ code: 'NOT_DEPLOYED', message: '請從老師部署的網址開啟看板。' });
+    const runner = google.script.run
+      .withSuccessHandler((r) =>
+        r?.ok ? resolve(r.value) : reject(r?.error || { message: '服務沒有回傳結果。' }),
+      )
+      .withFailureHandler(() => reject({ message: '連線中斷，請保留草稿並重試。' }));
+    if (boardId) runner.boardRpc(boardId, name, args);
+    else runner[name](...args);
+  });
+}
+function tell(message, error = false) {
+  $('message').hidden = !message;
+  $('message').textContent = message || '';
+  $('message').classList.toggle('error', error);
+}
+function handle(error) {
+  if (error.code === 'VIEW_CHANGED') return;
+  if (error.code === 'BOARD_DELETED') {
+    const teacher = state.previewTeacher || state.board?.role === 'teacher';
+    viewAccess.reset();
+    state.previewTeacher = false;
+    state.board = {
+      deleted: true,
+      role: teacher ? 'teacher' : 'student',
+      title: '看板已刪除',
+      version: 0,
+    };
+    state.failures = 0;
+    render();
+    return;
+  }
+  tell(error.message || '操作未完成，請稍後重試。', true);
+  if (error.code === 'LOGIN_REQUIRED') resetLogin();
+}
+function hint(message) {
+  $('saveStatus').textContent = message;
+}
+/**
+ * id — 產生 32 位元組亂數並轉為 64 字元十六進位字串，用作一次操作的唯一識別。重試同一操作時應沿用此值。
+ */
+function id() {
+  const b = new Uint8Array(32);
+  crypto.getRandomValues(b);
+  return Array.from(b, (n) => n.toString(16).padStart(2, '0')).join('');
+}
+/**
+ * digest — 對登入 verifier 計算 SHA-256，轉為 Base64URL 挑戰值。原 verifier 留在原瀏覽器，不直接放到 Google 授權網址。
+ */
+async function digest(v) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+  return btoa(String.fromCharCode(...new Uint8Array(b)))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+/**
+ * syncAccount — 頁首姓名及 Email 的單一更新點；登入、還原 session 與登出都應經由同一顯示規則。
+ */
+function syncAccount(identity = state.identity) {
+  showAccountIdentity($('accountName'), $('accountEmail'), identity);
+}
+function remember() {
+  store.set('mypad:session', JSON.stringify({ token: state.token, identity: state.identity }));
+}
+function draftKey() {
+  return (
+    'mypad:draft:' +
+    (state.identity?.sub || 'none') +
+    (state.editingPostId ? ':post:' + state.editingPostId : '')
+  );
+}
+/**
+ * saveDraft — 只保存目前作者的編輯草稿與已取得的附件描述，排除無法序列化的 File 及暫時預覽 URL；草稿不代表發布成功。
+ */
+function saveDraft() {
+  if (!state.identity || !state.editorIdentity) return;
+  store.set(
+    draftKey(),
+    JSON.stringify({
+      title: $('postTitle').value,
+      body: $('postBody').value,
+      sectionId: $('postSection').value,
+      color: $('postColor').value,
+      operationId: state.operationId,
+      editingPostId: state.editingPostId || null,
+      baseRevision: state.editBaseRevision,
+      whiteboardEnabled: !!state.whiteboardEnabled,
+      whiteboardDraft: state.stickyDraft,
+      poll: state.pollDraft || null,
+      photoLayout: state.photoLayout,
+      attachments: state.attachments.map(({ file, preview, ...a }) => a),
+      at: Date.now(),
+    }),
+  );
+}
+function syncComposerFeatures() {
+  const disabled = (key) => state.busy || !enabledFeature(state.board, key);
+  for (const [key, ids] of Object.entries({
+    uploads: [
+      'uploadTool',
+      'albumTool',
+      'cameraTool',
+      'startCamera',
+      'capturePhoto',
+      'cameraFallback',
+    ],
+    drive: ['driveTool', 'chooseDrive', 'driveContinue'],
+    links: ['linkTool', 'addLink'],
+    polls: ['pollTool'],
+    whiteboard: ['stickyTool'],
+  }))
+    for (const name of ids) {
+      $(name).disabled = disabled(key);
+      $(name).title = enabledFeature(state.board, key) ? '' : '老師已暫停這項功能';
+    }
+  if (!enabledFeature(state.board, 'uploads')) stopCamera();
+}
+function changed() {
+  if (state.busy) return;
+  state.operationId = id();
+  saveDraft();
+  publishState();
+}
+function publishState() {
+  const options = state.pollDraft?.options,
+    validPoll =
+      !options ||
+      (options.length >= 2 &&
+        options.length <= 6 &&
+        options.every((o) => o.label.trim()) &&
+        new Set(options.map((o) => o.label.trim())).size === options.length);
+  $('submitButton').disabled =
+    state.busy ||
+    !!attachmentProblem(state.attachments, state.photoLayout) ||
+    (state.photoLayout === 'album' && !state.attachments.some(isPhoto)) ||
+    !$('postSection').value ||
+    !$('postTitle').value.trim() ||
+    !validPoll ||
+    (!$('postBody').value.trim() &&
+      !state.attachments.length &&
+      !options &&
+      !state.whiteboardEnabled);
+  $('colorDot').style.background = colorMap[$('postColor').value];
+  syncComposerFeatures();
+}
+function setBusy(value) {
+  state.busy = value;
+  $('postForm')
+    .querySelectorAll('input,select,textarea,button')
+    .forEach((e) => (e.disabled = value));
+  renderPollEditor();
+  renderAttachments();
+  renderStickyTool();
+  publishState();
+}
+function pollLocked() {
+  return !!state.board?.posts.find((p) => p.id === state.editingPostId)?.poll?.total;
+}
+function renderPollEditor() {
+  const draft = state.pollDraft,
+    locked = pollLocked();
+  $('pollEditor').hidden = !draft;
+  $('pollTool').setAttribute('aria-pressed', String(!!draft));
+  $('pollOptions').replaceChildren();
+  if (!draft) return;
+  $('pollEditHint').textContent = locked
+    ? '已有人投票，選項不可變更或移除；其他內容仍可編輯。'
+    : '使用主題作為問題，設定 2～6 個不同選項，每項最多 80 字。每人一票，可更改選擇。';
+  draft.options.forEach((o, i) => {
+    const row = el('div', 'poll-edit-row'),
+      field = el('input'),
+      remove = el('button', 'quiet', '×');
+    field.value = o.label;
+    field.maxLength = 80;
+    field.placeholder = '選項 ' + (i + 1);
+    field.setAttribute('aria-label', '投票選項 ' + (i + 1));
+    field.disabled = locked || state.busy;
+    field.oninput = () => {
+      o.label = field.value;
+    };
+    remove.type = 'button';
+    remove.setAttribute('aria-label', '移除投票選項 ' + (i + 1));
+    remove.disabled = locked || state.busy || draft.options.length <= 2;
+    remove.onclick = () => {
+      draft.options.splice(i, 1);
+      renderPollEditor();
+      changed();
+    };
+    row.append(field, remove);
+    $('pollOptions').append(row);
+  });
+  $('addPollOption').disabled = locked || state.busy || draft.options.length >= 6;
+  $('removePoll').disabled = locked || state.busy;
+}
+function pollBox(post) {
+  const poll = post.poll,
+    box = el('section', 'poll-results');
+  box.dataset.pollPost = post.id;
+  box.setAttribute('aria-label', '投票：' + post.title);
+  box.append(el('div', 'poll-heading', '單選投票'));
+  poll.options.forEach((o) => {
+    const selected = o.id === poll.myOptionId,
+      percent = poll.total ? Math.round((o.count / poll.total) * 100) : 0,
+      button = el('button', 'poll-option'),
+      fill = el('span', 'poll-fill'),
+      label = el('span', 'poll-label', o.label),
+      count = el('span', 'poll-count', o.count + ' 票 · ' + percent + '%');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(selected));
+    button.setAttribute(
+      'aria-label',
+      (selected ? '已選擇：' : '投票給：') + o.label + '，' + o.count + ' 票，' + percent + '%',
+    );
+    button.disabled =
+      !!state.board?.studentView ||
+      voting.has(post.id) ||
+      post.status !== 'published' ||
+      state.board?.settings?.polls === false;
+    fill.style.width = percent + '%';
+    fill.setAttribute('aria-hidden', 'true');
+    if (selected) label.prepend(el('span', 'poll-check', '✓ '));
+    button.append(fill, label, count);
+    button.onclick = () => vote(post, o.id);
+    box.append(button);
+  });
+  box.append(el('div', 'poll-total', '共 ' + poll.total + ' 人投票'));
+  const status = el('p', 'poll-status');
+  status.setAttribute('role', 'status');
+  status.textContent = state.board?.studentView
+    ? '學生檢視為唯讀，顯示目前投票結果。'
+    : state.board?.settings?.polls === false
+      ? '老師已暫停投票，結果仍保留。'
+      : voting.has(post.id)
+        ? '正在保存投票…'
+        : voteMessages.get(post.id) ||
+          (post.status !== 'published'
+            ? '發布後即可投票。'
+            : poll.myOptionId
+              ? '已投票，點選其他選項可更改。'
+              : '點選一個選項即可投票。');
+  box.append(status, el('small', 'poll-sync', '自己的票即時確認；其他票每 3 秒檢查更新。'));
+  return box;
+}
+function updatePollBox(post) {
+  const old = [...document.querySelectorAll('[data-poll-post]')].find(
+    (e) => e.dataset.pollPost === post.id,
+  );
+  if (old && post.poll) old.replaceWith(pollBox(post));
+}
+/**
+ * vote — 送出明確的選項 ID、個人投票版本與 operationId。只有 saved 回應才顯示成功，較舊 session 的結果不能寫進目前畫面。
+ */
+async function vote(post, optionId) {
+  if (
+    voting.has(post.id) ||
+    optionId === post.poll.myOptionId ||
+    state.board?.settings?.polls === false
+  )
+    return;
+  const token = state.token,
+    wasVoted = !!post.poll.myOptionId,
+    input = {
+      postId: post.id,
+      optionId,
+      pollRevision: post.poll.revision,
+      baseRevision: post.poll.myRevision,
+      operationId: id(),
+    };
+  voting.add(post.id);
+  voteMessages.delete(post.id);
+  updatePollBox(post);
+  try {
+    const r = await api('castVote', token, input);
+    if (token !== state.token) return;
+    if (!r.saved) throw { message: '尚未確認保存，請重新整理確認後再試。' };
+    state.refreshId++;
+    const current = state.board?.posts.find((p) => p.id === post.id);
+    if (current && r.version >= state.board.version) {
+      current.poll = r.poll;
+      state.renderedVersion = null;
+    }
+    voteMessages.set(post.id, wasVoted ? '已更改投票。' : '投票已保存。');
+    voting.delete(post.id);
+    if (current) updatePollBox(current);
+    await refresh();
+  } catch (e) {
+    if (token === state.token) {
+      voteMessages.set(post.id, e.message || '投票尚未確認，請重新整理確認後再試。');
+      handle(e);
+      await refresh();
+    }
+  } finally {
+    voting.delete(post.id);
+    if (token === state.token) {
+      const current = state.board?.posts.find((p) => p.id === post.id);
+      if (current) updatePollBox(current);
+    }
+  }
+}
+function disposeAttachments() {
+  state.attachments.forEach((a) => {
+    if (a.preview) URL.revokeObjectURL(a.preview);
+  });
+  state.attachments = [];
+}
+function stopCamera() {
+  state.stream?.getTracks().forEach((t) => t.stop());
+  state.stream = null;
+  $('cameraVideo').srcObject = null;
+  $('cameraVideo').hidden = true;
+  $('capturePhoto').hidden = true;
+  $('startCamera').hidden = false;
+}
+/**
+ * resetLogin — 登出／登入過期時停止排程、關閉功能視窗並清除身分與媒體快取。已在途的請求還可能回來，因此其他回呼仍需做身分檢查。
+ */
+function resetLogin() {
+  viewAccess.reset();
+  state.previewTeacher = false;
+  syncStudentView();
+  state.busy = false;
+  postViewerUI.reset();
+  stickyUI.reset();
+  wordCloudUI.reset();
+  albumUI.reset();
+  appearanceUI.reset();
+  joinCodeUI.reset();
+  menuUI.reset();
+  copyUI.reset();
+  boardCopyUI.reset();
+  blankBoardUI.reset();
+  coTeacherUI.reset();
+  shareUI.reset();
+  responseUI.reset();
+  postUI.reset();
+  sectionUI.reset();
+  $('sectionDialog').close();
+  $('sectionName').value = '';
+  state.sectionOperation = null;
+  lotteryUI.reset();
+  saveDraft();
+  boardPolling.stop();
+  state.boardIdentity = null;
+  state.failures = 0;
+  state.refreshId++;
+  stopCamera();
+  disposeAttachments();
+  mediaCache.forEach((url) => URL.revokeObjectURL(url));
+  mediaCache.clear();
+  mediaSizes.clear();
+  voting.clear();
+  voteMessages.clear();
+  state.pollDraft = null;
+  state.token = null;
+  state.identity = null;
+  state.editorIdentity = null;
+  state.editingPostId = null;
+  state.board = null;
+  $('deleteDialog').close();
+  $('trashDialog').close();
+  $('reloadDialog').close();
+  store.remove('mypad:session');
+  syncAccount(null);
+  $('logoutButton').hidden = true;
+  loginUI.reset();
+  [
+    'board',
+    'boardTools',
+    'ownerBar',
+    'newPostButton',
+    'joinPanel',
+    'editorOverlay',
+    'lotteryButton',
+    'deletedBoardPanel',
+  ].forEach((k) => ($(k).hidden = true));
+  boardScroll.refresh();
+}
+function schedule() {
+  boardPolling.schedule();
+}
+function refresh() {
+  return boardPolling.request();
+}
+function syncStudentView() {
+  const button = $('studentViewButton'),
+    active = viewAccess.active;
+  button.hidden = !!embedMode || !state.token || !state.previewTeacher;
+  button.disabled = !!state.switchingView;
+  button.textContent = active ? '返回老師模式' : '學生檢視';
+  button.setAttribute('aria-pressed', String(active));
+  button.title = active ? '結束唯讀預覽，返回老師模式' : '預覽學生可見的內容（唯讀）';
+  document.body.classList.toggle('student-preview', active);
+  if (window.MYPAD_DEMO) $('demoSwitch').hidden = active;
+}
+/**
+ * toggleStudentView — 切換到老師的唯讀學生投影，先完成或阻擋忙碌中的寫入並清掉舊視圖資源，再透過專用 RPC 重新取得資料。
+ */
+async function toggleStudentView() {
+  if (!state.previewTeacher || state.switchingView) return;
+  if (
+    viewAccess.busy ||
+    state.busy ||
+    state.pickerActive ||
+    state.addingSection ||
+    state.restoring ||
+    voting.size ||
+    sectionUI.isDragging() ||
+    postUI.isDragging()
+  ) {
+    tell('請先完成目前操作，再切換檢視。', true);
+    return;
+  }
+  saveDraft();
+  stopCamera();
+  disposeAttachments();
+  state.editorIdentity = null;
+  state.editingPostId = null;
+  postViewerUI.reset();
+  stickyUI.reset();
+  wordCloudUI.reset();
+  albumUI.reset();
+  appearanceUI.reset();
+  joinCodeUI.reset();
+  menuUI.reset();
+  copyUI.reset();
+  boardCopyUI.reset();
+  blankBoardUI.reset();
+  coTeacherUI.reset();
+  shareUI.reset();
+  responseUI.reset();
+  lotteryUI.reset();
+  sectionUI.reset();
+  postUI.reset();
+  document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
+  $('editorOverlay').hidden = true;
+  imageObserver.disconnect();
+  mediaCache.forEach((url) => URL.revokeObjectURL(url));
+  mediaCache.clear();
+  mediaSizes.clear();
+  voteMessages.clear();
+  viewAccess.set(!viewAccess.active);
+  state.switchingView = true;
+  state.refreshId++;
+  state.board = null;
+  state.boardIdentity = null;
+  state.renderedVersion = null;
+  state.renderedIdentity = null;
+  ['board', 'boardTools', 'ownerBar', 'newPostButton', 'lotteryButton'].forEach(
+    (k) => ($(k).hidden = true),
+  );
+  $('board').replaceChildren();
+  syncStudentView();
+  menuUI.sync();
+  tell('正在切換檢視…');
+  try {
+    const loaded = await refresh();
+    if (loaded) tell('');
+  } finally {
+    state.switchingView = false;
+    syncStudentView();
+    $('studentViewButton').focus();
+  }
+}
+$('studentViewButton').onclick = toggleStudentView;
+async function readLatestBoard() {
+  if (!state.token) return;
+  const n = ++state.refreshId,
+    token = state.token,
+    identity = state.identity?.sub,
+    preview = viewAccess.active,
+    knownVersion = state.boardIdentity === identity ? state.board?.version : undefined;
+  const current = () =>
+    n === state.refreshId &&
+    token === state.token &&
+    identity === state.identity?.sub &&
+    preview === viewAccess.active;
+  try {
+    const readMethod = embedMode ? 'getEmbedBoard' : 'getBoard';
+    const b = await (knownVersion === undefined
+      ? api(readMethod, token)
+      : api(readMethod, token, knownVersion));
+    if (!current()) return;
+    if (!b.notModified) {
+      if (
+        !b.deleted &&
+        !state.board?.deleted &&
+        state.boardIdentity === identity &&
+        b.version < state.board?.version
+      )
+        return;
+      state.board = b;
+      state.boardIdentity = identity;
+    } else if (
+      state.board?.role === 'teacher' &&
+      b.joinCode &&
+      (state.board.joinCode !== b.joinCode || state.board.joinCodeRevision !== b.joinCodeRevision)
+    ) {
+      state.board.joinCode = b.joinCode;
+      state.board.joinCodeRevision = b.joinCodeRevision || 1;
+      state.renderedVersion = null;
+    }
+    state.previewTeacher =
+      !state.board?.deleted && (state.board?.role === 'teacher' || !!state.board?.studentView);
+    syncStudentView();
+    state.failures = 0;
+    render();
+    return true;
+  } catch (e) {
+    if (!current()) return;
+    if (e.code === 'JOIN_REQUIRED') {
+      postViewerUI.reset();
+      albumUI.reset();
+      $('loginPanel').hidden = true;
+      $('joinPanel').hidden = false;
+      syncAccount();
+      $('logoutButton').hidden = false;
+      menuUI.sync();
+    } else {
+      state.failures++;
+      handle(e);
+    }
+  }
+}
+function blobFrom(r) {
+  const bytes = Uint8Array.from(atob(r.base64), (c) => c.charCodeAt(0));
+  return new Blob([bytes], { type: r.mime });
+}
+async function fileURL(post, a, progress = () => {}) {
+  if (mediaCache.has(a.id)) return mediaCache.get(a.id);
+  const token = state.token,
+    check = () => {
+      if (state.token !== token) throw Error('請重新登入後開啟附件。');
+    };
+  const blob = await attachmentBlob(api, token, post.id, a.id, { check, progress });
+  check();
+  const url = URL.createObjectURL(blob);
+  while (
+    mediaCache.size &&
+    (mediaCache.size >= 24 ||
+      [...mediaSizes.values()].reduce((n, s) => n + s, 0) + blob.size > 128 * 1024 * 1024)
+  ) {
+    const key = mediaCache.keys().next().value;
+    URL.revokeObjectURL(mediaCache.get(key));
+    mediaCache.delete(key);
+    mediaSizes.delete(key);
+  }
+  mediaCache.set(a.id, url);
+  mediaSizes.set(a.id, blob.size);
+  return url;
+}
+async function download(post, a, button) {
+  const label = button.textContent;
+  button.disabled = true;
+  try {
+    const url = await fileURL(post, a, (n, total) => {
+        button.textContent = '下載中 ' + Math.floor((n / total) * 100) + '%';
+      }),
+      link = el('a');
+    link.href = url;
+    link.download = a.name;
+    link.click();
+  } catch (e) {
+    handle(e);
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+const imageObserver = new IntersectionObserver(
+  (entries) =>
+    entries.forEach(async (entry) => {
+      if (!entry.isIntersecting) return;
+      const wrap = entry.target;
+      imageObserver.unobserve(wrap);
+      const { post, a } = wrap.attachmentData;
+      if (a.size > 5 * 1024 * 1024) return;
+      try {
+        const url = await fileURL(post, a);
+        if (!wrap.isConnected) return;
+        const img = el('img');
+        img.alt = a.name;
+        img.src = url;
+        wrap.prepend(img);
+      } catch {}
+    }),
+  { rootMargin: '50px' },
+);
+function renderReviewMode() {
+  const b = state.board;
+  if (!b) return;
+  const required = b.moderationRequired !== false,
+    teacher = b.role === 'teacher';
+  $('moderationStatus').textContent = required ? '先審核後發布' : '免審核・直接發布';
+  $('moderationStatus').dataset.direct = String(!required);
+  $('moderationToggle').hidden = !teacher;
+  $('moderationToggle').setAttribute('aria-checked', String(required));
+  $('editNotice').hidden = teacher && !state.editingPostId;
+  $('editNotice').textContent = teacher
+    ? '編輯自己的貼文；原有附件會保留，可移除或加入新附件。'
+    : required
+      ? state.editingPostId
+        ? '修改後會重新等待老師審核，核准後同學才能看見。'
+        : '投稿後會等待老師審核，核准後同學才能看見。'
+      : state.editingPostId
+        ? '目前免審核，修改儲存後會直接更新到看板。'
+        : '目前免審核，發布後同學可以直接看見。';
+  $('trashPolicy').textContent =
+    '只有你能還原自己的貼文。' +
+    (required ? '學生還原後須重新經老師審核。' : '目前免審核，學生還原後會直接發布。') +
+    '附件保留在老師 Drive；此處不會永久刪除檔案。';
+}
+function renderDeletedBoard() {
+  if (!state.showingDeleted) {
+    saveDraft();
+    stopCamera();
+    postViewerUI.reset();
+    stickyUI.reset();
+    wordCloudUI.reset();
+    albumUI.reset();
+    appearanceUI.reset();
+    joinCodeUI.reset();
+    menuUI.reset();
+    copyUI.reset();
+    shareUI.reset();
+    responseUI.reset();
+    postUI.reset();
+    sectionUI.reset();
+    lotteryUI.reset();
+    document.querySelectorAll('dialog[open]').forEach((d) => {
+      if (!['boardsDialog', 'boardDeleteDialog'].includes(d.id)) d.close();
+    });
+    $('board').replaceChildren();
+    $('embedContent').replaceChildren();
+    mediaCache.forEach((url) => URL.revokeObjectURL(url));
+    mediaCache.clear();
+    mediaSizes.clear();
+    state.renderedVersion = null;
+    state.showingDeleted = true;
+  }
+  state.previewTeacher = false;
+  syncStudentView();
+  boardCopyUI.sync();
+  blankBoardUI.sync();
+  coTeacherUI.sync();
+  [
+    'board',
+    'boardTools',
+    'ownerBar',
+    'newPostButton',
+    'joinPanel',
+    'loginPanel',
+    'editorOverlay',
+    'lotteryButton',
+    'embedViewer',
+  ].forEach((k) => ($(k).hidden = true));
+  $('deletedBoardPanel').hidden = false;
+  $('boardTitle').textContent = '看板已刪除';
+  $('description').textContent = '';
+  syncAccount();
+  $('deletedBoardMessage').textContent =
+    state.board?.role === 'teacher' && !embedMode
+      ? '您可以開啟「我的看板」切換其他看板，或從「已刪除看板」還原。'
+      : '老師已刪除此看板，請向老師索取其他看板網址。';
+  boardScroll.refresh();
+}
+/**
+ * render — 將目前可見看板快照重建成畫面，協調角色、卡片、欄位及功能模組。此函式不應自行改變服務端權限或把渲染當作已保存。
+ */
+function render(force = false) {
+  syncStudentView();
+  const b = state.board;
+  if (!b) return;
+  if (b.deleted) {
+    renderDeletedBoard();
+    return;
+  }
+  state.showingDeleted = false;
+  $('deletedBoardPanel').hidden = true;
+  if (sectionUI.isDragging() || postUI.isDragging()) return;
+  menuUI.sync();
+  syncComposerFeatures();
+  lotteryUI.sync();
+  boardCopyUI.sync();
+  blankBoardUI.sync();
+  coTeacherUI.sync();
+  joinCodeUI.sync();
+  appearanceUI.sync();
+  albumUI.sync();
+  stickyUI.sync();
+  wordCloudUI.sync();
+  if (embedMode) {
+    shareUI.renderEmbed(b, embedMode);
+    return;
+  }
+  shareUI.sync();
+  sectionUI.sync();
+  copyUI.sync();
+  $('loginPanel').hidden = true;
+  $('joinPanel').hidden = true;
+  $('board').hidden = false;
+  $('boardTools').hidden = false;
+  syncAccount();
+  $('logoutButton').hidden = false;
+  $('boardTitle').textContent = b.title;
+  $('description').textContent = b.description;
+  $('newPostButton').hidden = b.locked && b.role !== 'teacher';
+  $('newPostButton').disabled = !!b.studentView;
+  $('lotteryButton').hidden = b.role !== 'teacher';
+  $('lotteryButton').disabled = b.settings?.lottery === false;
+  renderReviewMode();
+  if (!$('editorOverlay').hidden && pollLocked() && !$('removePoll').disabled) renderPollEditor();
+  if (
+    !force &&
+    state.renderedVersion === b.version &&
+    state.renderedIdentity === state.identity.sub
+  )
+    return;
+  responseUI.capture();
+  state.renderedVersion = b.version;
+  state.renderedIdentity = state.identity.sub;
+  const selected = $('postSection').value,
+    jump = $('sectionJump').value,
+    savedBoardScroll = $('board').scrollLeft,
+    scroll = {};
+  document.querySelectorAll('.cards').forEach((e) => (scroll[e.dataset.section] = e.scrollTop));
+  imageObserver.disconnect();
+  albumUI.resetCards();
+  $('board').replaceChildren();
+  $('sectionJump').replaceChildren();
+  $('postSection').replaceChildren();
+  b.sections.forEach((s, index) => {
+    const option = () => {
+      const o = el('option', '', s.name);
+      o.value = s.id;
+      return o;
+    };
+    $('sectionJump').append(option());
+    $('postSection').append(option());
+    const col = el('section', 'column');
+    col.id = 'section-' + s.id;
+    col.dataset.sectionId = s.id;
+    const posts = b.posts.filter((p) => p.sectionId === s.id),
+      head = el('div', 'column-header');
+    head.append(el('h2', '', s.name), el('span', 'count', String(posts.length)));
+    sectionUI.decorate(head, col, s, index);
+    copyUI.section(head, s);
+    col.append(head);
+    if (!b.locked || b.role === 'teacher') {
+      const add = el('button', 'add', '＋');
+      add.setAttribute('aria-label', '在「' + s.name + '」新增貼文');
+      add.disabled = !!b.studentView;
+      add.title = b.studentView ? '學生檢視為唯讀' : '';
+      add.onclick = () => openEditor(s.id);
+      col.append(add);
+    }
+    const cards = el('div', 'cards');
+    cards.dataset.section = s.id;
+    posts.forEach((p) => {
+      const card = el('article', 'card');
+      card.dataset.color = p.color || 'ink';
+      if (p.isMine) {
+        const menu = el('details', 'post-menu'),
+          summary = el('summary', '', '⋯'),
+          actions = el('div', 'post-menu-actions');
+        summary.setAttribute('aria-label', '貼文選單：' + p.title);
+        const edit = el('button', '', '編輯貼文'),
+          remove = el('button', 'danger-text', '刪除貼文');
+        edit.onclick = () => {
+          menu.open = false;
+          openEditor(null, p);
+        };
+        remove.onclick = () => {
+          menu.open = false;
+          askDelete(p);
+        };
+        actions.append(edit, remove);
+        menu.append(summary, actions);
+        card.append(menu);
+      }
+      if (p.status !== 'published')
+        card.append(
+          el(
+            'span',
+            'badge ' + (p.status === 'rejected' ? 'rejected' : ''),
+            p.status === 'pending' ? '等待老師審核' : '老師未核准',
+          ),
+        );
+      card.append(el('h3', '', p.title));
+      const sticky = stickyUI.card(p);
+      if (sticky) card.append(sticky);
+      const gallery = albumUI.card(p);
+      if (gallery) card.append(gallery);
+      (p.attachments || [])
+        .filter((a) => !gallery || !isPhoto(a))
+        .forEach((a) => {
+          const wrap = el('div', 'card-attachment'),
+            button = el('button', '', '↓ ' + a.name);
+          wrap.dataset.attachmentId = a.id;
+          if (a.mime === 'application/pdf') {
+            const preview = el('button', 'pdf-card-preview');
+            preview.type = 'button';
+            preview.setAttribute('aria-label', '放大 PDF：' + a.name);
+            preview.append(
+              el('span', 'pdf-card-icon', 'PDF'),
+              el('span', '', a.name),
+              el('small', '', '點擊放大閱讀'),
+            );
+            preview.onclick = () => postViewerUI.open(p, a);
+            wrap.append(preview);
+          }
+          button.title = '下載附件';
+          button.onclick = () => download(p, a, button);
+          wrap.append(button);
+          card.append(wrap);
+          if (/^image\/(png|jpeg|webp|gif)$/.test(a.mime)) {
+            wrap.attachmentData = { post: p, a };
+            imageObserver.observe(wrap);
+          }
+        });
+      youtubeVideos(p).forEach((video) =>
+        card.append(createYouTubePreview(video, (v) => postViewerUI.open(p, v))),
+      );
+      (p.links || []).forEach((url) => {
+        try {
+          cleanLink(url);
+          if (parseYouTube(url)) return;
+          const a = el('a', 'card-link', '↗ ' + new URL(url).hostname);
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.append(el('small', '', url));
+          card.append(a);
+        } catch {}
+      });
+      if (p.body) card.append(el('p', '', p.body));
+      if (p.poll) card.append(pollBox(p));
+      const meta = el('div', 'card-meta');
+      meta.append(
+        el('span', '', p.authorName + (p.isMine ? ' · 我' : '')),
+        el(
+          'time',
+          '',
+          (p.updatedAt ? '已更新 · ' : '') +
+            new Date(p.updatedAt || p.createdAt).toLocaleDateString('zh-TW'),
+        ),
+      );
+      card.append(meta);
+      if (p.copiedFromName && p.copiedFromName !== p.authorName)
+        card.append(el('div', 'card-meta', '複製自：' + p.copiedFromName));
+      if (b.role === 'teacher' && p.status === 'pending') {
+        const actions = el('div', 'card-actions');
+        [
+          ['published', '核准'],
+          ['rejected', '不發布'],
+        ].forEach(([decision, label]) => {
+          const btn = el('button', 'small ' + (decision === 'rejected' ? 'secondary' : ''), label);
+          btn.onclick = async () => {
+            btn.disabled = true;
+            try {
+              await api('moderatePost', state.token, p.id, decision, p.revision);
+              await refresh();
+            } catch (e) {
+              handle(e);
+              await refresh();
+            }
+          };
+          actions.append(btn);
+        });
+        card.append(actions);
+      }
+      postUI.decorate(card, p);
+      copyUI.post(card, p);
+      responseUI.decorate(card, p);
+      postViewerUI.decorate(card, p);
+      cards.append(card);
+    });
+    if (!posts.length) cards.append(el('div', 'empty', '讓第一個想法，從你開始。'));
+    col.append(cards);
+    $('board').append(col);
+    cards.scrollTop = scroll[s.id] || 0;
+  });
+  if (b.role === 'teacher') {
+    const slot = el('div', 'add-column-slot'),
+      button = el('button', 'add-column-button');
+    button.id = 'addSectionButton';
+    button.type = 'button';
+    button.setAttribute('aria-label', '增加欄位');
+    const plus = el('span', 'add-column-plus', '＋');
+    plus.setAttribute('aria-hidden', 'true');
+    button.append(plus, el('span', '', '增加欄位'));
+    button.onclick = openSectionDialog;
+    slot.append(button);
+    $('board').append(slot);
+  }
+  $('board').scrollLeft = savedBoardScroll;
+  if (state.revealSectionId && b.sections.some((s) => s.id === state.revealSectionId)) {
+    $('board').scrollTo({ left: $('board').scrollWidth, behavior: 'instant' });
+    const heading = document
+      .getElementById('section-' + state.revealSectionId)
+      ?.querySelector('h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    state.revealSectionId = null;
+  }
+  boardScroll.refresh();
+  if (b.sections.some((s) => s.id === selected)) $('postSection').value = selected;
+  else if (!$('editorOverlay').hidden) {
+    const missing = el('option', '', '原欄位已刪除，請選擇分享位置');
+    missing.value = '';
+    missing.disabled = true;
+    $('postSection').prepend(missing);
+    $('postSection').value = '';
+    hint('原本的欄位已刪除，草稿已保留，請重新選擇「分享至」。');
+    publishState();
+  }
+  if (b.sections.some((s) => s.id === jump)) $('sectionJump').value = jump;
+  $('ownerBar').hidden = b.role !== 'teacher';
+  if (b.role === 'teacher') {
+    $('teacherJoinCode').textContent = b.joinCode;
+    $('driveLink').hidden = !b.driveUrl;
+    if (b.driveUrl) $('driveLink').href = b.driveUrl;
+  }
+  const visibleAssets = new Set(b.posts.flatMap((p) => (p.attachments || []).map((a) => a.id)));
+  for (const [key, url] of mediaCache)
+    if (!visibleAssets.has(key)) {
+      URL.revokeObjectURL(url);
+      mediaCache.delete(key);
+    }
+  $('trashButton').textContent =
+    '我的回收區' + (b.trash?.length ? '（' + b.trash.length + '）' : '');
+  if ($('trashDialog').open && !state.restoring) renderTrash();
+  postViewerUI.sync();
+  responseUI.restore();
+}
+function panel(name) {
+  ['link', 'camera', 'drive'].forEach((k) => {
+    $(k + 'Panel').hidden = k !== name;
+    $(k + 'Tool').classList.toggle('active', k === name);
+  });
+  if (name !== 'camera') stopCamera();
+}
+function openSectionDialog() {
+  if (state.board?.role !== 'teacher' || state.addingSection) return;
+  state.sectionOperation = state.sectionOperation || id();
+  $('sectionError').textContent = '';
+  $('sectionDialog').showModal();
+  $('sectionName').focus();
+}
+async function createSection(e) {
+  e.preventDefault();
+  if (state.addingSection || state.board?.role !== 'teacher') return;
+  const token = state.token,
+    input = { operationId: state.sectionOperation || id(), name: $('sectionName').value };
+  state.sectionOperation = input.operationId;
+  state.addingSection = true;
+  $('sectionForm')
+    .querySelectorAll('input,button')
+    .forEach((e) => (e.disabled = true));
+  $('sectionError').textContent = '';
+  $('confirmSection').textContent = '新增中…';
+  try {
+    const r = await api('addSection', token, input);
+    if (token !== state.token) return;
+    if (!r.saved) throw { message: '尚未確認保存，請保留名稱並重試。' };
+    $('sectionDialog').close();
+    $('sectionName').value = '';
+    state.sectionOperation = null;
+    if (!state.board.sections.some((s) => s.id === r.section.id))
+      state.board.sections.push(r.section);
+    state.revealSectionId = r.section.id;
+    state.renderedVersion = null;
+    render();
+    await refresh();
+    if (token === state.token) tell('已新增「' + r.section.name + '」欄位。');
+  } catch (error) {
+    if (token === state.token) {
+      $('sectionError').textContent =
+        error.message || '新增尚未確認，請重試；不會重複建立同一欄位。';
+      if (error.code === 'LOGIN_REQUIRED') handle(error);
+    }
+  } finally {
+    state.addingSection = false;
+    $('sectionForm')
+      .querySelectorAll('input,button')
+      .forEach((e) => (e.disabled = false));
+    $('confirmSection').textContent = '新增';
+  }
+}
+function openEditor(section, post) {
+  if (state.busy) return;
+  postViewerUI.close();
+  state.lastFocus = document.activeElement;
+  const target = state.identity.sub + ':' + (post?.id || 'new'),
+    already = state.editorIdentity === target;
+  if (!already) {
+    saveDraft();
+    state.editingPostId = post?.id || null;
+    state.editBaseRevision = post?.revision;
+    state.editorIdentity = target;
+    disposeAttachments();
+    $('postForm').reset();
+    state.whiteboardEnabled = !!post?.whiteboardEnabled;
+    state.stickyDraft = post?.whiteboardEnabled ? undefined : [];
+    state.stickyHasNotes = !!post?.stickyStoredCount;
+    state.photoLayout = post?.photoLayout || 'list';
+    state.pollDraft = post?.poll
+      ? { options: post.poll.options.map(({ id, label }) => ({ id, label })) }
+      : null;
+    state.operationId = id();
+    if (post) {
+      $('postTitle').value = post.title;
+      $('postBody').value = post.body;
+      $('postColor').value = post.color;
+      $('postSection').value = post.sectionId;
+      state.attachments = [
+        ...(post.attachments || []).map((a) => ({ ...a, kind: 'file', remote: a })),
+        ...(post.links || []).map((url) => ({
+          id: id(),
+          kind: 'link',
+          url,
+          name: new URL(url).hostname,
+        })),
+      ];
+    }
+    try {
+      const d = JSON.parse(store.get(draftKey()) || 'null');
+      if (
+        d &&
+        Date.now() - d.at < 7 * 86400000 &&
+        (d.editingPostId || null) === state.editingPostId
+      ) {
+        $('postTitle').value = d.title || '';
+        $('postBody').value = d.body || '';
+        $('postColor').value = d.color || 'ink';
+        state.operationId = d.operationId || state.operationId;
+        state.editBaseRevision = d.baseRevision || state.editBaseRevision;
+        if ('poll' in d) state.pollDraft = d.poll;
+        if ('whiteboardEnabled' in d)
+          state.whiteboardEnabled = state.stickyHasNotes || !!d.whiteboardEnabled;
+        if (!post?.whiteboardEnabled && Array.isArray(d.whiteboardDraft))
+          state.stickyDraft = d.whiteboardDraft;
+        state.photoLayout = d.photoLayout === 'album' ? 'album' : 'list';
+        state.attachments = (d.attachments || []).filter(
+          (a) => a.kind === 'link' || a.kind === 'drive' || a.remote,
+        );
+        $('postSection').value = d.sectionId;
+      }
+    } catch {}
+  }
+  if (section) $('postSection').value = section;
+  else if (!$('postSection').value) $('postSection').value = state.board.sections[0].id;
+  $('editorHeading').textContent = post ? '編輯貼文' : '新增貼文';
+  $('submitButton').textContent = post ? '儲存變更' : '發布';
+  $('reloadEdit').hidden = !post;
+  renderReviewMode();
+  $('editorOverlay').hidden = false;
+  $('driveAuthLink').hidden = true;
+  $('driveContinue').hidden = true;
+  hint('每篇最多 20 項；單檔 100 MB、合計 1 GB。尚未上傳的照片在重載頁面後須重新選取。');
+  panel(null);
+  renderAttachments();
+  renderPollEditor();
+  renderStickyTool();
+  publishState();
+  $('postTitle').focus();
+}
+function closeEditor() {
+  if (state.busy) return;
+  stopCamera();
+  saveDraft();
+  $('editorOverlay').hidden = true;
+  state.lastFocus?.focus();
+}
+function renderAttachments() {
+  const photos = state.attachments.filter(isPhoto);
+  $('albumOptions').hidden = !photos.length && state.photoLayout !== 'album';
+  $('albumLayout').checked = state.photoLayout === 'album';
+  $('albumTool').setAttribute('aria-pressed', String(state.photoLayout === 'album'));
+  $('albumSummary').textContent = photos.length + ' 張照片 · 第一張是封面';
+  $('attachmentList').replaceChildren();
+  state.attachments.forEach((a) => {
+    const photo = isPhoto(a),
+      position = photos.indexOf(a),
+      item = el(
+        'div',
+        'attachment-item' + (photo && state.photoLayout === 'album' ? ' album-edit-item' : ''),
+      );
+    if (a.preview) {
+      const img = el('img');
+      img.src = a.preview;
+      img.alt = a.name;
+      item.append(img);
+    } else if (photo && a.remote && state.editingPostId) {
+      const img = el('img');
+      img.alt = a.name;
+      item.append(img);
+      const token = state.token;
+      fileURL({ id: state.editingPostId }, a)
+        .then((url) => {
+          if (item.isConnected && token === state.token) img.src = url;
+        })
+        .catch(() => {
+          img.alt = '照片預覽暫時無法載入';
+        });
+    } else
+      item.append(
+        el('span', 'file-icon', a.kind === 'link' ? '↗' : a.kind === 'drive' ? '△' : '↑'),
+      );
+    const info = el('div', 'file-info');
+    info.append(
+      el('strong', '', a.name || a.url),
+      el(
+        'small',
+        '',
+        a.kind === 'link'
+          ? '連結'
+          : (a.size ? Math.ceil(a.size / 1024) + ' KB · ' : '') +
+              (a.remote
+                ? '已存入 Drive'
+                : a.kind === 'drive'
+                  ? '發布時匯入老師 Drive'
+                  : '發布時上傳'),
+      ),
+    );
+    if (photo && state.photoLayout === 'album') {
+      info.prepend(
+        el(
+          'span',
+          'album-position',
+          position === 0 ? '封面 · 第 1 張' : '第 ' + (position + 1) + ' 張',
+        ),
+      );
+      const actions = el('div', 'album-edit-actions');
+      for (const [direction, label, disabled] of [
+        [-1, '往前', position === 0],
+        [1, '往後', position === photos.length - 1],
+        ['cover', '設為封面', position === 0],
+      ]) {
+        const button = el('button', 'quiet small', label);
+        button.type = 'button';
+        button.disabled = state.busy || disabled;
+        button.setAttribute('aria-label', label + '：' + a.name);
+        button.onclick = () => {
+          if (state.busy) return;
+          state.attachments = movePhoto(state.attachments, a.id, direction);
+          changed();
+          renderAttachments();
+        };
+        actions.append(button);
+      }
+      info.append(actions);
+    }
+    const remove = el('button', '', '×');
+    remove.type = 'button';
+    remove.disabled = state.busy;
+    remove.setAttribute('aria-label', '移除 ' + (a.name || '連結'));
+    remove.onclick = () => {
+      if (state.busy) return;
+      if (a.preview) URL.revokeObjectURL(a.preview);
+      state.attachments = state.attachments.filter((x) => x !== a);
+      if (!state.attachments.some(isPhoto)) state.photoLayout = 'list';
+      changed();
+      renderAttachments();
+    };
+    item.append(info, remove);
+    $('attachmentList').append(item);
+  });
+  publishState();
+}
+function canAdd(size = 0, mime, kind = 'file') {
+  if (state.attachments.length >= MAX_ALBUM_ITEMS)
+    throw Error(
+      state.photoLayout === 'album'
+        ? `相片集的照片、檔案與連結合計最多 ${MAX_ALBUM_ITEMS} 項。`
+        : '每篇最多 20 個附件或連結。',
+    );
+  if (size > MAX_FILE_BYTES) throw Error('單一檔案最多 100 MB。');
+  const issue = attachmentProblem(
+    [...state.attachments, { size, mime: mime ?? 'image/jpeg', kind }],
+    state.photoLayout,
+  );
+  if (issue) throw Error(issue);
+}
+async function addAlbumFiles(files) {
+  if (!files.length || state.busy) return;
+  const token = state.token,
+    editor = state.editorIdentity,
+    current = () => token === state.token && editor === state.editorIdentity;
+  setBusy(true);
+  saveDraft();
+  try {
+    const issue = attachmentProblem(
+      [...state.attachments, ...files.map((f) => ({ mime: f.type, size: 0 }))],
+      'album',
+    );
+    if (issue) throw Error(issue);
+    const additions = [];
+    for (const [i, file] of files.entries()) {
+      hint('正在準備照片 ' + (i + 1) + ' / ' + files.length + '…');
+      const prepared = await prepareAlbumPhoto(file);
+      if (!current()) return;
+      additions.push({
+        kind: 'file',
+        id: id(),
+        file: prepared,
+        name: prepared.name,
+        size: prepared.size,
+        mime: prepared.type,
+        source: 'upload',
+      });
+    }
+    const problem = attachmentProblem([...state.attachments, ...additions], 'album');
+    if (problem) throw Error(problem);
+    for (const a of additions) a.preview = URL.createObjectURL(a.file);
+    state.attachments.push(...additions);
+    state.photoLayout = 'album';
+    state.operationId = id();
+    saveDraft();
+    hint('已加入 ' + additions.length + ' 張照片。可調整順序或設定封面，發布後保存至老師 Drive。');
+  } catch (e) {
+    if (current()) hint(e.message || '照片準備失敗，請重新選取。');
+  } finally {
+    if (current()) {
+      setBusy(false);
+      renderAttachments();
+    }
+  }
+}
+function addFiles(files, source = 'upload') {
+  try {
+    for (const file of files) {
+      if (!file.size) throw { message: '不能加入空白檔案。' };
+      canAdd(file.size, file.type);
+      const a = {
+        kind: 'file',
+        id: id(),
+        file,
+        name: file.name,
+        size: file.size,
+        mime: file.type || 'application/octet-stream',
+        source,
+      };
+      if (/^image\/(png|jpeg|webp|gif)$/.test(file.type)) a.preview = URL.createObjectURL(file);
+      state.attachments.push(a);
+    }
+    hint('附件已加入；發布成功後才會保存至老師 Drive。未上傳的檔案在重載頁面後須重新選取。');
+  } catch (e) {
+    hint(e.message);
+  } finally {
+    changed();
+    renderAttachments();
+  }
+}
+function addLink() {
+  try {
+    const url = cleanLink($('linkInput').value.trim());
+    canAdd(0, '', 'link');
+    state.attachments.push({ kind: 'link', id: id(), url, name: new URL(url).hostname });
+    $('linkInput').value = '';
+    panel(null);
+    changed();
+    renderAttachments();
+  } catch (e) {
+    hint(e.message);
+  }
+}
+function readFile(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onerror = () => reject({ message: '無法讀取檔案，請重新選取。' });
+    r.onload = () => resolve(String(r.result).split(',')[1]);
+    r.readAsDataURL(file);
+  });
+}
+async function submit(e) {
+  e.preventDefault();
+  if (state.busy || $('submitButton').disabled) return;
+  setBusy(true);
+  stopCamera();
+  saveDraft();
+  try {
+    let i = 0;
+    for (const a of state.attachments) {
+      if (a.kind === 'link' || a.remote) continue;
+      hint('正在保存附件 ' + ++i + '：' + a.name);
+      const token = state.token,
+        check = () => {
+          if (token !== state.token) throw Error('登入狀態已變更，請重新登入後重試。');
+        },
+        progress = (sent, total, label) =>
+          hint(
+            label +
+              ' ' +
+              Math.floor((sent / Math.max(1, total)) * 100) +
+              '% · ' +
+              a.name +
+              '（' +
+              (sent / 1048576).toFixed(1) +
+              ' / ' +
+              (total / 1048576).toFixed(1) +
+              ' MB）',
+          );
+      a.remote = await (a.kind === 'drive'
+        ? importFile(api, token, a, { check, progress })
+        : uploadFile(api, token, a, { check, progress }));
+      a.size = a.remote.size;
+      a.name = a.remote.name;
+      a.mime = a.remote.mime;
+      saveDraft();
+    }
+    hint('附件已保存，正在儲存貼文…');
+    const input = {
+      operationId: state.operationId,
+      postId: state.editingPostId,
+      baseRevision: state.editBaseRevision,
+      title: $('postTitle').value,
+      body: $('postBody').value,
+      sectionId: $('postSection').value,
+      color: $('postColor').value,
+      whiteboardEnabled: !!state.whiteboardEnabled,
+      whiteboardDraft: state.whiteboardEnabled ? state.stickyDraft : undefined,
+      poll: state.pollDraft || null,
+      photoLayout: state.photoLayout,
+      attachmentIds: state.attachments.filter((a) => a.kind !== 'link').map((a) => a.remote.id),
+      links: state.attachments.filter((a) => a.kind === 'link').map((a) => a.url),
+    };
+    const editing = !!state.editingPostId,
+      r = await api(editing ? 'updatePost' : 'submitPost', state.token, input);
+    if (!r.saved) throw { message: '尚未確認保存，請保留草稿重試。' };
+    store.remove(draftKey());
+    disposeAttachments();
+    state.editorIdentity = null;
+    state.editingPostId = null;
+    $('editorOverlay').hidden = true;
+    await refresh();
+    tell(
+      window.MYPAD_DEMO
+        ? '預覽貼文已保存；未寫入 Google Drive。'
+        : r.status === 'pending'
+          ? '貼文與附件已保存至老師 Drive，等待老師審核。'
+          : editing
+            ? '貼文變更已保存。'
+            : '貼文與附件已保存並發布。',
+    );
+    state.lastFocus?.focus();
+  } catch (error) {
+    hint(error.message || '保存未完成，草稿仍保留。');
+    handle(error);
+    renderAttachments();
+  } finally {
+    setBusy(false);
+  }
+}
+async function startCamera() {
+  try {
+    stopCamera();
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error();
+    state.stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' },
+      audio: false,
+    });
+    if ($('editorOverlay').hidden || $('cameraPanel').hidden) {
+      stopCamera();
+      return;
+    }
+    $('cameraVideo').srcObject = state.stream;
+    $('cameraVideo').hidden = false;
+    await $('cameraVideo').play();
+    $('capturePhoto').hidden = false;
+    $('startCamera').hidden = true;
+    $('cameraHint').textContent = '預覽中。按「拍照」才會加入附件。';
+  } catch {
+    $('cameraHint').textContent =
+      '目前瀏覽器無法直接使用相機。請按「手機相機／選取照片」，或允許相機權限後重試。';
+    stopCamera();
+  }
+}
+async function capturePhoto() {
+  try {
+    const video = $('cameraVideo');
+    if (!video.videoWidth) throw { message: '相機還沒準備好，請稍候。' };
+    const scale = Math.min(1, 1920 / video.videoWidth),
+      canvas = document.createElement('canvas');
+    canvas.width = Math.round(video.videoWidth * scale);
+    canvas.height = Math.round(video.videoHeight * scale);
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+    if (!blob) throw { message: '拍照未完成，請重試。' };
+    addFiles([new File([blob], '拍照-' + Date.now() + '.jpg', { type: 'image/jpeg' })], 'camera');
+    stopCamera();
+    panel(null);
+  } catch (e) {
+    hint(e.message);
+  }
+}
+let pickerPromise;
+function loadPicker() {
+  return (pickerPromise ||= (async () => {
+    if (!window.gapi)
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://apis.google.com/js/api.js';
+        script.onload = resolve;
+        script.onerror = () => reject({ message: '無法載入 Google 選檔視窗，請檢查網路。' });
+        document.head.append(script);
+      });
+    await new Promise((resolve, reject) =>
+      gapi.load('picker', {
+        callback: resolve,
+        onerror: () => reject({ message: 'Google 選檔視窗載入失敗。' }),
+        timeout: 15000,
+        ontimeout: () => reject({ message: 'Google 選檔逾時，請重新開啟貼文框。' }),
+      }),
+    );
+  })());
+}
+async function chooseDrive() {
+  try {
+    canAdd();
+    if (window.MYPAD_DEMO) {
+      $('demoDriveFiles').hidden = false;
+      $('demoDriveFiles').replaceChildren();
+      const btn = el('button', 'quiet', '選取示範講義.pdf（預覽資料）');
+      btn.type = 'button';
+      btn.onclick = () => {
+        state.attachments.push({
+          kind: 'drive',
+          id: id(),
+          driveFileId: 'demo-drive-file-001',
+          name: '示範講義.pdf',
+          mime: 'application/pdf',
+          size: 128,
+        });
+        changed();
+        renderAttachments();
+        panel(null);
+      };
+      $('demoDriveFiles').append(btn);
+      return;
+    }
+    const cfg = await api('getDrivePickerConfig', state.token);
+    if (!cfg.connected) {
+      const r = await api('beginDriveConnect', state.token, await digest(id()));
+      $('driveAuthLink').href = r.url;
+      $('driveAuthLink').hidden = false;
+      $('driveContinue').hidden = false;
+      hint('請在新分頁授權自己的 Drive，再回到這裡選取檔案。');
+      return;
+    }
+    await loadPicker();
+    $('driveAuthLink').hidden = true;
+    state.pickerActive = true;
+    new google.picker.PickerBuilder()
+      .setDeveloperKey(cfg.apiKey)
+      .setAppId(cfg.appId)
+      .setOAuthToken(cfg.accessToken)
+      .setOrigin(google.script.host.origin)
+      .setLocale('zh-TW')
+      .setTitle('選取要匯入 MyPad 的檔案')
+      .addView(new google.picker.DocsView().setIncludeFolders(false).setSelectFolderEnabled(false))
+      .enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
+      .setCallback((data) => {
+        if (data.action === google.picker.Action.CANCEL) {
+          state.pickerActive = false;
+          return;
+        }
+        if (data.action !== google.picker.Action.PICKED) return;
+        state.pickerActive = false;
+        try {
+          for (const d of data.docs) {
+            const size = Number(d.sizeBytes) || 0;
+            canAdd(size, d.mimeType);
+            state.attachments.push({
+              kind: 'drive',
+              id: id(),
+              driveFileId: d.id,
+              name: d.name,
+              mime: d.mimeType,
+              size,
+            });
+          }
+          panel(null);
+          hint('Drive 檔案已選取，發布時會匯入老師 Drive。');
+        } catch (e) {
+          hint(e.message);
+        }
+        changed();
+        renderAttachments();
+      })
+      .build()
+      .setVisible(true);
+  } catch (e) {
+    state.pickerActive = false;
+    pickerPromise = null;
+    hint(e.message || 'Drive 選檔尚未完成，請重試。');
+  }
+}
+const icons = {
+  sticky: '<path d="M3 3h18v12l-6 6H3zM15 21v-6h6M7 8h10M7 12h6"/>',
+  album:
+    '<rect x="3" y="3" width="15" height="15" rx="2"/><path d="m3 14 4-4 4 4 3-3 4 4M7 21h14V7"/><circle cx="13" cy="7" r="1"/>',
+  poll: '<path d="M4 21V11h4v10m2 0V3h4v18m2 0v-7h4v7M2 21h20"/>',
+  upload: '<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
+  camera: '<path d="M3 7h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="13" r="4"/>',
+  link: '<path d="m10 14 4-4M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 12a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1"/>',
+  drive: '<path d="m8 3 8 0 7 13-4 6H5l-4-6zm0 0 11 19M1 16h22M16 3 5 22"/>',
+};
+function askDelete(post) {
+  state.deleteTarget = { postId: post.id, baseRevision: post.revision, operationId: id() };
+  $('deleteTitle').textContent = '刪除「' + post.title + '」？';
+  $('deleteError').textContent = '';
+  $('confirmDelete').disabled = false;
+  $('deleteDialog').showModal();
+  $('cancelDelete').focus();
+}
+async function confirmDelete() {
+  const input = state.deleteTarget;
+  $('confirmDelete').disabled = true;
+  $('cancelDelete').disabled = true;
+  try {
+    const r = await api('deletePost', state.token, input);
+    if (!r.saved) throw { message: '尚未確認刪除，請重試。' };
+    $('deleteDialog').close();
+    store.remove('mypad:draft:' + state.identity.sub + ':post:' + input.postId);
+    if (state.editingPostId === input.postId) {
+      state.editorIdentity = null;
+      state.editingPostId = null;
+      disposeAttachments();
+    }
+    await refresh();
+    tell('貼文已移到我的回收區，可隨時還原。');
+  } catch (e) {
+    $('deleteError').textContent = e.message || '刪除未完成，請重試。';
+  } finally {
+    $('confirmDelete').disabled = false;
+    $('cancelDelete').disabled = false;
+  }
+}
+async function reloadEditContent() {
+  $('confirmReload').disabled = true;
+  $('cancelReload').disabled = true;
+  try {
+    if (!(await refresh())) throw { message: '尚未取得最新貼文，請重試；原草稿仍保留。' };
+    const post = state.board?.posts.find((p) => p.id === state.editingPostId);
+    if (!post) throw { message: '貼文已刪除或無法讀取，請關閉後查看我的回收區。' };
+    store.remove(draftKey());
+    state.editorIdentity = null;
+    $('reloadDialog').close();
+    openEditor(null, post);
+    tell('已載入最新內容，請重新修改後儲存。');
+  } catch (e) {
+    $('reloadError').textContent = e.message || '載入未完成，請重試。';
+  } finally {
+    $('confirmReload').disabled = false;
+    $('cancelReload').disabled = false;
+  }
+}
+function renderTrash() {
+  $('trashList').replaceChildren();
+  const posts = state.board?.trash || [];
+  if (!posts.length) $('trashList').append(el('p', 'hint', '目前沒有已刪除的貼文。'));
+  posts.forEach((p) => {
+    const row = el('div', 'trash-row'),
+      text = el('div');
+    text.append(
+      el('strong', '', p.title),
+      el('small', 'hint', '刪除於 ' + new Date(p.deletedAt).toLocaleString('zh-TW')),
+    );
+    const btn = el('button', 'secondary small', '還原貼文'),
+      input = { postId: p.id, baseRevision: p.revision, operationId: id() };
+    btn.disabled = state.board.locked && state.board.role !== 'teacher';
+    btn.onclick = async () => {
+      if (state.restoring) return;
+      state.restoring = true;
+      btn.disabled = true;
+      try {
+        const r = await api('restorePost', state.token, input);
+        if (!r.saved) throw { message: '尚未確認還原，請重試。' };
+        await refresh();
+        tell(r.status === 'pending' ? '貼文已還原，等待老師審核。' : '貼文已還原。');
+        $('trashError').textContent = '';
+        state.restoring = false;
+        renderTrash();
+      } catch (e) {
+        $('trashError').textContent = e.message || '還原未完成，請重試。';
+        btn.disabled = false;
+      } finally {
+        state.restoring = false;
+      }
+    };
+    row.append(text, btn);
+    $('trashList').append(row);
+  });
+}
+document.querySelectorAll('[data-icon]').forEach((b) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = icons[b.dataset.icon];
+  b.prepend(svg);
+});
+$('deletedLogout').onclick = () => $('logoutButton').click();
+$('logoutButton').onclick = async () => {
+  if (state.busy) return;
+  try {
+    await api('logout', state.token);
+  } catch {}
+  resetLogin();
+  tell('已登出。');
+};
+$('joinForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  try {
+    await api('joinClass', state.token, $('joinCode').value);
+    await refresh();
+    tell('');
+  } catch (error) {
+    handle(error);
+  } finally {
+    btn.disabled = false;
+  }
+};
+$('newPostButton').onclick = () => openEditor();
+$('closeEditor').onclick = closeEditor;
+$('minimizeEditor').onclick = closeEditor;
+$('expandEditor').onclick = () => {
+  $('composer').classList.toggle('expanded');
+  $('expandEditor').setAttribute(
+    'aria-label',
+    $('composer').classList.contains('expanded') ? '還原貼文框' : '放大貼文框',
+  );
+};
+$('refreshButton').onclick = refresh;
+$('reloadEdit').onclick = () => {
+  $('reloadError').textContent = '';
+  $('reloadDialog').showModal();
+  $('cancelReload').focus();
+};
+$('confirmReload').onclick = reloadEditContent;
+$('cancelReload').onclick = () => $('reloadDialog').close();
+$('reloadDialog').addEventListener('cancel', (e) => {
+  if ($('confirmReload').disabled) e.preventDefault();
+});
+$('confirmDelete').onclick = confirmDelete;
+$('cancelDelete').onclick = () => $('deleteDialog').close();
+$('deleteDialog').addEventListener('cancel', (e) => {
+  if ($('confirmDelete').disabled) e.preventDefault();
+});
+$('trashButton').onclick = () => {
+  renderTrash();
+  $('trashError').textContent =
+    state.board.locked && state.board.role !== 'teacher'
+      ? '老師已暫停投稿，目前可刪除自己的貼文，暫時不能修改或還原。'
+      : '';
+  $('trashDialog').showModal();
+};
+$('closeTrash').onclick = () => $('trashDialog').close();
+$('postForm').oninput = changed;
+$('postForm').onchange = changed;
+$('postForm').onsubmit = submit;
+$('sectionForm').onsubmit = createSection;
+$('sectionName').oninput = () => {
+  state.sectionOperation = id();
+  $('sectionError').textContent = '';
+};
+$('cancelSection').onclick = () => {
+  if (!state.addingSection) $('sectionDialog').close();
+};
+$('sectionDialog').addEventListener('cancel', (e) => {
+  if (state.addingSection) e.preventDefault();
+});
+$('pollTool').onclick = () => {
+  panel(null);
+  if (!state.pollDraft) {
+    state.pollDraft = {
+      options: [
+        { id: id(), label: '' },
+        { id: id(), label: '' },
+      ],
+    };
+    changed();
+  }
+  renderPollEditor();
+  $('pollEditor').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  $('pollOptions').querySelector('input:not(:disabled)')?.focus();
+};
+$('addPollOption').onclick = () => {
+  if (!state.pollDraft || pollLocked() || state.pollDraft.options.length >= 6) return;
+  state.pollDraft.options.push({ id: id(), label: '' });
+  renderPollEditor();
+  changed();
+  $('pollOptions').lastElementChild?.querySelector('input')?.focus();
+};
+$('removePoll').onclick = () => {
+  if (pollLocked()) return;
+  state.pollDraft = null;
+  renderPollEditor();
+  changed();
+};
+$('albumTool').onclick = () => {
+  panel(null);
+  $('albumInput').click();
+};
+$('albumInput').onchange = async (e) => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  await addAlbumFiles(files);
+};
+$('albumLayout').onchange = () => {
+  if (state.busy) return;
+  const layout = $('albumLayout').checked ? 'album' : 'list',
+    issue = attachmentProblem(state.attachments, layout);
+  if (issue) {
+    hint(issue);
+    renderAttachments();
+    return;
+  }
+  state.photoLayout = layout;
+  changed();
+  renderAttachments();
+};
+$('uploadTool').onclick = () => {
+  panel(null);
+  $('fileInput').click();
+};
+$('fileInput').onchange = (e) => {
+  addFiles([...e.target.files]);
+  e.target.value = '';
+};
+$('cameraInput').onchange = (e) => {
+  addFiles([...e.target.files], 'camera');
+  e.target.value = '';
+  panel(null);
+};
+$('cameraTool').onclick = () => panel('camera');
+$('linkTool').onclick = () => {
+  panel('link');
+  $('linkInput').focus();
+};
+$('driveTool').onclick = () => panel('drive');
+$('addLink').onclick = addLink;
+$('linkInput').onkeydown = (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    addLink();
+  }
+};
+$('startCamera').onclick = startCamera;
+$('capturePhoto').onclick = capturePhoto;
+$('cameraFallback').onclick = () => $('cameraInput').click();
+$('chooseDrive').onclick = chooseDrive;
+$('driveContinue').onclick = chooseDrive;
+$('sectionJump').onchange = () =>
+  document
+    .getElementById('section-' + $('sectionJump').value)
+    ?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+$('exportButton').onclick = async () => {
+  try {
+    const text = await api('exportBoard', state.token),
+      url = URL.createObjectURL(new Blob([text], { type: 'application/json' })),
+      a = el('a');
+    a.href = url;
+    a.download = 'MyPad-index-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    tell('已匯出文字與附件索引；附件實體保留在老師 Drive 資料夾。');
+  } catch (e) {
+    handle(e);
+  }
+};
+$('copyCodeButton').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(state.board.joinCode);
+    tell('已複製班級代碼。');
+  } catch {
+    tell('班級代碼：' + state.board.joinCode);
+  }
+};
+document.addEventListener('keydown', (e) => {
+  if ($('editorOverlay').hidden || state.pickerActive || document.querySelector('dialog[open]'))
+    return;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeEditor();
+  }
+  if (e.key === 'Tab') {
+    const items = [
+      ...$('composer').querySelectorAll('button,input,select,textarea,a[href]'),
+    ].filter((x) => !x.disabled && x.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0],
+      last = items.at(-1);
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopCamera();
+    schedule();
+  } else if (state.token) refresh();
+});
+window.addEventListener('pagehide', stopCamera);
+window.addEventListener('online', () => {
+  if (state.token) refresh();
+});
+async function init() {
+  if (window.MYPAD_DEMO) {
+    loginUI.signedIn();
+    document.body.classList.add('demo-mode');
+    $('demoSwitch').hidden = false;
+    state.token = 'demo';
+    state.identity = window.MYPAD_DEMO.identity;
+    $('demoSwitch').onclick = () => {
+      saveDraft();
+      if (voting.size || viewAccess.busy || viewAccess.active) return;
+      viewAccess.reset();
+      state.previewTeacher = false;
+      state.refreshId++;
+      state.boardIdentity = null;
+      voteMessages.clear();
+      postViewerUI.reset();
+      stickyUI.reset();
+      wordCloudUI.reset();
+      albumUI.reset();
+      appearanceUI.reset();
+      joinCodeUI.reset();
+      menuUI.reset();
+      copyUI.reset();
+      boardCopyUI.reset();
+      blankBoardUI.reset();
+      coTeacherUI.reset();
+      shareUI.reset();
+      responseUI.reset();
+      lotteryUI.reset();
+      sectionUI.reset();
+      postUI.reset();
+      state.identity = window.MYPAD_DEMO.toggle();
+      state.editorIdentity = null;
+      mediaCache.forEach((url) => URL.revokeObjectURL(url));
+      mediaCache.clear();
+      mediaSizes.clear();
+      $('demoSwitch').textContent = state.identity.sub === 'teacher' ? '切換為學生' : '切換為老師';
+      refresh();
+    };
+    await refresh();
+    return;
+  }
+  try {
+    const info = await api('getPublicInfo');
+    if (!info.ready) {
+      loginUI.unavailable();
+      syncAccount(null);
+      tell('這個看板尚未完成設定，請老師依安裝指引完成部署。', true);
+      return;
+    }
+    const saved = JSON.parse(store.get('mypad:session') || 'null');
+    if (saved?.token && saved?.identity) {
+      state.token = saved.token;
+      state.identity = saved.identity;
+      loginUI.signedIn();
+      syncAccount();
+      $('logoutButton').hidden = false;
+      await refresh();
+    } else {
+      loginUI.showLogin();
+      syncAccount(null);
+    }
+    finishLoginRedirect(window.google?.script, loginUI.finish);
+  } catch (e) {
+    if (!state.token) {
+      loginUI.showLogin();
+      syncAccount(null);
+    }
+    handle(e);
+  }
+}
+function renderStickyTool() {
+  $('stickyTool').setAttribute('aria-pressed', String(!!state.whiteboardEnabled));
+  $('stickyTool').disabled = state.busy || !enabledFeature(state.board, 'whiteboard');
+  $('stickyComposerHint').hidden = !state.whiteboardEnabled;
+  if (state.whiteboardEnabled) {
+    const p = state.board?.posts.find((p) => p.id === state.editingPostId),
+      notes = state.stickyDraft ?? p?.stickyPreview ?? [];
+    const preview = $('stickyDraftPreview');
+    preview.replaceChildren(
+      stickyUI.thumbnail(notes),
+      el('strong', '', '便利貼白板'),
+      el('small', '', notes.length + ' 張便利貼 · 點擊滿版開啟'),
+    );
+  }
+}
+function openComposerWhiteboard() {
+  if (state.busy || (!enabledFeature(state.board, 'whiteboard') && !state.whiteboardEnabled))
+    return;
+  stopCamera();
+  state.whiteboardEnabled = true;
+  changed();
+  renderStickyTool();
+  const post = state.board?.posts.find((p) => p.id === state.editingPostId);
+  if (post?.whiteboardEnabled) {
+    void stickyUI.open(post, renderStickyTool);
+    return;
+  }
+  stickyUI.openDraft({
+    title: $('postTitle').value || '便利貼白板',
+    notes: state.stickyDraft || [],
+    onChange(notes) {
+      state.stickyDraft = notes;
+      changed();
+      renderStickyTool();
+    },
+    onClose: renderStickyTool,
+  });
+}
+$('stickyTool').onclick = openComposerWhiteboard;
+$('stickyDraftPreview').onclick = openComposerWhiteboard;
+const stickyUI = setupStickyBoard({
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  api,
+  id,
+  refresh,
+  handle,
+  beforeOpen: () => postViewerUI.close(),
+});
+const wordCloudUI = setupWordCloud({
+  api,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  id,
+  store,
+  refresh,
+  handle,
+});
+const lotteryUI = setupLottery({
+  api,
+  context: () => ({
+    token: state.token,
+    identity: state.identity,
+    role: state.board?.role,
+    board: state.board,
+  }),
+  id,
+  store,
+  handle,
+});
+const boardScroll = setupBoardScroll({
+  board: $('board'),
+  dock: $('boardScrollDock'),
+  track: $('boardScrollTrack'),
+  spacer: $('boardScrollSpacer'),
+  previous: $('boardScrollLeft'),
+  next: $('boardScrollRight'),
+});
+function applyBoardChange(board) {
+  if (viewAccess.active || !state.board) return;
+  if (board.version < state.board.version) {
+    refresh();
+    return;
+  }
+  state.refreshId++;
+  state.board = { ...state.board, ...board };
+  state.boardIdentity = state.identity.sub;
+  state.failures = 0;
+  state.renderedVersion = null;
+  render();
+  schedule();
+}
+const sectionUI = setupSections({
+  api,
+  id,
+  context: () => ({ token: state.token, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  render,
+  tell,
+  handle,
+});
+const postUI = setupPostMovement({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  render,
+  tell,
+  handle,
+});
+const responseUI = setupResponses({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  render,
+  tell,
+  handle,
+  store,
+});
+const blankBoardUI = setupBlankBoards({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  store,
+  handle,
+});
+const coTeacherUI = setupCoTeachers({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  store,
+  handle,
+  apply: applyBoardChange,
+});
+const boardCopyUI = setupBoardCopies({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  store,
+  handle,
+  refresh,
+});
+const copyUI = setupCopying({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  tell,
+  handle,
+  store,
+});
+const albumUI = setupAlbums({
+  onOpen: (p, a) => postViewerUI.open(p, a),
+  context: () => ({ token: state.token, board: state.board }),
+  fileURL,
+  download,
+  handle,
+});
+const shareUI = setupSharing({
+  api,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  handle,
+});
+const appearanceUI = setupAppearance({
+  api,
+  id,
+  store,
+  photos: backgroundPhotos,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  handle,
+});
+function applyJoinCode(result) {
+  if (!state.board || result.joinCodeRevision < (state.board.joinCodeRevision || 1)) return;
+  state.refreshId++;
+  state.board.joinCode = result.joinCode;
+  state.board.joinCodeRevision = result.joinCodeRevision;
+  state.renderedVersion = null;
+  render();
+  schedule();
+}
+const joinCodeUI = setupJoinCode({
+  api,
+  id,
+  store,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyJoinCode,
+  refresh,
+  handle,
+});
+const menuUI = setupMenu({
+  api,
+  id,
+  store,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  tell,
+  handle,
+  addSection: openSectionDialog,
+  newPost: () => openEditor(),
+});
+const postViewerUI = setupPostViewer({
+  context: () => ({ token: state.token, board: state.board }),
+  fileURL,
+  download,
+  handle,
+  createPdf: (options) => createPdfReader({ ...options, load: loadPrivatePdf }),
+});
+const boardPolling = createBoardPolling({
+  run: readLatestBoard,
+  enabled: () => !!state.token,
+  hidden: () => document.hidden,
+  failures: () => state.failures,
+});
+const loginUI = setupLogin({
+  document,
+  api,
+  launch: () => createLoginDestination(window, hostedStorage),
+  pending: loginStore,
+  id,
+  digest,
+  flush: () => hostedStorage?.flush(),
+  target: () => wordCloudUI.pendingTarget(),
+  hasSession: () => !!state.token,
+  accept(r, p) {
+    wordCloudUI.setTarget(p.wordcloud);
+    state.token = r.token;
+    state.identity = r.identity;
+    remember();
+    syncAccount();
+    $('logoutButton').hidden = false;
+  },
+  afterLogin: refresh,
+  tell,
+  handle,
+});
+setupFullscreen({ tell });
+if (hostedStorage)
+  hostedStorage.ready.then(init).catch((e) => {
+    loginUI.unavailable();
+    syncAccount(null);
+    handle(e);
+  });
+else init();

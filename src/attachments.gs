@@ -1,0 +1,263 @@
+/**
+ * 【繁體中文註解版】附件、背景圖片與 Google Picker 的服務端橋接
+ * 瀏覽器使用附件的公開 id；真正的 Drive fileId 留在伺服器完整資料內。每次讀檔仍要確認目前身分能讀取對應貼文。
+ * 本檔保留小檔／既有匯入路徑；大檔分塊傳輸請接著閱讀 transfers.gs。選取學生自己的 Drive 檔案時使用學生另行授權的 token。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ */
+/* Attachments are private teacher-owned files. Every download rechecks post visibility. */
+function uploadBoardBackground(token, input) {
+  return rpc_(() => {
+    const identity = session_(token);
+    MyPadCore.requireTeacher(readBoard_(), identity);
+    if (
+      !input ||
+      typeof input.base64 !== 'string' ||
+      input.base64.length % 4 ||
+      input.base64.length > Math.ceil(MyPadCore.MAX_BACKGROUND_BYTES / 3) * 4 ||
+      !/^[A-Za-z0-9+/]*={0,2}$/.test(input.base64)
+    )
+      MyPadCore.fail('INVALID_IMAGE', '背景圖片內容不正確或超過 1 MB。');
+    const bytes = Utilities.base64Decode(input.base64);
+    MyPadCore.validateBackground(input, bytes);
+    return saveAsset_(identity, input, bytes, 'background');
+  });
+}
+function setBoardAppearance(token, input) {
+  return rpc_(() => {
+    const identity = session_(token);
+    return locked_(() => {
+      const b = readBoard_(),
+        r = MyPadCore.setBoardAppearance(b, identity, input);
+      if (r.changed) writeBoard_(b);
+      syncBoardFolderName_(b);
+      return { saved: true, board: MyPadCore.publicBoard(b, identity) };
+    });
+  });
+}
+function getBoardBackground(token, assetId) {
+  return rpc_(() => {
+    const identity = session_(token),
+      b = readBoardForSync_();
+    MyPadCore.requireMember(b, identity);
+    const a = MyPadCore.backgroundAsset(b);
+    if (!a || a.id !== assetId) MyPadCore.fail('NOT_FOUND', '背景圖片已變更，請重新整理。');
+    const bytes = drive_('drive/v3/files/' + encodeURIComponent(a.fileId) + '?alt=media')
+      .getBlob()
+      .getBytes();
+    MyPadCore.validateBackground(a, bytes);
+    return Object.assign(MyPadCore.publicAsset(a), { base64: Utilities.base64Encode(bytes) });
+  });
+}
+function pickerSettings_() {
+  const p = props_().getProperties();
+  if (!p.GOOGLE_PICKER_API_KEY || !/^\d+$/.test(p.GOOGLE_PICKER_APP_ID || ''))
+    MyPadCore.fail(
+      'PICKER_SETUP',
+      '老師尚未設定 Google Drive 選檔功能，請先使用上傳檔案或貼上連結。',
+    );
+  return { apiKey: p.GOOGLE_PICKER_API_KEY, appId: p.GOOGLE_PICKER_APP_ID };
+}
+function driveGrant_(token, identity) {
+  const g = jsonCache_('drive:' + hash_(token));
+  if (!g || g.sub !== identity.sub || g.expires <= now_())
+    MyPadCore.fail('DRIVE_CONNECT', '請先連接目前帳號的 Google Drive。');
+  return g;
+}
+function getDrivePickerConfig(token) {
+  return rpc_(() => {
+    const identity = session_(token);
+    const b = readBoard_();
+    MyPadCore.requireMember(b, identity);
+    MyPadCore.requireInteraction(b, 'drive');
+    const settings = pickerSettings_();
+    try {
+      const g = driveGrant_(token, identity);
+      return Object.assign(settings, { connected: true, accessToken: g.accessToken });
+    } catch (e) {
+      if (e.code !== 'DRIVE_CONNECT') throw e;
+      return { connected: false };
+    }
+  });
+}
+function assetFingerprint_(meta, bytes) {
+  return hash_(
+    JSON.stringify([
+      meta.name,
+      meta.mime,
+      Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, bytes)),
+    ]),
+  );
+}
+function saveAsset_(identity, input, bytes, source) {
+  const meta = MyPadCore.fileMetadata(Object.assign({}, input, { size: bytes.length })),
+    fingerprint = assetFingerprint_(meta, bytes);
+  return locked_(() => {
+    const b = readBoard_();
+    MyPadCore.requireMember(b, identity);
+    if (source === 'background') MyPadCore.requireTeacher(b, identity);
+    b.assets = b.assets || [];
+    let a = b.assets.find((x) => x.id === meta.id);
+    if (a) {
+      if (
+        a.ownerSub !== identity.sub ||
+        a.fingerprint !== fingerprint ||
+        (a.source === 'background') !== (source === 'background')
+      )
+        MyPadCore.fail('FILE_CONFLICT', '附件識別碼重複或內容已變更。');
+      if (a.status === 'ready') return MyPadCore.publicAsset(a);
+    }
+    MyPadCore.assertCanPost(b, identity);
+    if (source !== 'background')
+      MyPadCore.requireInteraction(b, source === 'drive' ? 'drive' : 'uploads');
+    if (!a) {
+      if (
+        b.assets.length >= 2000 ||
+        (source !== 'background' &&
+          b.assets.filter(
+            (x) => x.ownerSub === identity.sub && x.source !== 'background' && !x.postId,
+          ).length >= MyPadCore.MAX_ALBUM_ITEMS)
+      )
+        MyPadCore.fail('FILE_LIMIT', '尚未發布的附件較多，請先發布既有草稿或聯絡老師。');
+      if (
+        source !== 'background' &&
+        b.assets
+          .filter((x) => x.ownerSub === identity.sub && x.source !== 'background' && !x.postId)
+          .reduce((n, x) => n + x.size, 0) +
+          meta.size >
+          1024 * 1024 * 1024
+      )
+        MyPadCore.fail('FILE_SIZE', '尚未發布的附件合計最多 1 GB。');
+      const ids = JSON.parse(
+        drive_('drive/v3/files/generateIds?count=1&space=drive&type=files').getContentText(),
+      );
+      a = Object.assign({}, meta, {
+        fileId: ids.ids[0],
+        ownerSub: identity.sub,
+        status: 'uploading',
+        fingerprint,
+        source: source || 'upload',
+        createdAt: new Date().toISOString(),
+      });
+      if (source === 'background') a.backgroundTeacher = true;
+      b.assets.push(a);
+      b.version++;
+      writeBoard_(b);
+    }
+    const metadata = { id: a.fileId, name: a.name, mimeType: a.mime, parents: [boardFolder_()] };
+    const create = UrlFetchApp.fetch(
+      'https://www.googleapis.com/drive/v3/files?fields=id&ignoreDefaultVisibility=true',
+      {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify(metadata),
+        headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() },
+        muteHttpExceptions: true,
+      },
+    );
+    // A pre-generated file ID makes retries safe when Google saved a previous request but its response was lost.
+    if (![200, 201, 409].includes(create.getResponseCode()))
+      MyPadCore.fail('DRIVE_ERROR', '附件尚未完成建立，請保留草稿並重試。');
+    drive_('upload/drive/v3/files/' + encodeURIComponent(a.fileId) + '?uploadType=media', {
+      method: 'patch',
+      contentType: a.mime,
+      payload: Utilities.newBlob(bytes, a.mime, a.name),
+    });
+    a.status = 'ready';
+    b.version++;
+    writeBoard_(b);
+    return MyPadCore.publicAsset(a);
+  });
+}
+function uploadAttachment(token, input) {
+  return rpc_(() => {
+    const identity = session_(token);
+    MyPadCore.assertCanPost(readBoard_(), identity);
+    if (
+      !input ||
+      typeof input.base64 !== 'string' ||
+      input.base64.length % 4 ||
+      input.base64.length > Math.ceil((5 * 1024 * 1024) / 3) * 4 ||
+      !/^[A-Za-z0-9+/]*={0,2}$/.test(input.base64)
+    )
+      MyPadCore.fail('INVALID_FILE', '檔案內容不正確；超過 5 MB 請使用分段上傳。');
+    const bytes = Utilities.base64Decode(input.base64);
+    return saveAsset_(identity, input, bytes, input.source === 'camera' ? 'camera' : 'upload');
+  });
+}
+function userDrive_(grant, path) {
+  const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/' + path, {
+    headers: { Authorization: 'Bearer ' + grant.accessToken },
+    muteHttpExceptions: true,
+    followRedirects: false,
+  });
+  if (r.getResponseCode() === 401)
+    MyPadCore.fail('DRIVE_CONNECT', 'Drive 授權已過期，請重新連接。');
+  if (r.getResponseCode() !== 200)
+    MyPadCore.fail('DRIVE_IMPORT', '無法讀取這個檔案，請重新選取並確認可下載。');
+  return r;
+}
+function importDriveAttachment(token, input) {
+  return rpc_(() => {
+    const identity = session_(token),
+      b = readBoard_();
+    MyPadCore.assertCanPost(b, identity);
+    MyPadCore.requireInteraction(b, 'drive');
+    const grant = driveGrant_(token, identity);
+    if (
+      !input ||
+      !/^[-\w]{10,200}$/.test(input.fileId || '') ||
+      !/^[a-f0-9]{32,64}$/.test(input.id || '')
+    )
+      MyPadCore.fail('INVALID_FILE', 'Drive 檔案識別碼不正確。');
+    const id = encodeURIComponent(input.fileId),
+      meta = JSON.parse(
+        userDrive_(
+          grant,
+          'files/' + id + '?fields=id,name,mimeType,size,capabilities(canDownload),trashed',
+        ).getContentText(),
+      );
+    if (meta.trashed || meta.capabilities?.canDownload === false)
+      MyPadCore.fail('DRIVE_IMPORT', '這個檔案無法下載，請選擇其他檔案。');
+    const native = [
+      'application/vnd.google-apps.document',
+      'application/vnd.google-apps.spreadsheet',
+      'application/vnd.google-apps.presentation',
+    ].includes(meta.mimeType);
+    if (!native && String(meta.mimeType).startsWith('application/vnd.google-apps.'))
+      MyPadCore.fail(
+        'DRIVE_IMPORT',
+        '目前支援一般檔案，以及 Google 文件、試算表、簡報；不支援資料夾或捷徑。',
+      );
+    if (Number(meta.size) > MyPadCore.MAX_FILE_BYTES)
+      MyPadCore.fail('FILE_SIZE', '這個檔案超過 100 MB，請縮小後再匯入。');
+    if (!native && Number(meta.size) > 5 * 1024 * 1024)
+      MyPadCore.fail('FILE_SIZE', '請使用分段 Drive 匯入功能。');
+    const response = userDrive_(
+      grant,
+      'files/' + id + (native ? '/export?mimeType=application%2Fpdf' : '?alt=media'),
+    );
+    return saveAsset_(
+      identity,
+      {
+        id: input.id,
+        name: native ? meta.name + '.pdf' : meta.name,
+        mime: native ? 'application/pdf' : meta.mimeType,
+      },
+      response.getBlob().getBytes(),
+      'drive',
+    );
+  });
+}
+function getAttachment(token, postId, assetId) {
+  return rpc_(() => {
+    const asset = readableAttachment_(session_(token), postId, assetId);
+    if (asset.size > MP_INLINE_BYTES)
+      return Object.assign(MyPadCore.publicAsset(asset), { chunked: true });
+    const bytes = drive_('drive/v3/files/' + encodeURIComponent(asset.fileId) + '?alt=media')
+      .getBlob()
+      .getBytes();
+    if (bytes.length > MyPadCore.MAX_FILE_BYTES)
+      MyPadCore.fail('FILE_SIZE', '附件超過目前可讀取範圍。');
+    return Object.assign(MyPadCore.publicAsset(asset), { base64: Utilities.base64Encode(bytes) });
+  });
+}

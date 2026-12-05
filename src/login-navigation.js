@@ -1,0 +1,41 @@
+/**
+ * 【繁體中文註解版】登入時如何跳到 Google 頁面
+ * 優先透過可信外殼頁作頂層導向；直接開啟 Apps Script 的情況則準備新視窗備援。
+ * 需要彈出視窗時必須在使用者點擊事件內、第一次 await 之前建立，否則可能被瀏覽器擋下。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ */
+import { googleLoginURL } from '../hosted-entry/core.js';
+
+export function createLoginDestination(win, host) {
+  if (host?.canNavigateLogin)
+    return { navigate: (url) => host.navigateLogin(googleLoginURL(url)), cancel() {} };
+  // Older/self-hosted shells and direct Apps Script links: reserve a tab inside
+  // the click event, before any asynchronous API call consumes user activation.
+  const tab = win.open('about:blank', '_blank');
+  if (!tab)
+    throw Error('瀏覽器未開啟登入視窗。請允許此看板開啟彈出式視窗，再按「使用 Google 登入」。');
+  let navigated = false;
+  const cancel = () => {
+    if (!navigated)
+      try {
+        tab.close();
+      } catch {}
+  };
+  try {
+    tab.opener = null;
+    tab.document.title = 'MyPad · 正在前往 Google';
+    tab.document.documentElement.lang = 'zh-Hant';
+    tab.document.body.textContent = '正在前往 Google 帳戶選擇頁，請稍候…';
+  } catch {
+    cancel();
+    throw Error('無法準備 Google 登入視窗，請重新登入。');
+  }
+  return {
+    navigate(url) {
+      if (tab.closed) throw Error('登入視窗已關閉，請重新登入。');
+      tab.location.replace(googleLoginURL(url));
+      navigated = true;
+    },
+    cancel,
+  };
+}

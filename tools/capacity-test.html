@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>MyPad capacity test</title>
+<style>body{font:16px/1.5 system-ui;margin:24px;color:#173c38;background:#f6f4eb}button{padding:12px;margin:5px;border-radius:8px;border:1px solid #176b70;background:white;color:#173c38;cursor:pointer}button:disabled{opacity:.4}input,textarea{box-sizing:border-box;width:100%;font:14px monospace;padding:10px}textarea{height:260px}#frames{position:absolute;top:900px;display:flex;flex-wrap:wrap}iframe{width:60px;height:50px;border:0}#status{white-space:pre-wrap;background:white;padding:16px;min-height:70px}#childView{display:none}</style>
+<main id="main"><h1>250 虛擬學生：Google 線上負載測試</h1><p>獨立私人測試看板；不測試 Google 登入。50 個 iframe 各執行 5 位學生，避免單頁 10 個 RPC 上限。同步使用正式版輪詢程式；不含完整文字雲繪圖時間。</p>
+<label>目前的 /dev 測試網址（不要使用正式 /exec 網址）<input id="devUrl" placeholder="https://script.google.com/macros/s/.../dev"></label>
+<div><button id="begin">建立獨立測試與 250 身分</button><button id="launch" disabled>連接 50 個測試頁</button><button id="burst" disabled>250 人同時送出</button><button id="inspect" disabled>核對 Drive 保存</button><button id="seed" disabled>補齊讀取測試資料</button></div>
+<div><button id="poll" disabled>啟動 250 人同步（最長 30 秒）</button><button id="rename" disabled>修改題目並計時</button><button id="clear" disabled>確認清空並計時</button><button id="stop" disabled>停止查詢</button><button id="finish" disabled>結束並撤銷測試身分</button><button id="download">下載結果 JSON</button></div>
+<p id="status">等待建立測試。</p><textarea id="report" readonly aria-label="負載測試摘要"></textarea><div id="frames"></div></main><div id="childView">Virtual clients ready</div>
+<script>
+/* CAPACITY_POLLING_SOURCE */
+const child=__CAPACITY_CHILD__,el=id=>document.getElementById(id),rpc=(method,...args)=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(Error(e.message||String(e))))[method](...args));
+const unwrap=r=>{if(!r?.ok){const e=Error(r?.error?.message||'RPC failed');e.code=r?.error?.code||'SERVICE_ERROR';throw e;}return r.value;};
+const op=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+const words=i=>['合作','虛擬學生'+String(i+1).padStart(3,'0'),'答案'+String(i+1).padStart(3,'0')];
+if(child!==''){
+ el('main').hidden=true;el('childView').style.display='block';let config,clients=[],active=false,readCount=0,phase='',hardStop;
+ const [childIndex,channelId]=child.split(':'),channel=new BroadcastChannel('mypad-capacity-'+channelId);
+ const send=data=>channel.postMessage({capacity:true,child:Number(childIndex),...data});
+ const stop=()=>{active=false;clients.forEach(c=>c.poll.stop());clearTimeout(hardStop);};
+ channel.onmessage=async e=>{if(!e.data?.capacity||(e.data.to!==undefined&&e.data.to!==Number(childIndex)))return;const m=e.data;
+  if(m.cmd==='configure'){if(config)return;config=m.config;clients=config.students.map(s=>{const c={...s,current:null,failures:0};c.poll=createCloudPolling({run:async()=>{if(++readCount>350){stop();send({kind:'boundedStop'});return;}const started=Date.now();try{const value=unwrap(await rpc('boardRpc',config.id,'getWordCloud',[c.token,config.activityId,c.current?.revision]));c.failures=0;if(!value.notModified&&(!c.current||value.revision>=c.current.revision))c.current=value;send({kind:'read',index:c.index,phase,started,at:Date.now(),revision:c.current?.revision,settingsRevision:c.current?.settingsRevision,title:c.current?.title,participants:c.current?.participants,answerEpoch:c.current?.answerEpoch,ownWords:c.current?.myWords});}catch(e){c.failures++;send({kind:'readError',index:c.index,phase,at:Date.now(),code:e.code||'TRANSPORT',message:e.message});}},enabled:()=>active,failures:()=>c.failures,interval:()=>500});return c;});send({kind:'configured'});}
+  if(m.cmd==='burst'&&config){stop();await Promise.all(clients.map(async c=>{const started=Date.now();try{const r=unwrap(await rpc('boardRpc',config.id,'submitWordCloud',[c.token,{operationId:op(),activityId:config.activityId,baseRevision:0,answerEpoch:1,words:words(c.index)}]));c.current=r.activity;send({kind:'save',index:c.index,started,at:Date.now(),saved:r.saved});}catch(e){send({kind:'saveError',index:c.index,started,at:Date.now(),code:e.code||'TRANSPORT',message:e.message});}}));}
+  if(m.cmd==='poll'&&config){stop();phase=m.phase;active=true;clients.forEach(c=>{c.failures=0;c.poll.request();});hardStop=setTimeout(stop,30000);}
+  if(m.cmd==='phase'){phase=m.phase;clearTimeout(hardStop);hardStop=setTimeout(stop,15000);}
+  if(m.cmd==='stop')stop();
+ };send({kind:'ready'});
+}else{
+ let config,channel,frames=[],ready=new Set(),configured=new Set(),views=new Map(),phase=null,stopTimer;
+ const evidence={version:'0.2.44',kind:'real_Google_RPC_with_250_synthetic_students',googleLoginsTested:0,fullStudentUiRenderingTested:false,productionDeploymentModified:false,frames:50,studentsPerFrame:5,pollIntervalMs:500,maxInflightPerStudent:2,events:[],checks:[],phases:[]};
+ const record=o=>{evidence.events.push(o);render();};
+ function summary(){return{readyFrames:ready.size,configuredFrames:configured.size,studentsObserved:views.size,successfulSaves:evidence.events.filter(e=>e.kind==='save'&&e.saved).length,saveErrors:evidence.events.filter(e=>e.kind==='saveError').length,readErrors:evidence.events.filter(e=>e.kind==='readError').length,checks:evidence.checks,phases:evidence.phases.map(p=>({...p,studentTimes:Object.values(p.studentTimes),updatedStudents:Object.keys(p.studentTimes).length,allWithin5Seconds:Object.keys(p.studentTimes).length===250&&Math.max(...Object.values(p.studentTimes))<=5000}))};}
+ function render(){el('report').value=JSON.stringify(summary(),null,2);el('status').textContent='測試頁 '+configured.size+'/50；已讀取學生 '+views.size+'/250；保存成功 '+evidence.events.filter(e=>e.kind==='save').length+'；保存錯誤 '+evidence.events.filter(e=>e.kind==='saveError').length+'；讀取錯誤 '+evidence.events.filter(e=>e.kind==='readError').length;}
+ const send=data=>channel?.postMessage({capacity:true,...data});
+ function stop(){send({cmd:'stop'});clearTimeout(stopTimer);if(phase&&!phase.endedAt)phase.endedAt=Date.now();record({kind:'pollStopped',at:Date.now()});}
+ function receive(e){const m=e.data;if(!m?.capacity||!Number.isInteger(m.child)||!frames[m.child])return;
+  if(m.kind==='ready'){ready.add(m.child);send({to:m.child,cmd:'configure',config:{id:config.id,activityId:config.activityId,students:config.students.slice(m.child*5,m.child*5+5)}});}
+  if(m.kind==='configured'){configured.add(m.child);if(configured.size===50)for(const id of ['burst','poll','rename','clear'])el(id).disabled=false;}
+  if(m.kind==='read'){views.set(m.index,m);if(phase&&!phase.endedAt&&m.at>=phase.startedAt&&((phase.kind==='rename'&&m.title===phase.title)||(phase.kind==='clear'&&m.answerEpoch===phase.answerEpoch&&m.participants===0&&m.ownWords.length===0)))phase.studentTimes[m.index]??=m.at-phase.startedAt;}
+  record(m);
+  if(evidence.events.filter(e=>e.kind==='readError'&&Date.now()-e.at<10000).length>=100){stop();el('status').textContent+='\n最近 10 秒達 100 次錯誤，已停止以保護配額。';}
+ }
+ const action=(id,fn)=>el(id).onclick=async()=>{el(id).disabled=true;try{await fn();}catch(e){record({kind:'controllerError',action:id,message:e.message,at:Date.now()});el('status').textContent=e.message;}finally{if(!['begin','launch','finish'].includes(id))el(id).disabled=false;}};
+ action('begin',async()=>{config=await rpc('capacityBegin');channel=new BroadcastChannel('mypad-capacity-'+config.id);channel.onmessage=receive;evidence.startedAt=new Date().toISOString();evidence.boardId=config.id;for(const id of ['launch','inspect','seed','stop','finish'])el(id).disabled=false;render();});
+ action('launch',async()=>{const u=new URL(el('devUrl').value.trim());if(u.hostname!=='script.google.com'||!u.pathname.endsWith('/dev'))throw Error('必須使用目前專案的 /dev 測試網址。');for(let i=0;i<50;i++){const f=document.createElement('iframe');frames.push(f);u.search='?capacity=1&child='+i+':'+config.id;f.src=u.href;el('frames').append(f);await new Promise(r=>setTimeout(r,300));}});
+ action('burst',async()=>{if(configured.size!==50)throw Error('50 個測試頁尚未就緒');evidence.burstStartedAt=Date.now();send({cmd:'burst'});record({kind:'burstStart',at:evidence.burstStartedAt});});
+ action('inspect',async()=>{const r=await rpc('capacityInspect',config.id);evidence.checks.push({kind:'DriveRead',at:Date.now(),...r});render();});
+ action('seed',async()=>{stop();const r=await rpc('capacitySeedForReadTest',config.id);evidence.checks.push({kind:'seedForReadsOnly',at:Date.now(),...r});render();});
+ action('poll',async()=>{if(configured.size!==50)throw Error('50 個測試頁尚未就緒');phase=null;views.clear();send({cmd:'poll',phase:'baseline'});clearTimeout(stopTimer);stopTimer=setTimeout(stop,30000);record({kind:'pollStart',at:Date.now()});});
+ async function mutate(kind){
+  if(views.size!==250)throw Error('尚未取得全部 250 位學生的同步基線。');
+  const current=[...views.values()].sort((a,b)=>b.revision-a.revision)[0];
+  if(kind==='clear'&&!confirm('清空獨立負載測試活動的 250 筆虛構答案？')){record({kind:'clearCancelled',at:Date.now()});return;}
+  const input={operationId:op(),activityId:config.activityId,baseRevision:kind==='rename'?current.settingsRevision:current.revision};
+  if(kind==='rename')input.title='250 人同步改題 '+new Date().toISOString();else input.confirm=true;
+  phase={kind,title:input.title,answerEpoch:current.answerEpoch+1,startedAt:Date.now(),studentTimes:{}};evidence.phases.push(phase);send({cmd:'phase',phase:kind});const thisPhase=phase;
+  clearTimeout(stopTimer);stopTimer=setTimeout(stop,15000);
+  try{const r=unwrap(await rpc('capacityTeacher',config.id,kind==='rename'?'updateWordCloudTitle':'clearWordCloudResults',input));thisPhase.teacherAckMs=Date.now()-thisPhase.startedAt;thisPhase.timing=r.timing;}catch(e){thisPhase.teacherError={code:e.code||'TRANSPORT',message:e.message};}render();
+ }
+ action('rename',()=>mutate('rename'));action('clear',()=>mutate('clear'));action('stop',async()=>stop());
+ action('finish',async()=>{stop();evidence.finished=await rpc('capacityFinish',config.id);frames.forEach(f=>f.remove());render();});
+ el('download').onclick=()=>{const content=JSON.stringify({...evidence,summary:summary()},null,2),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));a.download='MyPad-capacity-250-live.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+}
+</script></html>

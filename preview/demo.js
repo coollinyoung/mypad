@@ -1,0 +1,645 @@
+/**
+ * 【繁體中文註解版】本機示範資料與模擬 RPC
+ * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
+ * 這不是正式 Google 登入或 Drive 保存；重新開啟示範頁不保證保留資料。不能用示範成功證明線上容量。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ */
+import { teacherRoster, changeCoTeacher } from '../src/co-teachers.js';
+// Only embedded in PREVIEW.html. Never included in the Google deployment.
+import demoPhoto1 from '../test/fixtures/album-01.png';
+import demoPhoto2 from '../test/fixtures/album-02.png';
+import demoPhoto3 from '../test/fixtures/album-03.png';
+import demoPDF from '../test/fixtures/reader-demo.pdf';
+import { copyItem } from '../src/copying.js';
+import { cloneTeachingBoard, createBlankTeachingBoard } from '../src/board-copy.js';
+import * as core from '../src/core.js';
+import { shareSnapshot } from '../src/share-data.js';
+import * as sticky from '../src/sticky-board.js';
+import * as cloud from '../src/word-cloud.js';
+import * as lottery from '../src/lottery.js';
+const demoParams = new URLSearchParams(location.search);
+if (/^[a-f0-9]{64}$/.test(demoParams.get('wordcloud') || ''))
+  document.body.dataset.wordcloud = demoParams.get('wordcloud');
+if (['board', 'preview', 'slides'].includes(demoParams.get('embed'))) {
+  document.body.dataset.embed = demoParams.get('embed');
+  document.body.dataset.autoplay = demoParams.get('autoplay') === '1' ? '1' : '0';
+}
+const teacher = { sub: 'teacher', name: '林老師', email: 'teacher@example.invalid' },
+  student = { sub: 'student', name: '小安', email: 'student@example.invalid' },
+  other = { sub: 'other', name: '小晴', email: 'other@example.invalid' };
+const now = new Date().toISOString();
+let board = core.createBoard(teacher, now);
+board.title = '我們的學習風景';
+board.description = '把課堂的觀察與靈感放上來。每一張卡片，都是我們一起學習的足跡。';
+core.joinBoard(board, student, now);
+core.joinBoard(board, other, now);
+[
+  [
+    teacher,
+    'notice',
+    '今天，一起看見日常的不同',
+    '走出教室，觀察校園裡的一個角落。\n\n記錄你看到了什麼，以及這個發現讓你想到的問題。',
+    'published',
+  ],
+  [
+    teacher,
+    'notice',
+    '分享的三個小提醒',
+    '① 標題寫下你的發現\n② 內文說明觀察與想法\n③ 尊重每一位同學的表達',
+    'published',
+  ],
+  [
+    student,
+    'share',
+    '樹下的小小世界',
+    '原來同一棵樹的兩邊，苔蘚長得不太一樣。會不會和日照的時間有關？',
+    'published',
+  ],
+  [
+    other,
+    'share',
+    '午后的影子',
+    '我在早上和下午觀察旗桿的影子，發現方向和長度都有變化。',
+    'published',
+  ],
+  [
+    student,
+    'question',
+    '為什麼葉子的形狀不同？',
+    '不同形狀的葉子，接收陽光的方式也會不同嗎？',
+    'pending',
+  ],
+].forEach(([identity, sectionId, title, body, status], i) => {
+  const r = core.submitPost(
+    board,
+    identity,
+    { operationId: 'demo-operation-' + String(i).padStart(4, '0'), sectionId, title, body },
+    now,
+  );
+  r.post.status = status;
+});
+const demoPoll = core.submitPost(
+  board,
+  teacher,
+  {
+    operationId: 'demo-poll-00000001',
+    sectionId: 'question',
+    title: '下次課堂，你想用哪種方式學習？',
+    body: '選出你最喜歡的活動；每人一票，可更改選擇。',
+    color: 'mint',
+    poll: {
+      options: [
+        { id: 'demo-choice-00001', label: '戶外觀察' },
+        { id: 'demo-choice-00002', label: '小組討論' },
+        { id: 'demo-choice-00003', label: '動手實作' },
+      ],
+    },
+  },
+  now,
+).post;
+core.castVote(board, other, {
+  postId: demoPoll.id,
+  optionId: 'demo-choice-00003',
+  pollRevision: 1,
+  baseRevision: 0,
+  operationId: 'demo-vote-00000001',
+});
+let identity = teacher,
+  demoJoinCode = '123456',
+  demoJoinRevision = 1;
+const demoJoinOperations = new Map(),
+  attachmentBytes = new Map(),
+  demoUploads = new Map();
+const demoPhotos = [demoPhoto1, demoPhoto2, demoPhoto3].map((data, i) => {
+  const a = {
+    id: 'f'.repeat(63) + (i + 1),
+    name: '相片集示範-' + (i + 1) + '.png',
+    mime: 'image/png',
+    size: atob(data.split(',')[1]).length,
+    ownerSub: teacher.sub,
+    status: 'ready',
+    source: 'upload',
+  };
+  attachmentBytes.set(a.id, data.split(',')[1]);
+  return a;
+});
+board.assets = [...(board.assets || []), ...demoPhotos];
+core.submitPost(
+  board,
+  teacher,
+  {
+    operationId: 'demo-album-00000001',
+    sectionId: 'notice',
+    title: '相片集示範｜一起留下觀察',
+    body: '使用左右按鈕切換照片，點開可放大；編輯貼文可調整順序與封面。這些是測試圖片。',
+    photoLayout: 'album',
+    color: 'mint',
+    attachmentIds: demoPhotos.map((a) => a.id),
+  },
+  now,
+);
+const pdfAsset = {
+  id: 'e'.repeat(64),
+  name: '閱讀模式示範.pdf',
+  mime: 'application/pdf',
+  size: atob(demoPDF).length,
+  ownerSub: teacher.sub,
+  status: 'ready',
+  source: 'upload',
+};
+board.assets.push(pdfAsset);
+attachmentBytes.set(pdfAsset.id, demoPDF);
+core.submitPost(
+  board,
+  teacher,
+  {
+    operationId: 'demo-reader-0000001',
+    sectionId: 'share',
+    title: 'PDF 講義｜點擊放大閱讀',
+    body: '兩頁示範文件。點貼文或 PDF 開啟閱讀畫面，可翻頁、縮放，並在右側回應。',
+    color: 'white',
+    attachmentIds: [pdfAsset.id],
+  },
+  now,
+);
+core.submitPost(
+  board,
+  teacher,
+  {
+    operationId: 'demo-youtube-00001',
+    sectionId: 'notice',
+    title: 'YouTube 影片｜點擊放大觀看',
+    body: '點縮圖，在放大視窗中播放影片。',
+    color: 'white',
+    links: ['https://www.youtube.com/watch?v=M7lc1UVf-VE'],
+  },
+  now,
+);
+const demoBoardId = /^[a-f0-9]{64}$/.test(demoParams.get('board') || '')
+  ? demoParams.get('board')
+  : '';
+document.body.dataset.board = demoBoardId;
+const demoBoards = new Map([
+  ['', { board, joinCode: demoJoinCode, joinRevision: demoJoinRevision }],
+]);
+try {
+  const saved = JSON.parse(sessionStorage.getItem('mypad:demo-boards-v36') || 'null');
+  if (saved) {
+    for (const [key, value] of saved.boards || []) {
+      if (key === '' || /^[a-f0-9]{64}$/.test(key)) {
+        core.checkBoard(value.board);
+        demoBoards.set(key, value);
+      }
+    }
+    for (const [key, value] of saved.bytes || []) attachmentBytes.set(key, value);
+  }
+} catch {}
+if (demoBoards.has(demoBoardId)) {
+  const saved = demoBoards.get(demoBoardId);
+  board = saved.board;
+  demoJoinCode = saved.joinCode;
+  demoJoinRevision = saved.joinRevision;
+}
+function persistDemoBoards() {
+  demoBoards.set(demoBoardId, {
+    ...demoBoards.get(demoBoardId),
+    board,
+    joinCode: demoJoinCode,
+    joinRevision: demoJoinRevision,
+  });
+  try {
+    sessionStorage.setItem(
+      'mypad:demo-boards-v36',
+      JSON.stringify({ boards: [...demoBoards], bytes: [...attachmentBytes] }),
+    );
+  } catch {}
+}
+const demoBoardURL = (id) => {
+  const url = new URL(location.href);
+  url.search = '';
+  url.hash = '';
+  if (id) url.searchParams.set('board', id);
+  return url.href;
+};
+window.MYPAD_DEMO = {
+  identity,
+  toggle() {
+    identity = identity === teacher ? student : teacher;
+    return identity;
+  },
+  async dispatch(name, args) {
+    await new Promise((r) => setTimeout(r, 120));
+    if (
+      demoBoards.get(demoBoardId)?.deleted &&
+      !['getBoard', 'listBoards', 'deleteBoard', 'restoreBoard', 'logout'].includes(name)
+    )
+      core.fail('BOARD_DELETED', '老師已刪除此看板，目前無法開啟。');
+    switch (name) {
+      case 'getCoTeachers':
+        return teacherRoster(board, identity);
+      case 'setCoTeacher': {
+        changeCoTeacher(board, identity, args[1], new Date().toISOString());
+        return {
+          saved: true,
+          roster: teacherRoster(board, identity),
+          board: core.publicBoard(board, identity),
+        };
+      }
+      case 'createBlankBoard': {
+        core.requireTeacher(board, identity);
+        const input = args[1],
+          old = demoBoards.get(input.operationId);
+        if (!old) {
+          const copy = createBlankTeachingBoard(board, identity, input, new Date().toISOString());
+          demoBoards.set(input.operationId, {
+            board: copy,
+            joinCode: String(Math.floor(Math.random() * 1000000)).padStart(6, '0'),
+            joinRevision: 1,
+          });
+        }
+        const saved = demoBoards.get(input.operationId);
+        persistDemoBoards();
+        return {
+          saved: true,
+          boardId: input.operationId,
+          title: saved.board.title,
+          sectionCount: 1,
+          postCount: 0,
+          joinCode: saved.joinCode,
+          url: demoBoardURL(input.operationId),
+        };
+      }
+      case 'copyBoard': {
+        core.requireTeacher(board, identity);
+        const input = args[1],
+          old = demoBoards.get(input.operationId);
+        if (old?.deleted) core.fail('BOARD_DELETED', '副本已刪除。');
+        if (!old) {
+          const copy = cloneTeachingBoard(board, identity, input, new Date().toISOString());
+          for (const a of copy.assets || []) {
+            if (attachmentBytes.has(a.copiedFromId))
+              attachmentBytes.set(a.id, attachmentBytes.get(a.copiedFromId));
+            if (demoUploads.has(a.copiedFromId))
+              demoUploads.set(a.id, demoUploads.get(a.copiedFromId));
+          }
+          let code;
+          do {
+            code = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+          } while ([...demoBoards.values()].some((v) => v.joinCode === code));
+          demoBoards.set(input.operationId, { board: copy, joinCode: code, joinRevision: 1 });
+        }
+        const saved = demoBoards.get(input.operationId);
+        persistDemoBoards();
+        return {
+          saved: true,
+          boardId: input.operationId,
+          title: saved.board.title,
+          sectionCount: saved.board.sections.length,
+          postCount: saved.board.posts.length,
+          joinCode: saved.joinCode,
+          url: demoBoardURL(input.operationId),
+        };
+      }
+      case 'listBoards': {
+        core.requireTeacher(board, identity);
+        const all = [...demoBoards].map(([id, v]) => ({
+          id,
+          title: v.board.title,
+          url: demoBoardURL(id),
+          revision: v.managementRevision || 1,
+          deleted: !!v.deleted,
+        }));
+        return {
+          currentId: demoBoardId,
+          boards: all.filter((v) => !v.deleted),
+          deletedBoards: all.filter((v) => v.deleted),
+        };
+      }
+      case 'deleteBoard':
+      case 'restoreBoard': {
+        core.requireTeacher(board, identity);
+        const input = args[1],
+          v = demoBoards.get(input.boardId),
+          deleting = name === 'deleteBoard';
+        if (!v) core.fail('BOARD_NOT_FOUND', '看板不存在。');
+        const revision = v.managementRevision || 1;
+        if (v.lastManagementId !== input.operationId) {
+          if (
+            revision !== input.baseRevision ||
+            v.board.title !== input.expectedTitle ||
+            !!v.deleted === deleting
+          )
+            core.fail('BOARD_STATE_CONFLICT', '看板狀態或名稱已變更。');
+          v.deleted = deleting;
+          v.managementRevision = revision + 1;
+          v.lastManagementId = input.operationId;
+        }
+        return {
+          saved: true,
+          boardId: input.boardId,
+          deleted: !!v.deleted,
+          revision: v.managementRevision,
+        };
+      }
+      case 'joinClass':
+        if (identity !== teacher && String(args[1]).trim() !== demoJoinCode)
+          core.fail('JOIN_CODE', '請輸入老師提供的 6 位數字班級代碼。');
+        core.joinBoard(board, identity, new Date().toISOString());
+        return true;
+      case 'getStickyBoard':
+        return sticky.publicStickyBoard(board, identity, args[1]);
+      case 'getStudentStickyBoard':
+        return sticky.publicStickyBoard(board, identity, args[1], true);
+      case 'saveStickyNote': {
+        sticky.mutateStickyNote(board, identity, args[1], new Date().toISOString());
+        return {
+          saved: true,
+          whiteboard: sticky.publicStickyBoard(board, identity, args[1].postId),
+        };
+      }
+      case 'getStudentBoard':
+        return core.publicStudentBoard(board, identity);
+      case 'getStudentWordCloud':
+        return cloud.publicStudentWordCloud(board, identity, args[1]);
+      case 'getWordCloud':
+        return cloud.publicWordCloud(board, identity, args[1]);
+      case 'createWordCloud':
+      case 'submitWordCloud':
+      case 'setWordCloudOpen':
+      case 'updateWordCloudTitle':
+      case 'clearWordCloudResults': {
+        const r = cloud[name](board, identity, args[1], new Date().toISOString());
+        return {
+          saved: true,
+          activity: cloud.publicWordCloud(board, identity, r.activity.id),
+          version: board.version,
+        };
+      }
+      case 'getShareInfo':
+        return { url: demoBoardURL(demoBoardId) };
+      case 'getEmbedBoard':
+        return shareSnapshot(core.publicBoard(board, identity));
+      case 'getBoard': {
+        if (demoBoards.get(demoBoardId)?.deleted)
+          return {
+            deleted: true,
+            role: identity === teacher ? 'teacher' : 'student',
+            version: 0,
+            title: '看板已刪除',
+            sections: [],
+            posts: [],
+          };
+        core.requireMember(board, identity);
+        if (args[1] === board.version)
+          return {
+            notModified: true,
+            version: board.version,
+            ...(identity === teacher
+              ? { joinCode: demoJoinCode, joinCodeRevision: demoJoinRevision }
+              : {}),
+          };
+        const b = core.publicBoard(board, identity);
+        if (identity === teacher) {
+          b.joinCode = demoJoinCode;
+          b.joinCodeRevision = demoJoinRevision;
+          b.driveUrl = '#preview-only';
+        }
+        return b;
+      }
+      case 'regenerateJoinCode': {
+        core.requireTeacher(board, identity);
+        const input = args[1],
+          previous = demoJoinOperations.get(input.operationId);
+        if (previous !== undefined) {
+          if (previous !== input.baseRevision)
+            throw { code: 'OPERATION_CONFLICT', message: '重試操作不一致。' };
+        } else {
+          if (input.baseRevision !== demoJoinRevision)
+            throw { code: 'JOIN_CODE_CONFLICT', message: '其他視窗已更換班級代碼。' };
+          let next;
+          do {
+            next = String(Math.floor(Math.random() * 1000000)).padStart(6, '0');
+          } while (next === demoJoinCode);
+          demoJoinCode = next;
+          demoJoinRevision++;
+          demoJoinOperations.set(input.operationId, input.baseRevision);
+        }
+        return { saved: true, joinCode: demoJoinCode, joinCodeRevision: demoJoinRevision };
+      }
+      case 'addSection': {
+        const r = core.addSection(board, identity, args[1]);
+        return { saved: true, section: r.section, version: board.version };
+      }
+      case 'manageSection': {
+        core.manageSection(board, identity, args[1], new Date().toISOString());
+        return { saved: true, board: core.publicBoard(board, identity) };
+      }
+      case 'copyItem': {
+        const r = copyItem(board, identity, args[1], new Date().toISOString());
+        for (const a of board.assets || [])
+          if (a.copiedFromId && !attachmentBytes.has(a.id))
+            attachmentBytes.set(a.id, attachmentBytes.get(a.copiedFromId));
+        return { saved: true, result: r, board: core.publicBoard(board, identity) };
+      }
+      case 'setBoardAppearance': {
+        core.setBoardAppearance(board, identity, args[1]);
+        return { saved: true, board: core.publicBoard(board, identity) };
+      }
+      case 'uploadBoardBackground': {
+        core.requireTeacher(board, identity);
+        const a = args[1],
+          meta = core.validateBackground(
+            a,
+            Array.from(atob(a.base64), (c) => c.charCodeAt(0)),
+          );
+        board.assets = board.assets || [];
+        if (!board.assets.some((x) => x.id === a.id))
+          board.assets.push({
+            ...meta,
+            ownerSub: identity.sub,
+            status: 'ready',
+            source: 'background',
+          });
+        attachmentBytes.set(a.id, a.base64);
+        return meta;
+      }
+      case 'getBoardBackground': {
+        core.requireMember(board, identity);
+        const a = core.backgroundAsset(board);
+        if (!a || a.id !== args[1]) throw { code: 'NOT_FOUND', message: '背景圖片已變更。' };
+        return { ...core.publicAsset(a), base64: attachmentBytes.get(a.id) };
+      }
+      case 'setBoardSetting': {
+        core.setBoardSetting(board, identity, args[1]);
+        return { saved: true, board: core.publicBoard(board, identity) };
+      }
+      case 'movePost': {
+        core.movePost(board, identity, args[1]);
+        return { saved: true, board: core.publicBoard(board, identity) };
+      }
+      case 'setPostLike':
+      case 'setCommentLike':
+      case 'addComment':
+      case 'deleteComment':
+      case 'restoreComment':
+      case 'updateComment': {
+        core[name](board, identity, args[1], new Date().toISOString());
+        return { saved: true, board: core.publicBoard(board, identity) };
+      }
+      case 'getLotteryState':
+        return lottery.getLotteryState(board, identity);
+      case 'saveLotterySettings':
+      case 'resetLotteryRound':
+      case 'drawLottery': {
+        const r = lottery[name](board, identity, args[1], new Date().toISOString());
+        return {
+          saved: true,
+          state: lottery.getLotteryState(board, identity),
+          result: r.result || null,
+        };
+      }
+      case 'submitPost': {
+        const r = core.submitPost(board, identity, args[1], new Date().toISOString());
+        return { id: r.post.id, status: r.post.status, saved: true };
+      }
+      case 'castVote': {
+        const r = core.castVote(board, identity, args[1]);
+        return {
+          saved: true,
+          postId: r.post.id,
+          poll: core.publicPoll(r.post, identity),
+          version: board.version,
+        };
+      }
+      case 'beginAttachmentUpload': {
+        core.assertCanPost(board, identity);
+        const meta = core.fileMetadata(args[1]);
+        let a = board.assets.find((a) => a.id === meta.id);
+        if (!a) {
+          a = { ...meta, ownerSub: identity.sub, status: 'uploading', source: 'upload' };
+          board.assets.push(a);
+          demoUploads.set(a.id, { offset: 0, chunks: new Map() });
+        }
+        if (a.ownerSub !== identity.sub) throw Error('無法上傳這個附件。');
+        const u = demoUploads.get(a.id);
+        return {
+          done: a.status === 'ready',
+          offset: u.offset,
+          size: a.size,
+          asset: a.status === 'ready' ? core.publicAsset(a) : undefined,
+        };
+      }
+      case 'uploadAttachmentChunk': {
+        core.assertCanPost(board, identity);
+        const { id, offset, base64 } = args[1],
+          a = board.assets.find((a) => a.id === id && a.ownerSub === identity.sub),
+          u = demoUploads.get(id);
+        if (!a || !u) throw Error('附件不存在。');
+        if (offset === u.offset && a.status !== 'ready') {
+          u.chunks.set(offset, base64);
+          u.offset += atob(base64).length;
+          if (u.offset === a.size) a.status = 'ready';
+        }
+        return {
+          done: a.status === 'ready',
+          offset: u.offset,
+          size: a.size,
+          asset: a.status === 'ready' ? core.publicAsset(a) : undefined,
+        };
+      }
+      case 'uploadAttachment': {
+        const a = args[1],
+          meta = core.fileMetadata({ ...a, size: atob(a.base64).length });
+        board.assets = board.assets || [];
+        const old = board.assets.find((x) => x.id === meta.id);
+        if (!old)
+          board.assets.push({
+            ...meta,
+            ownerSub: identity.sub,
+            status: 'ready',
+            source: a.source || 'upload',
+          });
+        attachmentBytes.set(meta.id, a.base64);
+        return meta;
+      }
+      case 'beginDriveImport':
+      case 'importDriveAttachment': {
+        const a = {
+          id: args[1].id,
+          name: '示範講義.pdf',
+          mime: 'application/pdf',
+          size: 100,
+          ownerSub: identity.sub,
+          status: 'ready',
+          source: 'drive',
+        };
+        board.assets = board.assets || [];
+        board.assets.push(a);
+        attachmentBytes.set(a.id, btoa('%PDF-1.4\n% MyPad demonstration only\n%%EOF'));
+        return name === 'beginDriveImport'
+          ? { done: true, asset: core.publicAsset(a) }
+          : core.publicAsset(a);
+      }
+      case 'getAttachment': {
+        const p = board.posts.find((p) => p.id === args[1]);
+        if (!p || !core.canReadPost(board, identity, p)) throw { message: '無法讀取附件。' };
+        const a = board.assets.find((a) => a.id === args[2] && a.postId === p.id);
+        if (!a) throw { message: '找不到附件。' };
+        if (demoUploads.has(a.id)) return { ...core.publicAsset(a), chunked: true };
+        return { ...core.publicAsset(a), base64: attachmentBytes.get(a.id) };
+      }
+      case 'getAttachmentChunk': {
+        const p = board.posts.find((p) => p.id === args[1]);
+        if (!p || !core.canReadPost(board, identity, p)) throw Error('無法讀取附件。');
+        const a = board.assets.find((a) => a.id === args[2] && a.postId === p.id),
+          u = demoUploads.get(a?.id);
+        if (!a || !u) throw Error('附件不存在。');
+        return { offset: args[3], size: a.size, base64: u.chunks.get(args[3]) };
+      }
+      case 'updatePost':
+      case 'deletePost':
+      case 'restorePost': {
+        const r = core[name](board, identity, args[1], new Date().toISOString());
+        return {
+          id: r.post.id,
+          status: r.post.status,
+          revision: core.postRevision(r.post),
+          deleted: !!r.post.deletedAt,
+          saved: true,
+        };
+      }
+      case 'moderatePost':
+        return core.moderate(board, identity, args[1], args[2], args[3]);
+      case 'lockBoard':
+        return core.setLocked(board, identity, args[1]);
+      case 'setModeration': {
+        core.setModeration(board, identity, args[1], args[2]);
+        return {
+          saved: true,
+          moderationRequired: core.requiresModeration(board),
+          moderationRevision: core.moderationRevision(board),
+        };
+      }
+      case 'exportBoard':
+        return JSON.stringify(board, null, 2);
+      case 'logout':
+        return true;
+      default:
+        throw { message: '這個操作需要正式 Google 部署；目前是離線示範。' };
+    }
+  },
+};
+window.MYPAD_DEMO.call = async (name, args) => {
+  try {
+    return await window.MYPAD_DEMO.dispatch(name, args);
+  } finally {
+    persistDemoBoards();
+  }
+};
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('driveLink').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('message').hidden = false;
+    document.getElementById('message').textContent = '這是本機預覽，沒有建立 Google Drive 資料夾。';
+  });
+});

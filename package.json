@@ -1,0 +1,25 @@
+{
+  "name": "mypad-teacher-kit",
+  "version": "0.2.58",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "preview": "node tools/preview.mjs",
+    "package": "node tools/package.mjs",
+    "verify:annotations": "node tools/verify-annotations.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "node-forge": "1.4.4",
+    "pdfjs-dist": "6.5.438",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.28.5",
+    "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
+    "jsqr": "1.4.0"
+  }
+}

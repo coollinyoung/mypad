@@ -1,0 +1,99 @@
+/**
+ * 【繁體中文註解版】功能名稱、預設值及開關的共用定義
+ * 集中列出留言、按讚、投票、檔案、白板等功能鍵。前端依設定顯示控制，服務端依相同鍵決定是否接受操作。
+ * 新增功能時須同時補上設定介面、伺服器權限與實際寫入檢查；只隱藏按鈕不構成限制。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ */
+// Shared vocabulary for persisted board switches and the teacher settings UI.
+export const FEATURE_GROUPS = {
+  publishing: '投稿與素材',
+  interaction: '課堂互動',
+  activities: '教學活動',
+};
+export const FEATURES = [
+  {
+    key: 'posting',
+    label: '學生投稿',
+    group: 'publishing',
+    icon: '＋',
+    hint: '關閉時暫停學生新增、修改、還原及複製貼文；老師仍可備課。',
+    id: 'lockButton',
+  },
+  {
+    key: 'moderation',
+    label: '學生貼文需審核',
+    group: 'publishing',
+    icon: '✓',
+    hint: '關閉後新投稿直接發布；既有待審貼文仍須個別核准。',
+    id: 'moderationToggle',
+  },
+  {
+    key: 'uploads',
+    label: '檔案、相機與相片集',
+    group: 'publishing',
+    icon: '▧',
+    hint: '控制新增上傳、拍照與相片集照片；既有附件仍可開啟。',
+  },
+  {
+    key: 'drive',
+    label: 'Google Drive 匯入',
+    group: 'publishing',
+    icon: '△',
+    hint: '控制從投稿者 Drive 匯入新附件；已匯入的副本保留。',
+  },
+  {
+    key: 'links',
+    label: '貼文連結與 YouTube',
+    group: 'publishing',
+    icon: '↗',
+    hint: '控制新增或更換貼文連結；既有連結仍可觀看。',
+  },
+  {
+    key: 'comments',
+    label: '留言與回覆',
+    group: 'interaction',
+    icon: '☷',
+    hint: '關閉時停止新增、回覆與修改留言，保留既有討論。',
+    id: 'commentsToggle',
+  },
+  {
+    key: 'likes',
+    label: '貼文與留言按讚',
+    group: 'interaction',
+    icon: '♡',
+    hint: '關閉時暫停按讚及取消讚，保留原有讚數。',
+    id: 'likesToggle',
+  },
+  {
+    key: 'polls',
+    label: '投票',
+    group: 'interaction',
+    icon: '▥',
+    hint: '關閉時停止建立、修改投票與投票作答，保留原有結果。',
+    id: 'pollsToggle',
+  },
+  {
+    key: 'whiteboard',
+    label: '便利貼白板',
+    group: 'activities',
+    icon: '▱',
+    hint: '關閉時白板變成唯讀，不能新增、編輯、移動或縮放便利貼。',
+  },
+  {
+    key: 'wordCloud',
+    label: '文字雲',
+    group: 'activities',
+    icon: '☁',
+    hint: '關閉時暫停填答與活動管理；題目、答案及統計仍可查看。',
+  },
+  {
+    key: 'lottery',
+    label: '老師抽籤',
+    group: 'activities',
+    icon: '✦',
+    hint: '關閉時暫停抽籤與名單調整，已保存的名單與紀錄保留。',
+  },
+];
+export const FEATURE_KEYS = FEATURES.map((f) => f.key);
+export const FEATURE_NAMES = Object.fromEntries(FEATURES.map((f) => [f.key, f.label]));
+export const enabledFeature = (board, key) => board?.settings?.[key] !== false;

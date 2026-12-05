@@ -1,0 +1,13 @@
+{
+  "appVersion": "0.2.58",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "automatedTests": {
+    "passed": 559,
+    "failed": 0,
+    "executedAt": "2026-12-05T20:09:30.965Z",
+    "googleServices": "mocked"
+  },
+  "liveDeploymentChangedByThisEdition": false,
+  "capacity250Verified": false
+}

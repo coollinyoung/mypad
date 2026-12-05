@@ -1,0 +1,35 @@
+/**
+ * 【繁體中文註解版】把精靈與正式程式組成 START.html
+ * 將 core/client、樣式及可下載的部署檔嵌入離線精靈，減少老師尋找檔案的步驟。
+ * 產生的是不含教師密鑰的空白安裝工具，不能把實際完成安裝的暫存 Setup.gs 當成模板。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ */
+import { readFile, writeFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+import path from 'node:path';
+export async function buildInstaller(root, out, { code, html }) {
+  const bundle = await build({
+    entryPoints: [path.join(root, 'installer/client.js')],
+    bundle: true,
+    format: 'iife',
+    platform: 'browser',
+    target: 'es2020',
+    write: false,
+    minify: true,
+  });
+  const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let page = await readFile(path.join(root, 'installer/START.html'), 'utf8');
+  const replacements = {
+    '/*WIZARD_CSS*/': await readFile(path.join(root, 'installer/styles.css'), 'utf8'),
+    '/*WIZARD_JS*/': bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'),
+    '__CODE__': escape(code),
+    '__PAGE__': escape(html),
+    '__MANIFEST__': escape(await readFile(path.join(root, 'src/appsscript.json'), 'utf8')),
+  };
+  // Single-pass replacement: never interpret placeholders that happen to occur inside a payload.
+  page = page.replace(
+    /\/\*WIZARD_CSS\*\/|\/\*WIZARD_JS\*\/|__CODE__|__PAGE__|__MANIFEST__/g,
+    (key) => replacements[key],
+  );
+  await writeFile(path.join(out, 'START.html'), page);
+}

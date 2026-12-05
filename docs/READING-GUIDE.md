@@ -1,0 +1,92 @@
+# 程式閱讀指南
+
+這份程式可想成四個合作的人：HTML 擺放畫面、瀏覽器控制器接收操作、核心規則判斷可不可以做、Apps Script 把結果存進老師的 Drive。先理解這個分工，再讀每個功能，不必從第一行一直讀到最後一行。
+
+## 建議閱讀順序
+
+1. 看 [`src/account-identity-client.js`](../src/account-identity-client.js)：最小的姓名／Email 顯示例子。
+2. 看 [`src/feature-settings.js`](../src/feature-settings.js)：一份資料清單如何提供功能名稱、分類與開關鍵。
+3. 看 [`src/word-cloud.js`](../src/word-cloud.js)：不接觸網路的純資料規則；先讀 `normalizeCloudWords`、`updateWordCloudTitle`。
+4. 看 [`src/server.gs`](../src/server.gs) 的 `wordCloudMutation_`：如何在伺服器核對登入、取得鎖、讀資料、套用規則再保存。
+5. 看 [`src/word-cloud-client.js`](../src/word-cloud-client.js)：按鈕如何呼叫前一步，等待結果後改畫面。
+6. 再讀 [`src/client.js`](../src/client.js) 的 `sendAPI`、`resetLogin`、`render`，理解所有模組如何連接。
+7. 最後讀 [`src/storage.gs`](../src/storage.gs)、登入與大型檔案傳輸；這些包含較多失敗重試及 Google 平台細節。
+
+在 GitHub 檔案頁可用瀏覽器搜尋函式名稱；在編輯器用「跳至定義」。文件連到來源檔，避免每次排版後行號失準。
+
+## 常見名稱對照
+
+| 名稱 | 在本程式的意思 |
+| --- | --- |
+| `b` / `board` | 共學牆資料；核心規則中的 `b` 通常是完整且可修改的物件 |
+| `p` / `post` | 某篇貼文 |
+| `a` / `asset` | 視上下文為附件或文字雲活動，請先看函式參數 |
+| `identity` | 伺服器驗證後的登入者；包含 `sub`、Email、姓名 |
+| `sub` | Google 使用者穩定識別碼，與畫面姓名不同 |
+| `token` | MyPad session 識別；不是老師的 Drive OAuth token |
+| `input` | 前端送來的操作資料；必須驗證，不能直接相信 |
+| `state` | 瀏覽器暫存狀態，刷新後依登入與伺服器資料重建 |
+| `version` | 全看板同步版本，表示是否需要重新取得畫面資料 |
+| `revision` / `baseRevision` | 目前內容版號／送出者看到的版號，用來防止覆蓋別人的更新 |
+| `operationId` | 這一次操作的唯一識別，斷線重試時沿用，避免重複新增 |
+| `receipt` | 已執行操作的憑據，包含識別與參數摘要 |
+| `saved` / `changed` | `saved` 表示保存已確認；`changed` 表示純規則是否真的改了物件 |
+| `public…` | 將完整資料轉成使用者能看的部分，不是公開給所有網際網路訪客 |
+| `…_` | `.gs` 中慣用的內部函式名稱；不作為一般前端公開 RPC |
+
+## 如何讀一段規則
+
+以修改文字雲題目為例（簡化示意，正式完整邏輯在來源檔）：
+
+```js
+teacher(b, identity);                // 先確認此人是這個看板的教師
+const a = activity(b, input.activityId); // 找出要修改的活動
+if (input.baseRevision !== a.settingsRevision) {
+  fail('CLOUD_CONFLICT', '請載入最新內容'); // 有別人先改過就停止
+}
+a.title = title;                     // 修改題目，沒有清空 a.answers
+a.settingsRevision++;               // 讓下一次修改知道設定已更新
+a.revision++;                       // 讓活動畫面知道要更新
+b.version++;                        // 讓整個看板知道要更新
+```
+
+這段沒有寫檔。呼叫它的 `wordCloudMutation_` 負責保存。看到核心函式回傳 `{changed:true}`，不要誤以為已經寫進 Drive。
+
+## 本程式常用 JavaScript 語法
+
+| 寫法 | 白話說明 |
+| --- | --- |
+| `export function f(...)` | 這個函式可被其他模組匯入 |
+| `import { f } from './x.js'` | 從另一個檔案取出需要的函式 |
+| `const` / `let` | 不重新指派的變數／可能重新指派的變數；`const` 物件的內部欄位仍可能改變 |
+| `state.identity?.sub` | identity 不存在時回傳 undefined，避免直接報錯 |
+| `value ?? fallback` | 只有 null 或 undefined 才使用預設值；0、false 不會被取代 |
+| `{...original, title}` | 複製物件欄位後覆蓋 title；這是淺層複製，巢狀陣列可能仍共用 |
+| `items.find(...)` | 找到第一筆符合條件的資料 |
+| `items.filter(...)` | 留下符合條件的資料，產生新陣列 |
+| `items.map(...)` | 把每筆資料轉成另一種表示 |
+| `async` / `await` | 等待網路或檔案操作；等待期間使用者仍可能切換畫面或登出 |
+| `try / catch / finally` | 嘗試、處理錯誤、無論結果都做清理 |
+
+## 為什麼要寫這麼多「再次檢查」
+
+使用者按保存後，網路可能中斷，但 Google 已經寫入成功。若重試時換一個 operationId，就可能多出一篇作品；因此同一次保存沿用識別。
+
+另外，兩位老師可能同時看到版號 5。第一位存好變成 6，第二位仍帶 5，就必須提示衝突，不能把第一位的修改蓋回去。這是版本檢查的用途。
+
+瀏覽器等待時也可能登出或改成學生檢視。舊請求回來，即使內容正確，也不一定屬於「現在這個畫面」。控制器因此比較 token、generation 或 refreshId，再決定是否採用回應。
+
+## 想修改某項功能，從哪裡找
+
+| 想修改 | 先讀 |
+| --- | --- |
+| 頁首姓名與 Email | `src/account-identity-client.js`、`src/Index.html`、`src/styles.css` |
+| 功能開關名稱與分類 | `src/feature-settings.js`、`src/menu-client.js` |
+| 貼文內容與作者權限 | `src/core.js` 的 `postContent`、`authorPost`、`updatePost` |
+| 文字雲題目／清空 | `src/word-cloud.js`、`src/word-cloud-client.js` |
+| 白板顏色／尺寸 | `src/sticky-layout.js`、`src/sticky-board.js`、`src/sticky-client.js` |
+| QR 與班級碼 | `src/share-client.js`、`src/share-qr.js`、`src/join-code-client.js` |
+| 跨看板複製附件 | `src/board-copy.js`、`src/boards.gs`、`src/storage.gs` |
+| 登入回跳 | `src/login-client.js`、`src/hosted-storage.js`、`hosted-entry/` |
+
+讀完後可接著看 [修改與測試指南](DEVELOPMENT.md)。

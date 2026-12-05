@@ -1,0 +1,4 @@
+本資料夾是 v0.2.58 的繁體中文原始碼註解版。
+註解及排版不改變應用程式邏輯；打包流程僅移除不適合公開的線上操作報告。
+Google 服務使用模擬物件測試；250 人正式負載尚未完成驗證。
+請參閱 GitHub README.md、docs/ARCHITECTURE.md 與 docs/DEPLOYMENT.md。

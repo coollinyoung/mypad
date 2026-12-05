@@ -6,6 +6,24 @@
 
 > 第一次看程式，先讀 [程式閱讀指南](docs/READING-GUIDE.md)，再看 [系統架構](docs/ARCHITECTURE.md)。想安裝給老師使用，請讀 [部署指南](docs/DEPLOYMENT.md)。
 
+## 教師直接下載安裝（不需建置）
+
+**[下載 MyPad v0.2.58 教師部署包（約 10.2 MiB）](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip)**
+
+[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.58) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip.sha256)
+
+1. 下載上方的 **MyPad-v0.2.58.zip**，完整解壓縮到電腦上的資料夾。
+2. 進入解壓縮後的 **MyPad-v0.2.58** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
+3. 依安裝精靈完成四步：「建立 MyPad → Google 登入 → Drive 選檔 → 套用並開啟」。每位老師使用自己的 Google 帳號與部署設定。
+4. 在最後一步執行暫存設定程式、完成 Google 授權，刪除暫存 **Setup.gs** 後發布新版本，再按「開啟我的 MyPad」。
+5. 進入看板後，從齒輪選單設定名稱、背景及開放功能，分享看板連結與六位數班級代碼給學生。
+
+部署包已包含安裝精靈與建置好的程式，**老師不必安裝 Node.js、Git 或執行 npm**。Google 登入、授權、OAuth／API 設定與發布等必要操作仍依精靈指引完成；學校帳號可能需要管理員開放服務。
+
+想先看介面可開啟包內 **PREVIEW.html**；它是示範資料，不會保存至 Google Drive。既有看板升級請看 **INSTALL.html** 的升級指引。
+
+GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.58.zip**。
+
 ## 可以做什麼
 
 | 功能 | 說明 |
@@ -22,9 +40,9 @@
 
 各功能的實際權限以服務端規則為準。教師可控制開關；關閉功能通常保留既有內容，暫停新增或修改互動。
 
-## 下載與執行
+## 開發者：從原始碼建置與執行
 
-GitHub 的 **Code → Download ZIP** 下載的是「原始碼」，不是已完成 Google 設定的線上服務。程式碼可直接閱讀；要產生安裝精靈與教師部署包，需先建置。
+若只要部署給自己使用，下載上方教師包即可。以下步驟供想修改程式、執行測試或自行產生新部署包的開發者使用。
 
 此版在 **Node.js 24.13.0** 環境驗證。於專案資料夾執行：
 

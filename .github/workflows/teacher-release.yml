@@ -1,0 +1,82 @@
+name: Publish teacher deployment package
+
+# 只有明確更新發布請求或手動執行才發布；一般修改 README 不會產生新版本。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/release-request.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mypad-teacher-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'coollinyoung/mypad' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the requested source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Use the validated Node version
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.13.0'
+      - name: Validate the release request
+        id: version
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const version = JSON.parse(fs.readFileSync('package.json')).version;
+          const request = JSON.parse(fs.readFileSync('.github/release-request.json'));
+          if (!/^\d+\.\d+\.\d+$/.test(version) || request.version !== version) {
+            throw new Error('Release request and package.json versions must match');
+          }
+          if (!fs.existsSync(`docs/releases/v${version}.md`)) throw new Error('Release notes missing');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\ntag=v${version}\n`);
+          NODE
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Verify annotated source
+        run: npm run verify:annotations
+      - name: Build, test and package
+        run: |
+          mkdir -p artifacts
+          npm run package
+          node tools/verify-teacher-package.mjs
+      - name: Publish verified ZIP and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # 已存在的版本不覆寫，也不以 --clobber 更換教師已下載的檔案。
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists. Its assets have not been replaced."
+            exit 1
+          fi
+          archive="MyPad-v${RELEASE_VERSION}.zip"
+          gh release create "$RELEASE_TAG" \
+            "release/$archive" "release/$archive.sha256" \
+            --target "$GITHUB_SHA" --draft \
+            --title "MyPad v${RELEASE_VERSION}｜教師快速安裝部署包" \
+            --notes-file "docs/releases/$RELEASE_TAG.md"
+          # 先由 GitHub 下載草稿附件比對，兩個檔案都完整才公開版本。
+          mkdir -p artifacts/release-download
+          gh release download "$RELEASE_TAG" --pattern "$archive*" --dir artifacts/release-download
+          cmp "release/$archive" "artifacts/release-download/$archive"
+          cmp "release/$archive.sha256" "artifacts/release-download/$archive.sha256"
+          (cd artifacts/release-download && sha256sum -c "$archive.sha256")
+          gh release edit "$RELEASE_TAG" --draft=false --latest
+          echo "### 教師部署包已發布" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://github.com/$GH_REPO/releases/tag/$RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"

@@ -4,7 +4,11 @@
 
 ## 先取得安裝精靈
 
-原始碼下載後，在專案目錄執行：
+老師可直接下載 [MyPad v0.2.58 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip)，完整解壓縮，進入 `MyPad-v0.2.58` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.58)。
+
+請下載明確命名的 `MyPad-v0.2.58.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
+
+只有開發者修改原始碼後需要重新產生部署包時，才在專案目錄執行：
 
 ```sh
 npm ci

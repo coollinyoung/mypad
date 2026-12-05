@@ -1,0 +1,52 @@
+/**
+ * 發布前核對「實際要上傳的 ZIP」，而不是只檢查來源資料夾。
+ * 白名單避免暫存憑證進包；逐檔 SHA-256 及 ZIP 摘要確認完整性。
+ * 欄位名稱 clientSecret 可以出現在程式中，但真實密鑰值不能出現。
+ */
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { unzipSync, strFromU8 } from 'fflate';
+import { TEACHER_FILES } from './teacher-package.mjs';
+
+const root = new URL('../', import.meta.url);
+const version = JSON.parse(await readFile(new URL('package.json', root), 'utf8')).version;
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid package version');
+const archive = new URL(`release/MyPad-v${version}.zip`, root);
+const bytes = await readFile(archive);
+const entries = unzipSync(bytes);
+const prefix = `MyPad-v${version}/`;
+const expected = [...Object.keys(TEACHER_FILES), 'SHA256SUMS.txt'].map(p => prefix + p).sort();
+if (JSON.stringify(Object.keys(entries).sort()) !== JSON.stringify(expected)) {
+  throw Error('ZIP contains unexpected or missing files');
+}
+const digest = data => createHash('sha256').update(data).digest('hex');
+const checksumLines = strFromU8(entries[prefix + 'SHA256SUMS.txt']).trim().split('\n');
+const checked = new Set();
+for (const line of checksumLines) {
+  const match = /^([a-f0-9]{64})  (.+)$/.exec(line);
+  if (!match || !Object.hasOwn(TEACHER_FILES, match[2]) || checked.has(match[2])) {
+    throw Error('Invalid or duplicate package checksum entry');
+  }
+  if (digest(entries[prefix + match[2]]) !== match[1]) throw Error('Package checksum mismatch');
+  checked.add(match[2]);
+}
+if (checked.size !== Object.keys(TEACHER_FILES).length) throw Error('Incomplete checksum list');
+const zipHash = digest(bytes);
+const checksum = (await readFile(new URL(archive.href + '.sha256'), 'utf8')).trim();
+if (checksum !== `${zipHash}  MyPad-v${version}.zip`) throw Error('ZIP checksum mismatch');
+
+for (const [name, data] of Object.entries(entries)) {
+  const text = strFromU8(data);
+  if (/GOCSPX-[\w-]+|AIza[0-9A-Za-z_-]{20,}|ya29\.[\w.-]+|AKfycb[\w-]{20,}/.test(text)) {
+    throw Error('Credential or live deployment pattern found in ' + name);
+  }
+}
+const start = strFromU8(entries[prefix + 'START.html']);
+if (/\/\*WIZARD_JS\*\/|\/\*WIZARD_CSS\*\/|__CODE__|__PAGE__|__MANIFEST__/.test(start)) {
+  throw Error('Installer contains unresolved build placeholders');
+}
+const report = JSON.parse(strFromU8(entries[prefix + 'INSTALLER-REPORT.json']));
+if (report.appVersion !== version || report.automatedTests?.failed !== 0 || report.automatedTests?.passed < 1) {
+  throw Error('Missing successful test report for this version');
+}
+console.log(JSON.stringify({version, files: expected.length, bytes: bytes.length, sha256: zipHash, passed: report.automatedTests.passed}));

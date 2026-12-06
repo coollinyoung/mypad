@@ -25,3 +25,9 @@ npm run package
 ```
 
 測試執行時間與數量摘要由 `npm run package` 寫入 `docs/installer-v0.2.62.json`，完整測試輸出放在本機 `dist/TEST-REPORT.txt`。沒有保存任何真實班級內容、實際授權碼或教師密鑰於這份報告。
+
+## 公開發布查核
+
+[完整機器可讀報告](releases/v0.2.62-validation.json) 記錄來源 commit、公開資產摘要與驗證範圍。四個 Release 附件皆可免登入下載；安裝 ZIP 解壓後的每個檔案與 SHA256SUMS 相符。實際下載的 START.html 在斷網環境可開啟，重新整理保留非密鑰進度，測試密鑰未寫入儲存。Pages 首頁、兩版簡報及離線包已與本機檔案逐位元組比對一致。
+
+GitHub 的 Release 自動工作因帳號帳務鎖定，在執行前即被阻擋。本次改為直接上傳本機已驗證產物，先以草稿逐檔下載比對，再公開並驗證免登入下載。Pages 的發布工作成功。未宣稱雲端 CI 測試成功；未來自動發行須先解除 GitHub 帳務限制。

@@ -1,0 +1,107 @@
+{
+  "version": "0.2.62",
+  "reviewedOn": "2026-12-07",
+  "sourceCommit": "ee4dfe625ffbd6b013708d275580d4dd4ec4b41d",
+  "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.62",
+  "sourceModulesAST": 94,
+  "automatedTests": {
+    "passed": 593,
+    "failed": 0,
+    "services": "mock Google services",
+    "environment": "Windows / Node.js 24.13.0"
+  },
+  "dependencyAudit": {
+    "knownVulnerabilities": 0
+  },
+  "workshop": {
+    "slidesPerEdition": 68,
+    "renderedSlides": 136,
+    "mobileLayoutChecks": 14,
+    "qrProjectionDownloadCopyAndOfflinePassed": true
+  },
+  "installer": {
+    "downloadedRelease": true,
+    "offlineStart": true,
+    "emailProgressSurvivesReload": true,
+    "secretNotPersisted": true,
+    "errors": []
+  },
+  "publicPages": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bytes": 30256,
+      "matchesLocal": true,
+      "sha256": "605a5f88adc45852e70e6a18b25541dd30fcdc688c107adc438f533b9ec27b11"
+    },
+    {
+      "path": "workshop/MyPad-workshop-blue.html",
+      "status": 200,
+      "bytes": 8423830,
+      "matchesLocal": true,
+      "sha256": "fac5d560c4694c59cb116a82fe2dbbfa0e753296217eac8ea73a4068fbfadbb5"
+    },
+    {
+      "path": "workshop/MyPad-workshop-green.html",
+      "status": 200,
+      "bytes": 8406457,
+      "matchesLocal": true,
+      "sha256": "a40ab725cfd4def1c915bb42a9df76c53326f4da1fb5e994230460000b8159ca"
+    },
+    {
+      "path": "downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "status": 200,
+      "bytes": 11023306,
+      "matchesLocal": true,
+      "sha256": "045fd0ffcb68a52bb28d927aa4153d5535a466d38feb49289dd2771c0963317e"
+    },
+    {
+      "path": "downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256",
+      "status": 200,
+      "bytes": 109,
+      "matchesLocal": true,
+      "sha256": "f558b3e270726b64c6735f8ee716d97d30d0cc861dc7eca4fe7dbbce0a03cee1"
+    }
+  ],
+  "anonymousReleaseDownloads": [
+    {
+      "name": "MyPad-v0.2.62.zip",
+      "status": 200,
+      "sha256": "e6e13fb1e885b55009b1389339928e71205d56c072bb6cd20e409dd76f103a8a",
+      "bytes": 10829887
+    },
+    {
+      "name": "MyPad-v0.2.62.zip.sha256",
+      "status": 200,
+      "sha256": "27f0b736d1f1f36c6e7dc34db752d06deaab6b5c8ead2a9a59193b69d41b3e7c",
+      "bytes": 84
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "status": 200,
+      "sha256": "045fd0ffcb68a52bb28d927aa4153d5535a466d38feb49289dd2771c0963317e",
+      "bytes": 11023306
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip.sha256",
+      "status": 200,
+      "sha256": "f558b3e270726b64c6735f8ee716d97d30d0cc861dc7eca4fe7dbbce0a03cee1",
+      "bytes": 109
+    }
+  ],
+  "releaseWorkflow": {
+    "url": "https://github.com/coollinyoung/mypad/actions/runs/47674356065",
+    "status": "blocked before job start",
+    "reason": "GitHub account billing lock",
+    "fallback": "Locally built and validated artifacts uploaded directly; all four assets downloaded and hashed before publication, then checked anonymously."
+  },
+  "pagesWorkflow": {
+    "url": "https://github.com/coollinyoung/mypad/actions/runs/47674355262",
+    "conclusion": "success"
+  },
+  "limits": {
+    "live250StudentLoadVerified": false,
+    "universalFiveSecondSyncGuarantee": false,
+    "newGoogleLoginRetestedDuringThisRelease": false
+  }
+}

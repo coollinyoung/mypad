@@ -12,6 +12,8 @@
 
 研習首頁與兩版簡報第一頁皆有公開網址 QR 碼，老師掃碼即可觀看簡報與下載離線包，不必登入。點擊 QR 圖片可放大至全螢幕投影，按 **Esc** 或右上角「關閉」返回原頁。離線簡報也支援 QR 投影，方便教室後排的學員掃描。
 
+QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**」，可下載 1480 × 1480 像素的 PNG 或複製公開研習首頁連結；線上與離線簡報均可使用。
+
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
 - [下載完整離線簡報包（約 9.4 MiB）](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip)

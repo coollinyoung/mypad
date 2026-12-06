@@ -10,6 +10,8 @@
 
 **[公開研習網站：觀看簡報與下載教材](https://coollinyoung.github.io/mypad/)**
 
+研習首頁與兩版簡報第一頁皆有公開網址 QR 碼，老師掃碼即可觀看簡報與下載離線包，不必登入。投影時可停留在第一頁，讓學員用手機開啟教材。
+
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
 - [下載完整離線簡報包（約 9.4 MiB）](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip)

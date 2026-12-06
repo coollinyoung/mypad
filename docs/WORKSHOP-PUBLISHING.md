@@ -15,6 +15,7 @@
 | `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip` | 兩版簡報及使用說明的離線包 |
 | `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256` | 離線包完整性校驗 |
 | `docs/workshop-preview.png` | 首頁使用的實際簡報預覽 |
+| `docs/workshop-qr.svg` | 指向公開研習首頁的 QR 碼，保留完整白色留邊 |
 | `docs/.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
 
 ## 更新方式
@@ -24,6 +25,8 @@
 3. 重新產生 ZIP 的 SHA-256，更新首頁與 README 中的日期、檔案大小。
 4. 提交並推送到 `main`。GitHub Pages 的發布來源為 `main` 的 `/docs`，會自動部署。
 5. 等待 Pages 部署成功，再用未登入的瀏覽器檢查首頁、兩版簡報和 ZIP 下載；下載後校驗 SHA-256。
+
+首頁與兩版簡報第一頁的 QR 碼統一指向 `https://coollinyoung.github.io/mypad/`。學員掃碼後可觀看簡報與下載離線包，不需要登入。簡報內的 QR 已直接嵌入 HTML，離線播放時也能顯示；開啟 QR 網址仍需網路。若日後更換公開網域或專案路徑，請同步重新產生首頁與兩版封面的 QR，並確認解碼結果及文字連結一致。部署教學與結尾頁的既有 QR 仍指向教師部署包，請勿一併替換。
 
 這個目錄不包含教師 OAuth JSON、API 金鑰、安裝進度或班級作品。Google 實圖只供定位，畫面中的範例專案、帳號與網址不應照抄。
 

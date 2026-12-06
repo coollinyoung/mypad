@@ -1,0 +1,34 @@
+# MyPad 教師研習網站
+
+公開網址：<https://coollinyoung.github.io/mypad/>
+
+此網站是靜態研習教材。學員無須登入 GitHub、ChatGPT 或 Google，即可觀看簡報、操作簡報內的示範並下載離線 ZIP。實際部署 MyPad 時，Google 服務仍需要教師自行登入及授權。
+
+## 檔案配置
+
+| 路徑 | 用途 |
+| --- | --- |
+| `docs/index.html` | 藍白風格的公開研習首頁 |
+| `docs/workshop/MyPad-workshop-blue.html` | 62 頁藍白版單檔簡報 |
+| `docs/workshop/MyPad-workshop-green.html` | 相同內容的墨綠版 |
+| `docs/workshop/使用說明.txt` | 操作方式、教學安排、實際截圖來源與版本差異 |
+| `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip` | 兩版簡報及使用說明的離線包 |
+| `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256` | 離線包完整性校驗 |
+| `docs/workshop-preview.png` | 首頁使用的實際簡報預覽 |
+| `docs/.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
+
+## 更新方式
+
+1. 以新的單檔 HTML 取代兩種配色簡報，保留檔名以維持既有連結。
+2. 更新使用說明，將兩版 HTML 與說明一起壓縮為同名離線包。
+3. 重新產生 ZIP 的 SHA-256，更新首頁與 README 中的日期、檔案大小。
+4. 提交並推送到 `main`。GitHub Pages 的發布來源為 `main` 的 `/docs`，會自動部署。
+5. 等待 Pages 部署成功，再用未登入的瀏覽器檢查首頁、兩版簡報和 ZIP 下載；下載後校驗 SHA-256。
+
+這個目錄不包含教師 OAuth JSON、API 金鑰、安裝進度或班級作品。Google 實圖只供定位，畫面中的範例專案、帳號與網址不應照抄。
+
+## 教材版本與來源
+
+教材日期為 2026-12-06，依 MyPad v0.2.58 編寫。第 1–18 頁為研習導覽，第 19–46 頁為安裝帶做，第 47–62 頁為功能附錄。Google 操作使用實測截圖；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `workshop/使用說明.txt`。
+
+簡報中的互動是單人教學示範，不連線至正式班級看板。只有目前頁碼與研習勾選狀態保存在使用者自己的瀏覽器中。

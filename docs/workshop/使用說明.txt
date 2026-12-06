@@ -1,0 +1,83 @@
+MyPad 教師實作研習｜2 小時 HTML 簡報
+
+開始播放
+1. 將整個壓縮檔解壓縮。
+2. 使用 Chrome 或 Edge 開啟 MyPad-workshop-blue.html（藍白動畫版）。
+3. 喜歡原來的配色，可開啟 MyPad-workshop-green.html（墨綠版）。
+4. 兩版各有 62 頁，相同教學內容；無須安裝任何程式或建置工具。
+
+新版頁面安排
+第 1–18 頁：保留原有研習導覽與部署概念。
+第 19–46 頁：28 頁逐步安裝圖解。每頁 1、2、3 與「完成畫面」對應。
+第 47–62 頁：原課堂功能示範、教學設計與資源附錄。
+帶做時可直接按上方「逐步安裝圖解」，從第 19 頁開始。
+點圖面可放大，按 Esc 或右上角 × 返回原頁。
+Google 設定改用實際操作截圖，藍色框線與 1、2、3 標示對應操作位置。
+多畫面的頁面可點圖下「步驟 1／2／3」，或點右側對應步驟切換。
+Apps Script、Cloud、Drive 中文實圖擷取於 2026-12-06。
+初次設定的補充實圖取自 Nylas、Make、Capgo 與 Google Codelabs，
+各頁有來源及新舊按鈕名稱說明；按 N 也可查看來源連結。
+安裝精靈是實際畫面搭配虛構示範資料。請使用自己的帳號與網址，
+不要複製截圖中的專案名稱、Email 或設定值。截圖不包含密鑰值。
+正式專案、初次安裝、不同語言版本的畫面會有差異，請看頁面提示。
+GitHub 下載、解壓縮與最後分享練習保留介面定位圖。
+
+播放操作
+左右方向鍵 / PageUp、PageDown：上一頁、下一頁。
+F：切換全螢幕。Esc：退出全螢幕或關閉提示視窗。
+O：投影片全覽，可搜尋部署、投票等關鍵字。
+N：當頁講師提示。提示會出現在目前投影畫面，請視需要開啟。
+Home / End：第一頁、最後一頁。
+?：操作說明、列印、下載與兩種配色切換。
+
+建議課程時間（共 120 分鐘）
+00:00–00:15  認識 MyPad、帳號與 Drive 的關係、研習準備。
+00:15–01:05  下載部署包，依快速安裝精靈四步驟帶做。
+01:05–01:45  貼文、互動與便利貼操作，搭配實際看板體驗。
+01:45–02:00  教學設計、同伴實作、資源與問題討論。
+
+功能示範
+第 51 頁：投票。可選擇、改票及重設。
+第 52 頁：文字雲。輸入文字，重複詞會放大。
+第 53 頁：六色便利貼。拖曳上緣移動、右下控制點縮放。
+           點便利貼內的網址會另開分頁。
+第 55 頁：功能開關的操作示意。
+第 60 頁：實作檢核與可暫停的 5 分鐘計時器。
+
+離線與資料
+簡報的圖形、QR、樣式及程式皆包含在 HTML 中，可離線播放。
+下載教師部署包、Google 操作及其他外部連結仍需要網路。
+只有頁碼及勾選進度保存在本機瀏覽器；不包含任何帳號密鑰。
+投票、文字雲、便利貼為單人操作示範，不會連線或更動正式 MyPad。
+重新載入後，這些示範內容會重設。
+藍白版會遵循系統「減少動態效果」偏好。
+
+授課前建議
+先熟悉四步驟並準備講師練習看板。Google 授權、學校服務限制、
+登入憑證及正式發布仍須按帳號實際情況處理，不保證每個學員都能
+在固定時間內完成。尚未完成者，可先在講師練習牆進行課堂操作。
+本簡報依 MyPad v0.2.58 編寫；Google 介面請以當時畫面為準。
+簡報中的 QR 指向教師部署包下載頁，不是您的學生班級入口。
+
+來源與更新
+MyPad：https://github.com/coollinyoung/mypad
+教師部署包：https://github.com/coollinyoung/mypad/releases/tag/v0.2.58
+簡報各頁的「講師提示」與最後一頁附有相關來源。
+
+補充截圖來源與處理
+Google 初次設定畫面來源：
+Nylas — Creating a Google auth app
+https://developer.nylas.com/docs/provider-guides/google/create-google-app/
+Make — Connect to Google services using a custom OAuth client
+https://help.make.com/connect-to-google-services-using-a-custom-oauth-client
+Capgo — Google Login Setup（新增使用者側欄舊版 ADD 按鈕）
+https://capgo.app/docs/plugins/social-login/google/general/
+Google Codelabs — Google Pay API with AI coding tools（發布確認畫面）
+https://codelabs.developers.google.com/codelabs/gpay-api-vibe-code-mcp-servers
+Google Codelabs 內容依其頁面 CC BY 4.0 授權說明：
+https://creativecommons.org/licenses/by/4.0/
+上述來源保有原有權利。本簡報為部署教學引用實際介面截圖；
+僅以 SVG 聚焦取景並疊加藍色編號，未重繪或替換 Google 按鈕文字。
+正式設定步驟依 Google 官方文件與本次實測介面核對：
+https://developers.google.com/workspace/guides/configure-oauth-consent
+https://developers.google.com/apps-script/guides/web

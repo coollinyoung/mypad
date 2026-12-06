@@ -6,6 +6,23 @@
 
 > 第一次看程式，先讀 [程式閱讀指南](docs/READING-GUIDE.md)，再看 [系統架構](docs/ARCHITECTURE.md)。想安裝給老師使用，請讀 [部署指南](docs/DEPLOYMENT.md)。
 
+## 教師研習簡報與離線教材（免登入）
+
+**[公開研習網站：觀看簡報與下載教材](https://coollinyoung.github.io/mypad/)**
+
+- [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
+- [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
+- [下載完整離線簡報包（約 9.4 MiB）](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip)
+- [SHA-256 校驗檔](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256)
+
+適合 **2 小時的教師研習**，兩版皆有 62 頁。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
+
+離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
+
+教材更新日期：2026-12-06，依 MyPad v0.2.58 編寫。這份 ZIP 是**研習簡報**；要安裝 MyPad，請使用下一節的**教師部署包**。
+
+網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
+
 ## 教師直接下載安裝（不需建置）
 
 **[下載 MyPad v0.2.58 教師部署包（約 10.2 MiB）](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip)**

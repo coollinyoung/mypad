@@ -2,7 +2,7 @@
  * 【繁體中文註解版】便利貼座標、尺寸與縮圖的共用規則
  * 集中定義白板範圍、顏色、預設尺寸及最小最大大小；前後端採用相同驗證。
  * 縮放畫面不等於改變儲存座標，轉換時必須使用一致的縮放倍率。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 export const STICKY_COLORS = ['yellow', 'pink', 'blue', 'green', 'purple', 'orange'];
 export const STICKY_PALETTE = {

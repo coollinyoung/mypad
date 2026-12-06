@@ -2,11 +2,11 @@
  * 【繁體中文註解版】Apps Script 網路入口與應用服務
  * 瀏覽器透過 google.script.run 呼叫公開函式；結尾為底線的函式是伺服器內部輔助程式。MyPadCore 由 build.mjs 打包而來。
  * 本檔處理登入、session、Script Lock、JSON 保存與快取；權限及內容規則交給 core.js 等純資料模組。請沿「session_ → locked_ → readBoard_ → 規則函式 → writeBoard_」閱讀寫入流程。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
 const MP = {
-  VERSION: '0.2.58-prototype',
+  VERSION: '0.2.62-prototype',
   SESSION_SECONDS: 7200,
   AUTH_SECONDS: 600,
   MAX_JSON: 4000000,
@@ -657,14 +657,18 @@ function beginDriveConnect(token, verifierHash) {
 /**
  * beginOAuth_ — 為一次登入／Drive 額外授權建立短期 state、nonce 與挑戰資料，組合 Google 授權網址。完成時必須回到相同請求。
  */
-function beginOAuth_(verifierHash, driveSession) {
+function beginOAuth_(verifierHash, driveSession, grantKind) {
   return rpc_(() => {
     const p = authConfig_();
     let driveIdentity = null;
+    grantKind = grantKind === 'classroom' ? 'classroom' : 'drive';
     if (driveSession) {
       driveIdentity = session_(driveSession);
-      MyPadCore.requireMember(readBoard_(), driveIdentity);
-      pickerSettings_();
+      if (grantKind === 'classroom') MyPadCore.requireTeacher(readBoard_(), driveIdentity);
+      else {
+        MyPadCore.requireMember(readBoard_(), driveIdentity);
+        pickerSettings_();
+      }
     }
     if (typeof verifierHash !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(verifierHash))
       MyPadCore.fail('LOGIN_INVALID', '瀏覽器登入驗證碼不正確。');
@@ -687,7 +691,7 @@ function beginOAuth_(verifierHash, driveSession) {
           pkce,
           verifierHash,
           expires: now_() + MP.AUTH_SECONDS,
-          kind: driveIdentity ? 'drive' : 'login',
+          kind: driveIdentity ? grantKind : 'login',
           expectedSub: driveIdentity && driveIdentity.sub,
           sessionKey: driveIdentity && hash_(driveSession),
         }),
@@ -700,7 +704,12 @@ function beginOAuth_(verifierHash, driveSession) {
       response_type: 'code',
       scope:
         'openid email profile' +
-        (driveIdentity ? ' https://www.googleapis.com/auth/drive.file' : ''),
+        (driveIdentity
+          ? ' ' +
+            (grantKind === 'classroom'
+              ? MyPadCore.CLASSROOM_SCOPES.join(' ')
+              : 'https://www.googleapis.com/auth/drive.file')
+          : ''),
       state,
       nonce,
       code_challenge: hash_(pkce),
@@ -789,6 +798,43 @@ function loginCallback_(q) {
     } catch (error) {
       if (error.code !== 'KEY_UNKNOWN') throw error;
       identity = MyPadCore.verifyGoogleJwt(tokens.id_token, googleKeys_(true), options);
+    }
+    if (entry.kind === 'classroom') {
+      const original = jsonCache_('session:' + entry.sessionKey);
+      if (
+        identity.sub !== entry.expectedSub ||
+        !original ||
+        original.expires <= now_() ||
+        original.identity.sub !== identity.sub
+      )
+        MyPadCore.fail(
+          'CLASSROOM_ACCOUNT',
+          '請使用與目前 MyPad 相同的老師 Google 帳號連接 Classroom。',
+        );
+      const scopes = String(tokens.scope || '').split(' ');
+      if (
+        typeof tokens.access_token !== 'string' ||
+        !MyPadCore.CLASSROOM_SCOPES.every((scope) => scopes.includes(scope))
+      )
+        MyPadCore.fail('CLASSROOM_CONSENT', '尚未允許讀取班級、名單與 Email，請回看板重新連接。');
+      const seconds = Math.min(3500, Number(tokens.expires_in) || 0, original.expires - now_());
+      if (seconds < 60)
+        MyPadCore.fail('LOGIN_EXPIRED', '登入即將過期，請重新登入後連接 Classroom。');
+      cache_().put(
+        'classroom:' + entry.sessionKey,
+        JSON.stringify({
+          sub: identity.sub,
+          accessToken: tokens.access_token,
+          expires: now_() + seconds - 30,
+        }),
+        seconds,
+      );
+      return callbackPage_(
+        'Google Classroom 已連接',
+        '<p>已連接：' +
+          escape_(identity.email) +
+          '</p><p>請關閉此分頁，回到原本的 MyPad「Classroom 學生名單」，按「已完成授權，載入班級」。僅讀取您授課的班級、學生姓名與 Email，不修改 Classroom 資料。</p>',
+      );
     }
     if (entry.kind === 'drive') {
       const original = jsonCache_('session:' + entry.sessionKey);
@@ -888,6 +934,7 @@ function logout(token) {
     session_(token);
     cache_().remove('session:' + hash_(token));
     cache_().remove('drive:' + hash_(token));
+    cache_().remove('classroom:' + hash_(token));
     return true;
   });
 }

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同一看板內複製欄位與貼文的規則
  * 複製教學內容並產生新的貼文／欄位 ID，插入原項目附近，避免重新建置。
  * 同牆內容複製與跨看板的實體檔案複製不同；跨板需走 board-copy.js 與 storage.gs。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { cloneStickyNotes } from './sticky-board.js';
 import {
@@ -10,6 +10,7 @@ import {
   requireMember,
   isTeacher,
   assertCanPost,
+  assertCanPostInSection,
   postRevision,
   postOrderRevision,
   sectionsRevision,
@@ -101,6 +102,7 @@ export function copyItem(b, identity, input, now) {
         b.sections.map((s) => s.name),
         80,
       ),
+      ...(source.postingGroupId ? { postingGroupId: source.postingGroupId } : {}),
     };
     if ([...b.sections, ...(b.deletedSections || [])].some((s) => s.id === section.id))
       fail('OPERATION_CONFLICT', '欄位識別碼已使用，請重新操作。');
@@ -113,6 +115,7 @@ export function copyItem(b, identity, input, now) {
       fail('COPY_CONFLICT', '貼文已變更，請更新看板後重新複製。');
     if (!b.sections.some((s) => s.id === source.sectionId))
       fail('SECTION_NOT_FOUND', '來源欄位已不存在。');
+    assertCanPostInSection(b, identity, source.sectionId);
     sources = [source];
   }
   if (b.posts.length + sources.length > 1000)

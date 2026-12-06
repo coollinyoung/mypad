@@ -11,3 +11,5 @@ InstallCheck.gs
 client_secret*.json
 *credentials*.json
 *.local.json
+
+workshop/dist/

@@ -4793,3 +4793,275 @@ body.sticky-viewing {
     text-align: left;
   }
 }
+
+/* Portable course sharing dialog: clear steps, readable progress and long filenames. */
+.course-dialog {
+  max-width: 680px;
+}
+.course-dialog p {
+  line-height: 1.7;
+}
+.course-dialog .field {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.course-dialog input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.course-dialog #courseStatus {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.course-dialog .share-download {
+  display: inline-block;
+  margin: 10px 12px 0 0;
+}
+.course-dialog [hidden] {
+  display: none !important;
+}
+
+/* Teacher-only Classroom import: numbered steps, readable private roster. */
+.classroom-dialog {
+  width: min(760px, 95vw);
+  max-height: 92dvh;
+  overflow-y: auto;
+  padding: 28px;
+}
+.classroom-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #24826b;
+  margin: 0 0 5px;
+}
+.classroom-dialog h2 {
+  margin: 0;
+}
+.classroom-step {
+  padding: 20px;
+  margin-top: 18px;
+  border: 1px solid #dce7df;
+  border-radius: 16px;
+  background: #f7faf7;
+}
+.classroom-step h3 {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.classroom-step h3 > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  color: white;
+  background: #246d61;
+  font-size: 14px;
+}
+.classroom-step .row {
+  flex-wrap: wrap;
+}
+.classroom-step select {
+  width: 100%;
+  max-width: 100%;
+}
+.classroom-roster {
+  max-height: 270px;
+  overflow: auto;
+}
+.classroom-student {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 6px;
+  border-bottom: 1px solid #e0e8e1;
+}
+.classroom-student strong,
+.classroom-student small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.classroom-student small {
+  font-size: 12px;
+  color: #60756d;
+  margin-top: 3px;
+}
+.classroom-student > span {
+  font-size: 12px;
+  white-space: nowrap;
+  color: #315f50;
+  background: #e4eee6;
+  padding: 4px 8px;
+  border-radius: 12px;
+}
+.classroom-help {
+  font-size: 13px;
+  color: #596f65;
+  margin-top: 14px;
+}
+.classroom-help p {
+  overflow-wrap: anywhere;
+}
+.classroom-dialog #classroomStatus {
+  line-height: 1.7;
+  padding: 8px 0;
+}
+@media (max-width: 600px) {
+  .classroom-dialog {
+    padding: 18px;
+  }
+  .classroom-step {
+    padding: 15px;
+  }
+  .classroom-step button {
+    font-size: 13px;
+  }
+}
+
+.groups-dialog {
+  width: min(850px, calc(100vw - 28px));
+  max-height: 90dvh;
+  overflow: auto;
+}
+.group-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.group-input-row .field {
+  flex: 1;
+  min-width: 180px;
+  margin: 0;
+}
+.group-input-row > input {
+  flex: 1;
+  min-width: 160px;
+}
+.group-selection-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  margin: 14px 0;
+}
+.group-selection-row input,
+.group-student input {
+  width: 19px;
+  height: 19px;
+  accent-color: #176b68;
+  flex-shrink: 0;
+}
+.group-students {
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid #dae4df;
+  border-radius: 14px;
+  padding: 0 12px;
+  background: #fff;
+}
+.group-student {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6eae7;
+  cursor: pointer;
+}
+.group-student > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+}
+.group-student strong,
+.group-student small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.group-student small {
+  color: #67736c;
+  font-size: 0.8rem;
+  margin-top: 3px;
+}
+.group-tag {
+  border-radius: 99px;
+  background: #eef5f1;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  max-width: 35%;
+  overflow-wrap: anywhere;
+}
+.group-section {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #dde5e0;
+}
+.group-section label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.group-section select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+.group-column-badge {
+  flex-basis: 100%;
+  font-size: 12px;
+  padding: 5px 9px;
+  background: #e9f4ef;
+  color: #205247;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.column-header:has(.group-column-badge) {
+  flex-wrap: wrap;
+}
+.group-readonly-hint {
+  margin: 6px 10px 12px;
+  color: #345448;
+  font-size: 12px;
+}
+.groups-dialog details {
+  margin-top: 16px;
+}
+.groups-dialog summary {
+  cursor: pointer;
+}
+.groups-dialog button {
+  white-space: normal;
+}
+@media (max-width: 520px) {
+  .groups-dialog {
+    padding: 18px;
+  }
+  .group-input-row > button {
+    flex: 1;
+  }
+  .group-input-row .field {
+    flex-basis: 100%;
+  }
+  .group-tag {
+    max-width: 28%;
+  }
+  .group-section {
+    align-items: center;
+  }
+  .group-section button {
+    max-width: 70px;
+  }
+  .group-selection-row {
+    font-size: 0.8rem;
+  }
+}

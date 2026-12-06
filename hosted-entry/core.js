@@ -2,7 +2,7 @@
  * 【繁體中文註解版】多帳號入口的訊息協定與儲存規則
  * 外殼頁與 Apps Script iframe 經 postMessage 溝通；驗證 origin、source、nonce 後才接受訊息。
  * 持久化資料依部署隔離，且只允許 session、草稿及限時 pending-login 等鍵，不能接受任意儲存要求。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 export const protocol = 'mypad-entry-v1';
 const hex = /^[a-f0-9]{64}$/;

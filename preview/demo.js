@@ -2,8 +2,12 @@
  * 【繁體中文註解版】本機示範資料與模擬 RPC
  * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
  * 這不是正式 Google 登入或 Drive 保存；重新開啟示範頁不保證保留資料。不能用示範成功證明線上容量。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
+import { groupRoster, manageGroups } from '../src/groups.js';
+import { classroomRoster, mergeClassroomRoster } from '../src/classroom.js';
+import { courseSnapshot, validateCourse, buildCourseBoard } from '../src/course-package.js';
+import { fileChecksum, CHUNK_BYTES } from '../src/transfer-client.js';
 import { teacherRoster, changeCoTeacher } from '../src/co-teachers.js';
 // Only embedded in PREVIEW.html. Never included in the Google deployment.
 import demoPhoto1 from '../test/fixtures/album-01.png';
@@ -214,6 +218,14 @@ function persistDemoBoards() {
     );
   } catch {}
 }
+const courseJobs = new Map(),
+  classroomPreviews = new Map();
+const demoClassrooms = [
+  { id: '101', name: '六年甲班 · 自然探究', section: '週一第 3 節', state: 'ACTIVE' },
+  { id: '202', name: '六年乙班 · 資訊課', section: '週三第 2 節', state: 'ACTIVE' },
+  { id: '303', name: '去年的共學班', section: '示範已封存班級', state: 'ARCHIVED' },
+];
+
 const demoBoardURL = (id) => {
   const url = new URL(location.href);
   url.search = '';
@@ -235,6 +247,146 @@ window.MYPAD_DEMO = {
     )
       core.fail('BOARD_DELETED', '老師已刪除此看板，目前無法開啟。');
     switch (name) {
+      case 'getStudentGroups':
+        return groupRoster(board, identity);
+      case 'manageStudentGroups': {
+        manageGroups(board, identity, args[1]);
+        persistDemoBoards();
+        return {
+          saved: true,
+          roster: groupRoster(board, identity),
+          board: core.publicBoard(board, identity),
+        };
+      }
+      case 'getClassroomRoster':
+        return { connected: true, roster: classroomRoster(board, identity) };
+      case 'beginClassroomConnect':
+        core.requireTeacher(board, identity);
+        return {
+          url: 'https://accounts.google.com/o/oauth2/v2/auth?state=demo&prompt=select_account',
+        };
+      case 'listClassroomCourses':
+        core.requireTeacher(board, identity);
+        return { courses: demoClassrooms, nextPageToken: null };
+      case 'previewClassroomRoster': {
+        core.requireTeacher(board, identity);
+        const course = demoClassrooms.find((c) => c.id === args[1]);
+        if (!course) throw Error('請選擇班級。');
+        const snapshotId = crypto.randomUUID().replaceAll('-', '').repeat(2),
+          students =
+            course.id === '101'
+              ? [
+                  { classroomId: '1', name: '小安', email: 'student@example.invalid' },
+                  { classroomId: '2', name: '小晴', email: 'other@example.invalid' },
+                  { classroomId: '3', name: '小宇', email: 'yux@example.invalid' },
+                ]
+              : [{ classroomId: '4', name: '小海', email: 'hai@example.invalid' }];
+        classroomPreviews.set(snapshotId, { id: snapshotId, sub: identity.sub, course, students });
+        return { snapshotId, course, students, expiresAt: Date.now() + 600000 };
+      }
+      case 'importClassroomRoster': {
+        const result = mergeClassroomRoster(
+          board,
+          identity,
+          classroomPreviews.get(args[1].snapshotId),
+          args[1],
+          new Date().toISOString(),
+        );
+        persistDemoBoards();
+        return { saved: true, summary: result.summary, roster: classroomRoster(board, identity) };
+      }
+      case 'exportCourse':
+        return JSON.stringify(courseSnapshot(board, identity));
+      case 'getCourseFile': {
+        core.requireTeacher(board, identity);
+        const a = board.assets.find((a) => a.id === args[1]),
+          offset = args[2],
+          data = attachmentBytes.get(a?.id);
+        if (!a || !data) throw Error('示範附件無法讀取。');
+        return {
+          offset,
+          size: a.size,
+          base64: btoa(atob(data).slice(offset, offset + CHUNK_BYTES)),
+        };
+      }
+      case 'beginCourseImport': {
+        core.requireTeacher(board, identity);
+        const input = args[1],
+          m = validateCourse(input.manifest),
+          old = demoBoards.get(input.operationId);
+        if (old)
+          return {
+            saved: true,
+            boardId: input.operationId,
+            title: old.board.title,
+            sectionCount: old.board.sections.length,
+            postCount: old.board.posts.length,
+            joinCode: old.joinCode,
+            url: demoBoardURL(input.operationId),
+          };
+        if (!courseJobs.has(input.operationId))
+          courseJobs.set(input.operationId, {
+            board: buildCourseBoard(
+              m,
+              board,
+              identity,
+              input.operationId,
+              input.title,
+              new Date().toISOString(),
+            ),
+            bytes: new Map(),
+          });
+        return { saved: false, boardId: input.operationId };
+      }
+      case 'uploadCourseFile': {
+        core.requireTeacher(board, identity);
+        const job = courseJobs.get(args[1]),
+          key = args[2],
+          input = args[3],
+          a = job?.board.assets.find((a) => a.courseKey === key);
+        if (!a) throw Error('找不到匯入作業。');
+        let bytes = job.bytes.get(key) || '';
+        if (input && input.offset === bytes.length) {
+          bytes += atob(input.base64);
+          job.bytes.set(key, bytes);
+        }
+        if (bytes.length === a.size) {
+          if (
+            (await fileChecksum(new Blob([Uint8Array.from(bytes, (c) => c.charCodeAt(0))]))) !==
+            a.transferMd5
+          )
+            throw Error('附件檢查失敗。');
+          a.status = 'ready';
+          attachmentBytes.set(a.id, btoa(bytes));
+        }
+        return { done: a.status === 'ready', offset: bytes.length, size: a.size };
+      }
+      case 'finishCourseImport': {
+        core.requireTeacher(board, identity);
+        const op = args[1],
+          job = courseJobs.get(op);
+        if (!job || job.board.assets.some((a) => a.status !== 'ready'))
+          throw Error('附件尚未完成。');
+        let saved = demoBoards.get(op);
+        if (!saved) {
+          saved = {
+            board: job.board,
+            joinCode: String(Math.floor(Math.random() * 1000000)).padStart(6, '0'),
+            joinRevision: 1,
+          };
+          demoBoards.set(op, saved);
+          persistDemoBoards();
+        }
+        return {
+          saved: true,
+          boardId: op,
+          title: saved.board.title,
+          sectionCount: saved.board.sections.length,
+          postCount: saved.board.posts.length,
+          joinCode: saved.joinCode,
+          url: demoBoardURL(op),
+        };
+      }
       case 'getCoTeachers':
         return teacherRoster(board, identity);
       case 'setCoTeacher': {

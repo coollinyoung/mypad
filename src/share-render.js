@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分享圖片與 PDF 的畫面排版
  * 依紙張、方向與講義／投影片選項產生可下載的視覺內容。
  * 大量內容需要分頁，輸出前要等需要的圖片載入；純資料匯出請看 share-data.js。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { orderedPosts } from './share-data.js';
 export const paperSize = (paper = 'a4', landscape = false) => {

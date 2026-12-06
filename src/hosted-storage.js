@@ -2,7 +2,7 @@
  * 【繁體中文註解版】iframe 與入口外殼之間的儲存橋接
  * Apps Script 沙盒內不一定能可靠保留跨導向的瀏覽器儲存，因此透過 postMessage 委託受信任的外層頁保存。
  * 訊息要核對來源、nonce 與要求編號；flush 的確認用來避免尚未保存登入 verifier 就離開頁面。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Only the configured top-level shell can provide persistence to the ephemeral iframe.
 export function createHostedStorage(win, origin, nonce) {

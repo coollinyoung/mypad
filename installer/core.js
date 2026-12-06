@@ -2,12 +2,12 @@
  * 【繁體中文註解版】快速安裝精靈的純資料規則
  * 建立四步驟狀態、正規化 Apps Script 網址、推導新入口與 OAuth callback，並產生暫存設定程式。
  * safeState 採白名單保存進度；密鑰獨立放在 secrets，只能存在記憶體及老師主動產生的暫存設定中。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Installer data stays on this device. Only explicit, non-secret fields may persist.
 import { DEFAULT_ENTRY_BASE, entryBase, entryURLs } from '../hosted-entry/routing.js';
 export { DEFAULT_ENTRY_BASE };
-export const VERSION = '0.2.58';
+export const VERSION = '0.2.59';
 export const STEP_NAMES = ['建立 MyPad', 'Google 登入', 'Drive 選檔', '套用並開啟'];
 const compatibleVersions = [
   '0.2.48',

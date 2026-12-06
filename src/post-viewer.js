@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文放大閱讀器
  * 將主內容與側邊資訊放在近滿版視窗，支援貼文切換、相片、PDF、影片及留言。
  * 關閉時釋放媒體資源、還原焦點與捲動；在全螢幕看板內開啟時保留外層狀態。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { youtubeVideos, youtubeEmbedUrl } from './youtube.js';
 const postMedia = (post) => [...(post?.attachments || []), ...youtubeVideos(post)];

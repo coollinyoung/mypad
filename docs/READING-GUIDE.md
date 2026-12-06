@@ -90,3 +90,10 @@ b.version++;                        // 讓整個看板知道要更新
 | 登入回跳 | `src/login-client.js`、`src/hosted-storage.js`、`hosted-entry/` |
 
 讀完後可接著看 [修改與測試指南](DEVELOPMENT.md)。
+
+## v0.2.62 新增模組
+
+- `course-package.js` 定義可攜教材白名單，`course-archive.js` 驗證 ZIP 與摘要，`.gs` 負責獨立匯入。
+- `reactions.js`／`reactions-client.js` 管理四種表情摘要與抽屜互動。
+- `classroom.js`／`.gs`／`-client.js` 分別負責名單規則、唯讀 OAuth 與選班畫面。
+- `group-access.js` 是投稿資格判斷；`groups.js` 是分組規則；`groups.gs` 與 `groups-client.js` 負責保存及介面。

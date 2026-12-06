@@ -2,7 +2,7 @@
  * 【繁體中文註解版】相片集選取、預覽與排序介面
  * 把多張圖片加入同一篇貼文，處理拖曳順序、刪除草稿圖片與張數提示。
  * 此處修改的是編輯草稿，發布成功後才成為所有學生可見的正式內容。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { albumPhotos } from './photo-album.js';
 

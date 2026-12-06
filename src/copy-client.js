@@ -2,8 +2,9 @@
  * 【繁體中文註解版】欄位及貼文複製按鈕的介面流程
  * 以原資料版號及 operationId 呼叫 copyItem，保存後重新讀取看板。
  * 確認可操作角色與忙碌狀態只是使用體驗，最終仍由服務端規則把關。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
+import { mayPostToSection } from './group-access.js';
 /**
  * setupCopying — 以原資料版號及 operationId 呼叫 copyItem，保存後重新讀取看板。
  * 相依介面由主控制器注入；註冊事件後回傳同步／重置方法，讓登入切換與資料刷新能統一管理這個功能。
@@ -19,6 +20,7 @@ export function setupCopying({ context, api, id, apply, refresh, tell, handle, s
   const definitive = new Set([
     'INVALID_INPUT',
     'FORBIDDEN',
+    'GROUP_POST_FORBIDDEN',
     'BOARD_LOCKED',
     'JOIN_REQUIRED',
     'MEMBER_REMOVED',
@@ -183,7 +185,10 @@ export function setupCopying({ context, api, id, apply, refresh, tell, handle, s
         add(head.querySelector('.column-menu'), '複製欄位', 'section', s);
     },
     post(card, p) {
-      if (context().board?.role === 'teacher' || (p.isMine && !context().board?.locked))
+      if (
+        context().board?.role === 'teacher' ||
+        (p.isMine && !context().board?.locked && mayPostToSection(context().board, p.sectionId))
+      )
         add(card.querySelector('.post-menu'), '複製貼文', 'post', p);
     },
     reset() {

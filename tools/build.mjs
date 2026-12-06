@@ -1,8 +1,8 @@
 /**
  * 【繁體中文註解版】建置可部署的 Apps Script 與安裝精靈
  * 先打包共用規則，再合併服務端 .gs；瀏覽器程式、CSS 與 PDF 資源組成 Index.html。
- * 此註解版只移除個人線上驗證報告的打包引用，並使用公開版建置資訊；應用程式邏輯與原 v0.2.58 相同。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 此註解版只移除個人線上驗證報告的打包引用，並使用公開版建置資訊；應用程式邏輯與原 v0.2.62 相同。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { build } from 'esbuild';
 import { buildInstaller } from './build-installer.mjs';
@@ -56,7 +56,9 @@ const html = (await readFile(path.join(root, 'src/Index.html'), 'utf8'))
     '/*MYPAD_STYLES*/',
     (await readFile(path.join(root, 'src/styles.css'), 'utf8')) +
       '\n' +
-      (await readFile(path.join(root, 'src/post-viewer.css'), 'utf8')),
+      (await readFile(path.join(root, 'src/post-viewer.css'), 'utf8')) +
+      '\n' +
+      (await readFile(path.join(root, 'src/reactions.css'), 'utf8')),
   )
   .replace('/*MYPAD_CLIENT*/', () =>
     (
@@ -77,6 +79,10 @@ const code =
   '\n' +
   server +
   '\n' +
+  (await readFile(path.join(root, 'src/groups.gs'), 'utf8')) +
+  '\n' +
+  (await readFile(path.join(root, 'src/classroom.gs'), 'utf8')) +
+  '\n' +
   (await readFile(path.join(root, 'src/attachments.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/transfers.gs'), 'utf8')) +
@@ -84,6 +90,8 @@ const code =
   (await readFile(path.join(root, 'src/boards.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/storage.gs'), 'utf8')) +
+  '\n' +
+  (await readFile(path.join(root, 'src/course-package.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/installer.gs'), 'utf8'));
 await writeFile(path.join(out, 'Code.gs'), code);
@@ -136,7 +144,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.58',
+      version: '0.2.62',
       edition: 'zh-TW-annotated',
       capacity250Verified: false,
       generatedAt: new Date().toISOString(),

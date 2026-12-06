@@ -2,7 +2,7 @@
  * 【繁體中文註解版】相片集數量、檔案大小與排序規則
  * 相片集最多 20 張；單檔及整篇附件容量在這裡與核心規則共同檢查。
  * 檔案類型、總量及索引是資料規則，不能只依賴檔案選擇器的 accept 屬性。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 export const MAX_ALBUM_ITEMS = 20;
 export const MAX_POST_BYTES = 1024 * 1024 * 1024;

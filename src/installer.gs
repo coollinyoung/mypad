@@ -2,7 +2,7 @@
  * 【繁體中文註解版】安裝精靈在教師 Apps Script 執行的設定端
  * 只允許教師在自己的編輯器執行。精靈產生的暫存 Setup.gs 呼叫這裡，把設定寫入 Script Properties 並核對私人 Drive 資料夾。
  * 驗證結果只輸出可核對的報告，不能把 client secret 或存取 token 放入紀錄。暫存 Setup.gs 用完須刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Editor-only installer. Trailing underscores prevent google.script.run exposure.
 // Never accept an owner identity, Drive ID or arbitrary property map from a web caller.
@@ -23,20 +23,26 @@ function setupMyPadFromWizard_(c) {
       '0.2.54',
       '0.2.55',
       '0.2.58',
+      '0.2.59',
     ].includes(c.version) ||
     !/^[a-f0-9]{32}$/.test(c.nonce || '') ||
     c.scriptId !== ScriptApp.getScriptId()
   )
     throw Error('安裝設定不屬於這個專案，請重新複製正確的編輯器網址。');
   verifyInstallerDeployment_(c.webAppUrl);
-  const entry = ['0.2.51', '0.2.52', '0.2.53', '0.2.54', '0.2.55', '0.2.58'].includes(c.version)
+  const entry = ['0.2.51', '0.2.52', '0.2.53', '0.2.54', '0.2.55', '0.2.58', '0.2.59'].includes(
+    c.version,
+  )
     ? hostedEntry_({
         MYPAD_PUBLIC_APP_URL: c.publicAppUrl,
         MYPAD_OAUTH_REDIRECT_URL: c.oauthRedirectUrl,
         MYPAD_WEB_APP_URL: c.webAppUrl,
       })
     : null;
-  if (['0.2.51', '0.2.52', '0.2.53', '0.2.54', '0.2.55', '0.2.58'].includes(c.version) && !entry)
+  if (
+    ['0.2.51', '0.2.52', '0.2.53', '0.2.54', '0.2.55', '0.2.58', '0.2.59'].includes(c.version) &&
+    !entry
+  )
     throw Error('新安裝需要登入入口，請從快速安裝精靈重新產生設定。');
   if (
     !/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c.clientId || '') ||

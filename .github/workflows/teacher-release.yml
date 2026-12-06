@@ -52,6 +52,7 @@ jobs:
           mkdir -p artifacts
           npm run package
           node tools/verify-teacher-package.mjs
+          npm run workshop
       - name: Publish verified ZIP and checksum
         env:
           GH_TOKEN: ${{ github.token }}
@@ -68,15 +69,20 @@ jobs:
           archive="MyPad-v${RELEASE_VERSION}.zip"
           gh release create "$RELEASE_TAG" \
             "release/$archive" "release/$archive.sha256" \
+            "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip" \
+            "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256" \
             --target "$GITHUB_SHA" --draft \
             --title "MyPad v${RELEASE_VERSION}｜教師快速安裝部署包" \
             --notes-file "docs/releases/$RELEASE_TAG.md"
-          # 先由 GitHub 下載草稿附件比對，兩個檔案都完整才公開版本。
+          # 先由 GitHub 下載草稿附件比對，全部附件都完整才公開版本。
           mkdir -p artifacts/release-download
           gh release download "$RELEASE_TAG" --pattern "$archive*" --dir artifacts/release-download
           cmp "release/$archive" "artifacts/release-download/$archive"
           cmp "release/$archive.sha256" "artifacts/release-download/$archive.sha256"
           (cd artifacts/release-download && sha256sum -c "$archive.sha256")
+          gh release download "$RELEASE_TAG" --pattern "MyPad-Teacher-Workshop-*" --dir artifacts/release-download
+          cmp docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip artifacts/release-download/MyPad-Teacher-Workshop-RealScreenshots.zip
+          (cd artifacts/release-download && sha256sum -c MyPad-Teacher-Workshop-RealScreenshots.zip.sha256)
           gh release edit "$RELEASE_TAG" --draft=false --latest
           echo "### 教師部署包已發布" >> "$GITHUB_STEP_SUMMARY"
           echo "https://github.com/$GH_REPO/releases/tag/$RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"

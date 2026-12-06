@@ -2,7 +2,7 @@
  * 【繁體中文註解版】私人 PDF 附件與 PDF.js 執行環境
  * 先經 MyPad 權限檢查下載附件，再以 PDF.js 開啟；worker、字型與 CMap 資源由建置包提供。
  * 不用公開 Drive 分享網址才能預覽私人 PDF。建立的 Blob URL 與 worker 在結束時需要釋放。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { unzipSync } from 'fflate';

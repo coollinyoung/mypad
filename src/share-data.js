@@ -2,7 +2,7 @@
  * 【繁體中文註解版】匯出資料整理
  * 把可見貼文與回應轉為表格、CSV 或試算表資料結構。
  * 匯出依目前可見資料，不能繞過服務端角色過濾；試算表文字要避免被誤判成可執行公式。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { normalizeBackgroundTheme } from './backgrounds.js';
 import { zipSync, strToU8 } from 'fflate';

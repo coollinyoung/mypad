@@ -2,7 +2,7 @@
  * 【繁體中文註解版】每個看板獨立 Drive 資料夾、附件複製與舊資料遷移
  * Drive 檔案 ID 才是檔案身分；資料夾名稱只是方便老師辨識的顯示名稱。Script Properties 保存看板對應的資料夾與 board.json ID。
  * 大型複製分段完成並保存進度；新檔案驗證完成才切換引用。遷移失敗時保留原資料，不以刪除來源換取成功。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Board-owned storage v2. Legacy files are retained; active pointers change only after verification.
 const MP_STORAGE_PREFIX = 'MYPAD_STORAGE_V2_';

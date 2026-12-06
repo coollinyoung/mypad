@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器檔案分塊傳輸
  * 將 File 切片、呼叫上傳／匯入 RPC 並顯示進度；下載時合併分塊為 Blob。
  * 重試不能盲目重送整檔，須依服務端已確認的 offset 接續；保留完整性核對及單檔限制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import md5 from 'node-forge/lib/md5.js';
 export const CHUNK_BYTES = 4 * 1024 * 1024;

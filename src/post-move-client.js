@@ -2,8 +2,9 @@
  * 【繁體中文註解版】貼文拖曳排序與跨欄移動
  * 將指標位置轉成目標欄位與插入錨點，再提交貼文版號與全板排序版號。
  * 拖曳期間避免輪詢重建 DOM 破壞操作；學生只取得自己貼文的移動控制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
+import { mayPostToSection } from './group-access.js';
 /**
  * setupPostMovement — 將指標位置轉成目標欄位與插入錨點，再提交貼文版號與全板排序版號。
  * 相依介面由主控制器注入；註冊事件後回傳同步／重置方法，讓登入切換與資料刷新能統一管理這個功能。
@@ -24,7 +25,8 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
     return e;
   };
   const canMove = (p) =>
-    context().board?.role === 'teacher' || (p.isMine && !context().board?.locked);
+    context().board?.role === 'teacher' ||
+    (p.isMine && !context().board?.locked && mayPostToSection(context().board, p.sectionId));
   const visiblePosts = (sectionId) =>
     context().board.posts.filter((p) => p.sectionId === sectionId);
   const plan = (p, targetSectionId, beforePostId = null) => ({
@@ -56,7 +58,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
     retryInput = input;
     $('movePostTitle').textContent = '移動「' + p.title + '」';
     $('movePostTarget').replaceChildren();
-    for (const s of context().board.sections) {
+    for (const s of context().board.sections.filter((s) => s.canPost !== false)) {
       const option = element('option', '', s.name);
       option.value = s.id;
       $('movePostTarget').append(option);
@@ -76,6 +78,10 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
   }
   async function commit(p, input) {
     if (busy || !canMove(p)) return;
+    if (!mayPostToSection(context().board, input.targetSectionId)) {
+      tell('此欄位僅限指定組別投稿。', true);
+      return;
+    }
     const token = context().token,
       identity = context().identity?.sub;
     busy = true;
@@ -113,6 +119,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
         'POST_CONFLICT',
         'POST_DELETED',
         'SECTION_NOT_FOUND',
+        'GROUP_POST_FORBIDDEN',
         'NOT_FOUND',
         'BOARD_LOCKED',
       ].includes(error.code);
@@ -219,7 +226,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
       const r = c.getBoundingClientRect();
       return drag.x >= r.left && drag.x <= r.right;
     });
-    if (!column) return null;
+    if (!column || !mayPostToSection(context().board, column.dataset.sectionId)) return null;
     const cards = column.querySelector('.cards'),
       posts = [...cards.querySelectorAll('.card')].filter((c) => c.dataset.postId !== drag.post.id);
     const anchor = posts.find((c) => {

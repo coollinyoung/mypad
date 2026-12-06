@@ -2,7 +2,7 @@
  * 【繁體中文註解版】協同教師名單與權限變更規則
  * 以經 Google 驗證的 Email 對應指定看板的共同管理權限；原部署教師仍是資料擁有者。
  * 名單有獨立版號與重送憑據。移除管理權後更新文字雲版號，讓開啟中的活動也重新取得角色。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { requireTeacher, isOwner, teacherEmail, fail } from './core.js';
 export function teacherRevision(b) {

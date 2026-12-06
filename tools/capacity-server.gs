@@ -2,7 +2,7 @@
  * 【繁體中文註解版】選用的模擬容量測試服務端
  * 用於受控測試而非一般教學 RPC；這個檔案不會併入正式 Code.gs。
  * 本註解版沒有執行線上 250 人負載測試，不能因為工具存在就宣稱容量已驗證。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // DEVELOPMENT-ONLY instrumentation. Never include in the release or production deployment.
 // Open using Apps Script's editor-only /dev URL; restore the original Code.gs afterwards.

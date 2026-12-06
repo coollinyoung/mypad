@@ -10,7 +10,7 @@ const like=(p,extra={})=>({postId:p.id,operationId:'response-like-0001',liked:tr
 const comment=(p,extra={})=>({postId:p.id,operationId:'response-comment1',body:'謝謝分享！',...extra});
 const mutation=(p,commentId,extra={})=>({postId:p.id,commentId,operationId:'response-delete01',baseRevision:1,...extra});
 test('legacy posts have empty responses and forged response fields cannot create likes/comments',()=>{
- const {b,p}=setup();assert.deepEqual(c.publicResponses(b,p,student),{likeCount:0,liked:false,likeRevision:0,comments:[],deletedComments:[]});
+ const {b,p}=setup();assert.deepEqual(c.publicResponses(b,p,student),{likeCount:0,liked:false,likeRevision:0,reaction:null,reactionCounts:{like:0,heart:0,cheer:0,laugh:0},comments:[],deletedComments:[]});
  const forged=c.submitPost(b,teacher,{...postInput,operationId:'response-forged01',likes:[{sub:'peer',liked:true}],comments:[{body:'forged'}]},'now').post;assert.equal(forged.likes,undefined);assert.equal(forged.comments,undefined);
 });
 test('one like per identity, cancellable, independent from content/order revisions and votes',()=>{

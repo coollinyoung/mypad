@@ -1,12 +1,12 @@
 # 快速安裝與部署
 
-本指南對應這份 v0.2.58 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
+本指南對應這份 v0.2.62 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
 
 ## 先取得安裝精靈
 
-老師可直接下載 [MyPad v0.2.58 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip)，完整解壓縮，進入 `MyPad-v0.2.58` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.58)。
+老師可直接下載 [MyPad v0.2.62 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.62/MyPad-v0.2.62.zip)，完整解壓縮，進入 `MyPad-v0.2.62` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.62)。
 
-請下載明確命名的 `MyPad-v0.2.58.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
+請下載明確命名的 `MyPad-v0.2.62.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
 
 只有開發者修改原始碼後需要重新產生部署包時，才在專案目錄執行：
 
@@ -15,7 +15,7 @@ npm ci
 npm run package
 ```
 
-將 `release/MyPad-v0.2.58.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
+將 `release/MyPad-v0.2.62.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
 
 也可先執行 `npm run preview`，用 [本機安裝精靈](http://127.0.0.1:4173/START.html) 操作。預覽伺服器只綁定本機，不是給學生連線的正式服務。
 
@@ -85,7 +85,7 @@ API key 供選檔使用，不是教師的 Drive OAuth token。精靈不會將它
 
 使用 `INSTALL.html` 的升級段落，保留原專案及 Script Properties、看板索引與 Drive 資料，以新建置程式更新原部署版本。不要把首次安裝當成重設工具，不要刪除 board.json，也不要把新空白板資料覆寫舊板。
 
-此註解版主要改程式閱讀方式，既有 v0.2.58 線上功能不需要為了註解而重新部署。
+若目前已是 v0.2.62，不需只為註解重新部署。由 v0.2.58–61 升級，更新 Code.gs、Index.html 與 appsscript.json，保留 Script Properties、原部署 ID 及資料夾；在「管理部署作業」選新版本，維持既有網址。Classroom 是選用功能，另依下方設定額外授權。
 
 ## 問題定位
 
@@ -99,3 +99,20 @@ API key 供選檔使用，不是教師的 Drive OAuth token。精靈不會將它
 | 自動更新超過 5 秒 | Google RPC 延遲、配額、錯誤退避與背景分頁；不是只改輪詢常數即可保證 |
 
 本流程未包含付費服務開通步驟；不代表 Google 配額、帳號政策或所有使用情境均無限制。
+
+<a id="classroom"></a>
+## 選用：Google Classroom 班級名單
+
+1. 在同一個 OAuth 用戶端所屬 Cloud 專案啟用 Google Classroom API，不需另建 API 金鑰。
+2. 到 Google Auth Platform → 資料存取權，新增以下三行；保留原有範圍。按「新增至資料表」→「更新」，再按主頁「儲存」。
+
+```text
+https://www.googleapis.com/auth/classroom.courses.readonly
+https://www.googleapis.com/auth/classroom.rosters.readonly
+https://www.googleapis.com/auth/classroom.profile.emails
+```
+
+3. 到 MyPad 齒輪 → 班級與資料 → 從 Google Classroom 匯入學生名單。連接目前教師帳號，親自完成唯讀授權。
+4. 回看板載入班級，選擇授課班級、預覽學生及 Email，再匯入目前看板。
+
+一般登入不要求這些額外授權。名單是匯入時的快照，相同 Email 合併，最多 250 名；重新匯入不移除舊名單中未出現的學生。學生仍須登入及加入看板。學校政策與 Google 的 OAuth 驗證要求仍適用；按「發布應用程式」不等於取得驗證核准。範圍用途已於 2026-12-07 核對 [Google Classroom 官方說明](https://developers.google.com/workspace/classroom/guides/auth) 與 [OAuth 正式使用要求](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance)。

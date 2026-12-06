@@ -2,19 +2,20 @@
  * 【繁體中文註解版】共學牆的業務規則中心（瀏覽器與伺服器共用）
  * 這裡只操作傳入的看板物件，不直接呼叫 Drive 或修改 DOM。伺服器先驗證登入，再把可信的 identity 傳入；畫面上的角色標籤不能替代這一層檢查。
  * b 是可變的完整看板資料；函式常回傳 changed，讓呼叫端決定是否寫入 Drive。version 是全板同步版號，revision 則用來避免同一筆內容被舊畫面覆寫。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 import { FEATURE_KEYS, FEATURE_NAMES } from './feature-settings.js';
 import { normalizeStickyDraft, stickyPreview } from './sticky-layout.js';
 import { isPhoto, MAX_ALBUM_ITEMS, MAX_POST_BYTES } from './photo-album.js';
 import { normalizeBackgroundTheme } from './backgrounds.js';
+import { reactionView, storedReaction, validReaction } from './reactions.js';
+import { sectionGroupAllowed } from './group-access.js';
 export class AppError extends Error {
   constructor(code, message) {
     super(message);
     this.code = code;
   }
 }
-// 以固定代碼與可讀訊息中止操作；伺服器 rpc_ 將這種錯誤轉成前端可處理的回應。
 export const fail = (code, message) => {
   throw new AppError(code, message);
 };
@@ -166,6 +167,13 @@ export function fileMetadata(input) {
 export function assertCanPost(b, identity) {
   requireMember(b, identity);
   if (b.locked && !isTeacher(b, identity)) fail('BOARD_LOCKED', '老師已暫停投稿，草稿仍保留。');
+}
+export function assertCanPostInSection(b, identity, sectionId) {
+  assertCanPost(b, identity);
+  if (!b.sections.some((s) => s.id === sectionId))
+    fail('SECTION_NOT_FOUND', '目的欄位已不存在，請重新選擇。');
+  if (!sectionGroupAllowed(b, identity, sectionId, isTeacher(b, identity)))
+    fail('GROUP_POST_FORBIDDEN', '此欄位僅限指定組別投稿；你仍可查看、留言及按讚。');
 }
 /**
  * publicAsset — 輸出瀏覽器需要的附件描述，刻意省略私人 Drive fileId、上傳狀態機與 token。
@@ -462,6 +470,7 @@ export function submitPost(b, identity, input, now) {
   }
   if (b.locked && !isTeacher(b, identity))
     fail('BOARD_LOCKED', '老師已暫停投稿，草稿仍保留在此裝置。');
+  assertCanPostInSection(b, identity, fields.sectionId);
   if (b.posts.length >= 1000) fail('PROTOTYPE_LIMIT', '原型目前最多保存 1,000 篇，請先匯出。');
   requirePostFeatures(b, fields, old);
   prepareStickyDraft(b, fields, identity, now);
@@ -537,6 +546,8 @@ export function updatePost(b, identity, input, now) {
   checkRevision(p, input.baseRevision);
   assertCanPost(b, identity);
   requirePostFeatures(b, fields, p);
+  assertCanPostInSection(b, identity, p.sectionId);
+  assertCanPostInSection(b, identity, fields.sectionId);
   if (p.poll?.votes?.length && !samePoll(p.poll, fields.poll))
     fail(
       'POLL_HAS_VOTES',
@@ -577,6 +588,7 @@ export function restorePost(b, identity, input, now) {
   if (mutationRetry(p, input, 'restore')) return { post: p, changed: false };
   checkRevision(p, input.baseRevision);
   assertCanPost(b, identity);
+  assertCanPostInSection(b, identity, p.sectionId);
   if (!p.deletedAt) fail('POST_NOT_DELETED', '這篇貼文已經還原。');
   delete p.deletedAt;
   p.status = submissionStatus(b, identity);
@@ -641,6 +653,8 @@ export function movePost(b, identity, input) {
   }
   assertCanPost(b, identity);
   if (p.deletedAt) fail('POST_DELETED', '貼文已在回收區，請先還原。');
+  assertCanPostInSection(b, identity, p.sectionId);
+  assertCanPostInSection(b, identity, targetSectionId);
   checkRevision(p, baseRevision);
   if (postOrderRevision(b) !== baseOrderRevision)
     fail('POST_ORDER_CONFLICT', '貼文位置已更新，請載入最新看板後重新移動。');
@@ -890,6 +904,7 @@ export function manageSection(b, identity, input, now) {
     b.sections.splice(Math.min(archived.previousIndex, b.sections.length), 0, {
       id: archived.id,
       name,
+      ...(archived.postingGroupId ? { postingGroupId: archived.postingGroupId } : {}),
     });
     b.deletedSections = b.deletedSections.filter((s) => s.id !== sectionId);
   }
@@ -991,7 +1006,15 @@ function boardView(b, identity, owner) {
     settingRevisions: settingRevisions(b),
     title: b.title,
     description: b.description,
-    sections: b.sections,
+    sections: b.sections.map((s) => ({
+      id: s.id,
+      name: s.name,
+      postingGroupId: s.postingGroupId || null,
+      postingGroupName: s.postingGroupId
+        ? (b.studentGroups?.groups || []).find((g) => g.id === s.postingGroupId)?.name || '指定組別'
+        : null,
+      canPost: sectionGroupAllowed(b, identity, s.id, owner),
+    })),
     sectionsRevision: sectionsRevision(b),
     postOrderRevision: postOrderRevision(b),
     deletedSections: owner
@@ -1045,6 +1068,7 @@ function boardView(b, identity, owner) {
         id: p.id,
         title: p.title,
         deletedAt: p.deletedAt,
+        sectionId: p.sectionId,
         revision: postRevision(p),
       })),
   };
@@ -1063,28 +1087,20 @@ function responsePost(b, identity, input) {
  * publicResponses — 回傳可見留言、回覆層級、讚數及自己的操作資格；完整身分與操作憑據不必傳給其他學生。
  */
 export function publicResponses(b, p, identity) {
-  const likes = p.likes || [],
-    mine = likes.find((l) => l.sub === identity.sub),
-    comments = p.comments || [],
+  const comments = p.comments || [],
     owner = isTeacher(b, identity);
-  const view = (c) => {
-    const likes = c.likes || [],
-      mine = likes.find((l) => l.sub === identity.sub);
-    return {
-      id: c.id,
-      parentId: c.parentId || null,
-      body: c.body,
-      authorName: c.authorName,
-      createdAt: c.createdAt,
-      updatedAt: c.updatedAt || null,
-      revision: c.revision || 1,
-      isMine: c.authorSub === identity.sub,
-      canManage: owner || c.authorSub === identity.sub,
-      likeCount: likes.filter((l) => l.liked).length,
-      liked: !!mine?.liked,
-      likeRevision: mine?.revision || 0,
-    };
-  };
+  const view = (c) => ({
+    id: c.id,
+    parentId: c.parentId || null,
+    body: c.body,
+    authorName: c.authorName,
+    createdAt: c.createdAt,
+    updatedAt: c.updatedAt || null,
+    revision: c.revision || 1,
+    isMine: c.authorSub === identity.sub,
+    canManage: owner || c.authorSub === identity.sub,
+    ...reactionView(c.likes, identity),
+  });
   // Include only a content-free placeholder for deleted ancestors of visible replies.
   // Soft deletion never removes another author's discussion or exposes the deleted body.
   const byId = new Map(comments.map((c) => [c.id, c])),
@@ -1099,9 +1115,7 @@ export function publicResponses(b, p, identity) {
     }
   }
   return {
-    likeCount: likes.filter((l) => l.liked).length,
-    liked: !!mine?.liked,
-    likeRevision: mine?.revision || 0,
+    ...reactionView(p.likes, identity),
     comments: comments
       .filter((c) => needed.has(c.id))
       .map((c) =>
@@ -1133,19 +1147,23 @@ function setLike(b, target, identity, input) {
     input.baseRevision < 0
   )
     fail('INVALID_INPUT', '按讚設定不正確，請重新整理。');
+  const reaction = input.reaction === undefined ? (input.liked ? 'like' : null) : input.reaction;
+  if (input.liked ? !validReaction(reaction) : reaction !== null)
+    fail('INVALID_INPUT', '請選擇有效的表情。');
   const mine = (target.likes || []).find((l) => l.sub === identity.sub);
   if (mine?.operationId === input.operationId) {
-    if (mine.liked !== input.liked || mine.baseRevision !== input.baseRevision)
-      fail('OPERATION_CONFLICT', '重送的按讚操作不一致。');
+    if (storedReaction(mine) !== reaction || mine.baseRevision !== input.baseRevision)
+      fail('OPERATION_CONFLICT', '重送的表情操作不一致。');
     return { changed: false };
   }
   if ((mine?.revision || 0) !== input.baseRevision)
     fail('LIKE_CONFLICT', '你已在其他視窗變更按讚，請查看最新狀態後再操作。');
-  if (!!mine?.liked === input.liked) return { changed: false };
+  if (storedReaction(mine) === reaction) return { changed: false };
   requireInteraction(b, 'likes');
   const value = {
     sub: identity.sub,
     liked: input.liked,
+    reaction,
     revision: (mine?.revision || 0) + 1,
     baseRevision: input.baseRevision,
     operationId: input.operationId,
@@ -1248,13 +1266,13 @@ function commentMutation(b, identity, input, now, kind) {
   return { changed: true };
 }
 /**
- * deleteComment — 學生可刪除自己的留言，老師可管理全班留言。以刪除標記保留內容供還原，並維持回覆關係。
+ * deleteComment — 將自己的留言標記刪除，交由公開轉換決定畫面呈現；保存資料供還原並維持回覆關係。
  */
 export function deleteComment(b, identity, input, now) {
   return commentMutation(b, identity, input, now, 'delete');
 }
 /**
- * restoreComment — 學生可還原自己的留言，老師可還原全班留言；仍須核對身分、留言狀態與版本。
+ * restoreComment — 還原自己刪除的留言；仍要核對目前身分、留言狀態與版本。
  */
 export function restoreComment(b, identity, input, now) {
   return commentMutation(b, identity, input, now, 'restore');

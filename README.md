@@ -2,7 +2,7 @@
 
 讓老師用自己的 Google 帳號建立共學牆，教材、學生作品、附件與背景保存在老師自己的 Google Drive。學生以 Google 帳號登入，再用六位數班級代碼加入。
 
-這是 **v0.2.58 的獨立閱讀與開發版本**。原本壓在同一行的 JavaScript 已展開，80 個程式模組補上繁體中文說明，關鍵函式解釋資料流、權限、衝突處理及保存方式。此版本沒有替換既有線上看板，也沒有附帶任何實際班級資料或教師密鑰。
+這是 **v0.2.62 的教師發布與詳細註解版本**。原本壓在同一行的 JavaScript 已展開，94 個程式模組補上繁體中文說明，關鍵函式解釋資料流、權限、衝突處理及保存方式。應用功能與目前 v0.2.62 看板一致；本次整理不更動既有教師資料，也沒有附帶任何實際班級資料或教師密鑰。
 
 > 第一次看程式，先讀 [程式閱讀指南](docs/READING-GUIDE.md)，再看 [系統架構](docs/ARCHITECTURE.md)。想安裝給老師使用，請讀 [部署指南](docs/DEPLOYMENT.md)。
 
@@ -16,25 +16,25 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
-- [下載完整離線簡報包（約 9.4 MiB）](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip)
+- [下載完整離線簡報包（約 10.5 MiB）](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip)
 - [SHA-256 校驗檔](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256)
 
-適合 **2 小時的教師研習**，兩版皆有 62 頁。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
+適合 **2 小時的教師研習**，兩版皆有 68 頁。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-教材更新日期：2026-12-06，依 MyPad v0.2.58 編寫。這份 ZIP 是**研習簡報**；要安裝 MyPad，請使用下一節的**教師部署包**。
+教材更新日期：2026-12-07，依 MyPad v0.2.62 編寫。這份 ZIP 是**研習簡報**；要安裝 MyPad，請使用下一節的**教師部署包**。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 
 ## 教師直接下載安裝（不需建置）
 
-**[下載 MyPad v0.2.58 教師部署包（約 10.2 MiB）](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip)**
+**[下載 MyPad v0.2.62 教師部署包（約 10.3 MiB）](https://github.com/coollinyoung/mypad/releases/download/v0.2.62/MyPad-v0.2.62.zip)**
 
-[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.58) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.58/MyPad-v0.2.58.zip.sha256)
+[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.62) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.62/MyPad-v0.2.62.zip.sha256)
 
-1. 下載上方的 **MyPad-v0.2.58.zip**，完整解壓縮到電腦上的資料夾。
-2. 進入解壓縮後的 **MyPad-v0.2.58** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
+1. 下載上方的 **MyPad-v0.2.62.zip**，完整解壓縮到電腦上的資料夾。
+2. 進入解壓縮後的 **MyPad-v0.2.62** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
 3. 依安裝精靈完成四步：「建立 MyPad → Google 登入 → Drive 選檔 → 套用並開啟」。每位老師使用自己的 Google 帳號與部署設定。
 4. 在最後一步執行暫存設定程式、完成 Google 授權，刪除暫存 **Setup.gs** 後發布新版本，再按「開啟我的 MyPad」。
 5. 進入看板後，從齒輪選單設定名稱、背景及開放功能，分享看板連結與六位數班級代碼給學生。
@@ -43,7 +43,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 想先看介面可開啟包內 **PREVIEW.html**；它是示範資料，不會保存至 Google Drive。既有看板升級請看 **INSTALL.html** 的升級指引。
 
-GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.58.zip**。
+GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.62.zip**。
 
 ## 可以做什麼
 
@@ -52,12 +52,17 @@ GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Co
 | 共學牆與欄位 | 新增空白牆、整板複製、刪除與還原；欄位向右延伸，可新增、更名、複製、刪除及拖曳排序 |
 | 貼文與教材 | 文字、檔案、相機、連結、Google Drive 匯入、YouTube 預覽、最多 20 張相片集 |
 | 放大閱讀 | 貼文近滿版閱讀，PDF 翻頁／縮放，看板全螢幕 |
-| 班級互動 | 貼文與留言按讚、留言編輯、串接回覆、單選投票、文字雲 |
+| 班級互動 | 讚／暖心／加油／大笑動畫表情、留言編輯、串接回覆、單選投票、文字雲 |
 | 便利貼白板 | 貼文內六色便利貼、滿版輸入、拖曳、邊緣縮放與連結另開分頁 |
 | 教師管理 | 審核開關、功能開關、學生唯讀檢視、協同教師、圓盤／方塊抽籤 |
 | 外觀 | 看板名稱與說明，純色、紋理、漸層、照片、自訂背景 |
 | 分享與匯出 | 班級碼、連結、QR、QR 投影、嵌入及圖片／PDF／表格匯出 |
+| 課程分享包 | 下載教材、附件與背景，匯入另一教師的新獨立看板；不含留言、表情及班級紀錄 |
+| Classroom 名單 | 連接教師帳號、選授課班級、預覽並匯入學生，僅教師可查看 |
+| 學生分組 | 勾選學生賦予組別，指定欄位投稿組別；其他組仍可留言與表情 |
 | 獨立保存 | 每板一個資料夾；跨板複製附件與背景為實體副本，避免互相影響 |
+
+新功能逐步操作見 [教師操作手冊](docs/TEACHER-GUIDE.md)，本次內容見 [v0.2.62 發布說明](docs/releases/v0.2.62.md)。
 
 各功能的實際權限以服務端規則為準。教師可控制開關；關閉功能通常保留既有內容，暫停新增或修改互動。
 
@@ -83,7 +88,7 @@ npm run preview
 npm run package
 ```
 
-此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.58.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
+此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.62.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
 
 ## 從哪些檔案開始
 
@@ -98,6 +103,7 @@ npm run package
 | [`src/transfers.gs`](src/transfers.gs) | 大型附件分塊傳輸 |
 | [`installer/`](installer/) | 四步驟快速安裝精靈及非密鑰進度保存 |
 | [`hosted-entry/`](hosted-entry/) | 支援一般 Chrome 多帳號的 HTTPS 入口與回跳頁 |
+| [`workshop/`](workshop/) | 兩版 HTML 研習簡報來源、實際截圖及講師提示 |
 | [`test/`](test/) | 核心規則、權限、UI 與模擬 Google 服務測試 |
 | [`tools/`](tools/) | 建置、預覽、教師包封裝與註解一致性檢查 |
 
@@ -131,7 +137,7 @@ npm run package
 
 ## 驗證範圍與限制
 
-- 註解前後以 AST 比對 80 個模組，忽略註解與位置資訊，檢查程式結構未變；公開版封裝工具另外移除個人操作報告。
+- 註解前後以 AST 比對 94 個模組，忽略註解與位置資訊，檢查程式結構未變；公開版封裝工具另外移除個人操作報告。
 - 自動測試使用虛構身分及模擬 Google 服務。最新執行結果見 [驗證記錄](docs/VALIDATION.md)。
 - 目標為單班最多 250 名學生；**250 人同時在線、所有操作 5 秒內同步的完整線上負載驗收尚未完成**。前景輪詢 3 秒不代表每次端到端都能在 3 秒完成，仍受 Google 配額與網路影響。
 - 單檔上限 100 MiB、單篇附件合計 1 GiB；相片集最多 20 張。介面將二進位容量簡寫為 MB／GB。

@@ -1,6 +1,6 @@
 {
   "name": "mypad-teacher-kit",
-  "version": "0.2.58",
+  "version": "0.2.62",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,8 @@
     "test": "node --test test/*.test.mjs",
     "preview": "node tools/preview.mjs",
     "package": "node tools/package.mjs",
-    "verify:annotations": "node tools/verify-annotations.mjs"
+    "verify:annotations": "node tools/verify-annotations.mjs",
+    "workshop": "node tools/package-workshop.mjs"
   },
   "dependencies": {
     "fflate": "0.8.3",

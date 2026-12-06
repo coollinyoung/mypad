@@ -2,14 +2,18 @@
  * 【繁體中文註解版】瀏覽器主控制器：把各功能接到實際畫面
  * Index.html 提供固定元素 ID，本檔以 state 保存目前登入、看板快照、草稿與操作狀態，再把相依函式注入各 setup… 模組。
  * sendAPI 統一處理 Apps Script RPC；功能模組不直接掌握 Google 密鑰。非同步回應可能晚於登出或切換看板，因此需比對 token、refreshId 或操作代次。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
+import { setupGroups } from './groups-client.js';
+import { mayPostToSection } from './group-access.js';
+import { setupClassroom } from './classroom-client.js';
+import { setupCourseSharing } from './course-client.js';
 import { showAccountIdentity } from './account-identity-client.js';
 import { setupBlankBoards } from './board-create-client.js';
 import { setupCoTeachers } from './co-teachers-client.js';
 import { enabledFeature } from './feature-settings.js';
 import { setupStickyBoard } from './sticky-client.js';
-import { createLoginDestination } from './login-navigation.js';
+import { createLoginDestination, openGoogleAuthorization } from './login-navigation.js';
 import { setupLogin } from './login-client.js';
 import { finishLoginRedirect } from './login-redirect.js';
 import { createHostedStorage } from './hosted-storage.js';
@@ -277,7 +281,12 @@ function publishState() {
     state.busy ||
     !!attachmentProblem(state.attachments, state.photoLayout) ||
     (state.photoLayout === 'album' && !state.attachments.some(isPhoto)) ||
-    !$('postSection').value ||
+    !mayPostToSection(state.board, $('postSection').value) ||
+    (state.editingPostId &&
+      !mayPostToSection(
+        state.board,
+        state.board?.posts.find((p) => p.id === state.editingPostId)?.sectionId,
+      )) ||
     !$('postTitle').value.trim() ||
     !validPoll ||
     (!$('postBody').value.trim() &&
@@ -473,7 +482,10 @@ function resetLogin() {
   copyUI.reset();
   boardCopyUI.reset();
   blankBoardUI.reset();
+  courseUI.reset();
   coTeacherUI.reset();
+  classroomUI.reset();
+  groupsUI.reset();
   shareUI.reset();
   responseUI.reset();
   postUI.reset();
@@ -569,7 +581,10 @@ async function toggleStudentView() {
   copyUI.reset();
   boardCopyUI.reset();
   blankBoardUI.reset();
+  courseUI.reset();
   coTeacherUI.reset();
+  classroomUI.reset();
+  groupsUI.reset();
   shareUI.reset();
   responseUI.reset();
   lotteryUI.reset();
@@ -785,7 +800,10 @@ function renderDeletedBoard() {
   syncStudentView();
   boardCopyUI.sync();
   blankBoardUI.sync();
+  courseUI.sync();
   coTeacherUI.sync();
+  classroomUI.sync();
+  groupsUI.sync();
   [
     'board',
     'boardTools',
@@ -826,7 +844,10 @@ function render(force = false) {
   lotteryUI.sync();
   boardCopyUI.sync();
   blankBoardUI.sync();
+  courseUI.sync();
   coTeacherUI.sync();
+  classroomUI.sync();
+  groupsUI.sync();
   joinCodeUI.sync();
   appearanceUI.sync();
   albumUI.sync();
@@ -848,7 +869,10 @@ function render(force = false) {
   $('boardTitle').textContent = b.title;
   $('description').textContent = b.description;
   $('newPostButton').hidden = b.locked && b.role !== 'teacher';
-  $('newPostButton').disabled = !!b.studentView;
+  $('newPostButton').disabled = !!b.studentView || !b.sections.some((s) => s.canPost !== false);
+  $('newPostButton').title = b.sections.some((s) => s.canPost !== false)
+    ? ''
+    : '目前沒有可投稿的欄位，請聯絡老師分組';
   $('lotteryButton').hidden = b.role !== 'teacher';
   $('lotteryButton').disabled = b.settings?.lottery === false;
   renderReviewMode();
@@ -879,7 +903,10 @@ function render(force = false) {
       return o;
     };
     $('sectionJump').append(option());
-    $('postSection').append(option());
+    const postOption = option();
+    postOption.disabled = s.canPost === false;
+    if (postOption.disabled) postOption.textContent += '（限 ' + s.postingGroupName + '）';
+    $('postSection').append(postOption);
     const col = el('section', 'column');
     col.id = 'section-' + s.id;
     col.dataset.sectionId = s.id;
@@ -888,15 +915,19 @@ function render(force = false) {
     head.append(el('h2', '', s.name), el('span', 'count', String(posts.length)));
     sectionUI.decorate(head, col, s, index);
     copyUI.section(head, s);
+    groupsUI.decorate(head, s);
     col.append(head);
-    if (!b.locked || b.role === 'teacher') {
+    if ((!b.locked || b.role === 'teacher') && s.canPost !== false) {
       const add = el('button', 'add', '＋');
       add.setAttribute('aria-label', '在「' + s.name + '」新增貼文');
       add.disabled = !!b.studentView;
       add.title = b.studentView ? '學生檢視為唯讀' : '';
       add.onclick = () => openEditor(s.id);
       col.append(add);
-    }
+    } else if (s.canPost === false)
+      col.append(
+        el('p', 'group-readonly-hint', '此欄限 ' + s.postingGroupName + ' 投稿；可留言及按讚。'),
+      );
     const cards = el('div', 'cards');
     cards.dataset.section = s.id;
     posts.forEach((p) => {
@@ -909,6 +940,7 @@ function render(force = false) {
         summary.setAttribute('aria-label', '貼文選單：' + p.title);
         const edit = el('button', '', '編輯貼文'),
           remove = el('button', 'danger-text', '刪除貼文');
+        edit.disabled = !mayPostToSection(b, p.sectionId);
         edit.onclick = () => {
           menu.open = false;
           openEditor(null, p);
@@ -1077,6 +1109,7 @@ function render(force = false) {
   if ($('trashDialog').open && !state.restoring) renderTrash();
   postViewerUI.sync();
   responseUI.restore();
+  if (!$('editorOverlay').hidden) publishState();
 }
 function panel(name) {
   ['link', 'camera', 'drive'].forEach((k) => {
@@ -1134,6 +1167,14 @@ async function createSection(e) {
 }
 function openEditor(section, post) {
   if (state.busy) return;
+  if (!state.board?.sections.some((s) => s.canPost !== false)) {
+    tell('目前沒有可投稿的欄位，請聯絡老師分組。', true);
+    return;
+  }
+  if ((section || post) && !mayPostToSection(state.board, section || post.sectionId)) {
+    tell('此欄位僅限指定組別投稿；你仍可留言及按讚。', true);
+    return;
+  }
   postViewerUI.close();
   state.lastFocus = document.activeElement;
   const target = state.identity.sub + ':' + (post?.id || 'new'),
@@ -1194,7 +1235,8 @@ function openEditor(section, post) {
     } catch {}
   }
   if (section) $('postSection').value = section;
-  else if (!$('postSection').value) $('postSection').value = state.board.sections[0].id;
+  else if (!mayPostToSection(state.board, $('postSection').value))
+    $('postSection').value = state.board.sections.find((s) => s.canPost !== false)?.id || '';
   $('editorHeading').textContent = post ? '編輯貼文' : '新增貼文';
   $('submitButton').textContent = post ? '儲存變更' : '發布';
   $('reloadEdit').hidden = !post;
@@ -1714,7 +1756,9 @@ function renderTrash() {
     );
     const btn = el('button', 'secondary small', '還原貼文'),
       input = { postId: p.id, baseRevision: p.revision, operationId: id() };
-    btn.disabled = state.board.locked && state.board.role !== 'teacher';
+    btn.disabled =
+      (state.board.locked && state.board.role !== 'teacher') ||
+      !mayPostToSection(state.board, p.sectionId);
     btn.onclick = async () => {
       if (state.restoring) return;
       state.restoring = true;
@@ -1982,7 +2026,10 @@ async function init() {
       copyUI.reset();
       boardCopyUI.reset();
       blankBoardUI.reset();
+      courseUI.reset();
       coTeacherUI.reset();
+      classroomUI.reset();
+      groupsUI.reset();
       shareUI.reset();
       responseUI.reset();
       lotteryUI.reset();
@@ -2155,6 +2202,31 @@ const blankBoardUI = setupBlankBoards({
   context: () => ({ token: state.token, identity: state.identity, board: state.board }),
   store,
   handle,
+});
+const courseUI = setupCourseSharing({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  store,
+  handle,
+});
+const classroomUI = setupClassroom({
+  api,
+  id,
+  digest,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  handle,
+  launch: (url) => {
+    if (window.MYPAD_DEMO) return;
+    openGoogleAuthorization(window, url);
+  },
+});
+const groupsUI = setupGroups({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  handle,
+  apply: applyBoardChange,
 });
 const coTeacherUI = setupCoTeachers({
   api,

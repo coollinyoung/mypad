@@ -1,0 +1,31 @@
+/* 首頁與單檔簡報共用的 QR 投影樣式；dialog 放在 body，避開投影片縮放。 */
+.workshop-qr-trigger{appearance:none;display:block;margin:0;padding:0;border:0;border-radius:6px;background:#fff;color:inherit;cursor:zoom-in;line-height:0;flex-shrink:0}
+.workshop-qr-trigger:hover{box-shadow:0 0 0 3px #c3d7f5}
+.workshop-qr-trigger:focus-visible{outline:3px solid #4078d3;outline-offset:5px}
+.workshop-join .qr-action-hint{color:#285ab0;letter-spacing:0;font-size:12px;line-height:1.5}
+.workshop-join .workshop-url{text-decoration:underline;text-underline-offset:3px}
+html.qr-projection-open{overflow:hidden}
+#workshopQrProjector{position:fixed;inset:0;box-sizing:border-box;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:clamp(12px,2.4vmin,28px);border:0;border-radius:0;background:#fff;color:#142d50;box-shadow:none;overflow:hidden;font-family:inherit;animation:none!important;transform:none;z-index:10000}
+#workshopQrProjector[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+#workshopQrProjector::backdrop{background:#fff;backdrop-filter:none}
+#workshopQrProjector .qr-projector-head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#workshopQrProjector h2{margin:0;font-size:clamp(20px,2.6vw,30px);line-height:1.4;letter-spacing:0;color:#142d50}
+#workshopQrProjector .qr-projector-close{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;padding:12px 18px;min-height:48px;border:1px solid #cfdbed;border-radius:10px;background:#f2f6fd;color:#193b68;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;cursor:pointer}
+#workshopQrProjector .qr-projector-close span{font-size:25px;line-height:1;font-weight:400}
+#workshopQrProjector .qr-projector-body{display:grid;place-items:center;min-width:0;min-height:0;container-type:size}
+#workshopQrProjector .qr-projector-code{width:min(100%,calc(100vh - 170px));width:min(100cqw,100cqh);aspect-ratio:1;background:#fff}
+#workshopQrProjector .qr-projector-code :is(svg,img){display:block;width:100%;height:100%;object-fit:contain;max-width:none;max-height:none;border:0;border-radius:0;animation:none!important}
+#workshopQrProjector .qr-projector-footer{text-align:center;min-width:0}
+#workshopQrProjector .qr-projector-footer p{font-size:clamp(14px,2vw,20px);line-height:1.5;margin:0 0 5px;color:#49627f}
+#workshopQrProjector .qr-projector-link{font-size:clamp(12px,1.5vw,17px);line-height:1.5;color:#285ab0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#workshopQrProjector .qr-projector-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+#workshopQrProjector .qr-projector-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;border:1px solid #cbdaf0;border-radius:8px;background:#f2f6fd;color:#1e4a8c;font-family:inherit;font-size:15px;font-weight:600;line-height:1.4;cursor:pointer}
+#workshopQrProjector .qr-projector-action:hover{background:#e4eefd;border-color:#90b1e4}
+#workshopQrProjector .qr-projector-action:disabled{opacity:.6;cursor:wait}
+#workshopQrProjector .qr-projector-action svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;flex-shrink:0}
+#workshopQrProjector .qr-projector-footer .qr-projector-status{min-height:19px;margin:5px 0 0;font-size:13px;line-height:1.45;color:#3e648e}
+#workshopQrProjector .qr-projector-manual-copy{box-sizing:border-box;width:min(100%,500px);padding:8px 10px;margin-top:5px;border:1px solid #9db8df;border-radius:5px;background:#fff;color:#173d73;font:14px/1.4 monospace}
+#workshopQrProjector :is(button,a):focus-visible{outline:3px solid #4078d3;outline-offset:4px}
+@media(max-height:500px){#workshopQrProjector{padding:10px 18px}#workshopQrProjector[open]{gap:4px}#workshopQrProjector h2{font-size:18px}#workshopQrProjector .qr-projector-close{min-height:36px;padding:6px 12px;font-size:14px}#workshopQrProjector .qr-projector-footer p{font-size:13px;margin:0}#workshopQrProjector .qr-projector-link{font-size:12px}}
+@media(max-height:500px) and (min-width:600px){#workshopQrProjector .qr-projector-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 14px;text-align:left}#workshopQrProjector .qr-projector-actions{margin:0;gap:8px}#workshopQrProjector .qr-projector-action{font-size:13px;min-height:38px;padding:7px 10px}#workshopQrProjector .qr-projector-footer .qr-projector-status{grid-column:1/-1;margin:0;min-height:17px;font-size:12px}#workshopQrProjector .qr-projector-manual-copy{grid-column:1/-1;margin:0}}
+@media print{#workshopQrProjector{display:none!important}html.qr-projection-open{overflow:visible}}

@@ -1,9 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLoginDestination} from '../src/login-navigation.js';
+import {createLoginDestination,openGoogleAuthorization} from '../src/login-navigation.js';
 import {attachHost,protocol,googleLoginURL} from '../hosted-entry/core.js';
 import {createHostedStorage} from '../src/hosted-storage.js';
 const url='https://accounts.google.com/o/oauth2/v2/auth?state=test-state&prompt=select_account',nonce='a'.repeat(64),origin='https://n-test-script.googleusercontent.com';
+test('optional authorization opens the prepared Google URL synchronously even when credentialless/noopener returns null',()=>{
+ const calls=[],win={open:(...args)=>{calls.push(args);return null;}};
+ assert.doesNotThrow(()=>openGoogleAuthorization(win,url));assert.deepEqual(calls,[[url,'_blank','noopener,noreferrer']]);
+ assert.throws(()=>openGoogleAuthorization(win,'https://evil.test/'));assert.equal(calls.length,1);
+});
 function frame(){let handler;const navigations=[],sent=[],win={location:{assign:u=>navigations.push(u)},addEventListener:(_n,h)=>handler=h,removeEventListener(){}};win.parent=win;const child={parent:win,postMessage:d=>sent.push(d)},persistence={snapshot:()=>({}),healthy:()=>true,write:()=>true};attachHost(win,nonce,persistence);const send=(data,extra={})=>handler({source:child,origin,data:{channel:protocol,nonce,...data},...extra});return{win,child,persistence,navigations,sent,send};}
 test('updated host navigates the top-level tab only after its bound child requests Google login',()=>{
  const h=frame();h.send({type:'login',id:1,url});assert.equal(h.navigations.length,0);

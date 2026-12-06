@@ -2,13 +2,16 @@
  * 【繁體中文註解版】貼文留言、回覆及按讚介面
  * 以貼文回應資料建立留言串，處理自己的留言編輯／刪除／還原，以及貼文與留言的切換按讚。
  * 同一功能在看板卡片與放大閱讀中可能同時出現，保存後須同步兩處；晚到的回應不能覆蓋已切換的身分。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
+import { setupReactionPicker } from './reactions-client.js';
+import { reactionLabel } from './reactions.js';
 /**
  * setupResponses — 以貼文回應資料建立留言串，處理自己的留言編輯／刪除／還原，以及貼文與留言的切換按讚。
  * 相依介面由主控制器注入；註冊事件後回傳同步／重置方法，讓登入切換與資料刷新能統一管理這個功能。
  */
 export function setupResponses({ api, id, context, apply, refresh, render, tell, handle, store }) {
+  const reactions = setupReactionPicker();
   const drafts = new Map(),
     opened = new Set(),
     archived = new Set(),
@@ -80,13 +83,9 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
               ? '留言已刪除，可在「已刪留言」還原。'
               : kind === 'restoreComment'
                 ? '留言已還原。'
-                : kind === 'setCommentLike'
-                  ? input.liked
-                    ? '已對留言按讚。'
-                    : '已取消留言的讚。'
-                  : input.liked
-                    ? '已按讚。'
-                    : '已取消讚。',
+                : input.liked
+                  ? '已送出「' + reactionLabel(input.reaction) + '」。'
+                  : '已取消表情。',
       );
     } catch (error) {
       if (epoch !== generation || token !== context().token) return;
@@ -146,17 +145,8 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
       deletedComments: [],
     };
     const box = el('section', 'post-responses'),
-      bar = el('div', 'response-bar'),
-      like = el(
-        'button',
-        'like-button' + (r.liked ? ' liked' : ''),
-        (r.liked ? '♥' : '♡') + ' ' + r.likeCount + ' 個讚',
-      );
-    box.setAttribute('aria-label', '留言與按讚：' + p.title);
-    like.type = 'button';
-    like.setAttribute('aria-label', (r.liked ? '取消讚' : '按讚') + '：' + p.title);
-    like.setAttribute('aria-pressed', String(r.liked));
-    like.dataset.responseFocus = 'like';
+      bar = el('div', 'response-bar');
+    box.setAttribute('aria-label', '留言與表情：' + p.title);
     const commentsEnabled = context().board?.settings?.comments !== false,
       likesEnabled = context().board?.settings?.likes !== false;
     const available = p.status === 'published',
@@ -169,14 +159,20 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
     if (d.reply?.request && !requests.has(p.id))
       requests.set(p.id, { kind: 'addComment', input: d.reply.request });
     const uncertain = requests.has(p.id);
-    like.disabled = !available || busy || uncertain || !likesEnabled;
-    like.onclick = () =>
-      start('setPostLike', p, {
-        operationId: id(),
-        postId: p.id,
-        liked: !r.liked,
-        baseRevision: r.likeRevision,
-      });
+    const like = reactions.create({
+      key: p.id,
+      view: r,
+      label: p.title,
+      disabled: !available || busy || uncertain || !likesEnabled,
+      choose: (reaction) =>
+        start('setPostLike', p, {
+          operationId: id(),
+          postId: p.id,
+          liked: !!reaction,
+          reaction,
+          baseRevision: r.likeRevision,
+        }),
+    });
     const visibleComments = r.comments.filter((c) => !c.deleted),
       replyCount = visibleComments.filter((c) => c.parentId).length;
     bar.append(
@@ -324,30 +320,25 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
         edited.title = '最後修改：' + new Date(c.updatedAt).toLocaleString('zh-TW');
         meta.append(edited);
       }
-      if (!deleted) {
-        const like = el(
-          'button',
-          'like-button comment-like' + (c.liked ? ' liked' : ''),
-          (c.liked ? '♥' : '♡') + ' ' + (c.likeCount || 0) + ' 個讚',
+      if (!deleted)
+        actions.append(
+          reactions.create({
+            key: p.id + ':' + c.id,
+            comment: true,
+            view: c,
+            label: c.authorName + '：' + c.body.slice(0, 30),
+            disabled: busy || uncertain || !likesEnabled,
+            choose: (reaction) =>
+              start('setCommentLike', p, {
+                operationId: id(),
+                postId: p.id,
+                commentId: c.id,
+                liked: !!reaction,
+                reaction,
+                baseRevision: c.likeRevision || 0,
+              }),
+          }),
         );
-        like.type = 'button';
-        like.disabled = busy || uncertain || !likesEnabled;
-        like.setAttribute(
-          'aria-label',
-          (c.liked ? '取消留言的讚：' : '對留言按讚：') + c.authorName + '：' + c.body.slice(0, 30),
-        );
-        like.setAttribute('aria-pressed', String(!!c.liked));
-        like.dataset.responseFocus = 'comment-like:' + c.id;
-        like.onclick = () =>
-          start('setCommentLike', p, {
-            operationId: id(),
-            postId: p.id,
-            commentId: c.id,
-            liked: !c.liked,
-            baseRevision: c.likeRevision || 0,
-          });
-        actions.append(like);
-      }
       if (!deleted) {
         const reply = el('button', 'comment-action', '回覆');
         reply.type = 'button';
@@ -594,28 +585,32 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
               end: active.selectionEnd,
             }
           : null;
+      reactions.capture();
     },
     restore() {
       document.querySelectorAll('[data-comment-scroll]').forEach((e) => {
         e.scrollTop = scrolls.get(e.dataset.commentScroll) || 0;
       });
-      if (!focus) return;
-      const card = [...document.querySelectorAll('[data-response-post]')].find(
-          (c) => c.dataset.responsePost === focus.post,
-        ),
-        target =
-          card &&
-          [...card.querySelectorAll('[data-response-focus]')].find(
-            (e) => e.dataset.responseFocus === focus.key,
-          );
-      if (target && !target.disabled) {
-        target.focus({ preventScroll: true });
-        if (target.tagName === 'TEXTAREA') target.setSelectionRange(focus.start, focus.end);
+      if (focus) {
+        const card = [...document.querySelectorAll('[data-response-post]')].find(
+            (c) => c.dataset.responsePost === focus.post,
+          ),
+          target =
+            card &&
+            [...card.querySelectorAll('[data-response-focus]')].find(
+              (e) => e.dataset.responseFocus === focus.key,
+            );
+        if (target && !target.disabled) {
+          target.focus({ preventScroll: true });
+          if (target.tagName === 'TEXTAREA') target.setSelectionRange(focus.start, focus.end);
+        }
+        focus = null;
       }
-      focus = null;
+      reactions.restore();
     },
     reset() {
       generation++;
+      reactions.reset();
       scrolls.clear();
       drafts.clear();
       opened.clear();

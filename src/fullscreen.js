@@ -2,7 +2,7 @@
  * 【繁體中文註解版】看板全螢幕按鈕及 Esc 狀態同步
  * 使用瀏覽器 Fullscreen API，在 fullscreenchange 時更新按鈕，而非只假設點擊後一定成功。
  * 內層貼文／PDF 對話框關閉時，應回到原本的全螢幕看板，不任意退出外層全螢幕。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Presentation is local to this browser and never changes board permissions/data.
 export function setupFullscreen({ doc = document, tell }) {

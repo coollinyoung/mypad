@@ -2,7 +2,7 @@
  * 【繁體中文註解版】看板自動更新排程器
  * 以前一次請求的開始時間計算下一次間隔，避免把網路等待時間再加一次。一般前景間隔為 3 秒。
  * 最多一個讀取在途；多個手動更新合併成一次後續讀取。連續錯誤時退避，避免不斷增加 Google 服務壓力。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.58 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Start-to-start cadence: server response time is not added to the interval.
 // There is only one read in flight, and explicit refreshes share one follow-up.

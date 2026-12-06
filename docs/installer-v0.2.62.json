@@ -1,0 +1,13 @@
+{
+  "appVersion": "0.2.62",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "automatedTests": {
+    "passed": 593,
+    "failed": 0,
+    "executedAt": "2026-12-06T16:30:19.725Z",
+    "googleServices": "mocked"
+  },
+  "capacity250Verified": false,
+  "notes": "Public release excludes private classroom data, credentials and operational reports."
+}

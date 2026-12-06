@@ -4,9 +4,9 @@
 
 ## 先取得安裝精靈
 
-老師可直接下載 [MyPad v0.2.62 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.62/MyPad-v0.2.62.zip)，完整解壓縮，進入 `MyPad-v0.2.62` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.62)。
+老師可直接下載 [MyPad v0.2.63 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.63/MyPad-v0.2.63.zip)，完整解壓縮，進入 `MyPad-v0.2.63` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.63)。
 
-請下載明確命名的 `MyPad-v0.2.62.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
+請下載明確命名的 `MyPad-v0.2.63.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
 
 只有開發者修改原始碼後需要重新產生部署包時，才在專案目錄執行：
 
@@ -15,7 +15,7 @@ npm ci
 npm run package
 ```
 
-將 `release/MyPad-v0.2.62.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
+將 `release/MyPad-v0.2.63.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
 
 也可先執行 `npm run preview`，用 [本機安裝精靈](http://127.0.0.1:4173/START.html) 操作。預覽伺服器只綁定本機，不是給學生連線的正式服務。
 
@@ -116,3 +116,7 @@ https://www.googleapis.com/auth/classroom.profile.emails
 4. 回看板載入班級，選擇授課班級、預覽學生及 Email，再匯入目前看板。
 
 一般登入不要求這些額外授權。名單是匯入時的快照，相同 Email 合併，最多 250 名；重新匯入不移除舊名單中未出現的學生。學生仍須登入及加入看板。學校政策與 Google 的 OAuth 驗證要求仍適用；按「發布應用程式」不等於取得驗證核准。範圍用途已於 2026-12-07 核對 [Google Classroom 官方說明](https://developers.google.com/workspace/classroom/guides/auth) 與 [OAuth 正式使用要求](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance)。
+
+## v0.2.63 安裝包修正
+
+此維護版修正精靈右上角版本顯示，由建置自動填入部署包版本；應用功能仍以 v0.2.62 為基準。已部署 v0.2.62 的看板不需要為此再更新。

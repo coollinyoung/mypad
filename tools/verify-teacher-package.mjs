@@ -42,6 +42,9 @@ for (const [name, data] of Object.entries(entries)) {
   }
 }
 const start = strFromU8(entries[prefix + 'START.html']);
+if (!start.includes('<span class="version">v' + version + '</span>')) {
+  throw Error('Installer display version does not match the teacher package');
+}
 if (/\/\*WIZARD_JS\*\/|\/\*WIZARD_CSS\*\/|__CODE__|__PAGE__|__MANIFEST__/.test(start)) {
   throw Error('Installer contains unresolved build placeholders');
 }

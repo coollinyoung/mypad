@@ -19,6 +19,11 @@ export async function buildInstaller(root, out, { code, html }) {
   });
   const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   let page = await readFile(path.join(root, 'installer/START.html'), 'utf8');
+  // 顯示部署包版本；不要把精靈進度格式版本當成產品發行版本。
+  const version = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
+  if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid teacher package version');
+  page = page.replace(/<span class="version">[^<]*<\/span>/,
+    '<span class="version">v' + version + '</span>');
   const replacements = {
     '/*WIZARD_CSS*/': await readFile(path.join(root, 'installer/styles.css'), 'utf8'),
     '/*WIZARD_JS*/': bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'),

@@ -77,7 +77,7 @@ Home / End：第一頁、最後一頁。
 
 來源與更新
 MyPad：https://github.com/coollinyoung/mypad
-教師部署包：https://github.com/coollinyoung/mypad/releases/tag/v0.2.62
+教師部署包：https://github.com/coollinyoung/mypad/releases/tag/v0.2.63
 簡報各頁的「講師提示」與最後一頁附有相關來源。
 
 補充截圖來源與處理

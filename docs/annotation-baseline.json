@@ -534,13 +534,13 @@
     },
     {
       "path": "tools/build-installer.mjs",
-      "semanticSha256": "0a872df2d154ed836dcd60fdbb28229a0af4401652dc7f8af47881127c6e9baa",
+      "semanticSha256": "17c58ea9c380bf5588fed8b7c6534762f5f2d231c69727cff40b981b5e78fabf",
       "originalBytes": 1077,
-      "annotatedBytes": 1628
+      "annotatedBytes": 2016
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "e0c7e6a541a730c9dc0b4e0ebb3c3cc86a10d8a21fd41400308541b1935b326a",
+      "semanticSha256": "a5f2fc1b030c43c4b5ebf267a7897c63cbd0e460b9650c97c498ff42ea97bd1d",
       "originalBytes": 4512,
       "annotatedBytes": 5605
     },
@@ -564,9 +564,10 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "4f1f60f4bd3f6759df8e991f8fd1d14f89092c1d2e0a76ddd6e88e22205fa717",
+      "semanticSha256": "3a352684b1014368827578ad0d6da4ad1ca14e024cbf0453c3486dfaad7c39e4",
       "originalBytes": 2398,
       "annotatedBytes": 2991
     }
-  ]
+  ],
+  "packagingRevision": "0.2.63: installer display version derives from package.json; teacher package report and build metadata use 0.2.63. Application modules remain equivalent to 0.2.62."
 }

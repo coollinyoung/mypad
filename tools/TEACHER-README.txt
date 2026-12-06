@@ -1,4 +1,4 @@
-MyPad v0.2.62 — 教師快速安裝部署包
+MyPad v0.2.63 — 教師快速安裝部署包（功能基準 v0.2.62）
 
 第一次安裝
 1. 完整解壓縮本包，用 Chrome 或 Edge 開啟 START.html。
@@ -12,7 +12,7 @@ MyPad v0.2.62 — 教師快速安裝部署包
 
 免登入研習：https://coollinyoung.github.io/mypad/
 教師操作手冊：https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
-版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.62
+版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.63
 
 MyPad v0.2.62 — 學生分組與欄位投稿權限
 

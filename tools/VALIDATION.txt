@@ -1,3 +1,4 @@
+教師部署包 v0.2.63：精靈顯示版號與 package.json 一致；應用程式功能基準 v0.2.62。
 MyPad v0.2.62 繁體中文詳細註解版 — 2026-12-07
 
 本包與 v0.2.62 應用程式語法樹一致，註解不改變功能。
@@ -5,4 +6,4 @@ MyPad v0.2.62 繁體中文詳細註解版 — 2026-12-07
 TEST-REPORT.txt 是此包建置時的自動測試結果；Google 服務以模擬物件測試。
 250 人正式負載測試仍未完成，不保證每次同步均在 5 秒內。
 所有私人線上操作報告、教師憑證及學生名單都未放入本包。
-完整發布說明：https://github.com/coollinyoung/mypad/releases/tag/v0.2.62
+完整發布說明：https://github.com/coollinyoung/mypad/releases/tag/v0.2.63

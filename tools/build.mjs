@@ -144,7 +144,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.62',
+      version: '0.2.63',
       edition: 'zh-TW-annotated',
       capacity250Verified: false,
       generatedAt: new Date().toISOString(),

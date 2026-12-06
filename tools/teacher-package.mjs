@@ -16,7 +16,7 @@ export const TEACHER_FILES = {
   'PREVIEW.html': 'dist/PREVIEW.html',
   'README.txt': 'tools/TEACHER-README.txt',
   'VALIDATION.txt': 'tools/INSTALLER-VALIDATION.txt',
-  'INSTALLER-REPORT.json': 'docs/installer-v0.2.62.json',
+  'INSTALLER-REPORT.json': 'docs/installer-v0.2.63.json',
   'TEST-REPORT.txt': 'dist/TEST-REPORT.txt',
   'BACKGROUND-PHOTOS-CREDITS.txt': 'dist/BACKGROUND-PHOTOS-CREDITS.txt',
   'PDFJS-LICENSE.txt': 'dist/PDFJS-LICENSE.txt',

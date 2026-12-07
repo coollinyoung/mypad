@@ -1,0 +1,244 @@
+{
+  "checkedAt": "2026-12-07T11:29:23.482Z",
+  "baseline": {
+    "version": "0.2.67",
+    "commit": "d0a678ae9b13db92c9b52ddf26b79009e993e86e"
+  },
+  "status": "local fixes passed; full live acceptance incomplete; publication held",
+  "wordCloudLoadTest": {
+    "requested": false,
+    "executed": false,
+    "testEndpointCreated": false
+  },
+  "automatedTests": {
+    "passed": 608,
+    "failed": 0,
+    "includedFiles": 67,
+    "excludedFiles": [
+      "capacity-instrumentation.test.mjs",
+      "word-cloud-client.test.mjs",
+      "word-cloud-management.test.mjs",
+      "word-cloud-queue.test.mjs",
+      "word-cloud-sync.test.mjs",
+      "word-cloud.test.mjs"
+    ],
+    "googleServices": "mocked"
+  },
+  "browser": {
+    "environment": "isolated headless Chrome, local demo data only",
+    "coreScenarios": [
+      {
+        "name": "peer-review",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "pdf-reader",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "album-youtube",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "sticky-board",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "lottery",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "sharing-qr-export",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "sections-posts",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "comments-polls-deadline",
+        "passed": true,
+        "errors": []
+      }
+    ],
+    "additionalReports": {
+      "core-browser.json": {
+        "environment": "isolated headless Chrome, demo backend only; no real Google writes",
+        "checks": [
+          {
+            "name": "peer-review",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "pdf-reader",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "album-youtube",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "sticky-board",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "lottery",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "sharing-qr-export",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "sections-posts",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "name": "comments-polls-deadline",
+            "passed": true,
+            "errors": []
+          }
+        ]
+      },
+      "home-browser-check.json": {
+        "environment": "local demonstration; no Google services",
+        "checks": [
+          "create two independent course boards",
+          "home refresh preserves courses",
+          "search course description/title",
+          "delete cancel preserves board",
+          "trash and restoration",
+          "card opens correct empty course",
+          "course refresh stays in course",
+          "return to home",
+          "root course explicit link avoids home loop",
+          "student stays in course without teacher home",
+          "mobile layout without horizontal overflow"
+        ],
+        "errors": []
+      },
+      "course-browser-report.json": {
+        "download": true,
+        "importNewBoard": true,
+        "reload": true,
+        "studentHidden": true,
+        "mobileNoHorizontalOverflow": true,
+        "consoleErrors": []
+      },
+      "groups-browser-report.json": {
+        "groupCreation": true,
+        "classroomRoster": true,
+        "batchAssignment": true,
+        "search": true,
+        "columnRestriction": true,
+        "reloadPersistence": true,
+        "studentHidden": true,
+        "otherGroupCannotPost": true,
+        "moveTargetsFiltered": true,
+        "commentsAndLikes": true,
+        "reassignmentAllowsPosting": true,
+        "mobileFits": true,
+        "escape": true,
+        "errors": []
+      },
+      "reactions-browser-report.json": {
+        "hoverDelay": true,
+        "fourOptions": true,
+        "switchAndCancel": true,
+        "keyboard": true,
+        "comments": true,
+        "readerAndEscape": true,
+        "studentChoiceIndependent": true,
+        "teacherSwitch": true,
+        "touchLongPress": true,
+        "mobileFits": true,
+        "reducedMotion": true,
+        "errors": []
+      },
+      "classroom-browser-report.json": {
+        "multipleCourses": true,
+        "archivedLabel": true,
+        "previewBeforeSaving": true,
+        "joinedPendingStatus": true,
+        "deduplication": true,
+        "mergeDifferentClass": true,
+        "reloadPersistence": true,
+        "studentHidden": true,
+        "mobileFits": true,
+        "escape": true,
+        "errors": []
+      }
+    },
+    "coTeacherDirectory": {
+      "desktop": true,
+      "mobile": true,
+      "nameAndEmail": true,
+      "consoleResult": "Desktop/mobile roster and safe name/email display passed."
+    }
+  },
+  "issuesFixedLocally": [
+    {
+      "id": "peer-review-control-id-collision",
+      "impact": "Opening the review dialog changes the global feature switch; later render fails after an otherwise saved mutation.",
+      "fix": "Separate activity control ID; integration test mounts both real controllers."
+    },
+    {
+      "id": "new-section-stale-revision",
+      "impact": "Immediate rename after adding a column can submit an old sectionsRevision.",
+      "fix": "Return and apply the full saved board atomically; old backend fallback waits for a successful board refresh."
+    }
+  ],
+  "dependencyAudit": {
+    "knownVulnerabilities": 0,
+    "completeSecurityAudit": false
+  },
+  "annotationBaseline": {
+    "modules": 110,
+    "type": "intentional functional changes recorded as unreleased local baseline"
+  },
+  "requiredLiveFollowups": [
+    "verify both fixes with real teacher/student accounts",
+    "peer-review teacher assignment, student feedback and recipient privacy",
+    "course-package transfer between two independent teacher deployments",
+    "two real student groups: posting/moving restrictions and cross-group comments/reactions",
+    "real student comment reactions and simultaneous teacher/student sticky-board editing"
+  ],
+  "publication": {
+    "githubPushed": false,
+    "releaseCreated": false,
+    "teacherPackagePublished": false,
+    "workshopPublished": false,
+    "pcpsDeploymentUpdated": false,
+    "reason": "User requested publication only after all functions pass; complete live evidence is not yet available."
+  },
+  "sourceSha256": {
+    "src/Index.html": "13d2bc94133206b052768c359e993501fb13c59d8b344504acac15f3a94c6224",
+    "src/client.js": "60343e76757f16b465a4554fc1d89a4b622984eacf5d782809d0a3fd773b7cc1",
+    "src/peer-review-client.js": "b39fdd60ca7cb2dbbd70205d89fad993d659e411c587246f492e1d02d36cc944",
+    "src/server.gs": "1c5f098328e0cd275c7f4af3adafd4cb6aeec4c662fcb3d37f166c4534cc8e24",
+    "preview/demo.js": "c083267e5fae8bde4c9767a3763f032710b48c0ab80591cf335d81861d6c1d6e",
+    "test/sections.test.mjs": "d5b8f05d9d41fa4a43e5c709d06e5b5b86367d47fd90d86ac4e85f072b9db0cf",
+    "test/peer-review.test.mjs": "3bac653e56b2485e2adc5ed4e7bf449c70a1400afeeaefc67060db62c4ef38bc"
+  },
+  "followupRelease": {
+    "version": "0.2.68",
+    "userAuthorized": true,
+    "originalAuditStatusPreserved": true,
+    "verification": "releases/v0.2.68-validation.json",
+    "fullLiveAcceptanceComplete": false
+  }
+}

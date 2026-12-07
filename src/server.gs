@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.67', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.68', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -1288,7 +1288,8 @@ function addSection(token, input) {
       const b = readBoard_(),
         r = MyPadCore.addSection(b, identity, input);
       if (r.changed) writeBoard_(b);
-      return { saved: true, section: r.section, version: b.version };
+        // 新欄位與欄位版號必須一起回傳，讓下一次更名／排序直接使用已保存的版本。
+        return { saved: true, section: r.section, version: b.version, board: MyPadCore.publicBoard(b, identity) };
     });
   });
 }

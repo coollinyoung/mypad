@@ -1,0 +1,198 @@
+{
+  "version": "0.2.68",
+  "verifiedAt": "2026-12-07T11:46:34.842Z",
+  "automatedTests": {
+    "passed": 672,
+    "failed": 0,
+    "executedAt": "2026-12-07T11:38:05.756Z",
+    "googleServices": "mocked"
+  },
+  "earlierNonWordCloudAudit": {
+    "passed": 608,
+    "failed": 0,
+    "report": "../functional-review-2026-12-07.json"
+  },
+  "annotationModules": 110,
+  "annotationBaseline": "v0.2.68 reviewed functional release; not a semantic-equivalence or full-live-acceptance assertion",
+  "workshop": {
+    "pages": 168,
+    "issues": [],
+    "mobileChecks": 46,
+    "errors": []
+  },
+  "installer": {
+    "version": "0.2.68",
+    "fromExtractedZip": true,
+    "steps": 4,
+    "offlineOpened": true,
+    "callbackPerDeployment": true,
+    "refreshPreservesProgress": true,
+    "secretAbsentFromLocalStorage": true,
+    "errors": []
+  },
+  "offlineWorkshop": {
+    "pages": 84,
+    "checks": [
+      {
+        "edition": "blue",
+        "offlineOpened": true,
+        "coTeacherScreenshotEmbedded": true,
+        "qrProjection": true,
+        "qrDownload": true,
+        "escapeAndCloseReturn": true
+      },
+      {
+        "edition": "green",
+        "offlineOpened": true,
+        "coTeacherScreenshotEmbedded": true,
+        "qrProjection": true,
+        "qrDownload": true,
+        "escapeAndCloseReturn": true
+      }
+    ],
+    "errors": []
+  },
+  "qr": {
+    "checks": [
+      {
+        "edition": "blue",
+        "decoded": "https://coollinyoung.github.io/mypad/"
+      },
+      {
+        "edition": "blue",
+        "decoded": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.68"
+      },
+      {
+        "edition": "blue",
+        "decoded": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.68"
+      },
+      {
+        "edition": "green",
+        "decoded": "https://coollinyoung.github.io/mypad/"
+      },
+      {
+        "edition": "green",
+        "decoded": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.68"
+      },
+      {
+        "edition": "green",
+        "decoded": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.68"
+      }
+    ],
+    "homeProjectionDownloadAndEscape": true
+  },
+  "browserRegression": {
+    "environment": "isolated headless Chrome, demo backend only; no real Google writes",
+    "checks": [
+      {
+        "name": "peer-review",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "pdf-reader",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "album-youtube",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "sticky-board",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "lottery",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "sharing-qr-export",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "sections-posts",
+        "passed": true,
+        "errors": []
+      },
+      {
+        "name": "comments-polls-deadline",
+        "passed": true,
+        "errors": []
+      }
+    ]
+  },
+  "additionalBrowserChecks": [
+    {
+      "file": "reactions-browser-report.json",
+      "scope": "local isolated Chrome; full evidence in functional-review-2026-12-07.json"
+    },
+    {
+      "file": "groups-browser-report.json",
+      "scope": "local isolated Chrome; full evidence in functional-review-2026-12-07.json"
+    },
+    {
+      "file": "course-browser-report.json",
+      "scope": "local isolated Chrome; full evidence in functional-review-2026-12-07.json"
+    },
+    {
+      "file": "classroom-browser-report.json",
+      "scope": "local isolated Chrome; full evidence in functional-review-2026-12-07.json"
+    },
+    {
+      "file": "home-browser-check.json",
+      "scope": "local isolated Chrome; full evidence in functional-review-2026-12-07.json"
+    }
+  ],
+  "pcps": {
+    "originalDeploymentUpdated": true,
+    "appsScriptVersion": 32,
+    "anonymousProductionBundleVerified": true,
+    "realAccountWriteTestsRerun": false,
+    "checkedAt": "2026-12-07T11:46:21.383Z",
+    "status": 200,
+    "browserScriptMatches": true,
+    "stylesMatch": true,
+    "timestampsDelivered": true,
+    "highlightsDelivered": true,
+    "coTeacherNamesDelivered": true,
+    "teacherHomeDelivered": true,
+    "activitySchedulesDelivered": true,
+    "peerReviewDelivered": true,
+    "temporaryTestFunctions": [],
+    "localHtmlSha256": "c5647fa143f400c01238efaa8f840dc5c256d575e59663d477ffa4e0c875a1fe",
+    "remoteHtmlSha256": "d53ef0c08f39889f8522abe42f4d2d6b5681008f11193ffb3b952927468a5262",
+    "localServerSha256": "ec7fe2aca8fdd0420c7eb96a66fdf0767f1f883ae447998eab64a812e400844d"
+  },
+  "wordCloud": {
+    "loadTestRerun": false,
+    "historicalReport": "../word-cloud-reliability-2026-12-07.json",
+    "fiveSecondSyncGuaranteed": false,
+    "testEntryExcluded": true
+  },
+  "teacherPackage": {
+    "whitelistEntries": 30,
+    "extractedFileHashesVerified": true,
+    "testEntryExcluded": true,
+    "reviewReportIncluded": true,
+    "credentialPatternScanPassed": true
+  },
+  "artifacts": [
+    {
+      "file": "release/MyPad-v0.2.68.zip",
+      "bytes": 10944882,
+      "sha256": "d50e9c259db03fffac7107c9527e4d8ed425a0bda332bbfbad8c9abefe4a555e"
+    },
+    {
+      "file": "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11737232,
+      "sha256": "bd880d68df8387b407aee5b64efa292de386dbe5231a40f6beab518fd5d38856"
+    }
+  ],
+  "fullLiveAcceptanceComplete": false,
+  "scope": "User authorized publication after local fixes. Full mock-service suite, local isolated browser regressions, extracted installer and offline materials verified. Original PCPS deployment updated and anonymously compared with final browser build. No new full teacher/student acceptance, new teacher Google installation or 250-client online load test."
+}

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同儕互評的教師指派與學生填答
  * 教師建立活動、選作品及參與者，學生只顯示自己的任務與可見回饋。
  * 回饋包含優點、問題及建議，成功保存後更新任務版本；截止後保留閱讀，禁止新送出或修改。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 活動開關與全班功能開關分開綁定；本次功能修正與驗證範圍見 docs/FUNCTIONAL-REVIEW-2026-12-07.md。
  */
 import { syncActivityClock, activityNow, windowState, windowLabel } from './activity-time.js';
 import { formatContentTime } from './content-time.js';
@@ -87,7 +87,8 @@ export function setupPeerReview({ api, context, id, store, apply, handle, openPo
     $('peerReviewFresh').hidden = !draft;
     $('peerReviewFresh').disabled = busy || !!pending;
     $('peerReviewOpenPost').disabled = busy || !t?.available;
-    $('peerReviewToggle').disabled = busy || !!pending || !activity();
+    // 活動開關與齒輪中的全班功能開關使用不同 ID，避免事件及按鈕內容互相覆寫。
+    $('peerReviewActivityToggle').disabled = busy || !!pending || !activity();
   }
   function paintCandidates() {
     if (!teacher() || !data?.roster) return;
@@ -240,7 +241,7 @@ export function setupPeerReview({ api, context, id, store, apply, handle, openPo
             : '開放填寫'
           : '暫停填寫')
       : '';
-    $('peerReviewToggle').textContent = a?.open ? '結束本次互評' : '重新開放互評';
+    $('peerReviewActivityToggle').textContent = a?.open ? '結束本次互評' : '重新開放互評';
     const list = $('peerReviewTasks');
     list.replaceChildren();
     for (const t of filtered) {
@@ -508,7 +509,7 @@ export function setupPeerReview({ api, context, id, store, apply, handle, openPo
       postIds: [...selectedPosts],
     });
   };
-  $('peerReviewToggle').onclick = () => {
+  $('peerReviewActivityToggle').onclick = () => {
     const a = activity();
     if (a)
       mutate('setPeerReviewOpen', { activityId: a.id, baseRevision: a.revision, open: !a.open });

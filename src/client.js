@@ -1266,15 +1266,16 @@ async function createSection(e) {
     const r = await api('addSection', token, input);
     if (token !== state.token) return;
     if (!r.saved) throw { message: '尚未確認保存，請保留名稱並重試。' };
+    // 一併套用完整看板及 sectionsRevision，不能先顯示新欄位卻保留舊版號。
+    // 舊後端尚未回傳 board 時，先讀取成功再開放後續操作，避免快速更名誤報衝突。
+    state.revealSectionId = r.section.id;
+    if (r.board) applyBoardChange(r.board);
+    else if (!(await refresh()))
+      throw { message: '欄位已保存，但尚未讀取最新看板，請重試確認；不會重複新增。' };
+    if (token !== state.token) return;
     $('sectionDialog').close();
     $('sectionName').value = '';
     state.sectionOperation = null;
-    if (!state.board.sections.some((s) => s.id === r.section.id))
-      state.board.sections.push(r.section);
-    state.revealSectionId = r.section.id;
-    state.renderedVersion = null;
-    render();
-    await refresh();
     if (token === state.token) tell('已新增「' + r.section.name + '」欄位。');
   } catch (error) {
     if (token === state.token) {

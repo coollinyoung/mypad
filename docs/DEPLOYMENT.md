@@ -1,12 +1,12 @@
 # 快速安裝與部署
 
-本指南對應這份 v0.2.67 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
+本指南對應這份 v0.2.68 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
 
 ## 先取得安裝精靈
 
-老師可直接下載 [MyPad v0.2.67 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.67/MyPad-v0.2.67.zip)，完整解壓縮，進入 `MyPad-v0.2.67` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.67)。
+老師可直接下載 [MyPad v0.2.68 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.68/MyPad-v0.2.68.zip)，完整解壓縮，進入 `MyPad-v0.2.68` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.68)。
 
-請下載明確命名的 `MyPad-v0.2.67.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
+請下載明確命名的 `MyPad-v0.2.68.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
 
 只有開發者修改原始碼後需要重新產生部署包時，才在專案目錄執行：
 
@@ -15,7 +15,7 @@ npm ci
 npm run package
 ```
 
-將 `release/MyPad-v0.2.67.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
+將 `release/MyPad-v0.2.68.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
 
 也可先執行 `npm run preview`，用 [本機安裝精靈](http://127.0.0.1:4173/START.html) 操作。預覽伺服器只綁定本機，不是給學生連線的正式服務。
 
@@ -127,6 +127,12 @@ https://www.googleapis.com/auth/classroom.profile.emails
 完整規則與實作見 [教師操作手冊](TEACHER-GUIDE.md#activity-time)，已完成的線上驗證見 [活動時間實測](ACTIVITY-TIME-TEST.md)。
 
 <a id="upgrade"></a>
+## 升級至 v0.2.68：保留原課程與網址
+
+已使用 v0.2.67：將 Code.gs、Index.html、appsscript.json 更新至原 Apps Script 專案並儲存，在「部署 → 管理部署作業」編輯原部署，選「新版本」發布，再重新整理原看板。保留原部署 ID、Script Properties 與 Drive 資料；不重跑 Setup.gs，本次不新增授權或觸發器。v0.2.66 或更早版本另須由部署老師執行一次 initializeMyPad，完成 v0.2.67 引入的背景補送排程授權。
+
+本次不需新建 Cloud 專案或更換登入用戶端。新增欄位回傳最新看板，互評活動與全班功能開關分開控制。升級後可用測試欄位連續新增／更名，並檢查互評開關。
+
 ## 升級至 v0.2.67：啟用文字雲背景補送
 
 1. 先備份原 Drive 看板資料夾，保留原 Apps Script、部署 ID、Script Properties 及看板索引。
@@ -146,4 +152,4 @@ https://www.googleapis.com/auth/classroom.profile.emails
 
 ## 安裝能否再自動化
 
-官方 API 能支援授權後建立、上傳與發布程式，但安裝器需要另行取得管理權限，Google 本人驗證與適用的 OAuth 設定仍保留。詳見 [可行性、建議流程與驗收條件](INSTALLATION-AUTOMATION.md)。v0.2.67 尚未提供全自動安裝器。
+官方 API 能支援授權後建立、上傳與發布程式，但安裝器需要另行取得管理權限，Google 本人驗證與適用的 OAuth 設定仍保留。詳見 [可行性、建議流程與驗收條件](INSTALLATION-AUTOMATION.md)。v0.2.68 尚未提供全自動安裝器。

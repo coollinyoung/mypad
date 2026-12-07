@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.68",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "teacherHomeLiveVerified": true,
+  "activityScheduleLiveVerified": true,
+  "capacity250Verified": false,
+  "notes": "v0.2.68 fixes peer-review toggle ID collision and immediate rename after section creation. Local regressions passed. Fresh Google installation and full live acceptance not rerun. Historical v0.2.67 word-cloud results retained; no new 250-client load test. See FUNCTIONAL-REVIEW.md.",
+  "coTeacherDirectoryLiveVerified": true,
+  "fullAutomaticInstallerAvailable": false,
+  "wordCloud250VirtualPersistenceVerified": true,
+  "wordCloudFiveSecondSyncVerified": false,
+  "wordCloudReport": "WORD-CLOUD-TEST.json",
+  "wordCloudLoadTestRerun": false,
+  "fullLiveAcceptanceComplete": false,
+  "automatedTests": {
+    "passed": 672,
+    "failed": 0,
+    "executedAt": "2026-12-07T11:38:05.756Z",
+    "googleServices": "mocked"
+  }
+}

@@ -5,6 +5,7 @@ import {Window} from 'happy-dom';
 import * as core from '../src/core.js';
 import * as peer from '../src/peer-review.js';
 import {setupPeerReview} from '../src/peer-review-client.js';
+import {setupMenu} from '../src/menu-client.js';
 import {studentKey} from '../src/group-access.js';
 import {cloneTeachingBoard} from '../src/board-copy.js';
 import {courseSnapshot,validateCourse,buildCourseBoard} from '../src/course-package.js';
@@ -134,9 +135,61 @@ test('teacher UI creates selected assignments, tracks completed feedback, and ca
   assert.equal(document.getElementById('peerReviewCreateSubmit').disabled,false);document.getElementById('peerReviewCreateForm').dispatchEvent(new win.Event('submit',{cancelable:true}));await new Promise(r=>setTimeout(r,0));
   assert.equal(board.peerReviews.length,1);assert.equal(document.getElementById('peerReviewProgress').textContent,'0 / 1 份已完成 · 開放填寫');assert.equal(document.getElementById('peerReviewSubmit').hidden,true);assert.equal(document.getElementById('peerReviewStrengths').readOnly,true);
   peer.submitPeerReview(board,a,answer(board.peerReviews[0]),now);document.getElementById('peerReviewReload').click();await new Promise(r=>setTimeout(r,0));assert.equal(document.getElementById('peerReviewProgress').textContent,'1 / 1 份已完成 · 開放填寫');assert.equal(document.getElementById('peerReviewStrengths').value,'具體觀察');
-  document.getElementById('peerReviewToggle').click();await new Promise(r=>setTimeout(r,0));assert.equal(board.peerReviews[0].open,false);ui.reset();
+  document.getElementById('peerReviewActivityToggle').click();await new Promise(r=>setTimeout(r,0));assert.equal(board.peerReviews[0].open,false);ui.reset();
  }finally{await win.happyDOM.abort();delete globalThis.document;}
 });
+// 使用真正頁面同時掛載兩個控制器，覆蓋「單獨測試都成功、組合後 ID 衝突」的情境。
+test('menu feature switch and activity switch remain independent through creation and board refresh',async()=>{
+ const win=new Window();globalThis.document=win.document;
+ let review;
+ try{
+  document.body.innerHTML=readFileSync(new URL('../src/Index.html',import.meta.url),'utf8');
+  const board=fixture(),storage=new Map(),errors=[],calls=[];
+  let current=core.publicBoard(board,teacher),menu;
+  const context=()=>({token:'t',identity:teacher,board:current});
+  const store={get:k=>storage.get(k),set:(k,v)=>storage.set(k,v),remove:k=>storage.delete(k)};
+  const apply=next=>{current=next;menu.sync();review.sync();};
+  const api=async(name,token,input)=>{
+   if(name==='getPeerReviews')return peer.peerReviewState(board,teacher);
+   calls.push(name);
+   if(name==='setBoardSetting'){core.setBoardSetting(board,teacher,input);return{saved:true,board:core.publicBoard(board,teacher)};}
+   const result=peer[name](board,teacher,input,now);
+   return{saved:true,activityId:result.activityId||input.activityId,state:peer.peerReviewState(board,teacher),board:core.publicBoard(board,teacher)};
+  };
+  menu=setupMenu({context,api,id,store,apply,refresh:async()=>apply(core.publicBoard(board,teacher)),tell(){},handle:e=>errors.push(e),addSection(){},newPost(){}});
+  review=setupPeerReview({context,api,id,store,apply,handle:e=>errors.push(e),openPost(){}});
+  menu.sync();review.sync();
+  const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+  assert.equal(new Set(ids).size,ids.length,'靜態控制項與動態功能選單不得重複 ID');
+  const feature=document.getElementById('peerReviewToggle'),activityButton=document.getElementById('peerReviewActivityToggle');
+  assert.notEqual(feature,activityButton);
+  await review.open();
+  document.getElementById('peerReviewTitle').value='整合互評';
+  [...document.querySelectorAll('#peerReviewPeople input')].find(e=>e.value===studentKey(a)).click();
+  document.querySelector('#peerReviewPosts input').click();
+  document.getElementById('peerReviewCreateForm').dispatchEvent(new win.Event('submit',{cancelable:true}));
+  await new Promise(r=>setTimeout(r,0));
+  assert.match(document.getElementById('peerReviewStatus').textContent,/互評已建立/);
+  assert.equal(feature.querySelector('.setting-value').textContent,'開啟');
+  assert.equal(activityButton.textContent,'結束本次互評');
+  activityButton.click();await new Promise(r=>setTimeout(r,0));
+  assert.equal(board.peerReviews[0].open,false);
+  assert.equal(current.settings.peerReview,true);
+  assert.equal(activityButton.textContent,'重新開放互評');
+  feature.click();await new Promise(r=>setTimeout(r,0));
+  assert.equal(current.settings.peerReview,false);
+  assert.equal(board.peerReviews[0].open,false);
+  assert.equal(feature.querySelector('.setting-value').textContent,'關閉');
+  assert.equal(activityButton.textContent,'重新開放互評');
+  feature.click();await new Promise(r=>setTimeout(r,0));
+  activityButton.click();await new Promise(r=>setTimeout(r,0));
+  assert.equal(board.peerReviews[0].open,true);
+  assert.equal(current.settings.peerReview,true);
+  assert.deepEqual(calls,['createPeerReview','setPeerReviewOpen','setBoardSetting','setBoardSetting','setPeerReviewOpen']);
+  assert.deepEqual(errors,[]);
+ }finally{review?.reset();await win.happyDOM.abort();delete globalThis.document;}
+});
+
 test('a definite board capacity rejection unlocks editing and retains the student draft',async()=>{
  const win=new Window();globalThis.document=win.document;
  try{

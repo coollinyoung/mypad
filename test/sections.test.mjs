@@ -31,3 +31,18 @@ test('section limit is enforced while allowing a saved request retry at the limi
 test('generated Apps Script RPC persists sections, rejects students and retries uncertain writes safely',()=>{
  const h=harness();h.init();const token=h.session('teacher');assert.equal(h.ctx.addSection('bad',input).error.code,'LOGIN_REQUIRED');h.failAfterWrite();assert.equal(h.ctx.addSection(token,input).ok,false);const fileId=h.properties.get('MYPAD_DATA_ID'),saved=JSON.parse(h.files.get(fileId));const retry=h.ctx.addSection(token,input);assert.equal(retry.value.saved,true);assert.equal(JSON.parse(h.files.get(fileId)).version,saved.version);assert.equal(JSON.parse(h.files.get(fileId)).sections.length,4);h.session('student');h.ctx.joinClass(token,h.properties.get('MYPAD_JOIN_CODE'));assert.equal(h.ctx.addSection(token,{...input,operationId:'section-student-0001'}).error.code,'FORBIDDEN');assert.equal(h.ctx.getBoard(token).value.sections.at(-1).name,'學習成果');assert.equal(h.ctx.submitPost(token,{operationId:'rpc-column-post-0001',title:'作品',body:'內容',sectionId:retry.value.section.id}).value.saved,true);
 });
+
+// 不依賴下一輪背景更新，直接使用新增回應的版號完成更名及排序。
+test('add response carries the saved board revision for immediate rename and reorder',()=>{
+ const h=harness();h.init();const token=h.session('teacher');
+ const added=h.ctx.addSection(token,input);assert.equal(added.ok,true);
+ const {section,board}=added.value;assert.equal(board.sections.at(-1).id,section.id);
+ assert.equal(board.version,added.value.version);
+ assert.equal(board.sectionsRevision,h.ctx.getBoard(token).value.sectionsRevision);
+ const renamed=h.ctx.manageSection(token,{operationId:'rename-new-section-001',action:'rename',sectionId:section.id,name:'立即更名',baseRevision:board.sectionsRevision});
+ assert.equal(renamed.ok,true);assert.equal(renamed.value.board.sections.at(-1).name,'立即更名');
+ const order=renamed.value.board.sections.map(s=>s.id).reverse();
+ const moved=h.ctx.manageSection(token,{operationId:'move-new-section-0001',action:'reorder',order,baseRevision:renamed.value.board.sectionsRevision});
+ assert.equal(moved.ok,true);assert.deepEqual(Array.from(moved.value.board.sections,s=>s.id),order);
+ assert.equal(h.ctx.getBoard(token).value.sections[0].name,'立即更名');
+});

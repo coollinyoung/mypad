@@ -636,7 +636,7 @@ window.MYPAD_DEMO = {
       }
       case 'addSection': {
         const r = core.addSection(board, identity, args[1]);
-        return { saved: true, section: r.section, version: board.version };
+        return { saved: true, section: r.section, version: board.version, board: core.publicBoard(board, identity) };
       }
       case 'manageSection': {
         core.manageSection(board, identity, args[1], new Date().toISOString());

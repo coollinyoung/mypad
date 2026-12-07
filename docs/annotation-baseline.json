@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.67",
+  "sourceVersion": "0.2.68",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed functional release baseline. Not a claim that v0.2.67 is semantically identical to v0.2.66. See release notes and automated/live validation.",
+  "note": "Reviewed functional release baseline: peer-review control separation, section revision synchronization, release version and package manifest updates. Not a claim of semantic equivalence with v0.2.67 or full live acceptance.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -97,7 +97,7 @@
     {
       "path": "src/boards.gs",
       "semanticSha256": "5a31a8cbf757dfa80e10bac1dd420b3a8ad1015ff746fa9761d816930615eff6",
-      "annotatedBytes": 27477
+      "annotatedBytes": 27504
     },
     {
       "path": "src/bundle.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "2188ddc40c56b9f5552f718e9020ad23d788934263a7fdb55bd36f3ef0ec2179",
-      "annotatedBytes": 87666
+      "semanticSha256": "3967facb8a07eef3739720a309841c6c69785a8f3eeb90a1cee5d38ab3c09ae6",
+      "annotatedBytes": 87960
     },
     {
       "path": "src/cloud-polling.js",
@@ -281,8 +281,8 @@
     },
     {
       "path": "src/peer-review-client.js",
-      "semanticSha256": "720a083b154de42ca83093fae1b3a65aaa7b3640b1e9f5a8f7f611e0c6e1b1d5",
-      "annotatedBytes": 20915
+      "semanticSha256": "10f2f3c46b48726facc1fd8fd4c6d00acebdc200eb3a9489b8b3125abbe1d3e2",
+      "annotatedBytes": 21080
     },
     {
       "path": "src/peer-review.gs",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "239e5707a945a83c65b9318843923fe2f9237ab968a96cb55fdb3f875953dcfc",
-      "annotatedBytes": 59396
+      "semanticSha256": "59814e7d8e7eb44b6a39286deb946e33af6b1efdfefbcd64cf1e45e1016dc06e",
+      "annotatedBytes": 59558
     },
     {
       "path": "src/share-client.js",
@@ -496,8 +496,8 @@
     },
     {
       "path": "preview/demo.js",
-      "semanticSha256": "42cfbaaa3f9ce0a86ea94be2bad66dcbd5be7ffc340180df27ddc33acd9aaa6d",
-      "annotatedBytes": 31866
+      "semanticSha256": "56fd8a91e9b5d46fc16fd1b34fdc4a1a8fcd744aa89fc5804df6701d88f0a27f",
+      "annotatedBytes": 31935
     },
     {
       "path": "tools/build-capacity-test.mjs",
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "8fc1e5edcd7d0171298256f66b330e3db4a834f9a5f14b4658642fa9504ee18a",
+      "semanticSha256": "4360e66e3a97774c97d3ce8354fa2a694943f3aee0064a67174bb23dd07943ef",
       "annotatedBytes": 6095,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -528,7 +528,7 @@
     {
       "path": "tools/package.mjs",
       "semanticSha256": "8fc6654a01765452e236aae6ab707dda5894a72757590452c27a9d5ab6fa0d45",
-      "annotatedBytes": 2918
+      "annotatedBytes": 2940
     },
     {
       "path": "tools/preview.mjs",
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "0b666e8cb3d8bc2ca402758ff0b583a77d3bcc287388f48357690c71890a35b3",
-      "annotatedBytes": 3264,
+      "semanticSha256": "57f8a5cf6d3bdce8144024c6f48abefffb07e9b9b0e0b568fd659e095a460d2e",
+      "annotatedBytes": 3400,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -558,18 +558,11 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/boards.gs",
     "src/client.js",
-    "src/cloud-polling.js",
+    "src/peer-review-client.js",
     "src/server.gs",
-    "src/word-cloud-client.js",
     "preview/demo.js",
-    "tools/build-capacity-test.mjs",
     "tools/build.mjs",
-    "tools/capacity-server.gs",
-    "tools/teacher-package.mjs",
-    "tools/verify-annotations.mjs",
-    "tools/verify-teacher-package.mjs",
-    "src/word-cloud-queue.gs"
+    "tools/teacher-package.mjs"
   ]
 }

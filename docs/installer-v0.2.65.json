@@ -1,0 +1,15 @@
+{
+  "appVersion": "0.2.65",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "automatedTests": {
+    "passed": 649,
+    "failed": 0,
+    "executedAt": "2026-12-07T06:49:13.922Z",
+    "googleServices": "mocked"
+  },
+  "teacherHomeLiveVerified": true,
+  "activityScheduleLiveVerified": true,
+  "capacity250Verified": false,
+  "notes": "Teacher home verified using existing authenticated normal Chrome teacher and co-teacher sessions. OAuth return route covered by automated tests; no new Google installation performed in this release. Credentials and private classroom data excluded."
+}

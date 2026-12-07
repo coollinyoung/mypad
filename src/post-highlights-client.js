@@ -2,7 +2,7 @@
  * 【繁體中文註解版】教師置頂及推薦操作
  * 在可管理貼文的選單顯示標記，提交明確目標狀態、版號與操作識別。
  * 學生只看結果，無法取得管理入口；操作成功後重新讀取看板，失敗保留原畫面狀態。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { highlightRevision } from './post-highlights.js';
 

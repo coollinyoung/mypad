@@ -2,7 +2,7 @@
  * 【繁體中文註解版】四種表情的摘要與相容規則
  * 將舊版按讚映射為讚，彙總讚、暖心、加油、大笑與目前使用者的選擇。
  * 每人每則內容保留一種表情；真正寫入與權限檢查由核心模組執行。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Stable stored keys; labels may change without rewriting classroom data.
 export const REACTIONS = [

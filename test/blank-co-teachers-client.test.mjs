@@ -5,13 +5,17 @@ import {readFileSync} from 'node:fs';
 import {setupBlankBoards} from '../src/board-create-client.js';
 import {setupCoTeachers} from '../src/co-teachers-client.js';
 const tick=()=>new Promise(r=>setTimeout(r,0));
-function setup(type='blank',shared=new Map()){
+function setup(type='blank',shared=new Map(),extra={}){
  const window=new Window();window.document.body.innerHTML=readFileSync(new URL('../src/Index.html',import.meta.url),'utf8').split('<body>')[1].split('<script>')[0];globalThis.document=window.document;
  const $=id=>document.getElementById(id);for(const d of document.querySelectorAll('dialog')){d.showModal=function(){this.open=true;};d.close=function(){this.open=false;};}
  const state={token:'teacher-token',identity:{sub:'teacher'},board:{role:'teacher'}},calls=[],jobs=[];
  const options={context:()=>state,id:()=> 'b'.repeat(64),store:{get:k=>shared.get(k),set:(k,v)=>shared.set(k,v),remove:k=>shared.delete(k)},apply:b=>{state.board={...state.board,...b};},handle(){},api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));}};
- const ui=type==='blank'?setupBlankBoards(options):setupCoTeachers(options);ui.sync();return{window,$,state,calls,jobs,shared,ui,submit:id=>$(id).dispatchEvent(new window.Event('submit',{cancelable:true}))};
+ const ui=type==='blank'?setupBlankBoards({...options,...extra}):setupCoTeachers(options);ui.sync();return{window,$,state,calls,jobs,shared,ui,submit:id=>$(id).dispatchEvent(new window.Event('submit',{cancelable:true}))};
 }
+
+test('home refresh waits until the teacher closes the successful creation dialog',async()=>{
+ for(const method of ['button','escape']){const saved=[],s=setup('blank',new Map(),{onCreated:r=>saved.push(r)});s.state.board=null;s.state.home={authorized:true,active:true,sourceBoardId:'c'.repeat(64)};s.ui.open();s.submit('blankBoardForm');assert.equal(s.calls[0][2].sourceBoardId,'c'.repeat(64));const r={saved:true,title:'新課程',joinCode:'012345',url:'https://example.test/?board=new'};s.jobs[0].resolve(r);await tick();assert.equal(s.$('blankBoardDialog').open,true);assert.equal(s.$('blankBoardOpen').hidden,false);assert.equal(saved.length,0);if(method==='button')s.$('blankBoardClose').click();else s.$('blankBoardDialog').dispatchEvent(new s.window.Event('cancel',{cancelable:true}));assert.deepEqual(saved,[r]);assert.equal(s.$('blankBoardDialog').open,false);s.$('blankBoardClose').click();assert.equal(saved.length,1);}
+});
 test('blank creation can retry after reload without duplicate operation, then links to saved wall',async()=>{
  const s=setup();s.$('newBoardButton').click();s.$('blankBoardName').value='自然課';s.submit('blankBoardForm');s.submit('blankBoardForm');assert.equal(s.calls.length,1);s.jobs[0].reject(Error('連線中斷'));await tick();
  const n=setup('blank',s.shared);n.$('menuNewBoard').click();n.submit('blankBoardForm');assert.deepEqual(n.calls[0],s.calls[0]);n.jobs[0].resolve({saved:true,title:'自然課',joinCode:'012345',url:'https://example.test/?board=new'});await tick();assert.equal(n.$('blankBoardCreate').hidden,true);assert.equal(n.$('blankBoardOpen').hidden,false);assert.equal(n.$('blankBoardOpen').target,'_top');assert.equal(n.shared.size,0);assert.match(n.$('blankBoardStatus').textContent,/012345/);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】大型附件的可續傳上傳與分塊下載
  * 單檔上限由共用規則決定。瀏覽器將資料分塊交給 Apps Script，伺服器再寫入 Drive resumable upload，不將整個 100 MB 檔案塞進一次 RPC。
  * 傳輸進度、擁有者與目的檔案綁定；上傳完成後查核大小與摘要才把附件標為 ready。遇到重試先查詢 Drive 已接受的位移。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 /* Private resumable Drive transfer. Session URLs and teacher credentials stay on the server. */
 const MP_CHUNK_BYTES = 4 * 1024 * 1024,

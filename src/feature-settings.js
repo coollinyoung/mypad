@@ -2,7 +2,7 @@
  * 【繁體中文註解版】功能名稱、預設值及開關的共用定義
  * 集中列出留言、按讚、投票、檔案、白板等功能鍵。前端依設定顯示控制，服務端依相同鍵決定是否接受操作。
  * 新增功能時須同時補上設定介面、伺服器權限與實際寫入檢查；只隱藏按鈕不構成限制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Shared vocabulary for persisted board switches and the teacher settings UI.
 export const FEATURE_GROUPS = {

@@ -2,14 +2,22 @@
  * 【繁體中文註解版】我的看板及整板複製介面
  * 讓老師選擇看板、輸入副本名稱並追蹤分段複製進度。大型附件可能需要多次請求才能完成。
  * 操作重試保留 operationId；畫面不能在伺服器確認所有附件完成之前宣稱副本已可使用。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { setupBoardDeletion } from './board-delete-client.js';
 /**
  * setupBoardCopies — 讓老師選擇看板、輸入副本名稱並追蹤分段複製進度。大型附件可能需要多次請求才能完成。
  * 相依介面由主控制器注入；註冊事件後回傳同步／重置方法，讓登入切換與資料刷新能統一管理這個功能。
  */
-export function setupBoardCopies({ api, context, id, store, handle, refresh = async () => {} }) {
+export function setupBoardCopies({
+  api,
+  context,
+  id,
+  store,
+  handle,
+  refresh = async () => {},
+  onList = null,
+}) {
   const $ = (name) => document.getElementById(name),
     dialog = $('boardCopyDialog'),
     listDialog = $('boardsDialog');
@@ -19,10 +27,14 @@ export function setupBoardCopies({ api, context, id, store, handle, refresh = as
     generation = 0,
     migrationTarget = null;
   const canManage = () =>
-    context().board?.role === 'teacher' &&
+    (context().board?.role === 'teacher' || context().home?.authorized) &&
     !context().board?.studentView &&
     !document.body.dataset.embed;
-  const canCopy = () => canManage() && !context().board?.deleted;
+  const canCopy = () =>
+    canManage() &&
+    context().board?.role === 'teacher' &&
+    !context().home?.active &&
+    !context().board?.deleted;
   const deletion = setupBoardDeletion({
     api,
     context,
@@ -30,7 +42,7 @@ export function setupBoardCopies({ api, context, id, store, handle, refresh = as
     canManage,
     handle,
     onDone: async (r) => {
-      await list();
+      await (onList ? onList() : list());
       if (r?.boardId === (document.body.dataset.board || '')) await refresh();
     },
   });
@@ -275,12 +287,13 @@ export function setupBoardCopies({ api, context, id, store, handle, refresh = as
   dialog.oncancel = (e) => {
     if (busy) e.preventDefault();
   };
-  $('myBoardsButton').onclick = list;
-  $('deletedMyBoards').onclick = list;
+  $('myBoardsButton').onclick = onList || list;
+  $('deletedMyBoards').onclick = onList || list;
   $('boardsClose').onclick = () => listDialog.close();
   if ($('migrateBoardFolders')) $('migrateBoardFolders').onclick = migrate;
   return {
     sync,
+    deletion,
     reset() {
       generation++;
       deletion.reset();

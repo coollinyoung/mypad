@@ -2,22 +2,23 @@
  * 【繁體中文註解版】建立全新空白看板的對話框
  * 收集看板名稱，以唯一 operationId 請求伺服器建立，成功後前往該看板的正式分享入口。
  * 空白牆從一個「新欄位」開始，資料夾與 board.json 由服務端建立；不能只在瀏覽器複製空白畫面。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 /**
  * setupBlankBoards — 收集看板名稱，以唯一 operationId 請求伺服器建立，成功後前往該看板的正式分享入口。
  * 相依介面由主控制器注入；註冊事件後回傳同步／重置方法，讓登入切換與資料刷新能統一管理這個功能。
  */
-export function setupBlankBoards({ api, context, id, store, handle }) {
+export function setupBlankBoards({ api, context, id, store, handle, onCreated = () => {} }) {
   const $ = (n) => document.getElementById(n),
     dialog = $('blankBoardDialog'),
     buttons = ['newBoardButton', 'menuNewBoard', 'boardsNewBoard'].map($);
   let busy = false,
     pending = null,
     sub = null,
-    generation = 0;
+    generation = 0,
+    created = null;
   const allowed = () =>
-    context().board?.role === 'teacher' &&
+    (context().board?.role === 'teacher' || context().home?.authorized) &&
     !context().board?.studentView &&
     !document.body.dataset.embed;
   const key = () => 'mypad:blank-board:' + context().identity?.sub;
@@ -60,7 +61,11 @@ export function setupBlankBoards({ api, context, id, store, handle }) {
       return;
     }
     if (!pending) {
-      pending = { title, operationId: id() };
+      pending = {
+        title,
+        operationId: id(),
+        ...(context().home?.active ? { sourceBoardId: context().home.sourceBoardId } : {}),
+      };
       store.set(key(), JSON.stringify(pending));
     }
     const token = context().token,
@@ -77,6 +82,7 @@ export function setupBlankBoards({ api, context, id, store, handle }) {
       if (!r.saved) throw Error('尚未確認保存。');
       store.remove(key());
       pending = null;
+      created = r;
       $('blankBoardCreate').hidden = true;
       $('blankBoardOpen').href = r.url;
       $('blankBoardOpen').hidden = false;
@@ -114,19 +120,30 @@ export function setupBlankBoards({ api, context, id, store, handle }) {
       }
     }
   }
+  function close() {
+    dialog.close();
+    if (created) {
+      const result = created;
+      created = null;
+      onCreated(result);
+    }
+  }
   buttons.forEach((b) => (b.onclick = open));
   $('blankBoardForm').onsubmit = create;
-  $('blankBoardClose').onclick = () => dialog.close();
+  $('blankBoardClose').onclick = close;
   dialog.oncancel = (e) => {
-    if (busy) e.preventDefault();
+    e.preventDefault();
+    if (!busy) close();
   };
   return {
     sync,
+    open,
     reset() {
       generation++;
       busy = false;
       pending = null;
       sub = null;
+      created = null;
       dialog.close();
       $('blankBoardOpen').hidden = true;
       $('blankBoardCreate').disabled = false;

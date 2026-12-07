@@ -2,7 +2,7 @@
  * 【繁體中文註解版】四種表情的向量圖示
  * 集中定義讚、暖心、加油與大笑的 SVG，供貼文及留言一致使用。
  * 圖示資料為程式固定內容；使用者文字不得直接插入 SVG 標記。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Original vector artwork: crisp at classroom/projector sizes, with no remote
 // image requests. Only these trusted paths are inserted as SVG markup.

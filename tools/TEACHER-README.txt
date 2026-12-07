@@ -1,4 +1,4 @@
-MyPad v0.2.64 — 教師快速安裝部署包（功能基準 v0.2.64）
+MyPad v0.2.65 — 教師快速安裝部署包（功能基準 v0.2.65）
 
 第一次安裝
 1. 完整解壓縮本包，用 Chrome 或 Edge 開啟 START.html。
@@ -8,13 +8,13 @@ MyPad v0.2.64 — 教師快速安裝部署包（功能基準 v0.2.64）
 
 已有 MyPad
 請先看 INSTALL.html「升級」；保留原部署、Script Properties 及 Drive 資料。
-已在 v0.2.64 的教師不需只為註解重新部署。
+由舊版升級須更新三個程式檔，於原部署發布新版本。自架入口另更新 hosted-entry，保留 config.js；預設共用入口已同步。
 
 免登入研習：https://coollinyoung.github.io/mypad/
 教師操作手冊：https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
-版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.64
+版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.65
 
-MyPad v0.2.64 — 學生分組與欄位投稿權限
+MyPad v0.2.65 — 學生分組與欄位投稿權限
 
 1. 齒輪 → 班級與資料 → 學生分組與欄位投稿權限。
 2. 建立組別（例如：第一組），勾選學生，選擇組別後按「套用至已選學生」。
@@ -151,3 +151,7 @@ SHA256SUMS.txt           包內檔案校驗碼
 
 新版活動時間
 齒輪 → 活動時間 → 選擇活動 → 填開始／截止（臺北時間，精確到秒）→ 設定截止後是否保留留言與表情 → 儲存時間。留空表示不限時間；清除時間不刪作品。個別與全班時段須同時符合，手動關閉優先。升級保留原部署、Script Properties 與 Drive 資料，不需新增 Google 授權或觸發器。
+
+我的看板教師首頁
+一般入口登入 → 搜尋／點選課程卡片 → 進入課程；按「我的看板」回首頁。可直接建立空白看板、分類查看自己的課程及協同教學。首頁只列出目前部署內可管理的看板；學生連結與 QR 請在特定課程的分享視窗取得。
+操作說明：https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md

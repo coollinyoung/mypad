@@ -2,7 +2,7 @@
  * 【繁體中文註解版】本機示範資料與模擬 RPC
  * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
  * 這不是正式 Google 登入或 Drive 保存；重新開啟示範頁不保證保留資料。不能用示範成功證明線上容量。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { activityScheduleState, setActivitySchedule } from '../src/activity-schedule.js';
 import * as peerReview from '../src/peer-review.js';
@@ -185,6 +185,13 @@ const demoBoardId = /^[a-f0-9]{64}$/.test(demoParams.get('board') || '')
   ? demoParams.get('board')
   : '';
 document.body.dataset.board = demoBoardId;
+document.body.dataset.view = demoParams.get('view') || '';
+{
+  const home = new URL(location.href);
+  home.search = '?view=home';
+  home.hash = '';
+  document.body.dataset.homeUrl = home.href;
+}
 const demoBoards = new Map([
   ['', { board, joinCode: demoJoinCode, joinRevision: demoJoinRevision }],
 ]);
@@ -233,6 +240,7 @@ const demoBoardURL = (id) => {
   url.search = '';
   url.hash = '';
   if (id) url.searchParams.set('board', id);
+  else url.searchParams.set('view', 'board');
   return url.href;
 };
 window.MYPAD_DEMO = {
@@ -485,11 +493,18 @@ window.MYPAD_DEMO = {
         const all = [...demoBoards].map(([id, v]) => ({
           id,
           title: v.board.title,
+          description: v.board.description,
+          isOwner: core.isOwner(v.board, identity),
+          createdAt: v.board.createdAt,
+          sectionCount: v.board.sections.length,
+          postCount: v.board.posts.filter((p) => !p.deletedAt).length,
+          appearance: core.publicAppearance(v.board),
           url: demoBoardURL(id),
           revision: v.managementRevision || 1,
           deleted: !!v.deleted,
         }));
         return {
+          identity,
           currentId: demoBoardId,
           boards: all.filter((v) => !v.deleted),
           deletedBoards: all.filter((v) => v.deleted),
@@ -554,6 +569,14 @@ window.MYPAD_DEMO = {
           activity: cloud.publicWordCloud(board, identity, r.activity.id),
           version: board.version,
         };
+      }
+      case 'getBoardCardBackground': {
+        const b = demoBoards.get(args[1])?.board;
+        if (!b) core.fail('NOT_FOUND', '找不到看板');
+        core.requireTeacher(b, identity);
+        const a = core.backgroundAsset(b);
+        if (!a || a.id !== args[2]) core.fail('NOT_FOUND', '找不到背景');
+        return { mime: a.mime, base64: attachmentBytes.get(a.id) };
       }
       case 'getShareInfo':
         return { url: demoBoardURL(demoBoardId) };

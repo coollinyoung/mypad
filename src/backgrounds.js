@@ -2,7 +2,7 @@
  * 【繁體中文註解版】背景主題資料驗證與 CSS 表示
  * 只接受程式定義的背景類型與參數，將資料轉成可重現的色彩、圖樣或漸層。
  * 自訂照片在資料中以附件引用表示；背景資料不能成為注入任意 CSS 或網址的通道。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 export const BACKGROUND_CATEGORIES = [
   { id: 'solid', name: '純色' },

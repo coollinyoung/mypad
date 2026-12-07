@@ -2,13 +2,7 @@
  * 【繁體中文註解版】根據部署網址推導 app 與 OAuth 入口
  * 預設使用共用 HTTPS 靜態入口，亦可換成教師自行代管的入口；部署 ID 是公開路由資訊，不是密鑰。
  * Google 用戶端的重新導向 URI 必須精確對應產生的 callback，包含需要的 deployment 查詢參數。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
- */
-/**
- * 【繁體中文註解版】根據部署網址推導 app 與 OAuth 入口
- * 預設使用共用 HTTPS 靜態入口，亦可換成教師自行代管的入口；部署 ID 是公開路由資訊，不是密鑰。
- * Google 用戶端的重新導向 URI 必須精確對應產生的 callback，包含需要的 deployment 查詢參數。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Public routing information only. Never accept arbitrary callback destinations.
 export const DEFAULT_ENTRY_BASE = 'https://coollinyoung.github.io/Google-padlet/mypad-entry/v1/';

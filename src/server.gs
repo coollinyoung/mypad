@@ -2,15 +2,10 @@
  * 【繁體中文註解版】Apps Script 網路入口與應用服務
  * 瀏覽器透過 google.script.run 呼叫公開函式；結尾為底線的函式是伺服器內部輔助程式。MyPadCore 由 build.mjs 打包而來。
  * 本檔處理登入、session、Script Lock、JSON 保存與快取；權限及內容規則交給 core.js 等純資料模組。請沿「session_ → locked_ → readBoard_ → 規則函式 → writeBoard_」閱讀寫入流程。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = {
-  VERSION: '0.2.62-prototype',
-  SESSION_SECONDS: 7200,
-  AUTH_SECONDS: 600,
-  MAX_JSON: 4000000,
-};
+const MP = { VERSION: '0.2.65', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -459,10 +454,17 @@ function doGet(e) {
   }
   const hosted = hostedEntry_(),
     attrs = [];
+  if (hosted) attrs.push('data-home-url="' + escape_(boardURL_('', 'home')) + '"');
+  if (['home', 'board'].includes(q.view)) attrs.push('data-view="' + q.view + '"');
   if (boardId) attrs.push('data-board="' + boardId + '"');
   if (q.syncDebug === '1') attrs.push('data-sync-debug="1"');
   if (hosted && q.entry !== '1') {
-    const url = boardURL_(boardId);
+    const url = boardURL_(
+      boardId,
+      q.view === 'home' || (!boardId && !q.wordcloud && !q.embed && q.view !== 'board')
+        ? 'home'
+        : 'board',
+    );
     return callbackPage_(
       '開啟 MyPad',
       '<p>請使用新的看板入口登入，支援一般 Chrome 的 Gmail 與學校帳號。</p><a href="' +
@@ -662,8 +664,8 @@ function getEmbedBoard(token, knownVersion) {
     return MyPadCore.shareSnapshot(MyPadCore.publicBoard(b, identity));
   });
 }
-function beginLogin(verifierHash) {
-  return beginOAuth_(verifierHash);
+function beginLogin(verifierHash, view) {
+  return beginOAuth_(verifierHash, null, null, view === 'home');
 }
 function beginDriveConnect(token, verifierHash) {
   return beginOAuth_(verifierHash, token);
@@ -671,7 +673,7 @@ function beginDriveConnect(token, verifierHash) {
 /**
  * beginOAuth_ — 為一次登入／Drive 額外授權建立短期 state、nonce 與挑戰資料，組合 Google 授權網址。完成時必須回到相同請求。
  */
-function beginOAuth_(verifierHash, driveSession, grantKind) {
+function beginOAuth_(verifierHash, driveSession, grantKind, returnHome = false) {
   return rpc_(() => {
     const p = authConfig_();
     let driveIdentity = null;
@@ -700,6 +702,7 @@ function beginOAuth_(verifierHash, driveSession, grantKind) {
         'oauth:' + hash_(state),
         JSON.stringify({
           boardId: MP_BOARD_CONTEXT?.id || '',
+          returnHome: !driveIdentity && returnHome,
           redirectUri,
           nonce,
           pkce,
@@ -894,7 +897,9 @@ function loginCallback_(q) {
       '<p>登入帳號：' +
         escape_(identity.email) +
         '</p><p>請回到剛才的看板完成登入。驗證碼僅能在開始登入的瀏覽器使用，請勿提供給其他人。</p><a rel="noreferrer" href="' +
-        escape_(boardURL_(entry.boardId || '') + '#login=' + code) +
+        escape_(
+          boardURL_(entry.boardId || '', entry.returnHome ? 'home' : 'board') + '#login=' + code,
+        ) +
         '">回到 MyPad</a><p>若看板沒有自動接續，請複製下方驗證碼，貼回原看板：</p><input aria-label="一次性登入驗證碼" readonly value="' +
         escape_(code) +
         '"><p>驗證碼 2 分鐘後失效。</p>',

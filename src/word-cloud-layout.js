@@ -2,7 +2,7 @@
  * 【繁體中文註解版】文字雲詞頻轉為排版位置
  * 輸入詞彙與出現次數，依權重計算文字大小，再尋找不重疊的位置。
  * 這是呈現層，不能改寫原始答案或參與人數；同詞合併由服務端規則處理。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Deterministic placement with measured text bounds; the full counts remain available in a table.
 export function layoutCloud(terms, measure, width = 1000, height = 560) {

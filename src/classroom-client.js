@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 連接與班級選擇畫面
  * 處理額外唯讀授權、分頁班級清單、學生預覽與匯入結果。
  * API 授權失效時重新連接；匯入前顯示目標班級與人數，避免選錯班級。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 /**
  * setupClassroom — 處理額外唯讀授權、分頁班級清單、學生預覽與匯入結果。

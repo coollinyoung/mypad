@@ -2,7 +2,7 @@
  * 【繁體中文註解版】新空白牆與整板複製的資料轉換
  * 先在記憶體建立新看板結構、重編欄位與貼文 ID，之後交給 storage.gs 複製真正檔案。
  * 只複製教學內容與設定；學生名單、投票紀錄、文字雲答案及抽籤歷史不沿用。這裡暫留的來源 fileId 不得直接對外發布。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { cloneStickyNotes } from './sticky-board.js';
 import {

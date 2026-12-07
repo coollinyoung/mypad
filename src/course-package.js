@@ -2,7 +2,7 @@
  * 【繁體中文註解版】跨教師課程分享資料格式
  * 白名單輸出教學內容及附件描述，排除留言、表情、學生、組別、投票紀錄與文字雲答案。
  * 匯入時重新建立識別碼、作者與班級代碼；不直接採用不可信 JSON 的權限欄位。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Portable teaching content: an allowlist, never a copy of the private board JSON.
 // Account IDs, class membership, comments, likes and activity responses stay behind.

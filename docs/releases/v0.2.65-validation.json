@@ -1,0 +1,84 @@
+{
+  "version": "0.2.65",
+  "verifiedAt": "2026-12-07T06:51:57.721Z",
+  "automatedTests": {
+    "passed": 649,
+    "failed": 0,
+    "executedAt": "2026-12-07T06:49:13.922Z",
+    "googleServices": "mocked"
+  },
+  "annotationModules": 106,
+  "workshop": {
+    "pages": 154,
+    "issues": [],
+    "mobileChecks": 30,
+    "errors": []
+  },
+  "installer": {
+    "version": "0.2.65",
+    "fromExtractedZip": true,
+    "steps": 4,
+    "offlineOpened": true,
+    "callbackPerDeployment": true,
+    "refreshPreservesProgress": true,
+    "secretAbsentFromLocalStorage": true,
+    "errors": []
+  },
+  "teacherHomeBundle": {
+    "environment": "local demonstration; no Google services",
+    "checks": [
+      "create two independent course boards",
+      "home refresh preserves courses",
+      "search course description/title",
+      "delete cancel preserves board",
+      "trash and restoration",
+      "card opens correct empty course",
+      "course refresh stays in course",
+      "return to home",
+      "root course explicit link avoids home loop",
+      "student stays in course without teacher home",
+      "mobile layout without horizontal overflow"
+    ],
+    "errors": []
+  },
+  "offlineWorkshop": {
+    "pages": 77,
+    "checks": [
+      {
+        "edition": "blue",
+        "offlineOpened": true,
+        "teacherHomeScreenshotEmbedded": true,
+        "qrProjection": true,
+        "qrDownload": true,
+        "escapeAndCloseReturn": true
+      },
+      {
+        "edition": "green",
+        "offlineOpened": true,
+        "teacherHomeScreenshotEmbedded": true,
+        "qrProjection": true,
+        "qrDownload": true,
+        "escapeAndCloseReturn": true
+      }
+    ],
+    "errors": []
+  },
+  "qr": {
+    "decodedCases": 6,
+    "target": "https://coollinyoung.github.io/mypad/",
+    "anonymous": true
+  },
+  "artifacts": [
+    {
+      "file": "release/MyPad-v0.2.65.zip",
+      "bytes": 10905043,
+      "sha256": "c403fdc571ea2cdabc5907f27a76ae6c8e777fbfd87c5c0320ad6ebb11557406"
+    },
+    {
+      "file": "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11422096,
+      "sha256": "9146bc9bf5aee754d46bcea539b0ae2ce97c52e71843bd7bf63f9f4b0c9122ce"
+    }
+  ],
+  "scope": "Local release validation; teacher/co-teacher live checks are documented separately. No new Google installation or 250-person capacity pass claimed."
+}

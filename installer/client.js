@@ -2,7 +2,7 @@
  * 【繁體中文註解版】安裝精靈的畫面控制
  * 將 Google 必要手動步驟連到對應頁面，其餘由預設值、JSON 匯入與設定產生器處理。
  * localStorage 保存可恢復的非密鑰進度；刷新後要求重新匯入密鑰是刻意的安全設計。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import {
   VERSION,

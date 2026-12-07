@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文與留言的明確時間顯示
  * 使用伺服器保存的 createdAt／updatedAt，格式固定為臺北時間並精確到秒。
  * 舊資料若沒有有效時間便顯示時間未提供，不以現在時間偽造投稿時間。文字透過 DOM textContent 輸出。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Display the server's saved timestamps, never the viewer's current clock.
 // A fixed time zone keeps teachers, students and exports on the same timeline.

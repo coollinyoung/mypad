@@ -2,7 +2,7 @@
  * 【繁體中文註解版】相片加入前的方向與大小處理
  * 使用瀏覽器圖片能力處理相片，轉成可上傳的 Blob，供相片集顯示與保存。
  * 記憶體中的預覽 URL 是暫時資源，不是已保存到 Drive 的證明。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 export async function prepareAlbumPhoto(file) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type) || !file.size || file.size > 100 * 1024 * 1024)

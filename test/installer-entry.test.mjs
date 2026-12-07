@@ -23,7 +23,7 @@ test('two independent installations automatically save their own login, share an
  for(const {h,s,report} of installs){
   const e=entryFor(s);assert.equal(h.properties.get('MYPAD_PUBLIC_APP_URL'),e.app);assert.equal(h.properties.get('MYPAD_OAUTH_REDIRECT_URL'),e.callback);assert.ok(reportMatches(report,s));
   const token=h.session('teacher');
-  const share=h.ctx.getShareInfo(token);assert.equal(share.ok,true);assert.equal(share.value.url,e.app);assert.equal(qrDecode(canonicalURL(share.value.url)),e.app);
+  const share=h.ctx.getShareInfo(token);assert.equal(share.ok,true);assert.equal(share.value.url,e.app+'&view=board');assert.equal(qrDecode(canonicalURL(share.value.url)),e.app+'&view=board');
   const copy=h.ctx.boardURL_(board),clean=canonicalURL(copy+'&authuser=1&token=private#login=private');
   assert.equal(clean,e.app+'&board='+board);assert.equal(qrDecode(clean),clean);assert.match(embedCode(copy),/deployment=/);assert.match(embedCode(copy),/board=/);
   const frame=new URL(frameURL(s.webAppUrl,copy,verifier));assert.equal(frame.searchParams.get('board'),board);assert.equal(frame.searchParams.has('deployment'),false);
@@ -73,7 +73,7 @@ test('shared callback preserves PKCE, exact redirect and copied board through th
  const page=h.ctx.doGet({parameter:Object.fromEntries(routed.searchParams)}),handoff=page.text.match(/#login=([a-f0-9]{64})/)[1];
  assert.ok(page.text.includes(entry.app.replace(/&/g,'&amp;')+'&amp;board='+board+'#login='));
  assert.equal(h.ctx.finishLogin(handoff,'d'.repeat(64)).ok,false);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,true);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,false);
- const legacy=h.ctx.doGet({parameter:{wordcloud:verifier}});assert.ok(legacy.text.includes('?deployment=TEACHER_A&amp;wordcloud='+verifier));
+ const legacy=h.ctx.doGet({parameter:{wordcloud:verifier}});assert.ok(legacy.text.includes('?deployment=TEACHER_A&amp;view=board&amp;wordcloud='+verifier));
 });
 
 test('installer links and generated settings follow a changed teacher deployment and survive a secret-free reload',async t=>{

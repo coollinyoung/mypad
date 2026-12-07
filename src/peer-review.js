@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同儕互評的任務與回饋規則
  * 教師指定個人或小組及受評作品，略過自己或組員作品；回饋可見範圍限定教師、受派者與設定允許的作品作者。
  * 小組成員在派發時保存快照。服務端檢查參與資格、活動開關與時間；操作憑據避免重送重複寫入，課程分享及複製不帶走私人互評。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import {

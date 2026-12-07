@@ -1,0 +1,44 @@
+{
+  "release": "0.2.65",
+  "date": "2026-12-07",
+  "status": "passed",
+  "environment": "Google Apps Script deployment 28; existing authenticated normal Chrome sessions",
+  "teacher": {
+    "activeBoards": 6,
+    "homeAndIdentityPreservedAfterReload": true,
+    "customBackgroundCoverLoaded": true
+  },
+  "coTeacher": {
+    "ownedBoards": 0,
+    "sharedBoards": 1,
+    "onlyAuthorizedBoard": true
+  },
+  "courseNavigation": {
+    "openedFromGallery": true,
+    "correctBoardAfterReload": true,
+    "existingPosts": 2,
+    "firstPostComments": 2,
+    "firstPostLikes": 1,
+    "returnHomeUrlPreserved": true
+  },
+  "localBrowserChecks": {
+    "environment": "local demonstration; no Google services",
+    "checks": [
+      "create two independent course boards",
+      "home refresh preserves courses",
+      "search course description/title",
+      "delete cancel preserves board",
+      "trash and restoration",
+      "card opens correct empty course",
+      "course refresh stays in course",
+      "return to home",
+      "root course explicit link avoids home loop",
+      "student stays in course without teacher home",
+      "mobile layout without horizontal overflow"
+    ],
+    "errors": []
+  },
+  "googleReauthentication": "Not repeated; checked existing authenticated teacher and co-teacher sessions. OAuth return route has automated coverage.",
+  "destructiveOnlineMutations": false,
+  "privateIdentifiersOmitted": true
+}

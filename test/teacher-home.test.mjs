@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Window} from 'happy-dom';
+import {harness} from './harness.mjs';
+import {wantsTeacherHome,filterTeacherBoards} from '../src/teacher-home.js';
+import {setupTeacherHome} from '../src/teacher-home-client.js';
+import {frameURL} from '../hosted-entry/core.js';
+import {canonicalURL} from '../src/share-data.js';
+const hex=n=>n.toString(16).padStart(64,'0');
+
+test('teacher landing preserves explicit boards, root share links, embeds and word-cloud targets',()=>{
+ assert.equal(wantsTeacherHome({}),true);assert.equal(wantsTeacherHome({view:'home',boardId:hex(1)}),true);
+ for(const params of [{view:'board'},{boardId:hex(1)},{wordcloud:hex(2)},{embed:'board',view:'home'}])assert.equal(wantsTeacherHome(params),false);
+ const u=frameURL('https://script.google.com/macros/s/TEST/exec','https://example.test/app.html?view=board',hex(3));assert.equal(new URL(u).searchParams.get('view'),'board');
+ assert.equal(new URL(canonicalURL('https://example.test/app.html?view=board#login=secret')).searchParams.get('view'),'board');assert.ok(!canonicalURL('https://example.test/app.html?view=home').includes('home'));
+});
+test('search/category/sort are deterministic and never mutate saved board order',()=>{
+ const a=[{title:'自然課',description:'水循環',isOwner:true,createdAt:'2026-01-01'},{title:'資訊課',isOwner:false,createdAt:'2026-01-02'},{title:'舊自然課',deleted:true,isOwner:true}];
+ assert.equal(filterTeacherBoards(a).length,2);assert.equal(filterTeacherBoards(a,{filter:'shared'})[0].title,'資訊課');assert.equal(filterTeacherBoards(a,{query:'水循環'})[0].title,'自然課');assert.equal(filterTeacherBoards(a,{filter:'trash'})[0].title,'舊自然課');assert.equal(a[0].title,'自然課');
+});
+test('gallery RPC exposes teacher cards only, separates trash and never exposes roster or Drive file IDs',()=>{
+ const h=harness();h.init();const teacher=h.session('teacher');
+ const made=h.ctx.createBlankBoard(teacher,{operationId:hex(50),title:'新課程'});assert.ok(made.ok);
+ let r=h.ctx.listBoards(teacher);assert.ok(r.ok);assert.equal(r.value.boards.length,2);const card=r.value.boards.find(b=>b.id===hex(50));assert.equal(card.sectionCount,1);assert.equal(card.postCount,0);assert.equal(card.isOwner,true);
+ assert.ok(!JSON.stringify(r.value).includes('ownerSub'));assert.ok(!JSON.stringify(r.value).includes('fileId'));assert.ok(!JSON.stringify(r.value).includes('members'));
+ assert.equal(h.ctx.listBoards(h.session('student')).error.code,'FORBIDDEN');assert.equal(h.ctx.listBoards(h.session('other')).error.code,'FORBIDDEN');
+ const deleted=h.ctx.deleteBoard(h.session('teacher'),{boardId:card.id,expectedTitle:card.title,baseRevision:card.revision,operationId:hex(51)});assert.ok(deleted.ok);r=h.ctx.listBoards(teacher);assert.equal(r.value.boards.length,1);assert.equal(r.value.deletedBoards.length,1);
+ assert.equal(h.ctx.getBoardCardBackground(h.session('student'),'',hex(1)).error.code,'FORBIDDEN');
+});
+test('co-teacher landing lists only authorized boards and can create from one without root access',()=>{
+ const h=harness();h.init();const owner=h.session('teacher'),copy=h.ctx.createBlankBoard(owner,{operationId:hex(60),title:'協作課程'}).value;
+ const entry=JSON.parse(h.properties.get('MYPAD_BOARD_META_'+copy.boardId)),b=JSON.parse(h.files.get(entry.dataId));b.coTeachers=[{email:'helper@example.test'}];h.files.set(entry.dataId,JSON.stringify(b));
+ const co=h.session('helper','helper@example.test');const r=h.ctx.listBoards(co);assert.ok(r.ok,JSON.stringify(r));assert.equal(r.value.boards.length,1);assert.equal(r.value.boards[0].id,copy.boardId);assert.equal(r.value.boards[0].isOwner,false);
+ assert.equal(h.ctx.createBlankBoard(co,{operationId:hex(61),title:'拒絕'}).error.code,'FORBIDDEN');
+ const made=h.ctx.createBlankBoard(co,{operationId:hex(62),title:'協同教師的新課程',sourceBoardId:copy.boardId});assert.ok(made.ok,JSON.stringify(made));
+ assert.equal(h.ctx.createBlankBoard(h.session('student'),{operationId:hex(63),title:'拒絕',sourceBoardId:copy.boardId}).error.code,'FORBIDDEN');
+});
+test('login handoff preserves home intention while explicit root course returns to course',()=>{
+ for(const home of [false,true]){const h=harness();h.init();const verifier=hex(9),r=home?h.ctx.beginLogin(h.ctx.hash_(verifier),'home'):h.ctx.beginLogin(h.ctx.hash_(verifier));const state=new URL(r.value.url).searchParams.get('state');const request=new URL(r.value.url).searchParams;h.postExchange=()=>({id_token:h.sign({iss:'https://accounts.google.com',aud:'test.apps.googleusercontent.com',sub:'teacher',email:'teacher@example.test',email_verified:true,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+600,nonce:request.get('nonce')})});const page=h.ctx.doGet({parameter:{state,code:'google-code'}});assert.ok(page.text.includes('view='+(home?'home':'board')+'#login='));}
+});
+function ui(){
+ const win=new Window();globalThis.document=win.document;document.body.innerHTML=readFileSync(new URL('../src/Index.html',import.meta.url),'utf8').split('<body>')[1].split('<script>')[0];
+ const $=id=>document.getElementById(id);$('boardDeleteDialog').showModal=function(){this.open=true;};$('boardDeleteDialog').close=function(){this.open=false;};
+ const state={token:'token',identity:{sub:'teacher',name:'老師',email:'teacher@example.test'},board:null},jobs=[],calls=[];
+ const home=setupTeacherHome({api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));},context:()=>state,id:()=>hex(100),onVisibility(){},onIdentity(i){state.identity=i;},onCreate(){calls.push(['create']);},onLogout(){},handle(){}});
+ return{win,$,state,home,jobs,calls};
+}
+const cards={boards:[{id:'',title:'<img src=x>自然',description:'探究課',sectionCount:3,postCount:4,isOwner:true,url:'https://example.test/?view=board'},{id:hex(2),title:'資訊',isOwner:false,url:'https://example.test/?board='+hex(2)}],deletedBoards:[]};
+test('home displays counts, safe card text, category/search and explicit navigation',async()=>{
+ const s=ui(),p=s.home.open();s.jobs.shift().resolve(cards);assert.equal(await p,true);assert.equal(s.$('homeTotal').textContent,'2');assert.equal(s.$('homeGrid').querySelectorAll('article').length,2);assert.equal(s.$('homeGrid').querySelectorAll('img').length,0);
+ assert.equal(s.$('homeGrid').querySelector('a').href,'https://example.test/?view=board');s.$('homeSearch').value='探究';s.$('homeSearch').dispatchEvent(new s.win.Event('input'));assert.equal(s.$('homeGrid').querySelectorAll('article').length,1);
+ s.$('homeCreate').click();assert.equal(s.calls.at(-1)[0],'create');s.home.reset();assert.equal(s.$('teacherHome').hidden,true);assert.equal(s.$('homeGrid').children.length,0);
+});
+test('logout discards in-flight gallery data; student automatic probe never displays cards',async()=>{
+ const s=ui(),p=s.home.open();s.home.reset();s.state.token='changed';s.jobs.shift().resolve(cards);assert.equal(await p,false);assert.equal(s.$('homeGrid').children.length,0);
+ const n=ui(),q=n.home.open({automatic:true});n.jobs.shift().reject({code:'FORBIDDEN'});assert.equal(await q,false);assert.equal(n.$('teacherHome').hidden,true);assert.equal(n.home.authorized,false);
+});

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】私人課程附件匯出與獨立匯入
  * 教師才能讀取課程快照及分塊附件；匯入建立 preparing 看板，完成所有檔案驗證才設為可用。
  * 傳輸工作與教師及目標板綁定，失敗可接續；不覆寫或刪除目前看板。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Course sharing uses a separate, private staging board. Only the initiating
 // teacher can upload into it; ordinary boardRpc cannot open a preparing board.

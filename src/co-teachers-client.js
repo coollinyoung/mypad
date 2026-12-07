@@ -2,7 +2,7 @@
  * 【繁體中文註解版】協同教師管理對話框
  * 顯示原教師與協同教師名單，收集 Google Email 並處理新增／移除的保存狀態。
  * 這是 MyPad 內的看板權限，不會直接把私人 Drive 資料夾共用給該 Email。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 /**
  * setupCoTeachers — 顯示原教師與協同教師名單，收集 Google Email 並處理新增／移除的保存狀態。

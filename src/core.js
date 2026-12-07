@@ -2,7 +2,7 @@
  * 【繁體中文註解版】共學牆的業務規則中心（瀏覽器與伺服器共用）
  * 這裡只操作傳入的看板物件，不直接呼叫 Drive 或修改 DOM。伺服器先驗證登入，再把可信的 identity 傳入；畫面上的角色標籤不能替代這一層檢查。
  * b 是可變的完整看板資料；函式常回傳 changed，讓呼叫端決定是否寫入 Drive。version 是全板同步版號，revision 則用來避免同一筆內容被舊畫面覆寫。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import { publicSchedules } from './activity-schedule.js';

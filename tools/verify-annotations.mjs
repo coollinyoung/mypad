@@ -1,7 +1,7 @@
 /**
  * 檢查註解與排版是否改變 JavaScript 程式結構。
  * AST（抽象語法樹）會忽略註解、行號與引號排版，仍保留運算子、字串值及控制流程。
- * 基準來自本次註解前的 v0.2.64；公開版 build.mjs 的去識別化封裝設定另行記錄。
+ * 基準來自本次註解前的 v0.2.65；公開版 build.mjs 的去識別化封裝設定另行記錄。
  * 這不是形式化證明，也不涵蓋 HTML/CSS 或 Google 線上行為，仍須搭配 npm test。
  */
 import { readFile } from 'node:fs/promises';

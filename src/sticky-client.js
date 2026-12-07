@@ -2,7 +2,7 @@
  * 【繁體中文註解版】滿版便利貼牆的操作控制器
  * 開啟白板後處理六色輸入、拖曳、邊緣縮放與 Esc／返回；以畫布座標保存資料。
  * 指標移動時先更新視覺位置，完成一次手勢後才送出保存，避免每個像素都呼叫 Apps Script。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { clientWindow, windowLabel, activityNow } from './activity-time.js';
 import { appendStickyText } from './sticky-links.js';

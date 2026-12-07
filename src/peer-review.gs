@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同儕互評服務端介面
  * 驗證身分後載入目前看板，將活動建立、開關及回饋送出交給共用規則。
  * 寫入在鎖內保存至該板私人 board.json；不把全班私人回饋放入一般學生看板快照。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 function getPeerReviews(token) {
   return rpc_(() => MyPadCore.peerReviewState(readBoard_(), session_(token)));

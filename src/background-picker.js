@@ -2,7 +2,7 @@
  * 【繁體中文註解版】五類背景選項的互動選擇器
  * 將 backgrounds.js 的資料規則轉為按鈕、色票與預覽；回傳選擇值給外觀控制器。
  * 選取只是草稿變更，真正保存仍須由 appearance-client.js 經伺服器完成。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import {
   BACKGROUND_CATEGORIES,

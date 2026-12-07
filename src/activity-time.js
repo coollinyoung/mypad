@@ -2,7 +2,7 @@
  * 【繁體中文註解版】活動時間的共用判斷
  * 開始時間包含該秒，截止時間不包含該秒；資料保存 UTC，教師輸入及畫面固定臺北時間。
  * 全班與個別活動取交集；留言及表情只繼承投稿截止，不繼承投稿開始。瀏覽器以服務端時間校正，真正寫入仍由服務端時間決定。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Pure time rules shared by server authorization and browser status labels.
 // Start is inclusive; end is exclusive. Saved instants are UTC, UI is Taipei.

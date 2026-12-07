@@ -2,8 +2,10 @@
  * 【繁體中文註解版】瀏覽器主控制器：把各功能接到實際畫面
  * Index.html 提供固定元素 ID，本檔以 state 保存目前登入、看板快照、草稿與操作狀態，再把相依函式注入各 setup… 模組。
  * sendAPI 統一處理 Apps Script RPC；功能模組不直接掌握 Google 密鑰。非同步回應可能晚於登出或切換看板，因此需比對 token、refreshId 或操作代次。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
+import { setupTeacherHome } from './teacher-home-client.js';
+import { wantsTeacherHome } from './teacher-home.js';
 import { setupActivitySchedules } from './activity-schedule-client.js';
 import { clientWindow, windowLabel, syncActivityClock, activityNow } from './activity-time.js';
 import { setupPeerReview } from './peer-review-client.js';
@@ -50,6 +52,12 @@ import { prepareAlbumPhoto } from './album-photo.js';
 import { setupAlbums } from './album-client.js';
 const embedMode = document.body.dataset.embed || '';
 const boardId = document.body.dataset.board || '';
+const homeIntent = wantsTeacherHome({
+  boardId,
+  view: document.body.dataset.view,
+  wordcloud: document.body.dataset.wordcloud,
+  embed: embedMode,
+});
 const hostedStorage = createHostedStorage(
   window,
   document.body.dataset.entryOrigin,
@@ -481,6 +489,7 @@ function stopCamera() {
  * resetLogin — 登出／登入過期時停止排程、關閉功能視窗並清除身分與媒體快取。已在途的請求還可能回來，因此其他回呼仍需做身分檢查。
  */
 function resetLogin() {
+  homeUI.reset();
   viewAccess.reset();
   state.previewTeacher = false;
   syncStudentView();
@@ -556,7 +565,9 @@ function refresh() {
 function syncStudentView() {
   const button = $('studentViewButton'),
     active = viewAccess.active;
-  button.hidden = !!embedMode || !state.token || !state.previewTeacher;
+  button.hidden = !!embedMode || homeUI.active || !state.token || !state.previewTeacher;
+  $('teacherHomeButton').hidden =
+    !!embedMode || homeUI.active || !state.token || !state.previewTeacher || viewAccess.active;
   button.disabled = !!state.switchingView;
   button.textContent = active ? '返回老師模式' : '學生檢視';
   button.setAttribute('aria-pressed', String(active));
@@ -641,13 +652,14 @@ async function toggleStudentView() {
 }
 $('studentViewButton').onclick = toggleStudentView;
 async function readLatestBoard() {
-  if (!state.token) return;
+  if (!state.token || homeUI.active) return;
   const n = ++state.refreshId,
     token = state.token,
     identity = state.identity?.sub,
     preview = viewAccess.active,
     knownVersion = state.boardIdentity === identity ? state.board?.version : undefined;
   const current = () =>
+    !homeUI.active &&
     n === state.refreshId &&
     token === state.token &&
     identity === state.identity?.sub &&
@@ -852,6 +864,7 @@ function renderDeletedBoard() {
  * render — 將目前可見看板快照重建成畫面，協調角色、卡片、欄位及功能模組。此函式不應自行改變服務端權限或把渲染當作已保存。
  */
 function render(force = false) {
+  if (homeUI.active) return;
   syncStudentView();
   const b = state.board;
   if (!b) return;
@@ -2038,6 +2051,7 @@ async function init() {
     state.identity = window.MYPAD_DEMO.identity;
     $('demoSwitch').onclick = () => {
       saveDraft();
+      homeUI.reset();
       if (voting.size || viewAccess.busy || viewAccess.active) return;
       viewAccess.reset();
       state.previewTeacher = false;
@@ -2072,9 +2086,9 @@ async function init() {
       mediaCache.clear();
       mediaSizes.clear();
       $('demoSwitch').textContent = state.identity.sub === 'teacher' ? '切換為學生' : '切換為老師';
-      refresh();
+      openLanding();
     };
-    await refresh();
+    await openLanding();
     return;
   }
   try {
@@ -2092,7 +2106,7 @@ async function init() {
       loginUI.signedIn();
       syncAccount();
       $('logoutButton').hidden = false;
-      await refresh();
+      await openLanding();
     } else {
       loginUI.showLogin();
       syncAccount(null);
@@ -2238,12 +2252,21 @@ const responseUI = setupResponses({
   handle,
   store,
 });
+const homeContext = () => ({
+  token: state.token,
+  identity: state.identity,
+  board: state.board,
+  home: homeUI,
+});
 const blankBoardUI = setupBlankBoards({
   api,
   id,
-  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  context: homeContext,
   store,
   handle,
+  onCreated: () => {
+    if (homeUI.active) homeUI.open();
+  },
 });
 const courseUI = setupCourseSharing({
   api,
@@ -2299,11 +2322,56 @@ const coTeacherUI = setupCoTeachers({
 const boardCopyUI = setupBoardCopies({
   api,
   id,
-  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  context: homeContext,
   store,
   handle,
   refresh,
+  onList: () => (homeUI.active ? homeUI.open() : goTeacherHome()),
 });
+const homeUI = setupTeacherHome({
+  api,
+  context: () => state,
+  id,
+  photos: backgroundPhotos,
+  deletion: boardCopyUI.deletion,
+  onCreate: () => blankBoardUI.open(),
+  onLogout: () => $('logoutButton').click(),
+  handle,
+  onIdentity(identity) {
+    state.identity = identity;
+    remember();
+    syncAccount();
+  },
+  onVisibility(active) {
+    state.refreshId++;
+    if (active) {
+      boardPolling.stop();
+      $('functionDrawer').close();
+      $('boardsDialog').close();
+      $('loginPanel').hidden = true;
+      $('loginLoading').hidden = true;
+      $('joinPanel').hidden = true;
+      tell('');
+    }
+    syncAccount();
+  },
+});
+function goTeacherHome() {
+  const url = document.body.dataset.homeUrl;
+  if (!url) return homeUI.open();
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_top';
+  link.click();
+}
+$('teacherHomeButton').onclick = goTeacherHome;
+async function openLanding() {
+  if (homeIntent && !wordCloudUI.pendingTarget()) {
+    const shown = await homeUI.open({ automatic: true });
+    if (shown || !state.token) return;
+  }
+  return refresh();
+}
 const copyUI = setupCopying({
   api,
   id,
@@ -2375,7 +2443,7 @@ const postViewerUI = setupPostViewer({
 });
 const boardPolling = createBoardPolling({
   run: readLatestBoard,
-  enabled: () => !!state.token,
+  enabled: () => !!state.token && !homeUI.active,
   hidden: () => document.hidden,
   failures: () => state.failures,
 });
@@ -2388,6 +2456,7 @@ const loginUI = setupLogin({
   digest,
   flush: () => hostedStorage?.flush(),
   target: () => wordCloudUI.pendingTarget(),
+  home: () => homeIntent && !wordCloudUI.pendingTarget(),
   hasSession: () => !!state.token,
   accept(r, p) {
     wordCloudUI.setTarget(p.wordcloud);
@@ -2397,7 +2466,7 @@ const loginUI = setupLogin({
     syncAccount();
     $('logoutButton').hidden = false;
   },
-  afterLogin: refresh,
+  afterLogin: openLanding,
   tell,
   handle,
 });

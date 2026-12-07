@@ -2,7 +2,7 @@
  * 【繁體中文註解版】匯出資料整理
  * 把可見貼文與回應轉為表格、CSV 或試算表資料結構。
  * 匯出依目前可見資料，不能繞過服務端角色過濾；試算表文字要避免被誤判成可執行公式。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { pinnedFirst } from './post-highlights.js';
 import { normalizeBackgroundTheme } from './backgrounds.js';
@@ -19,7 +19,8 @@ export function canonicalURL(raw) {
   const u = new URL(raw);
   if (!/^https?:$/.test(u.protocol) || u.username || u.password) throw Error('看板網址不正確。');
   const board = u.searchParams.get('board'),
-    deployment = u.searchParams.get('deployment');
+    deployment = u.searchParams.get('deployment'),
+    view = u.searchParams.get('view');
   u.search = '';
   if (
     u.protocol === 'https:' &&
@@ -28,6 +29,7 @@ export function canonicalURL(raw) {
   )
     u.searchParams.set('deployment', deployment);
   if (/^[a-f0-9]{64}$/.test(board || '')) u.searchParams.set('board', board);
+  if (view === 'board') u.searchParams.set('view', 'board');
   u.hash = '';
   return u.href;
 }

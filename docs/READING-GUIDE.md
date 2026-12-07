@@ -107,3 +107,7 @@ b.version++;                        // 讓整個看板知道要更新
 - `peer-review.js`、`peer-review.gs` 與 `peer-review-client.js` 分別處理指定互評、私人回饋保存與操作畫面。
 
 先讀 `test/activity-schedule.test.mjs` 的具體情境，再沿「畫面 → RPC → 共用規則 → Drive 保存」追蹤。線上驗證的範圍與限制見 [活動時間實測](ACTIVITY-TIME-TEST.md) 及 [驗證記錄](VALIDATION.md)。
+
+## 教師首頁
+
+先讀 `src/teacher-home.js` 的入口判斷與搜尋規則，再讀 `src/teacher-home-client.js` 的畫面生命週期。`src/boards.gs` 的 listBoards 與 getBoardCardBackground 逐板驗證教師身分，不能只靠隱藏按鈕限制權限。`src/client.js` 的 openLanding 協調一般首頁與明確指定課程，`src/server.gs` 及 `hosted-entry/core.js` 保留登入回跳目的地。

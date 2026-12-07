@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文留言、回覆及按讚介面
  * 以貼文回應資料建立留言串，處理自己的留言編輯／刪除／還原，以及貼文與留言的切換按讚。
  * 同一功能在看板卡片與放大閱讀中可能同時出現，保存後須同步兩處；晚到的回應不能覆蓋已切換的身分。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 import { clientWindow, windowLabel, activityNow } from './activity-time.js';
 import { createContentTimestamps } from './content-time.js';

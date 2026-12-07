@@ -23,14 +23,14 @@ const guide=(number,{phase,title,where,steps,done,tip='',image,ui,links=[],notes
  chapter:2,type:'install',kicker:`圖解安裝 ${String(number).padStart(2,'0')} / ${phase}`,title,lead:where,
  body:`<div class="install-visual">${googleScreenshots[number]?captureGallery(number,title):`<button class="install-figure" data-zoom-title="${e(title)}" aria-label="放大圖解：${e(title)}">${image?`<img data-tutorial-asset="${image}" alt="MyPad 安裝精靈實際畫面（擷取自 v0.2.58，操作相同），藍色 1、2、3 對應操作步驟">`:diagram(ui)}<span class="zoom-label">放大圖解</span></button><p class="figure-note">${image?'實際精靈畫面 · 使用虛構示範資料':'介面定位示意 · 依目前畫面操作'}</p>`}${tip?`<p class="install-tip">${tip}</p>`:''}</div><ol class="install-actions">${steps.map((s,i)=>`<li ${Array.isArray(googleScreenshots[number])?`data-capture-action="${i}" tabindex="0" role="button" aria-label="步驟 ${i+1}：${e(s[0])}，顯示對應截圖" aria-pressed="${i===0}"`:''}><span class="action-number">${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol><div class="install-done"><span>完成畫面</span><p>${done}</p>${links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div>`,
  notes:`圖中 1、2、3 依序對應右側文字。可點圖放大，再按 Esc 返回。${notes} ${tip}`,
- sources:[['MyPad v0.2.64 部署指引',source],...captureSources(number),...(phase.includes('Google')?[['Google OAuth 官方說明',googleAuth]]:phase.includes('程式')||phase.includes('部署')?[['Apps Script 官方說明',googleWeb]]:[])]
+ sources:[['MyPad v0.2.65 部署指引',source],...captureSources(number),...(phase.includes('Google')?[['Google OAuth 官方說明',googleAuth]]:phase.includes('程式')||phase.includes('部署')?[['Apps Script 官方說明',googleWeb]]:[])]
 });
 export const installSlides=[
- guide(1,{phase:'取得部署包',title:'先下載正確的教師部署包。',where:'所在位置：GitHub → coollinyoung/mypad → Releases → v0.2.64',
-  ui:{app:'GitHub Releases',title:'MyPad v0.2.64',side:['Releases','版本說明'],rows:[['展開下載檔案','Assets'],['下載教師部署包','MyPad-v0.2.64.zip'],['確認瀏覽器已下載完成','下載項目中出現 ZIP 檔']]},
-  steps:[['展開 Assets','開啟下方下載頁，找到版本底部的 Assets。'],['點教師 ZIP','選 MyPad-v0.2.64.zip，不選 Source code。'],['等下載完成','到瀏覽器的下載項目或電腦「下載」資料夾查看。']],done:'電腦中有 MyPad-v0.2.64.zip。',links:[['開啟下載頁','https://github.com/coollinyoung/mypad/releases/tag/v0.2.64']],tip:'這是已建置的教師包，不需要 Node.js 或 Git。'}),
- guide(2,{phase:'開啟安裝精靈',title:'完整解壓縮，再開啟 START.html。',where:'所在位置：電腦「下載」資料夾 → 解壓縮後的 MyPad-v0.2.64',
-  ui:{app:'檔案總管／Finder',title:'MyPad-v0.2.64',side:['下載','文件','桌面'],rows:[['Windows：ZIP 右鍵','全部解壓縮'],['進入解壓縮後的資料夾','MyPad-v0.2.64'],['用 Chrome 或 Edge 開啟','START.html']]},
+ guide(1,{phase:'取得部署包',title:'先下載正確的教師部署包。',where:'所在位置：GitHub → coollinyoung/mypad → Releases → v0.2.65',
+  ui:{app:'GitHub Releases',title:'MyPad v0.2.65',side:['Releases','版本說明'],rows:[['展開下載檔案','Assets'],['下載教師部署包','MyPad-v0.2.65.zip'],['確認瀏覽器已下載完成','下載項目中出現 ZIP 檔']]},
+  steps:[['展開 Assets','開啟下方下載頁，找到版本底部的 Assets。'],['點教師 ZIP','選 MyPad-v0.2.65.zip，不選 Source code。'],['等下載完成','到瀏覽器的下載項目或電腦「下載」資料夾查看。']],done:'電腦中有 MyPad-v0.2.65.zip。',links:[['開啟下載頁','https://github.com/coollinyoung/mypad/releases/tag/v0.2.65']],tip:'這是已建置的教師包，不需要 Node.js 或 Git。'}),
+ guide(2,{phase:'開啟安裝精靈',title:'完整解壓縮，再開啟 START.html。',where:'所在位置：電腦「下載」資料夾 → 解壓縮後的 MyPad-v0.2.65',
+  ui:{app:'檔案總管／Finder',title:'MyPad-v0.2.65',side:['下載','文件','桌面'],rows:[['Windows：ZIP 右鍵','全部解壓縮'],['進入解壓縮後的資料夾','MyPad-v0.2.65'],['用 Chrome 或 Edge 開啟','START.html']]},
   steps:[['解壓縮整個 ZIP','Windows 選「全部解壓縮」；Mac 可雙擊 ZIP。'],['進入資料夾','找到 START.html、INSTALL.html 等檔案。'],['開啟 START.html','以 Chrome 或 Edge 開啟，先保留這個分頁。']],done:'看到「設定一次，開始共學。」與四步驟導覽。',tip:'不要在 ZIP 預覽內直接開啟 HTML；其餘檔案也要一起保留。'}),
  guide(3,{phase:'精靈步驟 1',title:'填自己的信箱，建立程式專案。',where:'所在位置：START.html → 1 建立 MyPad',image:'wizard-start.png',
   steps:[['填教師 Email','輸入日後保存教材與作品的 Google 信箱。'],['開啟 Google','按「登入 Google，建立程式」，用同一個教師帳號登入。'],['保留三個複製按鈕','下一頁開始逐一複製程式碼、網頁、資訊清單。']],done:'精靈分頁保留；另一個分頁開啟 Apps Script。',tip:'圖中的 teacher@example.edu 只是示範，請填自己的信箱。'}),
@@ -99,8 +99,8 @@ export const installSlides=[
   ui:{app:'Google Apps Script',title:'管理部署作業',side:['現有網頁應用程式','編輯（鉛筆）'],rows:[['選剛建立的網頁應用程式','按編輯鉛筆'],['版本下拉選單','新版本'],['確認原執行身分與存取方式','部署 → 等待更新完成']]},
   steps:[['編輯原部署','在管理部署作業選現有的網頁應用程式，按鉛筆。'],['選新版本','版本下拉選「新版本」，不要只停在舊版本。'],['按部署完成更新','等待結果視窗顯示完成；原 /exec 網址應保留。']],done:'原部署已指向最新程式，可回精靈開啟正式入口。',tip:'這一步用「管理部署作業」更新原部署，避免又產生另一個部署 ID。'}),
  guide(27,{phase:'開啟正式看板',title:'從精靈新入口，登入自己的 MyPad。',where:'所在位置：START.html → 4 套用並開啟 → 完成操作後開啟',image:'wizard-entry.png',
-  steps:[['確認入口網址','使用 app.html?deployment=… 的網址，包含自己的部署 ID。'],['複製／收藏入口','可先按「複製看板入口」，日後從這裡進入。'],['開啟並 Google 登入','按「開啟我的 MyPad」，選原授課教師帳號完成登入。']],done:'看板顯示老師姓名、Email 與齒輪；登入按鈕消失。',tip:'不要改用 Apps Script 編輯器網址，也不要把示範的 EXAMPLE 網址交給學生。'}),
+  steps:[['確認入口網址','使用 app.html?deployment=… 的網址，包含自己的部署 ID。'],['複製／收藏入口','可先按「複製看板入口」，日後從這裡進入。'],['開啟並 Google 登入','按「開啟我的 MyPad」，選原授課教師帳號完成登入。']],done:'顯示「我的看板」、老師姓名與 Email；點課程卡片後才進入有齒輪的課程畫面。',tip:'不要改用 Apps Script 編輯器網址，也不要把示範的 EXAMPLE 網址交給學生。'}),
  guide(28,{phase:'完成與學生試用',title:'分享入口與六位代碼，完成第一次加入。',where:'所在位置：MyPad 齒輪 → 分享／QR 碼',
   ui:{app:'MyPad',title:'邀請一位同伴，確認完整流程',side:['齒輪設定','分享／QR 碼','我的看板'],rows:[['老師：分享視窗','複製看板連結與六位數班級碼'],['同伴：開連結／掃 QR','Google 登入 → 輸入班級碼'],['發布一則練習貼文','重新整理 → 作品與身分仍正確']]},
-  steps:[['老師複製分享資訊','從看板自己的分享視窗取得連結與目前班級碼。'],['另一帳號加入','請同伴用自己的 Google 帳號開啟，輸入代碼加入。'],['投稿並重新整理','送出一則練習文字或小圖片，確認內容仍在、Email 正確。']],done:'老師與學生都能開啟同一面牆，作品重新整理後仍保留。',tip:'若尚未完成 Google 正式發布，先用測試名單中的帳號。下頁起保留課堂功能附錄。'})
+  steps:[['先選課程再分享','從「我的看板」點入課程，再從齒輪分享視窗取得連結與目前班級碼。'],['另一帳號加入','請同伴用自己的 Google 帳號開啟，輸入代碼加入。'],['投稿並重新整理','送出一則練習文字或小圖片，確認內容仍在、Email 正確。']],done:'老師與學生都能開啟同一面牆，作品重新整理後仍保留。',tip:'若尚未完成 Google 正式發布，先用測試名單中的帳號。下頁起保留課堂功能附錄。'})
 ];

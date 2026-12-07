@@ -2,7 +2,7 @@
  * 【繁體中文註解版】多看板管理與 RPC 路由
  * 一個 Apps Script 部署可以管理多個共學牆，各自有資料夾、班級碼及教師名單。MP_BOARD_CONTEXT 只在一次同步 RPC 呼叫中暫時切換。
  * 新增、複製、刪除、還原都重新核對目標看板權限。刪除是標記狀態，並非把 Drive 檔案永久刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // Context is set for one RPC only. Callers can select a registered board, never a Drive file.
 let MP_BOARD_CONTEXT = null;
@@ -70,10 +70,18 @@ function registeredBoard_(id, allowDeleted) {
 /**
  * boardURL_ — 以設定的新公開入口產生看板網址，正確附加 board 參數。分享、QR 與登入後回跳都應使用這個路由來源。
  */
-function boardURL_(id) {
+function boardURL_(id, view) {
   const p = authConfig_(),
     url = hostedEntry_(p)?.app || p.MYPAD_WEB_APP_URL;
-  return url + (id ? (url.includes('?') ? '&' : '?') + 'board=' + id : '');
+  return (
+    url +
+    (id ? (url.includes('?') ? '&' : '?') + 'board=' + id : '') +
+    (view === 'home'
+      ? (id || url.includes('?') ? '&' : '?') + 'view=home'
+      : !id
+        ? (url.includes('?') ? '&' : '?') + 'view=board'
+        : '')
+  );
 }
 function currentBoardURL_() {
   return boardURL_(MP_BOARD_CONTEXT?.id || '');
@@ -260,6 +268,12 @@ function listBoards(token) {
       visible.push({
         id: entry.id,
         title: b.title,
+        description: b.description || '',
+        isOwner: MyPadCore.isOwner(b, identity),
+        createdAt: b.createdAt,
+        sectionCount: b.sections.length,
+        postCount: b.posts.filter((p) => !p.deletedAt).length,
+        appearance: MyPadCore.publicAppearance(b),
         url: boardURL_(entry.id),
         revision: entry.managementRevision || 1,
         deleted: entry.status === 'deleted',
@@ -272,10 +286,32 @@ function listBoards(token) {
     }
     if (!visible.length) MyPadCore.fail('FORBIDDEN', '只有看板老師可以查看我的看板。');
     return {
+      identity: { sub: identity.sub, name: identity.name, email: identity.email },
+      homeUrl: boardURL_('', 'home'),
       currentId: MP_BOARD_CONTEXT?.id || '',
       boards: visible.filter((e) => !e.deleted),
       deletedBoards: visible.filter((e) => e.deleted),
     };
+  });
+}
+// 封面仍由 MyPad 權限保護，不公開 Drive 檔案，也不信任前端傳來的 Drive ID。
+/**
+ * getBoardCardBackground — 只允許此看板教師讀取目前使用中的背景附件；重新核對資產引用，不能以任意檔案 ID 讀取 Drive。
+ */
+function getBoardCardBackground(token, boardId, assetId) {
+  return rpc_(() => {
+    const identity = session_(token);
+    if (typeof boardId !== 'string' || (boardId !== '' && !/^[a-f0-9]{64}$/.test(boardId)))
+      MyPadCore.fail('INVALID_INPUT', '看板識別碼不正確。');
+    const b = requireManagedBoard_(boardId, identity),
+      a = MyPadCore.backgroundAsset(b);
+    if (boardState_(boardId).status === 'deleted' || !a || a.id !== assetId)
+      MyPadCore.fail('NOT_FOUND', '封面已變更，請重新整理。');
+    const bytes = drive_('drive/v3/files/' + encodeURIComponent(a.fileId) + '?alt=media')
+      .getBlob()
+      .getBytes();
+    MyPadCore.validateBackground(a, bytes);
+    return { mime: a.mime, base64: Utilities.base64Encode(bytes) };
   });
 }
 /**
@@ -285,7 +321,9 @@ function createBlankBoard(token, raw) {
   return rpc_(() => {
     const identity = session_(token),
       input = MyPadCore.boardCopyInput({ ...raw, baseVersion: 1 }),
-      sourceId = storageBoardId_();
+      sourceId = raw?.sourceBoardId === undefined ? storageBoardId_() : raw.sourceBoardId;
+    if (typeof sourceId !== 'string' || (sourceId !== '' && !/^[a-f0-9]{64}$/.test(sourceId)))
+      MyPadCore.fail('INVALID_INPUT', '請重新開啟我的看板。');
     return storageLock_(() => {
       const source = requireManagedBoard_(sourceId, identity),
         p = PropertiesService.getScriptProperties(),
@@ -393,6 +431,7 @@ function boardRpc(boardId, name, args) {
         ].includes(name),
       );
       const methods = {
+        getBoardCardBackground,
         getActivitySchedules,
         setActivitySchedule,
         getPeerReviews,

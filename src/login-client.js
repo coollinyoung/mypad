@@ -2,7 +2,7 @@
  * 【繁體中文註解版】單一登入按鈕與登入狀態機
  * checking、idle、preparing、redirecting、finishing、signedIn 控制按鈕文字與可見性；登入成功後整個登入區隱藏。
  * generation 防止舊登入請求在登出後重新接管畫面。PKCE verifier 先保存並確認寫入，再前往 Google 選帳號頁。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
  */
 // A single click opens Google; there is no second continuation action.
 // A delayed request must never reopen login after logout or a newer attempt.
@@ -18,6 +18,7 @@ export function setupLogin({
   launch,
   flush = async () => {},
   target = () => null,
+  home = () => false,
   accept,
   afterLogin,
   hasSession,
@@ -85,7 +86,9 @@ export function setupLogin({
       if (request !== generation) return;
       const challenge = await digest(verifier);
       if (request !== generation) return;
-      const r = await api('beginLogin', challenge);
+      const r = await (home()
+        ? api('beginLogin', challenge, 'home')
+        : api('beginLogin', challenge));
       if (request !== generation) return;
       show('redirecting');
       await destination.navigate(r.url);

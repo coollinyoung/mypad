@@ -79,3 +79,7 @@ flowchart TD
 `tools/build.mjs` 使用 esbuild 產生 MyPadCore 及瀏覽器程式，合併 `.gs` 為 `dist/Code.gs`，將 CSS、瀏覽器程式和 PDF.js 資源放入 `dist/Index.html`，再產生安裝精靈與示範頁。安裝精靈嵌入的是這次建置產物，並不是另一套獨立手工維護的 MyPad。
 
 `tools/package.mjs` 執行測試後，使用 `teacher-package.mjs` 白名單封裝。這也是為何不能直接把整個工作目錄壓縮交給其他老師。
+
+## 教師首頁與課程路由
+
+無指定課程的一般入口先列出當前部署中可管理的看板；`view=home` 明確返回首頁，原始課程以 `view=board` 區分，子看板保留 `board` 參數。OAuth state 的目的地經服務端驗證與保留。首頁不輪詢目前課程內容；每次清單與背景讀取都核對管理權限，舊身分的晚到回應不能重建畫面。

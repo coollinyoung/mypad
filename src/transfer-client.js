@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器檔案分塊傳輸
  * 將 File 切片、呼叫上傳／匯入 RPC 並顯示進度；下載時合併分塊為 Blob。
  * 重試不能盲目重送整檔，須依服務端已確認的 offset 接續；保留完整性核對及單檔限制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import md5 from 'node-forge/lib/md5.js';
 export const CHUNK_BYTES = 4 * 1024 * 1024;
@@ -15,6 +15,9 @@ const binary = (bytes) => {
 };
 const decode = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/**
+ * fileChecksum：計算檔案摘要，供上傳及下載完成後比對。
+ */
 export async function fileChecksum(file, check = () => {}) {
   const hash = md5.create();
   for (let offset = 0; offset < file.size; offset += CHUNK_BYTES) {
@@ -27,6 +30,9 @@ export async function fileChecksum(file, check = () => {}) {
   check();
   return hash.digest().toHex();
 }
+/**
+ * retry：辨識同一操作的重送，或在允許的傳輸錯誤下重試。
+ */
 async function retry(work, check) {
   for (let attempt = 0; ; attempt++) {
     check();
@@ -42,6 +48,9 @@ async function retry(work, check) {
     }
   }
 }
+/**
+ * uploadFile：以分塊與重試流程上傳檔案，完成後回傳已保存附件。
+ */
 export async function uploadFile(api, token, a, { check = () => {}, progress = () => {} } = {}) {
   if (!a.file) throw Error('請重新選取尚未上傳的檔案。');
   const file = a.file;
@@ -91,6 +100,9 @@ export async function uploadFile(api, token, a, { check = () => {}, progress = (
   progress(file.size, file.size, '已保存');
   return state.asset;
 }
+/**
+ * importFile：從已授權 Drive 檔案進行分段匯入。
+ */
 export async function importFile(api, token, a, { check = () => {}, progress = () => {} } = {}) {
   let state = await retry(
       () => api('beginDriveImport', token, { id: a.id, fileId: a.driveFileId }),
@@ -108,6 +120,9 @@ export async function importFile(api, token, a, { check = () => {}, progress = (
   progress(state.asset.size, state.asset.size, '已保存');
   return state.asset;
 }
+/**
+ * attachmentBlob：分塊讀取私有附件並核對完整性，組成瀏覽器 Blob。
+ */
 export async function attachmentBlob(
   api,
   token,

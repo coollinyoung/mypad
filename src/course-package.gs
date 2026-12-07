@@ -2,7 +2,7 @@
  * 【繁體中文註解版】私人課程附件匯出與獨立匯入
  * 教師才能讀取課程快照及分塊附件；匯入建立 preparing 看板，完成所有檔案驗證才設為可用。
  * 傳輸工作與教師及目標板綁定，失敗可接續；不覆寫或刪除目前看板。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 // Course sharing uses a separate, private staging board. Only the initiating
 // teacher can upload into it; ordinary boardRpc cannot open a preparing board.
@@ -11,6 +11,10 @@
 function exportCourse(token) {
   return rpc_(() => JSON.stringify(MyPadCore.courseSnapshot(readBoard_(), session_(token))));
 }
+/**
+ * getCourseFile：讀取課程分享包引用的檔案，核對教師及來源看板權限。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getCourseFile(token, assetId, offset) {
   return rpc_(() => {
     const identity = session_(token),
@@ -38,6 +42,10 @@ function getCourseFile(token, assetId, offset) {
     };
   });
 }
+/**
+ * beginCourseImport：建立課程匯入作業，保留原看板並準備獨立目的資料夾。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function beginCourseImport(token, input) {
   return rpc_(() => {
     const identity = session_(token),
@@ -110,6 +118,9 @@ function beginCourseImport(token, input) {
     });
   });
 }
+/**
+ * courseEntry_：查找課程匯入作業與目前檔案項目。
+ */
 function courseEntry_(identity, id) {
   if (!/^[a-f0-9]{64}$/.test(id || '')) MyPadCore.fail('FORBIDDEN', '無法接續這個匯入作業。');
   const raw = PropertiesService.getScriptProperties().getProperty(MP_BOARD_META_PREFIX + id),
@@ -125,6 +136,9 @@ function courseEntry_(identity, id) {
   if (entry.status === 'deleted') MyPadCore.fail('BOARD_DELETED', '此匯入看板已刪除。');
   return entry;
 }
+/**
+ * courseProgress_：組合課程包的檔案傳輸進度。
+ */
 function courseProgress_(a) {
   return {
     done: a.status === 'ready',
@@ -132,6 +146,9 @@ function courseProgress_(a) {
     size: a.size,
   };
 }
+/**
+ * courseTransferResponse_：把檔案續傳狀態轉成前端可繼續操作的回應。
+ */
 function courseTransferResponse_(entry, b, a, r) {
   const status = r.getResponseCode();
   if (status === 200 || status === 201) {
@@ -179,6 +196,10 @@ function courseTransferResponse_(entry, b, a, r) {
   storageWrite_(entry.dataId, b);
   return courseProgress_(a);
 }
+/**
+ * uploadCourseFile：接收課程包檔案區塊，核對大小、位移與內容摘要。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function uploadCourseFile(token, id, key, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -277,6 +298,10 @@ function uploadCourseFile(token, id, key, input) {
     });
   });
 }
+/**
+ * finishCourseImport：確認所有檔案完成後建立新課程，避免半成品看板被使用。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function finishCourseImport(token, id) {
   return rpc_(() => {
     const identity = session_(token);

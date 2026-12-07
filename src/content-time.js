@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文與留言的明確時間顯示
  * 使用伺服器保存的 createdAt／updatedAt，格式固定為臺北時間並精確到秒。
  * 舊資料若沒有有效時間便顯示時間未提供，不以現在時間偽造投稿時間。文字透過 DOM textContent 輸出。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 // Display the server's saved timestamps, never the viewer's current clock.
 // A fixed time zone keeps teachers, students and exports on the same timeline.
@@ -18,11 +18,17 @@ const formatter = new Intl.DateTimeFormat('zh-TW', {
   second: '2-digit',
   hourCycle: 'h23',
 });
+/**
+ * savedDate：將保存時間解析為有效日期，無效資料不冒充目前時間。
+ */
 function savedDate(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
   const date = new Date(value);
   return Number.isFinite(date.getTime()) ? date : null;
 }
+/**
+ * formatContentTime：以臺北時區顯示完整日期與精確到秒的時間。
+ */
 export function formatContentTime(value) {
   const date = savedDate(value);
   if (!date) return '時間未提供';
@@ -31,6 +37,9 @@ export function formatContentTime(value) {
   );
   return `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}:${p.second}（臺北）`;
 }
+/**
+ * createContentTimestamps：建立發布與修改時間的可讀文字及語意化 time 元素。
+ */
 export function createContentTimestamps(record, kind = 'post') {
   const box = document.createElement('div');
   box.className = 'content-timestamps';

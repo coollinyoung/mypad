@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器端課程 ZIP 編寫與驗證
  * 以未壓縮條目建立 ZIP，逐片讀取大附件並計算 MD5；匯入先檢查目錄再讀內容。
  * 拒絕未知路徑、重複條目、加密、壓縮及重疊範圍，避免路徑穿越與解壓縮炸彈。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { Zip, ZipPassThrough, strToU8, strFromU8 } from 'fflate';
 import md5 from 'node-forge/lib/md5.js';

@@ -2,10 +2,13 @@
  * 【繁體中文註解版】分享邀請內容的格式化
  * 將看板網址與目前六位數代碼組成可複製文字及 QR 說明。
  * 換碼時重新取用當前資料，不把舊碼永久寫死在按鈕或下載圖片。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { canonicalURL } from './share-data.js';
 
+/**
+ * setupShareInvitation：同步班級碼與分享連結，提供一鍵複製邀請資訊。
+ */
 export function setupShareInvitation({ context, getURL }) {
   const $ = (id) => document.getElementById(id),
     section = $('shareInvitation'),

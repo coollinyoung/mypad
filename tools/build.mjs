@@ -1,8 +1,8 @@
 /**
  * 【繁體中文註解版】建置可部署的 Apps Script 與安裝精靈
  * 先打包共用規則，再合併服務端 .gs；瀏覽器程式、CSS 與 PDF 資源組成 Index.html。
- * 此註解版只移除個人線上驗證報告的打包引用，並使用公開版建置資訊；應用程式邏輯與原 v0.2.65 相同。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 此註解版只移除個人線上驗證報告的打包引用，並使用公開版建置資訊；應用程式邏輯與原 v0.2.66 相同。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { build } from 'esbuild';
 import { buildInstaller } from './build-installer.mjs';
@@ -58,7 +58,9 @@ const html = (await readFile(path.join(root, 'src/Index.html'), 'utf8'))
       '\n' +
       (await readFile(path.join(root, 'src/post-viewer.css'), 'utf8')) +
       '\n' +
-      (await readFile(path.join(root, 'src/reactions.css'), 'utf8')) + '\n' + (await readFile(path.join(root, 'src/teacher-home.css'), 'utf8')),
+      (await readFile(path.join(root, 'src/reactions.css'), 'utf8')) +
+      '\n' +
+      (await readFile(path.join(root, 'src/teacher-home.css'), 'utf8')),
   )
   .replace('/*MYPAD_CLIENT*/', () =>
     (
@@ -148,7 +150,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.65',
+      version: '0.2.66',
       edition: 'zh-TW-annotated',
       capacity250Verified: false,
       generatedAt: new Date().toISOString(),

@@ -2,16 +2,22 @@
  * 【繁體中文註解版】大型附件的可續傳上傳與分塊下載
  * 單檔上限由共用規則決定。瀏覽器將資料分塊交給 Apps Script，伺服器再寫入 Drive resumable upload，不將整個 100 MB 檔案塞進一次 RPC。
  * 傳輸進度、擁有者與目的檔案綁定；上傳完成後查核大小與摘要才把附件標為 ready。遇到重試先查詢 Drive 已接受的位移。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 /* Private resumable Drive transfer. Session URLs and teacher credentials stay on the server. */
 const MP_CHUNK_BYTES = 4 * 1024 * 1024,
   MP_INLINE_BYTES = 5 * 1024 * 1024;
+/**
+ * transferHeader_：以不區分大小寫的方式取得傳輸回應標頭。
+ */
 function transferHeader_(response, name) {
   const headers = response.getAllHeaders();
   const key = Object.keys(headers).find((k) => k.toLowerCase() === name.toLowerCase());
   return key ? String(headers[key]) : '';
 }
+/**
+ * transferFetch_：向檔案傳輸服務發送請求並統一處理回應。
+ */
 function transferFetch_(url, options) {
   if (!/^https:\/\/www\.googleapis\.com\/upload\/drive\/v3\/files(?:\/[-\w]+)?\?/.test(url))
     MyPadCore.fail('UPLOAD_RETRY', '上傳連線不正確，請重新開始。');
@@ -26,6 +32,9 @@ function transferFetch_(url, options) {
     }),
   );
 }
+/**
+ * transferAsset_：查找此傳輸對應的附件，確認擁有者與狀態。
+ */
 function transferAsset_(b, identity, id) {
   MyPadCore.assertCanPost(b, identity);
   const a = (b.assets || []).find((x) => x.id === id);
@@ -35,6 +44,9 @@ function transferAsset_(b, identity, id) {
     MyPadCore.requireInteraction(b, a.source === 'drive' ? 'drive' : 'uploads');
   return a;
 }
+/**
+ * transferProgress_：整理已接收位移與總大小，供瀏覽器顯示進度。
+ */
 function transferProgress_(a) {
   return {
     done: a.status === 'ready',
@@ -63,6 +75,10 @@ function finishTransfer_(b, a) {
   writeBoard_(b);
   return transferProgress_(a);
 }
+/**
+ * acceptTransferResponse_：解讀 Drive 續傳回應，確認已保存位移或完成狀態。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function acceptTransferResponse_(b, a, r) {
   const status = r.getResponseCode();
   if (status === 200 || status === 201) return finishTransfer_(b, a);
@@ -104,6 +120,11 @@ function probeTransfer_(b, a) {
     }),
   );
 }
+/**
+ * beginTransfer_：建立可接續的傳輸工作並綁定帳號與目的看板。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function beginTransfer_(identity, input, source, importFileId) {
   const meta = MyPadCore.fileMetadata(input),
     checksum = String(input.md5 || '').toLowerCase();
@@ -200,6 +221,10 @@ function beginAttachmentUpload(token, input) {
     beginTransfer_(session_(token), input, input?.source === 'camera' ? 'camera' : 'upload'),
   );
 }
+/**
+ * sendTransferChunk_：提交目前區塊，失敗重試時核對 Drive 已接收位移。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function sendTransferChunk_(b, a, offset, bytes) {
   const expected = Math.min(MP_CHUNK_BYTES, a.size - offset);
   if (bytes.length !== expected) MyPadCore.fail('INVALID_FILE', '分段檔案大小不正確。');
@@ -249,6 +274,9 @@ function uploadAttachmentChunk(token, input) {
     });
   });
 }
+/**
+ * rangedBytes_：讀取指定範圍的檔案位元組。
+ */
 function rangedBytes_(r, offset, size) {
   const expected = Math.min(MP_CHUNK_BYTES, size - offset),
     bytes = r.getBlob().getBytes(),
@@ -309,6 +337,11 @@ function beginDriveImport(token, input) {
     );
   });
 }
+/**
+ * importDriveAttachmentChunk：處理一段 Drive 匯入資料並更新續傳進度。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ */
 function importDriveAttachmentChunk(token, input) {
   return rpc_(() => {
     const identity = session_(token),
@@ -341,6 +374,9 @@ function importDriveAttachmentChunk(token, input) {
     });
   });
 }
+/**
+ * readableAttachment_：核對附件所屬貼文的可見性與下載資格。
+ */
 function readableAttachment_(identity, postId, assetId) {
   const b = readBoard_(),
     post = b.posts.find((p) => p.id === postId);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分享視窗的總控制器
  * 整合連結、班級碼、QR、嵌入、圖片、PDF、CSV、Excel 與附件下載入口。
  * 分享網址以伺服器設定的公開入口為準，不從當前沙盒 iframe 位址拼接，避免多帳號回跳問題。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { createHighlightBadges } from './post-highlights-client.js';
 import { createContentTimestamps } from './content-time.js';

@@ -2,28 +2,46 @@
  * 【繁體中文註解版】每個看板獨立 Drive 資料夾、附件複製與舊資料遷移
  * Drive 檔案 ID 才是檔案身分；資料夾名稱只是方便老師辨識的顯示名稱。Script Properties 保存看板對應的資料夾與 board.json ID。
  * 大型複製分段完成並保存進度；新檔案驗證完成才切換引用。遷移失敗時保留原資料，不以刪除來源換取成功。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 // Board-owned storage v2. Legacy files are retained; active pointers change only after verification.
 const MP_STORAGE_PREFIX = 'MYPAD_STORAGE_V2_';
+/**
+ * storageKey_：為每板資料夾與遷移狀態建立專屬設定鍵。
+ */
 function storageKey_(id) {
   return MP_STORAGE_PREFIX + (id || 'root');
 }
+/**
+ * storageState_：讀取目前看板的儲存或遷移進度。
+ */
 function storageState_(id) {
   const raw = PropertiesService.getScriptProperties().getProperty(storageKey_(id));
   return raw ? JSON.parse(raw) : null;
 }
+/**
+ * saveStorageState_：保存儲存作業進度，供下次請求接續。
+ */
 function saveStorageState_(id, state) {
   PropertiesService.getScriptProperties().setProperty(storageKey_(id), JSON.stringify(state));
 }
+/**
+ * storageBoardId_：取得儲存操作的目標看板識別碼。
+ */
 function storageBoardId_() {
   return MP_BOARD_CONTEXT?.id || '';
 }
+/**
+ * storageAssertWritable_：確認看板目前允許寫入，避免遷移中途產生不一致資料。
+ */
 function storageAssertWritable_(id) {
   const s = storageState_(id === undefined ? storageBoardId_() : id);
   if (s?.kind === 'migration' && s.phase === 'copying')
     MyPadCore.fail('STORAGE_MIGRATING', '老師正在整理此看板的資料夾，請保留草稿，完成後再保存。');
 }
+/**
+ * storageLock_：以鎖定保護儲存或遷移狀態的更新。
+ */
 function storageLock_(fn) {
   const l = LockService.getScriptLock();
   if (!l.tryLock(1500)) MyPadCore.fail('BUSY', '目前有人正在保存，請稍後重試。');
@@ -33,6 +51,9 @@ function storageLock_(fn) {
     l.releaseLock();
   }
 }
+/**
+ * storageIds_：收集看板資料、附件與背景引用的 Drive 識別碼。
+ */
 function storageIds_(count) {
   let ids = [];
   while (ids.length < count) {
@@ -47,6 +68,9 @@ function storageIds_(count) {
   }
   return ids;
 }
+/**
+ * storageMeta_：讀取檔案中判斷位置、容量或權限所需的中繼資料。
+ */
 function storageMeta_(id, optional) {
   const r = UrlFetchApp.fetch(
     'https://www.googleapis.com/drive/v3/files/' +
@@ -84,6 +108,9 @@ function storageCreate_(meta) {
   if (saved.mimeType !== meta.mimeType || !(saved.parents || []).includes(meta.parents[0]))
     MyPadCore.fail('STORAGE_CONFLICT', '資料夾或檔案位置不一致，停止切換以保留原資料。');
 }
+/**
+ * boardFolder_：取得目前看板的獨立 Drive 資料夾。
+ */
 function boardFolder_() {
   const id = storageBoardId_(),
     p = PropertiesService.getScriptProperties();
@@ -108,6 +135,9 @@ function boardFolder_() {
   saveStorageState_(id, s);
   return s.folderId;
 }
+/**
+ * storageRead_：讀取指定儲存項目的內容。
+ */
 function storageRead_(id, optional) {
   const r = UrlFetchApp.fetch(
     'https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(id) + '?alt=media',
@@ -118,6 +148,9 @@ function storageRead_(id, optional) {
   if (r.getResponseCode() !== 200) MyPadCore.fail('DRIVE_ERROR', '無法讀取遷移進度，請稍後接續。');
   return r.getContentText();
 }
+/**
+ * storageWrite_：寫入儲存項目，保留失敗時可恢復的狀態。
+ */
 function storageWrite_(id, board) {
   const text = JSON.stringify(board);
   if (text.length > MP.MAX_JSON * 2)
@@ -296,6 +329,10 @@ function storageFinishMigration_(id, state, board) {
     oldFilesRetained: true,
   };
 }
+/**
+ * migrateBoardStorage：教師啟動或接續既有看板資料的獨立資料夾遷移。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function migrateBoardStorage(token, input) {
   return rpc_(() => {
     const identity = session_(token),
@@ -398,6 +435,10 @@ function migrateMyPadFolders() {
   }
 }
 // Abandon only the unfinished pointer switch; keep every source and partial copy.
+/**
+ * cancelBoardStorageMigration：取消未完成的遷移，避免刪除原始看板資料。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function cancelBoardStorageMigration(token, input) {
   return rpc_(() => {
     const p = PropertiesService.getScriptProperties(),
@@ -433,6 +474,9 @@ function cancelBoardStorageMigration(token, input) {
     });
   });
 }
+/**
+ * storageCanonical_：建立穩定的資料表示以核對遷移前後內容。
+ */
 function storageCanonical_(value) {
   if (Array.isArray(value)) return value.map(storageCanonical_);
   if (value && typeof value === 'object')

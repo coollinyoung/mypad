@@ -2,7 +2,7 @@
  * 【繁體中文註解版】HTTPS 看板外殼啟動
  * 建立 credentialless iframe 並連接受限訊息與儲存協定，讓登入回跳不依賴一般 Chrome 的 Google 帳號排列。
  * 外殼不持有 Drive 存取金鑰，資料讀寫仍經 Apps Script session；功能受瀏覽器支援程度影響。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { frameURL, createPersistence, attachHost } from './core.js?v=0.2.65';
 import * as config from './config.js';

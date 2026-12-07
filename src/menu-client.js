@@ -2,7 +2,7 @@
  * 【繁體中文註解版】齒輪設定面板的開關與導覽
  * 以老師／學生角色及學生檢視狀態決定可操作項目；各功能對話框由主控制器傳入回呼開啟。
  * 設定修改須等待 RPC 確認並同步新版本。關閉互動功能保留既有內容，不等於刪除資料。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { mayPostToSection } from './group-access.js';
 import { showAccountIdentity } from './account-identity-client.js';

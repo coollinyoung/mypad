@@ -2,10 +2,13 @@
  * 【繁體中文註解版】YouTube 網址辨識與預覽
  * 接受支援的 YouTube 網址形式並解析影片 ID，產生縮圖與放大播放內容。
  * 只從驗證後的 ID 組合嵌入網址；不可直接把使用者貼上的任意 iframe HTML 放入頁面。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com']);
+/**
+ * startSeconds：解析 YouTube 起始播放時間，轉成秒數。
+ */
 function startSeconds(value) {
   if (!value) return 0;
   if (/^\d+$/.test(value)) return Math.min(604800, Number(value));
@@ -19,6 +22,9 @@ function startSeconds(value) {
 }
 // Never pass an arbitrary user URL to an iframe. Build trusted URLs from a
 // validated video ID, discarding all unrelated query parameters.
+/**
+ * parseYouTube：辨識支援的 YouTube 網址與影片識別碼，拒絕偽裝網域。
+ */
 export function parseYouTube(value) {
   if (typeof value !== 'string' || value.length > 2048) return null;
   try {
@@ -59,6 +65,9 @@ export function parseYouTube(value) {
     return null;
   }
 }
+/**
+ * youtubeVideos：從貼文連結整理可播放的 YouTube 影片。
+ */
 export function youtubeVideos(post) {
   const urls = [
     ...(post?.links || []),
@@ -74,6 +83,9 @@ export function youtubeVideos(post) {
   }
   return [...videos.values()];
 }
+/**
+ * youtubeEmbedUrl：由已解析影片資料建立合法嵌入播放網址。
+ */
 export function youtubeEmbedUrl(video) {
   const checked = parseYouTube(video?.watchUrl);
   if (!checked || checked.videoId !== video.videoId || checked.start !== video.start)
@@ -85,6 +97,9 @@ export function youtubeEmbedUrl(video) {
     (checked.start ? '&start=' + checked.start : '')
   );
 }
+/**
+ * createYouTubePreview：建立可點擊放大的 YouTube 預覽卡片。
+ */
 export function createYouTubePreview(video, onOpen) {
   const card = document.createElement('div');
   card.className = 'youtube-card';

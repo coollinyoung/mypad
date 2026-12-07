@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 名單的驗證與匯入規則
  * 正規化姓名與 Email，以 Email 去重且限制最多 250 名；保留既有學生及作品。
  * 這是名單快照，不會自動授予學生登入資格或回寫 Classroom。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { requireTeacher, teacherEmail, isTeacher, fail } from './core.js';
 
@@ -11,6 +11,9 @@ export const CLASSROOM_SCOPES = [
   'https://www.googleapis.com/auth/classroom.rosters.readonly',
   'https://www.googleapis.com/auth/classroom.profile.emails',
 ];
+/**
+ * classroomCourse：整理 Classroom 班級欄位，排除不需要的 API 資料。
+ */
 export function classroomCourse(raw) {
   if (
     !raw ||
@@ -27,6 +30,9 @@ export function classroomCourse(raw) {
     state: raw.courseState,
   };
 }
+/**
+ * classroomStudents：整理 Classroom 學生姓名與 Email，供名單合併使用。
+ */
 export function classroomStudents(rows) {
   if (!Array.isArray(rows)) fail('CLASSROOM_DATA', 'Classroom 未傳回完整名單，請重新載入。');
   const students = new Map();
@@ -60,6 +66,9 @@ export function classroomStudents(rows) {
 // Classroom IDs are directory IDs, not assumed to be OpenID `sub` claims.
 // The imported list is separate from authenticated members. It never creates
 // a session, grants teacher access or bypasses the six-digit joining code.
+/**
+ * classroomRoster：建立只有教師可查看的已匯入名單資料。
+ */
 export function classroomRoster(board, identity) {
   requireTeacher(board, identity);
   const roster = board.classroomRoster || { revision: 1, students: [] };
@@ -75,6 +84,9 @@ export function classroomRoster(board, identity) {
     lastImport: roster.lastImport || null,
   };
 }
+/**
+ * mergeClassroomRoster：依學生識別資訊合併快照，保留既有作品與未被新快照涵蓋的學生。
+ */
 export function mergeClassroomRoster(board, identity, snapshot, input, now) {
   requireTeacher(board, identity);
   if (

@@ -2,15 +2,21 @@
  * 【繁體中文註解版】教師抽籤的名單與不重複抽取規則
  * 將名單、已抽結果、輪次與操作憑據放入看板。抽籤亂數由呼叫端傳入，方便在測試中重現。
  * 圓盤與方塊只是同一抽籤結果的動畫；不能讓前端動畫停在哪裡決定已保存的結果。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { requireActivityTime } from './activity-time.js';
 import { fail, isTeacher, checkBoard, requireInteraction } from './core.js';
 
+/**
+ * owner：核對抽籤管理權，學生不能操作抽籤設定。
+ */
 function owner(board, identity) {
   checkBoard(board);
   if (!isTeacher(board, identity)) fail('FORBIDDEN', '只有老師可以使用抽籤工具。');
 }
+/**
+ * current：讀取目前抽籤狀態，缺少設定時使用預設值。
+ */
 function current(board) {
   return (
     board.lottery || {
@@ -24,6 +30,9 @@ function current(board) {
     }
   );
 }
+/**
+ * operation：驗證操作識別碼與版本等重試條件。
+ */
 function operation(input) {
   if (
     !input ||
@@ -34,10 +43,16 @@ function operation(input) {
   )
     fail('INVALID_INPUT', '抽籤操作資料不正確，請重新載入。');
 }
+/**
+ * fresh：建立新的抽籤狀態資料。
+ */
 function fresh(state, input) {
   if (state.revision !== input.baseRevision)
     fail('LOTTERY_CONFLICT', '抽籤名單或結果已在其他視窗變更，請載入最新資料後再操作。');
 }
+/**
+ * normalizeLotteryNames：整理抽籤名單，排除空白並檢查人數與字數限制。
+ */
 export function normalizeLotteryNames(names) {
   if (!Array.isArray(names) || names.length < 1 || names.length > 250)
     fail('INVALID_ROSTER', '請輸入 1～250 位參加者，每行一位。');
@@ -55,9 +70,15 @@ export function normalizeLotteryNames(names) {
     fail('DUPLICATE_NAME', '名單有重複項目；同名學生請加上座號，以免重複計算機會。');
   return clean;
 }
+/**
+ * lotteryCandidates：取得目前輪次仍可被抽中的候選名單。
+ */
 export function lotteryCandidates(state) {
   return state.entries.filter((e) => !state.withoutReplacement || !state.excluded.includes(e.id));
 }
+/**
+ * getLotteryState：回傳教師可見的抽籤名單、設定與歷史。
+ */
 export function getLotteryState(board, identity) {
   owner(board, identity);
   const s = current(board);
@@ -78,11 +99,17 @@ export function getLotteryState(board, identity) {
       : null,
   };
 }
+/**
+ * finish：完成抽籤資料變更並更新版本及重送憑據。
+ */
 function finish(board, state, input, kind, payload) {
   state.revision++;
   state.lastOperation = { id: input.operationId, baseRevision: input.baseRevision, kind, payload };
   board.lottery = state; /* Teacher-only data does not trigger student board rerenders. */
 }
+/**
+ * retry：辨識同一操作的重送，或在允許的傳輸錯誤下重試。
+ */
 function retry(state, input, kind, payload) {
   if (state.lastOperation?.id !== input.operationId) return false;
   const prev = state.lastOperation;
@@ -90,6 +117,9 @@ function retry(state, input, kind, payload) {
     fail('OPERATION_CONFLICT', '重送的抽籤設定不一致，請載入最新資料。');
   return true;
 }
+/**
+ * saveLotterySettings：保存抽籤名單與模式，確認操作版本以避免覆蓋。
+ */
 export function saveLotterySettings(board, identity, input) {
   owner(board, identity);
   operation(input);
@@ -109,6 +139,9 @@ export function saveLotterySettings(board, identity, input) {
   finish(board, s, input, 'save', payload);
   return { changed: true };
 }
+/**
+ * resetLotteryRound：開始新的抽籤輪次，重設本輪候選狀態。
+ */
 export function resetLotteryRound(board, identity, input) {
   owner(board, identity);
   operation(input);
@@ -123,6 +156,9 @@ export function resetLotteryRound(board, identity, input) {
   finish(board, s, input, 'reset', '');
   return { changed: true };
 }
+/**
+ * drawLottery：從可抽候選中決定結果並保存，動畫只呈現這個結果。
+ */
 export function drawLottery(board, identity, input, now, random = Math.random) {
   owner(board, identity);
   operation(input);

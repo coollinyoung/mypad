@@ -2,12 +2,15 @@
  * 【繁體中文註解版】多看板管理與 RPC 路由
  * 一個 Apps Script 部署可以管理多個共學牆，各自有資料夾、班級碼及教師名單。MP_BOARD_CONTEXT 只在一次同步 RPC 呼叫中暫時切換。
  * 新增、複製、刪除、還原都重新核對目標看板權限。刪除是標記狀態，並非把 Drive 檔案永久刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
-// Context is set for one RPC only. Callers can select a registered board, never a Drive file.
+// 看板上下文只在一次 RPC 內使用；呼叫者只能選擇已登錄看板，不能指定任意 Drive 檔案。
 let MP_BOARD_CONTEXT = null;
 const MP_BOARD_META_PREFIX = 'MYPAD_BOARD_META_',
   MP_BOARD_KEYS = ['MYPAD_DATA_ID', 'MYPAD_JOIN_CODE', 'MYPAD_JOIN_CODE_STATE'];
+/**
+ * scopedProps_：依目前看板上下文讀取專屬設定，讓同一部署中的多個看板相互隔離。
+ */
 function scopedProps_() {
   const base = PropertiesService.getScriptProperties(),
     entry = MP_BOARD_CONTEXT;
@@ -46,12 +49,18 @@ function scopedProps_() {
     },
   };
 }
+/**
+ * boardEntries_：讀取這個部署的看板登錄清單。
+ */
 function boardEntries_() {
   const p = PropertiesService.getScriptProperties().getProperties();
   return Object.keys(p)
     .filter((k) => k.startsWith(MP_BOARD_META_PREFIX))
     .map((k) => JSON.parse(p[k]));
 }
+/**
+ * registeredBoard_：核對看板是否已登錄，拒絕未知識別碼。
+ */
 function registeredBoard_(id, allowDeleted) {
   if (!/^[a-f0-9]{64}$/.test(id || ''))
     MyPadCore.fail('BOARD_NOT_FOUND', '找不到這個看板，請確認老師提供的網址。');
@@ -83,9 +92,15 @@ function boardURL_(id, view) {
         : '')
   );
 }
+/**
+ * currentBoardURL_：取得包含目前看板識別碼的正式入口。
+ */
 function currentBoardURL_() {
   return boardURL_(MP_BOARD_CONTEXT?.id || '');
 }
+/**
+ * boardJoinCodes_：收集現有班級碼，供產生新碼時避免重複。
+ */
 function boardJoinCodes_() {
   const p = PropertiesService.getScriptProperties().getProperties();
   return Object.entries(p)
@@ -95,6 +110,9 @@ function boardJoinCodes_() {
     .map(([, v]) => v)
     .concat(boardEntries_().map((e) => e.joinCode));
 }
+/**
+ * uniqueBoardJoinCode_：產生未被其他看板使用的六位數字班級碼。
+ */
 function uniqueBoardJoinCode_() {
   const used = new Set(boardJoinCodes_());
   for (let n = 0; n < 100; n++) {
@@ -103,6 +121,9 @@ function uniqueBoardJoinCode_() {
   }
   MyPadCore.fail('BUSY', '暫時無法產生新代碼，請稍後重試。');
 }
+/**
+ * syncBoardMetadata_：同步看板登錄摘要，讓首頁名稱等資訊跟隨已保存資料。
+ */
 function syncBoardMetadata_(board) {
   if (!MP_BOARD_CONTEXT || MP_BOARD_CONTEXT.title === board.title) return;
   MP_BOARD_CONTEXT = { ...MP_BOARD_CONTEXT, title: board.title };
@@ -111,6 +132,9 @@ function syncBoardMetadata_(board) {
     JSON.stringify(MP_BOARD_CONTEXT),
   );
 }
+/**
+ * boardResult_：組合建立或複製看板的進度與結果，讓前端判斷是否已可開啟。
+ */
 function boardResult_(entry) {
   const p = PropertiesService.getScriptProperties(),
     prefix = 'MYPAD_BOARD_' + entry.id + '_',
@@ -127,6 +151,9 @@ function boardResult_(entry) {
     postCount: entry.postCount,
   };
 }
+/**
+ * finishBoardCopy_：在附件複製完成後完成看板建立，避免提前公開未完成副本。
+ */
 function finishBoardCopy_(entry) {
   const p = PropertiesService.getScriptProperties(),
     codeKey = 'MYPAD_BOARD_' + entry.id + '_MYPAD_JOIN_CODE';
@@ -236,6 +263,9 @@ function copyBoard(token, raw) {
     });
   });
 }
+/**
+ * managedBoardData_：取得管理操作的目標看板資料，包含必要的狀態核對。
+ */
 function managedBoardData_(id) {
   const p = PropertiesService.getScriptProperties(),
     entry = id ? registeredBoard_(id, true) : null;
@@ -243,6 +273,9 @@ function managedBoardData_(id) {
     JSON.parse(storageRead_(entry ? entry.dataId : p.getProperty('MYPAD_DATA_ID'))),
   );
 }
+/**
+ * requireManagedBoard_：驗證使用者有權管理指定看板，而非只在目前看板具有教師身分。
+ */
 function requireManagedBoard_(id, identity) {
   const b = managedBoardData_(id);
   MyPadCore.requireTeacher(b, identity);
@@ -385,10 +418,53 @@ function createBlankBoard(token, raw) {
     });
   });
 }
+// Called only with a verified teacher session after board authorization. This
+// profile contains a display name, never tokens; it grants no access by itself.
+/**
+ * rememberTeacherName_ — 在已通過看板教師權限後，保存 Google session 的可信姓名到私人 Script Properties；以 Email 雜湊為索引，不改寫 board.json。快取降低重複寫入，配額失敗不阻斷看板閱讀。
+ */
+function rememberTeacherName_(identity) {
+  const email = MyPadCore.teacherEmail(identity),
+    name =
+      typeof identity.name === 'string'
+        ? identity.name
+            .replace(/[\x00-\x1f\x7f]/g, '')
+            .trim()
+            .slice(0, 80)
+        : '';
+  if (!email || !name) return;
+  const key = 'MYPAD_TEACHER_NAME_' + hash_(email);
+  try {
+    if (cache_().get(key) === name) return;
+    const props = PropertiesService.getScriptProperties();
+    if (props.getProperty(key) !== name) props.setProperty(key, name);
+    cache_().put(key, name, 3600);
+  } catch (e) {
+    console.log('Teacher display name could not be cached.');
+  }
+}
+/**
+ * teacherRoster_ — 先檢查教師權限，再讀取名單所需的姓名快取；不讀取或列出其他未授權看板的教師資料。
+ */
+function teacherRoster_(board, identity) {
+  MyPadCore.requireTeacher(board, identity);
+  rememberTeacherName_(identity);
+  const profiles = {},
+    props = PropertiesService.getScriptProperties();
+  for (const email of [board.ownerEmail, ...(board.coTeachers || []).map((t) => t.email)].filter(
+    Boolean,
+  ))
+    profiles[email] = props.getProperty('MYPAD_TEACHER_NAME_' + hash_(email));
+  return MyPadCore.teacherRoster(board, identity, profiles);
+}
+/**
+ * getCoTeachers：取得本看板教師名單，僅允許已驗證的看板教師呼叫。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getCoTeachers(token) {
   return rpc_(() => {
     const identity = session_(token);
-    return MyPadCore.teacherRoster(readBoard_(), identity);
+    return teacherRoster_(readBoard_(), identity);
   });
 }
 /**
@@ -403,7 +479,7 @@ function setCoTeacher(token, input) {
       if (r.changed) writeBoard_(b);
       return {
         saved: true,
-        roster: MyPadCore.teacherRoster(b, identity),
+        roster: teacherRoster_(b, identity),
         board: MyPadCore.publicBoard(b, identity),
       };
     });
@@ -539,18 +615,30 @@ function boardRpc(boardId, name, args) {
 }
 
 // Logical deletion keeps immutable shared attachments and the private JSON available for restoration.
+/**
+ * boardState_：讀取看板啟用或軟刪除狀態。
+ */
 function boardState_(id) {
   if (id) return registeredBoard_(id, true);
   const p = PropertiesService.getScriptProperties(),
     raw = p.getProperty('MYPAD_ROOT_BOARD_STATE');
   return raw ? JSON.parse(raw) : { id: '', status: 'ready', managementRevision: 1 };
 }
+/**
+ * currentBoardDeleted_：判斷目前看板是否在已刪除狀態。
+ */
 function currentBoardDeleted_() {
   return boardState_(MP_BOARD_CONTEXT?.id || '').status === 'deleted';
 }
+/**
+ * assertBoardActive_：拒絕對已刪除看板進行一般操作。
+ */
 function assertBoardActive_() {
   if (currentBoardDeleted_()) MyPadCore.fail('BOARD_DELETED', '老師已刪除此看板，目前無法開啟。');
 }
+/**
+ * deletedBoardView_：建立已刪除看板的受限畫面資料。
+ */
 function deletedBoardView_(identity) {
   const b = managedBoardData_(storageBoardId_());
   return {
@@ -562,6 +650,11 @@ function deletedBoardView_(identity) {
     sections: [],
   };
 }
+/**
+ * changeBoardState_：在管理權限與版本核對後切換刪除或還原狀態，保留 Drive 內容。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ */
 function changeBoardState_(token, input, deleting) {
   return rpc_(() => {
     const identity = session_(token),

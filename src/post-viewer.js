@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文放大閱讀器
  * 將主內容與側邊資訊放在近滿版視窗，支援貼文切換、相片、PDF、影片及留言。
  * 關閉時釋放媒體資源、還原焦點與捲動；在全螢幕看板內開啟時保留外層狀態。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { pinnedFirst } from './post-highlights.js';
 import { youtubeVideos, youtubeEmbedUrl } from './youtube.js';
@@ -13,11 +13,17 @@ export const previewKind = (asset) =>
     : asset?.mime === 'application/pdf'
       ? 'pdf'
       : 'file';
+/**
+ * orderedVisiblePosts：依目前可見貼文與欄位順序整理放大閱讀導覽清單。
+ */
 export function orderedVisiblePosts(board) {
   return (board?.sections || []).flatMap((s) =>
     pinnedFirst((board.posts || []).filter((p) => p.sectionId === s.id)),
   );
 }
+/**
+ * shouldOpenPost：判斷點擊是否應開啟閱讀器，避免攔截按鈕、連結或輸入操作。
+ */
 export function shouldOpenPost(event, card) {
   if (
     event.defaultPrevented ||
@@ -30,6 +36,9 @@ export function shouldOpenPost(event, card) {
   if (globalThis.getSelection?.()?.toString()) return false;
   return !card.closest('#postViewer');
 }
+/**
+ * setupPostViewer：建立近滿版閱讀器，串接 PDF、圖片及貼文互動，關閉時恢復原看板位置。
+ */
 export function setupPostViewer({ context, fileURL, download, createPdf, handle }) {
   const $ = (id) => document.getElementById(id),
     dialog = $('postViewer'),

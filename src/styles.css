@@ -5439,3 +5439,53 @@ body.sticky-viewing {
     gap: 6px;
   }
 }
+
+/* Teacher names and accounts remain readable, including long school emails. */
+#coTeachersDialog {
+  width: min(620px, calc(100% - 32px));
+}
+.co-teachers-list-title {
+  font-size: 1rem;
+  margin: 24px 0 12px;
+}
+.co-teacher-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #dce6df;
+  border-radius: 12px;
+  background: #f2f6f2;
+}
+.co-teacher-identity {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.co-teacher-name {
+  font-size: 1.08rem;
+  color: #203f37;
+}
+.co-teacher-email {
+  font-size: 0.9rem;
+  color: #405b52;
+  line-height: 1.5;
+  user-select: text;
+}
+.co-teacher-role {
+  font-size: 0.78rem;
+  color: #52685f;
+}
+.co-teacher-row button {
+  flex-shrink: 0;
+  min-height: 44px;
+}
+#coTeacherForm {
+  padding-top: 12px;
+  border-top: 1px solid #dce6df;
+}
+#coTeacherLink {
+  margin-top: 8px;
+}

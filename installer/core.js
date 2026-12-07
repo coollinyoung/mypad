@@ -2,17 +2,13 @@
  * 【繁體中文註解版】快速安裝精靈的純資料規則
  * 建立四步驟狀態、正規化 Apps Script 網址、推導新入口與 OAuth callback，並產生暫存設定程式。
  * safeState 採白名單保存進度；密鑰獨立放在 secrets，只能存在記憶體及老師主動產生的暫存設定中。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
  */
-/**
- * 【繁體中文註解版】快速安裝精靈的純資料規則
- * 建立四步驟狀態、正規化 Apps Script 網址、推導新入口與 OAuth callback，並產生暫存設定程式。
- * safeState 採白名單保存進度；密鑰獨立放在 secrets，只能存在記憶體及老師主動產生的暫存設定中。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
- */
-// Installer data stays on this device. Only explicit, non-secret fields may persist.
+
+// 安裝進度只保存在目前裝置；只有白名單內、不含密鑰的欄位能寫入儲存空間。
 import { DEFAULT_ENTRY_BASE, entryBase, entryURLs } from '../hosted-entry/routing.js';
 export { DEFAULT_ENTRY_BASE };
+// 這是安裝設定資料的相容版本，並非產品版號；須與伺服器接受的格式一起調整。
 export const VERSION = '0.2.59';
 export const STEP_NAMES = ['建立 MyPad', 'Google 登入', 'Drive 選檔', '套用並開啟'];
 const compatibleVersions = [
@@ -37,6 +33,9 @@ const strings = [
   'nonce',
   'entryBase',
 ];
+/**
+ * newState：建立全新安裝進度與預設入口，不填入其他教師的部署資料。
+ */
 export function newState(nonce) {
   return {
     schema: 3,
@@ -57,18 +56,22 @@ export function newState(nonce) {
 /**
  * entryFor — 由部署 /exec 網址及入口基底推導 app、callback，讓其他教師不用手動改寫 PCPS 專用網址。
  */
-/**
- * entryFor — 由部署 /exec 網址及入口基底推導 app、callback，讓其他教師不用手動改寫 PCPS 專用網址。
- */
+
 export function entryFor(s) {
   return entryURLs(webUrl(s.webAppUrl), entryBase(s.entryBase || DEFAULT_ENTRY_BASE));
 }
+/**
+ * projectNumber：從 OAuth client ID 取得數字專案編號，減少重複手動輸入。
+ */
 export function projectNumber(value) {
   return (
     /^([0-9]{6,30})-[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.exec(String(value || ''))?.[1] ||
     ''
   );
 }
+/**
+ * scriptId：驗證並擷取 Apps Script 編輯器網址中的專案識別碼。
+ */
 export function scriptId(value) {
   const u = new URL(value.trim());
   const m = u.pathname.match(
@@ -78,6 +81,9 @@ export function scriptId(value) {
     throw Error('請貼上 Apps Script 編輯器網址（包含 /home/projects/…/edit），不是看板網址。');
   return m[1];
 }
+/**
+ * webUrl：驗證正式 /exec 部署網址，拒絕 /dev 或帶登入代碼的網址。
+ */
 export function webUrl(value) {
   const u = new URL(value.trim());
   const m = u.pathname.match(
@@ -94,6 +100,9 @@ export function webUrl(value) {
     throw Error('請貼上部署完成的 /exec 網址；不要包含 /dev、看板參數或登入代碼。');
   return 'https://script.google.com/macros/s/' + m[1] + '/exec';
 }
+/**
+ * clientId：檢查 Google OAuth 用戶端 ID 格式。
+ */
 export function clientId(value) {
   const s = String(value || '').trim();
   if (!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(s))
@@ -103,9 +112,7 @@ export function clientId(value) {
 /**
  * credentials — 解析 Google 網頁應用程式 OAuth JSON，確認 client ID、secret 與重新導向 URI 符合這次安裝；拒絕桌面應用程式用戶端。
  */
-/**
- * credentials — 解析 Google 網頁應用程式 OAuth JSON，確認 client ID、secret 與重新導向 URI 符合這次安裝；拒絕桌面應用程式用戶端。
- */
+
 export function credentials(text, url) {
   let x;
   try {
@@ -129,6 +136,9 @@ export function credentials(text, url) {
     cloudProjectId: typeof w.project_id === 'string' ? w.project_id : '',
   };
 }
+/**
+ * configFor：結合非密鑰進度與記憶體密鑰，建立老師即將套用的設定。
+ */
 export function configFor(s, secrets) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email))
     throw Error('請填寫這次部署使用的老師 Google 信箱。');
@@ -168,9 +178,7 @@ export function configFor(s, secrets) {
 /**
  * setupSource — 產生只供老師貼入自己編輯器的暫存 Setup.gs，內容含密鑰，不可放進 GitHub 或分送包；執行成功後刪除。
  */
-/**
- * setupSource — 產生只供老師貼入自己編輯器的暫存 Setup.gs，內容含密鑰，不可放進 GitHub 或分送包；執行成功後刪除。
- */
+
 export function setupSource(s, secrets) {
   const c = configFor(s, secrets);
   return (
@@ -184,9 +192,7 @@ export function setupSource(s, secrets) {
 /**
  * reportMatches — 核對安裝結果確實對應本次 nonce、Email、部署網址及入口設定，而非接受其他專案的舊成功報告。
  */
-/**
- * reportMatches — 核對安裝結果確實對應本次 nonce、Email、部署網址及入口設定，而非接受其他專案的舊成功報告。
- */
+
 export function reportMatches(r, s) {
   try {
     const e = entryFor(s);
@@ -211,6 +217,9 @@ export function reportMatches(r, s) {
     return false;
   }
 }
+/**
+ * parseReport：解析服務端安裝結果，核對本次 nonce、帳號與部署是否相符。
+ */
 export function parseReport(text, s) {
   const marker = 'MYPAD_SETUP_REPORT:',
     line = text.split('\n').find((l) => l.includes(marker));
@@ -224,6 +233,9 @@ export function parseReport(text, s) {
     throw Error('檢查結果與目前安裝設定不同，或檢查未通過。請重新產生設定程式、執行後再貼上結果。');
   return cleanReport(r);
 }
+/**
+ * cleanReport：只保留安裝報告允許保存的欄位，移除額外資料。
+ */
 function cleanReport(r) {
   const allowed = [
     'schema',
@@ -254,9 +266,7 @@ function cleanReport(r) {
 /**
  * safeState — 以明列欄位建立可保存的進度，不直接序列化整個執行狀態。client secret、Picker API key 等密鑰不得加入白名單。
  */
-/**
- * safeState — 以明列欄位建立可保存的進度，不直接序列化整個執行狀態。client secret、Picker API key 等密鑰不得加入白名單。
- */
+
 export function safeState(s) {
   const out = newState('');
   for (const k of strings) out[k] = typeof s[k] === 'string' ? s[k].slice(0, 2000) : '';
@@ -268,9 +278,7 @@ export function safeState(s) {
 /**
  * restoreState — 讀回非密鑰安裝進度並相容舊版狀態；格式或版本不符時拒絕，不把匯入的任意 JSON 原樣採用。
  */
-/**
- * restoreState — 讀回非密鑰安裝進度並相容舊版狀態；格式或版本不符時拒絕，不把匯入的任意 JSON 原樣採用。
- */
+
 export function restoreState(text) {
   let x;
   try {
@@ -291,9 +299,15 @@ export function restoreState(text) {
   if (!x.projectNumber) x.projectNumber = projectNumber(x.clientId);
   return safeState(x);
 }
+/**
+ * invalidate：設定改變時使舊安裝結果失效，避免沿用別次成功狀態。
+ */
 export function invalidate(s) {
   s.report = null;
 }
+/**
+ * stepError：依目前步驟檢查必要輸入，回傳清楚的補填原因。
+ */
 export function stepError(step, s, secrets) {
   try {
     switch (step) {

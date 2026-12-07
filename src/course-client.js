@@ -2,7 +2,7 @@
  * 【繁體中文註解版】課程下載與匯入進度介面
  * 整理快照、下載分塊、建立 ZIP，再以相同檔案及名稱續傳到新獨立看板。
  * 保存重試識別，不把教師密鑰放入分享包；下載前提醒檢查教材本身的個資。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { createCourseArchive, openCourseArchive, bytesToBase64 } from './course-archive.js';
 import { CHUNK_BYTES, fileChecksum } from './transfer-client.js';

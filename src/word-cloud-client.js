@@ -2,7 +2,7 @@
  * 【繁體中文註解版】文字雲題目、填答、QR 與結果畫面
  * 把活動專用輪詢、老師管理視窗與學生填答串起來，依活動 revision 拒絕舊回應。
  * 清空前顯示確認；送出時帶確認當下的版本，避免把確認期間新增的答案默默刪掉。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { syncActivityClock, activityNow, windowState, windowLabel } from './activity-time.js';
 import QRCode from 'qrcode';

@@ -36,3 +36,21 @@ test('co-teacher uncertain save keeps operation across reload; revoked teacher c
 test('student and student preview cannot force co-teacher management requests',()=>{
  for(const mode of ['student','preview','embed']){const s=setup('co');if(mode==='student')s.state.board.role='student';if(mode==='preview')s.state.board.studentView=true;if(mode==='embed')document.body.dataset.embed='board';s.ui.sync();s.$('coTeachersButton').click();s.submit('coTeacherForm');s.$('coTeacherConfirmYes').click();assert.equal(s.calls.length,0);assert.equal(s.$('coTeachersButton').hidden,true);}
 });
+
+test('teacher roster shows separate name, email and role, with safe text and an unknown-name fallback',async()=>{
+ const s=setup('co');s.$('coTeachersButton').click();
+ s.jobs[0].resolve({revision:1,ownerEmail:'owner@example.test',ownerName:'林老師',isOwner:true,teachers:[{email:'co@example.test',name:'王老師'},{email:'pending@example.test'},{email:'self@example.test',name:'<img src=x onerror=alert(1)>',isMe:true}]});s.jobs[1].resolve({url:'https://example.test/'});await tick();
+ const list=s.$('coTeachersList'),rows=list.querySelectorAll('.co-teacher-row');assert.equal(rows.length,4);
+ assert.equal(rows[0].querySelector('.co-teacher-name').textContent,'林老師');assert.equal(rows[0].querySelector('.co-teacher-email').textContent,'owner@example.test');assert.match(rows[0].textContent,/原授課教師 · 您/);
+ assert.equal(rows[1].querySelector('.co-teacher-name').textContent,'王老師');assert.equal(rows[1].querySelector('.co-teacher-email').textContent,'co@example.test');assert.equal(rows[2].querySelector('.co-teacher-name').textContent,'尚未取得姓名');
+ assert.equal(list.querySelector('img'),null);assert.equal(rows[3].querySelector('button'),null);
+ rows[1].querySelector('button').click();s.$('coTeacherConfirmYes').click();assert.equal(s.calls[2][2].email,'co@example.test');
+ s.jobs[2].resolve({saved:true,board:{role:'teacher'},roster:{revision:2,ownerEmail:'owner@example.test',ownerName:'林老師',teachers:[]}});await tick();assert.equal(list.querySelectorAll('.co-teacher-row').length,1);assert.match(list.textContent,/目前尚未加入協同教師/);
+});
+
+test('reopening reloads names without displaying stale accounts; logout discards late roster responses',async()=>{
+ const s=setup('co');await roster(s);assert.match(s.$('coTeachersList').textContent,/目前尚未加入協同教師/);
+ s.$('coTeachersClose').click();s.$('coTeachersButton').click();assert.match(s.$('coTeachersList').textContent,/正在載入/);assert.doesNotMatch(s.$('coTeachersList').textContent,/owner@example/);assert.equal(s.$('coTeacherCopyLink').disabled,true);
+ s.ui.reset();s.jobs[2].resolve({revision:2,ownerName:'舊帳號',ownerEmail:'old@example.test',teachers:[]});s.jobs[3].resolve({url:'https://example.test/old'});await tick();
+ assert.equal(s.$('coTeachersList').textContent,'');assert.equal(s.$('coTeacherLink').value,'');assert.equal(s.$('coTeachersDialog').open,false);
+});

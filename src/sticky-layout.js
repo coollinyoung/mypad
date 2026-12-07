@@ -2,7 +2,7 @@
  * 【繁體中文註解版】便利貼座標、尺寸與縮圖的共用規則
  * 集中定義白板範圍、顏色、預設尺寸及最小最大大小；前後端採用相同驗證。
  * 縮放畫面不等於改變儲存座標，轉換時必須使用一致的縮放倍率。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 export const STICKY_COLORS = ['yellow', 'pink', 'blue', 'green', 'purple', 'orange'];
 export const STICKY_PALETTE = {
@@ -23,9 +23,15 @@ export const STICKY_LABELS = {
 };
 export const STICKY_WIDTH = 2400,
   STICKY_HEIGHT = 1600;
+/**
+ * stickySize：限制便利貼的寬高範圍。
+ */
 export function stickySize(n) {
   return { width: n.width ?? 240, height: n.height ?? 220 };
 }
+/**
+ * validStickyRect：檢查便利貼位置與尺寸是否合法。
+ */
 export function validStickyRect(n) {
   return (
     Number.isInteger(n.x) &&
@@ -42,6 +48,9 @@ export function validStickyRect(n) {
     n.y + n.height <= STICKY_HEIGHT
   );
 }
+/**
+ * stickyPosition：把便利貼位置限制在允許的畫布範圍。
+ */
 export function stickyPosition(n) {
   const size = stickySize(n);
   return {
@@ -50,6 +59,9 @@ export function stickyPosition(n) {
     y: Math.max(0, Math.min(STICKY_HEIGHT - size.height, Math.round(n.y))),
   };
 }
+/**
+ * resizeSticky：依拖曳邊緣計算新位置與尺寸並套用最小大小限制。
+ */
 export function resizeSticky(n, edge, dx, dy) {
   const { width, height } = stickySize(n),
     right = n.x + width,
@@ -72,6 +84,9 @@ export function resizeSticky(n, edge, dx, dy) {
   }
   return { x, y, width: w, height: h };
 }
+/**
+ * normalizeStickyDraft：整理便利貼草稿，補齊必要欄位並拒絕超限內容。
+ */
 export function normalizeStickyDraft(raw, fail) {
   if (!Array.isArray(raw) || raw.length > 500) fail('INVALID_INPUT', '便利貼草稿格式不正確。');
   const notes = raw.map((n) => {
@@ -92,6 +107,9 @@ export function normalizeStickyDraft(raw, fail) {
     fail('INVALID_INPUT', '便利貼識別碼重複。');
   return notes;
 }
+/**
+ * stickyPreview：建立貼文卡片內的便利貼牆縮圖資料。
+ */
 export function stickyPreview(notes) {
   return (notes || [])
     .filter((n) => !n.deletedAt)

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】本機示範資料與模擬 RPC
  * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
  * 這不是正式 Google 登入或 Drive 保存；重新開啟示範頁不保證保留資料。不能用示範成功證明線上容量。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { activityScheduleState, setActivitySchedule } from '../src/activity-schedule.js';
 import * as peerReview from '../src/peer-review.js';
@@ -213,6 +213,9 @@ if (demoBoards.has(demoBoardId)) {
   demoJoinCode = saved.joinCode;
   demoJoinRevision = saved.joinRevision;
 }
+/**
+ * persistDemoBoards：保存本機示範看板狀態，不讀寫正式 Google Drive。
+ */
 function persistDemoBoards() {
   demoBoards.set(demoBoardId, {
     ...demoBoards.get(demoBoardId),
@@ -427,6 +430,7 @@ window.MYPAD_DEMO = {
         return teacherRoster(board, identity);
       case 'setCoTeacher': {
         changeCoTeacher(board, identity, args[1], new Date().toISOString());
+        persistDemoBoards();
         return {
           saved: true,
           roster: teacherRoster(board, identity),

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同儕互評的教師指派與學生填答
  * 教師建立活動、選作品及參與者，學生只顯示自己的任務與可見回饋。
  * 回饋包含優點、問題及建議，成功保存後更新任務版本；截止後保留閱讀，禁止新送出或修改。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { syncActivityClock, activityNow, windowState, windowLabel } from './activity-time.js';
 import { formatContentTime } from './content-time.js';

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文拖曳排序與跨欄移動
  * 將指標位置轉成目標欄位與插入錨點，再提交貼文版號與全板排序版號。
  * 拖曳期間避免輪詢重建 DOM 破壞操作；學生只取得自己貼文的移動控制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { pinnedFirst } from './post-highlights.js';
 import { mayPostToSection } from './group-access.js';

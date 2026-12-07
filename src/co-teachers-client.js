@@ -2,7 +2,7 @@
  * 【繁體中文註解版】協同教師管理對話框
  * 顯示原教師與協同教師名單，收集 Google Email 並處理新增／移除的保存狀態。
  * 這是 MyPad 內的看板權限，不會直接把私人 Drive 資料夾共用給該 Email。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 /**
  * setupCoTeachers — 顯示原教師與協同教師名單，收集 Google Email 並處理新增／移除的保存狀態。
@@ -24,6 +24,7 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
     !context().board?.deleted &&
     !document.body.dataset.embed;
   const key = () => 'mypad:co-teacher:' + context().identity?.sub;
+  // 切換帳號時只讀取該帳號尚未確認的操作；角色或檢視模式不允許時立即關閉管理視窗。
   function sync() {
     $('coTeachersButton').hidden = !allowed();
     if (sub !== context().identity?.sub) {
@@ -40,45 +41,69 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
     }
     controls();
   }
+  // 讀取或保存期間禁止重複操作；未取得名單版號之前，也不能送出新增要求。
   function controls() {
     $('coTeacherAdd').disabled = busy || !!pending || !roster || !allowed();
     $('coTeacherEmail').disabled = busy || !!pending;
+    $('coTeacherCopyLink').disabled = busy || !$('coTeacherLink').value || !allowed();
     $('coTeacherRetry').hidden = !pending;
     $('coTeacherRetry').disabled = busy;
     $('coTeacherConfirmYes').disabled = busy;
     $('coTeacherConfirmNo').disabled = busy;
-    for (const b of $('coTeachersList').querySelectorAll('button')) b.disabled = busy || !!pending;
+    for (const b of $('coTeachersList').querySelectorAll('button'))
+      b.disabled = busy || !!pending || !allowed();
   }
+  // 以文字節點顯示姓名與 Email，避免姓名中的 HTML 被當成網頁執行。
   function paint() {
     const list = $('coTeachersList');
     list.replaceChildren();
-    const owner = document.createElement('p');
-    owner.textContent =
-      '原授課教師：' + (roster?.ownerEmail || '看板建立者') + '（永久保留管理權限）';
-    list.append(owner);
-    for (const t of roster?.teachers || []) {
+    function person(name, email, role, isMe, removable) {
       const row = document.createElement('div');
-      row.className = 'board-list-row';
-      const label = document.createElement('span');
-      label.textContent = t.email + (t.isMe ? '（您）' : '');
+      row.className = 'co-teacher-row';
+      const label = document.createElement('div');
+      label.className = 'co-teacher-identity';
+      const title = document.createElement('strong');
+      title.className = 'co-teacher-name';
+      title.textContent = name || '尚未取得姓名';
+      const account = document.createElement('span');
+      account.className = 'co-teacher-email';
+      account.textContent = email || '尚未取得帳號';
+      const badge = document.createElement('span');
+      badge.className = 'co-teacher-role';
+      badge.textContent = role + (isMe ? ' · 您' : '');
+      label.append(title, account, badge);
       row.append(label);
-      if (!t.isMe) {
+      if (removable) {
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'secondary small';
         b.textContent = '移除';
-        b.onclick = () => ask('remove', t.email);
+        b.setAttribute('aria-label', '移除協同教師 ' + email);
+        b.onclick = () => ask('remove', email);
         row.append(b);
       }
       list.append(row);
     }
+    person(roster?.ownerName, roster?.ownerEmail, '原授課教師', roster?.isOwner, false);
+    for (const t of roster?.teachers || []) person(t.name, t.email, '協同教師', t.isMe, !t.isMe);
+    if (!roster?.teachers?.length) {
+      const empty = document.createElement('p');
+      empty.className = 'hint';
+      empty.textContent = '目前尚未加入協同教師。';
+      list.append(empty);
+    }
     controls();
   }
+  // 每次開啟重新讀取最新名單；generation 與 token 防止舊請求覆蓋新帳號的畫面。
   async function load() {
     if (!allowed()) return;
     const token = context().token,
       run = ++generation;
     busy = true;
+    roster = null;
+    $('coTeachersList').textContent = '正在載入教師名單…';
+    $('coTeacherLink').value = '';
+    $('coTeacherStatus').textContent = '';
     controls();
     try {
       const [r, share] = await Promise.all([
@@ -94,6 +119,7 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
         : '加入後請把看板連結交給協同教師，以指定 Google 帳號登入即可。';
     } catch (e) {
       if (run === generation) {
+        $('coTeachersList').replaceChildren();
         $('coTeacherStatus').textContent = e.message || '讀取失敗，請重新開啟。';
         if (e.code === 'LOGIN_REQUIRED') handle(e);
       }
@@ -104,6 +130,7 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
       }
     }
   }
+  // 先顯示即將授予或移除的權限，確認後才建立可重試的操作資料。
   function ask(action, email) {
     if (!allowed() || busy || pending || !roster) return;
     choice = { action, email };
@@ -115,6 +142,8 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
         : '將移除 ' + email + ' 的協同教師權限；其既有作品保留。是否繼續？';
     confirm.showModal();
   }
+  // 斷線時沿用同一筆 operationId 重試；收到伺服器 saved 後才清除待確認操作。
+  // 權限、版號或輸入錯誤不應重送，須重新讀取名單後再操作。
   async function commit() {
     if (!allowed() || busy || !pending) return;
     const run = ++generation,
@@ -205,6 +234,11 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
       choice = null;
       dialog.close();
       confirm.close();
+      $('coTeachersList').replaceChildren();
+      $('coTeacherEmail').value = '';
+      $('coTeacherLink').value = '';
+      $('coTeacherStatus').textContent = '';
+      $('coTeacherConfirmText').textContent = '';
       $('coTeachersButton').hidden = true;
     },
   };

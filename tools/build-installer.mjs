@@ -2,11 +2,14 @@
  * 【繁體中文註解版】把精靈與正式程式組成 START.html
  * 將 core/client、樣式及可下載的部署檔嵌入離線精靈，減少老師尋找檔案的步驟。
  * 產生的是不含教師密鑰的空白安裝工具，不能把實際完成安裝的暫存 Setup.gs 當成模板。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 import path from 'node:path';
+/**
+ * buildInstaller：把已建置程式與精靈樣式內嵌成可離線開啟的 START.html。
+ */
 export async function buildInstaller(root, out, { code, html }) {
   const bundle = await build({
     entryPoints: [path.join(root, 'installer/client.js')],

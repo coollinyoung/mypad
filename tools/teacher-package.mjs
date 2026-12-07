@@ -2,11 +2,11 @@
  * 【繁體中文註解版】教師部署包白名單與完整性檢查
  * 只有 TEACHER_FILES 明列的檔案可以加入 ZIP；封裝後重新解開逐項比對，並提供 SHA-256 清單。
  * 新增文件需明確加入白名單，禁止直接把整個工作資料夾連同憑證或班級內容壓縮。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { zipSync, unzipSync, strToU8 } from 'fflate';
 import { createHash } from 'node:crypto';
-// Explicit allowlist: operational reports, local credentials and classroom data never ship.
+// 只有白名單內的檔案可以分送；操作報告、本機憑證與真實課程資料不得進入部署包。
 export const TEACHER_FILES = {
   'START.html': 'dist/START.html',
   'INSTALL.html': 'dist/INSTALL.html',
@@ -16,7 +16,7 @@ export const TEACHER_FILES = {
   'PREVIEW.html': 'dist/PREVIEW.html',
   'README.txt': 'tools/TEACHER-README.txt',
   'VALIDATION.txt': 'tools/INSTALLER-VALIDATION.txt',
-  'INSTALLER-REPORT.json': 'docs/installer-v0.2.65.json',
+  'INSTALLER-REPORT.json': 'docs/installer-v0.2.66.json',
   'TEST-REPORT.txt': 'dist/TEST-REPORT.txt',
   'BACKGROUND-PHOTOS-CREDITS.txt': 'dist/BACKGROUND-PHOTOS-CREDITS.txt',
   'PDFJS-LICENSE.txt': 'dist/PDFJS-LICENSE.txt',
@@ -34,6 +34,9 @@ export const TEACHER_FILES = {
   'hosted-entry/config.js': 'hosted-entry/config.js',
   'hosted-entry/routing.js': 'hosted-entry/routing.js',
 };
+/**
+ * teacherArchive：依白名單封裝教師 ZIP，重新解開比對每個檔案並附上 SHA-256。
+ */
 export function teacherArchive(version, files) {
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid release version');
   const expected = Object.keys(TEACHER_FILES).sort(),

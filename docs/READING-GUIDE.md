@@ -111,3 +111,7 @@ b.version++;                        // 讓整個看板知道要更新
 ## 教師首頁
 
 先讀 `src/teacher-home.js` 的入口判斷與搜尋規則，再讀 `src/teacher-home-client.js` 的畫面生命週期。`src/boards.gs` 的 listBoards 與 getBoardCardBackground 逐板驗證教師身分，不能只靠隱藏按鈕限制權限。`src/client.js` 的 openLanding 協調一般首頁與明確指定課程，`src/server.gs` 及 `hosted-entry/core.js` 保留登入回跳目的地。
+
+## v0.2.66 註解涵蓋範圍
+
+109 個來源與工具模組、562 個頂層具名函式具中文用途說明，另保留重要權限、重試與資料流註解。註解以解釋目的與限制為主，不為每行重述語法。可搭配 [協同教師資料流](CO-TEACHER-DIRECTORY.md)、[程式檢查報告](CODE-REVIEW-v0.2.66.md) 與 [自動安裝研究](INSTALLATION-AUTOMATION.md) 閱讀。測試檔的案例名稱與第三方套件原文保留。

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】匯出資料整理
  * 把可見貼文與回應轉為表格、CSV 或試算表資料結構。
  * 匯出依目前可見資料，不能繞過服務端角色過濾；試算表文字要避免被誤判成可執行公式。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { pinnedFirst } from './post-highlights.js';
 import { normalizeBackgroundTheme } from './backgrounds.js';
@@ -15,6 +15,9 @@ export const escapeXML = (value) =>
       /[&<>"']/g,
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c],
     );
+/**
+ * canonicalURL：驗證分享入口網址並整理可保留的參數。
+ */
 export function canonicalURL(raw) {
   const u = new URL(raw);
   if (!/^https?:$/.test(u.protocol) || u.username || u.password) throw Error('看板網址不正確。');
@@ -33,6 +36,9 @@ export function canonicalURL(raw) {
   u.hash = '';
   return u.href;
 }
+/**
+ * embedCode：產生指向正式看板入口的嵌入 HTML。
+ */
 export function embedCode(raw, mode = 'board', size = 'medium', autoplay = false) {
   const url = new URL(canonicalURL(raw));
   mode = ['board', 'preview', 'slides'].includes(mode) ? mode : 'board';
@@ -50,6 +56,9 @@ export function embedCode(raw, mode = 'board', size = 'medium', autoplay = false
     '" style="max-width:100%;border:1px solid #d8e2dc;border-radius:12px" loading="lazy" referrerpolicy="no-referrer"></iframe>'
   );
 }
+/**
+ * safeFilename：移除檔名中不適合下載的字元並套用長度限制。
+ */
 export function safeFilename(value, fallback = 'MyPad') {
   let s = String(value || '')
     .normalize('NFC')
@@ -62,6 +71,9 @@ export function safeFilename(value, fallback = 'MyPad') {
   return s;
 }
 // Explicit projection: export content only, never roster, private trash, auth or vote identities.
+/**
+ * shareSnapshot：建立目前可匯出的可見看板快照。
+ */
 export function shareSnapshot(board) {
   return {
     appearance: board.appearance
@@ -127,9 +139,15 @@ export function shareSnapshot(board) {
       })),
   };
 }
+/**
+ * orderedPosts：依欄位與貼文順序排列匯出內容。
+ */
 export function orderedPosts(b) {
   return b.sections.flatMap((s) => pinnedFirst(b.posts.filter((p) => p.sectionId === s.id)));
 }
+/**
+ * exportTables：把看板內容轉成貼文及互動資料表。
+ */
 export function exportTables(b) {
   const posts = [
       [
@@ -200,6 +218,9 @@ export function exportTables(b) {
   }
   return { 貼文: posts, 留言: comments, 附件: files, 投票: votes };
 }
+/**
+ * csv：將資料表轉成 CSV，處理引號、換行與試算表公式風險。
+ */
 export function csv(rows) {
   return (
     '\uFEFF' +
@@ -216,6 +237,9 @@ export function csv(rows) {
       .join('\r\n')
   );
 }
+/**
+ * csvArchive：把多份 CSV 表格打包成下載檔。
+ */
 export function csvArchive(b) {
   return zipSync(
     Object.fromEntries(
@@ -229,6 +253,9 @@ const colName = (i) => {
   for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s;
   return s;
 };
+/**
+ * xlsx：產生 Excel 活頁簿並保留表格欄位。
+ */
 export function xlsx(b) {
   const tables = Object.entries(exportTables(b)),
     files = {},
@@ -323,6 +350,9 @@ export function xlsx(b) {
   );
   return zipSync(files, { level: 6 });
 }
+/**
+ * attachmentBatches：依附件容量與數量安排批次下載。
+ */
 export function attachmentBatches(b, limit = 20 * 1024 * 1024) {
   const batches = [];
   let batch = [],

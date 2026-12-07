@@ -2,7 +2,7 @@
  * 【繁體中文註解版】表情抽屜與鍵盤互動
  * 滑鼠停留、觸控長按或鍵盤開啟抽屜，再選取四種表情；Esc 與點外部可收起。
  * 尊重減少動畫偏好；畫面總數由已保存的伺服器狀態更新。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { REACTIONS, reactionLabel } from './reactions.js';
 import { reactionIcon } from './reaction-icons.js';

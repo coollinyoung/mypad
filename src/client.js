@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器主控制器：把各功能接到實際畫面
  * Index.html 提供固定元素 ID，本檔以 state 保存目前登入、看板快照、草稿與操作狀態，再把相依函式注入各 setup… 模組。
  * sendAPI 統一處理 Apps Script RPC；功能模組不直接掌握 Google 密鑰。非同步回應可能晚於登出或切換看板，因此需比對 token、refreshId 或操作代次。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { setupTeacherHome } from './teacher-home-client.js';
 import { wantsTeacherHome } from './teacher-home.js';
@@ -164,11 +164,17 @@ function sendAPI(name, ...args) {
     else runner[name](...args);
   });
 }
+/**
+ * tell：顯示主要操作訊息，區分一般提示與錯誤。
+ */
 function tell(message, error = false) {
   $('message').hidden = !message;
   $('message').textContent = message || '';
   $('message').classList.toggle('error', error);
 }
+/**
+ * handle：統一處理 RPC 錯誤，包含登入失效時的畫面與身分清理。
+ */
 function handle(error) {
   if (error.code === 'VIEW_CHANGED') return;
   if (error.code === 'BOARD_DELETED') {
@@ -188,6 +194,9 @@ function handle(error) {
   tell(error.message || '操作未完成，請稍後重試。', true);
   if (error.code === 'LOGIN_REQUIRED') resetLogin();
 }
+/**
+ * hint：更新表單提示，將驗證問題放在對應操作附近。
+ */
 function hint(message) {
   $('saveStatus').textContent = message;
 }
@@ -209,6 +218,9 @@ async function digest(v) {
     .replace(/\//g, '_')
     .replace(/=+$/, '');
 }
+/**
+ * el：建立 DOM 元素，文字內容使用文字節點，避免注入 HTML。
+ */
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -221,9 +233,15 @@ function el(tag, cls, text) {
 function syncAccount(identity = state.identity) {
   showAccountIdentity($('accountName'), $('accountEmail'), identity);
 }
+/**
+ * remember：記住可恢復的前端狀態，供重新整理或切換畫面接續。
+ */
 function remember() {
   store.set('mypad:session', JSON.stringify({ token: state.token, identity: state.identity }));
 }
+/**
+ * draftKey：依帳號與看板區分草稿的儲存鍵。
+ */
 function draftKey() {
   return (
     'mypad:draft:' +
@@ -255,6 +273,9 @@ function saveDraft() {
     }),
   );
 }
+/**
+ * syncComposerFeatures：依老師功能開關更新編輯器可用的投稿工具。
+ */
 function syncComposerFeatures() {
   const disabled = (key) => state.busy || !enabledFeature(state.board, key);
   for (const [key, ids] of Object.entries({
@@ -277,12 +298,18 @@ function syncComposerFeatures() {
     }
   if (!enabledFeature(state.board, 'uploads')) stopCamera();
 }
+/**
+ * changed：標示草稿內容已變動並更新可發布狀態。
+ */
 function changed() {
   if (state.busy) return;
   state.operationId = id();
   saveDraft();
   publishState();
 }
+/**
+ * publishState：計算發布按鈕狀態，避免不完整或重複送出。
+ */
 function publishState() {
   const options = state.pollDraft?.options,
     validPoll =
@@ -310,6 +337,9 @@ function publishState() {
   $('colorDot').style.background = colorMap[$('postColor').value];
   syncComposerFeatures();
 }
+/**
+ * setBusy：在保存期間停用相關控制，完成後恢復操作。
+ */
 function setBusy(value) {
   state.busy = value;
   $('postForm')
@@ -320,9 +350,15 @@ function setBusy(value) {
   renderStickyTool();
   publishState();
 }
+/**
+ * pollLocked：判斷編輯或拖曳狀態是否需要暫緩重繪看板。
+ */
 function pollLocked() {
   return !!state.board?.posts.find((p) => p.id === state.editingPostId)?.poll?.total;
 }
+/**
+ * renderPollEditor：呈現投票題目與選項的編輯欄位。
+ */
 function renderPollEditor() {
   const draft = state.pollDraft,
     locked = pollLocked();
@@ -359,6 +395,9 @@ function renderPollEditor() {
   $('addPollOption').disabled = locked || state.busy || draft.options.length >= 6;
   $('removePoll').disabled = locked || state.busy;
 }
+/**
+ * pollBox：建立貼文內的投票選項與結果區。
+ */
 function pollBox(post) {
   const poll = post.poll,
     box = el('section', 'poll-results');
@@ -414,6 +453,9 @@ function pollBox(post) {
   box.append(status, el('small', 'poll-sync', '自己的票即時確認；其他票每 3 秒檢查更新。'));
   return box;
 }
+/**
+ * updatePollBox：以新資料同步投票結果，保留相應互動狀態。
+ */
 function updatePollBox(post) {
   const old = [...document.querySelectorAll('[data-poll-post]')].find(
     (e) => e.dataset.pollPost === post.id,
@@ -471,12 +513,18 @@ async function vote(post, optionId) {
     }
   }
 }
+/**
+ * disposeAttachments：釋放附件預覽資源，避免持續占用 Blob URL 與記憶體。
+ */
 function disposeAttachments() {
   state.attachments.forEach((a) => {
     if (a.preview) URL.revokeObjectURL(a.preview);
   });
   state.attachments = [];
 }
+/**
+ * stopCamera：停止相機媒體串流，離開拍攝介面後不繼續使用鏡頭。
+ */
 function stopCamera() {
   state.stream?.getTracks().forEach((t) => t.stop());
   state.stream = null;
@@ -556,12 +604,21 @@ function resetLogin() {
   ].forEach((k) => ($(k).hidden = true));
   boardScroll.refresh();
 }
+/**
+ * schedule：安排下一次看板讀取，交由輪詢器控制請求頻率。
+ */
 function schedule() {
   boardPolling.schedule();
 }
+/**
+ * refresh：更新看板內容，處理讀取結果與登入／網路錯誤。
+ */
 function refresh() {
   return boardPolling.request();
 }
+/**
+ * syncStudentView：同步唯讀學生檢視的控制與可見內容。
+ */
 function syncStudentView() {
   const button = $('studentViewButton'),
     active = viewAccess.active;
@@ -651,6 +708,9 @@ async function toggleStudentView() {
   }
 }
 $('studentViewButton').onclick = toggleStudentView;
+/**
+ * readLatestBoard：依目前教師或學生檢視狀態取得正確的資料投影。
+ */
 async function readLatestBoard() {
   if (!state.token || homeUI.active) return;
   const n = ++state.refreshId,
@@ -712,10 +772,16 @@ async function readLatestBoard() {
     }
   }
 }
+/**
+ * blobFrom：把附件回應轉成瀏覽器 Blob，供預覽或下載使用。
+ */
 function blobFrom(r) {
   const bytes = Uint8Array.from(atob(r.base64), (c) => c.charCodeAt(0));
   return new Blob([bytes], { type: r.mime });
 }
+/**
+ * fileURL：取得附件的暫存物件網址，避免公開 Drive 原始檔案。
+ */
 async function fileURL(post, a, progress = () => {}) {
   if (mediaCache.has(a.id)) return mediaCache.get(a.id);
   const token = state.token,
@@ -739,6 +805,9 @@ async function fileURL(post, a, progress = () => {}) {
   mediaSizes.set(a.id, blob.size);
   return url;
 }
+/**
+ * download：觸發瀏覽器下載附件並管理暫存資源。
+ */
 async function download(post, a, button) {
   const label = button.textContent;
   button.disabled = true;
@@ -776,6 +845,9 @@ const imageObserver = new IntersectionObserver(
     }),
   { rootMargin: '50px' },
 );
+/**
+ * renderReviewMode：更新審核模式與待審作品相關提示。
+ */
 function renderReviewMode() {
   const b = state.board;
   if (!b) return;
@@ -800,6 +872,9 @@ function renderReviewMode() {
     (required ? '學生還原後須重新經老師審核。' : '目前免審核，學生還原後會直接發布。') +
     '附件保留在老師 Drive；此處不會永久刪除檔案。';
 }
+/**
+ * renderDeletedBoard：顯示已刪除看板狀態及具權限者的還原入口。
+ */
 function renderDeletedBoard() {
   if (!state.showingDeleted) {
     saveDraft();
@@ -1152,6 +1227,9 @@ function render(force = false) {
   responseUI.restore();
   if (!$('editorOverlay').hidden) publishState();
 }
+/**
+ * panel：切換主要頁面區塊，確保目前流程使用正確畫面。
+ */
 function panel(name) {
   ['link', 'camera', 'drive'].forEach((k) => {
     $(k + 'Panel').hidden = k !== name;
@@ -1159,6 +1237,9 @@ function panel(name) {
   });
   if (name !== 'camera') stopCamera();
 }
+/**
+ * openSectionDialog：開啟新增欄位表單並準備輸入狀態。
+ */
 function openSectionDialog() {
   if (state.board?.role !== 'teacher' || state.addingSection) return;
   state.sectionOperation = state.sectionOperation || id();
@@ -1166,6 +1247,9 @@ function openSectionDialog() {
   $('sectionDialog').showModal();
   $('sectionName').focus();
 }
+/**
+ * createSection：提交新欄位，保存成功後更新看板。
+ */
 async function createSection(e) {
   e.preventDefault();
   if (state.addingSection || state.board?.role !== 'teacher') return;
@@ -1206,6 +1290,9 @@ async function createSection(e) {
     $('confirmSection').textContent = '新增';
   }
 }
+/**
+ * openEditor：為新貼文或既有貼文建立編輯草稿，保留版本資訊。
+ */
 function openEditor(section, post) {
   if (state.busy) return;
   if (!state.board?.sections.some((s) => mayPostToSection(state.board, s.id))) {
@@ -1293,6 +1380,9 @@ function openEditor(section, post) {
   publishState();
   $('postTitle').focus();
 }
+/**
+ * closeEditor：離開貼文編輯器並釋放相機及附件預覽資源。
+ */
 function closeEditor() {
   if (state.busy) return;
   stopCamera();
@@ -1300,6 +1390,9 @@ function closeEditor() {
   $('editorOverlay').hidden = true;
   state.lastFocus?.focus();
 }
+/**
+ * renderAttachments：依附件種類建立預覽、移除與相片集控制。
+ */
 function renderAttachments() {
   const photos = state.attachments.filter(isPhoto);
   $('albumOptions').hidden = !photos.length && state.photoLayout !== 'album';
@@ -1396,6 +1489,9 @@ function renderAttachments() {
   });
   publishState();
 }
+/**
+ * canAdd：檢查草稿是否仍可加入附件，避免超出數量或容量限制。
+ */
 function canAdd(size = 0, mime, kind = 'file') {
   if (state.attachments.length >= MAX_ALBUM_ITEMS)
     throw Error(
@@ -1410,6 +1506,9 @@ function canAdd(size = 0, mime, kind = 'file') {
   );
   if (issue) throw Error(issue);
 }
+/**
+ * addAlbumFiles：把選取的多張照片加入相片集，套用張數與檔案限制。
+ */
 async function addAlbumFiles(files) {
   if (!files.length || state.busy) return;
   const token = state.token,
@@ -1455,6 +1554,9 @@ async function addAlbumFiles(files) {
     }
   }
 }
+/**
+ * addFiles：處理一般檔案選取與上傳，完成後加入草稿引用。
+ */
 function addFiles(files, source = 'upload') {
   try {
     for (const file of files) {
@@ -1480,6 +1582,9 @@ function addFiles(files, source = 'upload') {
     renderAttachments();
   }
 }
+/**
+ * addLink：驗證網址後加入連結附件，YouTube 預覽沿用同一附件流程。
+ */
 function addLink() {
   try {
     const url = cleanLink($('linkInput').value.trim());
@@ -1493,6 +1598,9 @@ function addLink() {
     hint(e.message);
   }
 }
+/**
+ * readFile：讀取本機檔案內容，供上傳與預覽處理。
+ */
 function readFile(file) {
   return new Promise((resolve, reject) => {
     const r = new FileReader();
@@ -1501,6 +1609,9 @@ function readFile(file) {
     r.readAsDataURL(file);
   });
 }
+/**
+ * submit：提交貼文草稿，等待伺服器確認保存後才更新成功畫面。
+ */
 async function submit(e) {
   e.preventDefault();
   if (state.busy || $('submitButton').disabled) return;
@@ -1580,6 +1691,9 @@ async function submit(e) {
     setBusy(false);
   }
 }
+/**
+ * startCamera：要求瀏覽器相機串流，拒絕或裝置不可用時顯示提示。
+ */
 async function startCamera() {
   try {
     stopCamera();
@@ -1604,6 +1718,9 @@ async function startCamera() {
     stopCamera();
   }
 }
+/**
+ * capturePhoto：擷取目前鏡頭影像並轉為可上傳的照片附件。
+ */
 async function capturePhoto() {
   try {
     const video = $('cameraVideo');
@@ -1623,6 +1740,9 @@ async function capturePhoto() {
   }
 }
 let pickerPromise;
+/**
+ * loadPicker：載入 Google Picker 程式，避免每次選檔重複初始化。
+ */
 function loadPicker() {
   return (pickerPromise ||= (async () => {
     if (!window.gapi)
@@ -1643,6 +1763,9 @@ function loadPicker() {
     );
   })());
 }
+/**
+ * chooseDrive：開啟投稿者自己的 Drive 選檔器，取得選取結果後進行匯入。
+ */
 async function chooseDrive() {
   try {
     canAdd();
@@ -1734,6 +1857,9 @@ const icons = {
   link: '<path d="m10 14 4-4M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 12a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1"/>',
   drive: '<path d="m8 3 8 0 7 13-4 6H5l-4-6zm0 0 11 19M1 16h22M16 3 5 22"/>',
 };
+/**
+ * askDelete：先顯示貼文刪除確認，尚不提交刪除要求。
+ */
 function askDelete(post) {
   state.deleteTarget = { postId: post.id, baseRevision: post.revision, operationId: id() };
   $('deleteTitle').textContent = '刪除「' + post.title + '」？';
@@ -1742,6 +1868,9 @@ function askDelete(post) {
   $('deleteDialog').showModal();
   $('cancelDelete').focus();
 }
+/**
+ * confirmDelete：依使用者確認提交貼文軟刪除，保留可還原資料。
+ */
 async function confirmDelete() {
   const input = state.deleteTarget;
   $('confirmDelete').disabled = true;
@@ -1765,6 +1894,9 @@ async function confirmDelete() {
     $('cancelDelete').disabled = false;
   }
 }
+/**
+ * reloadEditContent：遇到編輯衝突時重讀目前版本，避免舊草稿直接覆寫新內容。
+ */
 async function reloadEditContent() {
   $('confirmReload').disabled = true;
   $('cancelReload').disabled = true;
@@ -1784,6 +1916,9 @@ async function reloadEditContent() {
     $('cancelReload').disabled = false;
   }
 }
+/**
+ * renderTrash：呈現目前身分有權處理的已刪除貼文。
+ */
 function renderTrash() {
   $('trashList').replaceChildren();
   const posts = state.board?.trash || [];
@@ -2042,6 +2177,9 @@ window.addEventListener('pagehide', stopCamera);
 window.addEventListener('online', () => {
   if (state.token) refresh();
 });
+/**
+ * init：啟動看板，接回登入、載入公開設定並恢復可用的 session。
+ */
 async function init() {
   if (window.MYPAD_DEMO) {
     loginUI.signedIn();
@@ -2120,6 +2258,9 @@ async function init() {
     handle(e);
   }
 }
+/**
+ * renderStickyTool：同步貼文草稿中的便利貼白板工具與縮圖。
+ */
 function renderStickyTool() {
   $('stickyTool').setAttribute('aria-pressed', String(!!state.whiteboardEnabled));
   $('stickyTool').disabled = state.busy || !enabledFeature(state.board, 'whiteboard');
@@ -2135,6 +2276,9 @@ function renderStickyTool() {
     );
   }
 }
+/**
+ * openComposerWhiteboard：從貼文編輯器直接滿版開啟便利貼白板。
+ */
 function openComposerWhiteboard() {
   if (state.busy || (!enabledFeature(state.board, 'whiteboard') && !state.whiteboardEnabled))
     return;
@@ -2196,6 +2340,9 @@ const boardScroll = setupBoardScroll({
   previous: $('boardScrollLeft'),
   next: $('boardScrollRight'),
 });
+/**
+ * applyBoardChange：接收已保存的看板資料並同步相關功能畫面。
+ */
 function applyBoardChange(board) {
   syncActivityClock(board.serverNow);
   if (viewAccess.active || !state.board) return;
@@ -2356,6 +2503,9 @@ const homeUI = setupTeacherHome({
     syncAccount();
   },
 });
+/**
+ * goTeacherHome：切換至教師首頁並保留正確的入口路由。
+ */
 function goTeacherHome() {
   const url = document.body.dataset.homeUrl;
   if (!url) return homeUI.open();
@@ -2365,6 +2515,9 @@ function goTeacherHome() {
   link.click();
 }
 $('teacherHomeButton').onclick = goTeacherHome;
+/**
+ * openLanding：依登入角色與明確指定的目的地決定首頁或課程畫面。
+ */
 async function openLanding() {
   if (homeIntent && !wordCloudUI.pendingTarget()) {
     const shown = await homeUI.open({ automatic: true });
@@ -2404,6 +2557,9 @@ const appearanceUI = setupAppearance({
   refresh,
   handle,
 });
+/**
+ * applyJoinCode：同步最新班級碼至分享、QR 及相關提示。
+ */
 function applyJoinCode(result) {
   if (!state.board || result.joinCodeRevision < (state.board.joinCodeRevision || 1)) return;
   state.refreshId++;

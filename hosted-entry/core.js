@@ -2,7 +2,7 @@
  * 【繁體中文註解版】多帳號入口的訊息協定與儲存規則
  * 外殼頁與 Apps Script iframe 經 postMessage 溝通；驗證 origin、source、nonce 後才接受訊息。
  * 持久化資料依部署隔離，且只允許 session、草稿及限時 pending-login 等鍵，不能接受任意儲存要求。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 export const protocol = 'mypad-entry-v1';
 const hex = /^[a-f0-9]{64}$/;
@@ -25,6 +25,9 @@ export function googleLoginURL(value) {
     throw Error('Google 登入網址不正確，請重新登入。');
   return u.href;
 }
+/**
+ * frameURL：建立 Apps Script 內嵌網址並保留指定看板或活動路由。
+ */
 export function frameURL(deployment, location, nonce) {
   if (
     !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(deployment) ||

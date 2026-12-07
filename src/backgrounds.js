@@ -2,7 +2,7 @@
  * 【繁體中文註解版】背景主題資料驗證與 CSS 表示
  * 只接受程式定義的背景類型與參數，將資料轉成可重現的色彩、圖樣或漸層。
  * 自訂照片在資料中以附件引用表示；背景資料不能成為注入任意 CSS 或網址的通道。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 export const BACKGROUND_CATEGORIES = [
   { id: 'solid', name: '純色' },
@@ -97,6 +97,9 @@ export const PHOTO_BACKGROUNDS = [
   },
 ];
 // Only these structured values reach CSS. No arbitrary CSS or remote URL is accepted.
+/**
+ * normalizeBackgroundTheme：檢查背景類型、色碼與參數，拒絕未支援的外觀資料。
+ */
 export function normalizeBackgroundTheme(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   if (value.type === 'default' || value.type === 'upload') return { type: value.type };
@@ -115,6 +118,9 @@ export function normalizeBackgroundTheme(value) {
     return { type: value.type, preset: value.preset };
   return null;
 }
+/**
+ * appearanceTheme：從看板外觀取得有效主題，兼容既有資料格式。
+ */
 export function appearanceTheme(appearance) {
   return (
     normalizeBackgroundTheme(appearance?.theme) || {
@@ -122,6 +128,9 @@ export function appearanceTheme(appearance) {
     }
   );
 }
+/**
+ * backgroundName：把背景主題轉為選單可顯示的名稱。
+ */
 export function backgroundName(theme) {
   if (theme.type === 'default') return '預設暖黃色背景';
   if (theme.type === 'upload') return '自訂上傳圖片';
@@ -139,6 +148,9 @@ export function backgroundName(theme) {
     ).find((p) => p.id === theme.preset)?.name || '背景'
   );
 }
+/**
+ * backgroundStyle：將已驗證主題轉成 CSS 樣式，不直接接受使用者輸入的 CSS。
+ */
 export function backgroundStyle(value, photos = {}, uploadURL = '') {
   const theme = normalizeBackgroundTheme(value) || { type: 'default' },
     style = {

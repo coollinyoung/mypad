@@ -2,7 +2,7 @@
  * 【繁體中文註解版】四種表情的向量圖示
  * 集中定義讚、暖心、加油與大笑的 SVG，供貼文及留言一致使用。
  * 圖示資料為程式固定內容；使用者文字不得直接插入 SVG 標記。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 // Original vector artwork: crisp at classroom/projector sizes, with no remote
 // image requests. Only these trusted paths are inserted as SVG markup.
@@ -15,6 +15,9 @@ const artwork = {
   laugh:
     '<circle cx="32" cy="32" r="30" fill="#ffc83e"/><circle cx="23" cy="18" r="20" fill="#ffe986" opacity=".5"/><g class="reaction-motion"><path d="m17 20 8 5-8 3m30-8-8 5 8 3" fill="none" stroke="#69412e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 34q16 7 32 0c-1 24-31 24-32 0" fill="#713c32"/><path d="M19 36q13 5 26 0l-3 7H22z" fill="#fff"/><path d="M23 50q9-7 18 0-9 7-18 0" fill="#ef7480"/><path d="M12 28q-8 8-3 10c6 2 7-5 3-10m40 0q8 8 3 10c-6 2-7-5-3-10" fill="#6bc8ef"/></g>',
 };
+/**
+ * reactionIcon：產生四種表情的 SVG 圖示，動畫由對應樣式控制。
+ */
 export function reactionIcon(key) {
   const span = document.createElement('span');
   span.className = 'reaction-art reaction-' + key;

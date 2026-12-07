@@ -2,24 +2,34 @@
  * 【繁體中文註解版】Classroom 唯讀 OAuth 與班級讀取
  * 使用目前教師的授權列出授課班級，重新驗證該教師是選定班級的教師後才讀取名單。
  * 短期授權及匯入快照綁定 session、帳號與看板；不向前端傳回 token。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 /* Optional, read-only Classroom integration. OAuth tokens stay in expiring
  * server cache; the browser receives only teacher-authorized course/roster data. */
 function beginClassroomConnect(token, verifierHash) {
   return beginOAuth_(verifierHash, token, 'classroom');
 }
+/**
+ * classroomTeacher_：確認此看板教師身分，阻擋學生使用 Classroom 管理入口。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function classroomTeacher_(token) {
   const identity = session_(token);
   MyPadCore.requireTeacher(readBoard_(), identity);
   return identity;
 }
+/**
+ * classroomGrant_：取得目前教師已同意的 Classroom 唯讀授權。
+ */
 function classroomGrant_(token, identity) {
   const grant = jsonCache_('classroom:' + hash_(token));
   if (!grant || grant.sub !== identity.sub || grant.expires <= now_())
     MyPadCore.fail('CLASSROOM_CONNECT', '請先連接目前老師帳號的 Google Classroom。');
   return grant;
 }
+/**
+ * getClassroomRoster：讀取目前看板保存的名單快照，僅教師可見。
+ */
 function getClassroomRoster(token) {
   return rpc_(() => {
     const identity = classroomTeacher_(token);
@@ -33,6 +43,9 @@ function getClassroomRoster(token) {
     return { connected, roster: MyPadCore.classroomRoster(readBoard_(), identity) };
   });
 }
+/**
+ * classroomGet_：發出 Classroom 唯讀請求並處理 API 回應與錯誤。
+ */
 function classroomGet_(grant, path, params) {
   const query = Object.keys(params || {})
     .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
@@ -79,6 +92,9 @@ function classroomGet_(grant, path, params) {
     MyPadCore.fail('CLASSROOM_ERROR', '暫時無法讀取 Classroom，請稍後再試。');
   return data;
 }
+/**
+ * listClassroomCourses：取得授課教師可選的 Classroom 班級清單。
+ */
 function listClassroomCourses(token, pageToken) {
   return rpc_(() => {
     const identity = classroomTeacher_(token),
@@ -102,6 +118,9 @@ function listClassroomCourses(token, pageToken) {
     };
   });
 }
+/**
+ * previewClassroomRoster：載入選定班級的學生供確認，尚不寫入 MyPad 名單。
+ */
 function previewClassroomRoster(token, courseId) {
   return rpc_(() => {
     const identity = classroomTeacher_(token),
@@ -165,6 +184,12 @@ function previewClassroomRoster(token, courseId) {
     return { snapshotId: id, course, students, expiresAt: expires * 1000 };
   });
 }
+/**
+ * importClassroomRoster：把選定班級快照合併至本看板，不修改 Classroom。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function importClassroomRoster(token, input) {
   return rpc_(() => {
     const identity = session_(token);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】選用的模擬容量測試服務端
  * 用於受控測試而非一般教學 RPC；這個檔案不會併入正式 Code.gs。
  * 本註解版沒有執行線上 250 人負載測試，不能因為工具存在就宣稱容量已驗證。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
  */
 /**
  * 容量實測專用服務，僅供開發者在隔離測試看板使用。
@@ -20,6 +20,9 @@ function capacityOwner_() {
     throw Error('Only the signed-in script owner may run capacity tests.');
   return requireConfig_();
 }
+/**
+ * capacityRun_：讀取開發用負載測試工作，正式教師包不使用此入口。
+ */
 function capacityRun_(id) {
   capacityOwner_();
   const raw = PropertiesService.getScriptProperties().getProperty('MYPAD_CAPACITY_RUN');
@@ -27,6 +30,9 @@ function capacityRun_(id) {
   if (!r || r.id !== id || r.expires < Date.now()) throw Error('Test run expired.');
   return r;
 }
+/**
+ * capacityWords_：產生可核對的虛構文字雲答案。
+ */
 function capacityWords_(i) {
   return [
     '合作',
@@ -34,6 +40,9 @@ function capacityWords_(i) {
     '答案' + String(i + 1).padStart(3, '0'),
   ];
 }
+/**
+ * capacityBegin：建立隔離的負載測試資料及工作狀態。
+ */
 function capacityBegin() {
   const config = capacityOwner_(),
     p = PropertiesService.getScriptProperties(),
@@ -112,9 +121,15 @@ function capacityBegin() {
     folderUrl: 'https://drive.google.com/drive/folders/' + folderId,
   };
 }
+/**
+ * capacityInspect：取得測試保存與同步結果供開發者核對。
+ */
 function capacityInspect(id) {
   return capacityInspectData_(capacityRun_(id));
 }
+/**
+ * capacityInspectData_：計算預期答案與實際保存資料的差異。
+ */
 function capacityInspectData_(r) {
   const id = r.id,
     b = JSON.parse(drive_('drive/v3/files/' + r.dataId + '?alt=media').getContentText()),
@@ -144,6 +159,9 @@ function capacityInspectData_(r) {
     independentFolder: storageMeta_(r.dataId).parents.includes(r.folderId),
   };
 }
+/**
+ * capacityArchive：封存負載測試狀態以保留驗證結果。
+ */
 function capacityArchive(id) {
   const r = capacityRun_(id),
     text = storageRead_(r.dataId),
@@ -158,6 +176,11 @@ function capacityArchive(id) {
   storageWrite_(file.id, b);
   return { archived: true, answers: 250, sha256: hash_(text) };
 }
+/**
+ * capacitySeedForReadTest：建立同步讀取測試用的虛構答案資料。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function capacitySeedForReadTest(id) {
   const r = capacityRun_(id);
   return locked_(() => {
@@ -190,9 +213,15 @@ function capacitySeedForReadTest(id) {
     }
   });
 }
+/**
+ * capacityTeacher：執行隔離測試中的教師改題或清空操作。
+ */
 function capacityTeacher(id, method, input) {
   return capacityTeacherWork_(capacityRun_(id), method, input);
 }
+/**
+ * capacityTeacherWork_：執行負載測試指定的教師操作並記錄時間。
+ */
 function capacityTeacherWork_(r, method, input) {
   const id = r.id;
   if (
@@ -213,6 +242,9 @@ function capacityTeacherWork_(r, method, input) {
     cache_().remove(key);
   }
 }
+/**
+ * capacityFinish：結束負載測試並整理結果。
+ */
 function capacityFinish(id) {
   capacityOwner_();
   const p = PropertiesService.getScriptProperties(),
@@ -220,6 +252,9 @@ function capacityFinish(id) {
   if (!r || r.id !== id) throw Error('Test run not found.');
   return capacityFinishData_(r);
 }
+/**
+ * capacityFinishData_：彙整工作完成狀態與資料完整性。
+ */
 function capacityFinishData_(r) {
   const p = PropertiesService.getScriptProperties();
   const keys = [];
@@ -241,6 +276,9 @@ function capacityFinishData_(r) {
   };
 }
 // This manifest is downloaded locally by the script owner, never included in results.
+/**
+ * capacityConnections：提供測試用虛構學生連線資訊。
+ */
 function capacityConnections() {
   capacityOwner_();
   const p = PropertiesService.getScriptProperties(),
@@ -287,6 +325,9 @@ function capacityConnections() {
 }
 // TEMPORARY transport adapter: same production boardRpc, authentication and Drive writes.
 // Only the synthetic board/activity is reachable; capability expires in 30 minutes.
+/**
+ * doPost：接收開發用負載測試 HTTP 要求；正式 build.mjs 不包含此檔。
+ */
 function doPost(e) {
   let out;
   try {
@@ -298,6 +339,9 @@ function doPost(e) {
     ContentService.MimeType.JSON,
   );
 }
+/**
+ * capacityHttp_：路由開發測試的 HTTP 要求並包裝回應。
+ */
 function capacityHttp_(m) {
   const r = JSON.parse(
     PropertiesService.getScriptProperties().getProperty('MYPAD_CAPACITY_RUN') || 'null',

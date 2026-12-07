@@ -2,7 +2,7 @@
  * 【繁體中文註解版】相片集數量、檔案大小與排序規則
  * 相片集最多 20 張；單檔及整篇附件容量在這裡與核心規則共同檢查。
  * 檔案類型、總量及索引是資料規則，不能只依賴檔案選擇器的 accept 屬性。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 export const MAX_ALBUM_ITEMS = 20;
 export const MAX_POST_BYTES = 1024 * 1024 * 1024;
@@ -11,6 +11,9 @@ export const albumPhotos = (post) =>
   post?.photoLayout === 'album' ? (post.attachments || []).filter(isPhoto) : [];
 
 // Move only between photo slots; other attachments keep their relative positions.
+/**
+ * movePhoto：在相片集中調整圖片順序，不更動附件內容。
+ */
 export function movePhoto(items, id, direction) {
   const slots = items.map((a, i) => (isPhoto(a) ? i : -1)).filter((i) => i >= 0),
     photos = slots.map((i) => items[i]),
@@ -24,6 +27,9 @@ export function movePhoto(items, id, direction) {
   return next;
 }
 
+/**
+ * attachmentProblem：回傳附件數量、大小或種類限制的中文原因。
+ */
 export function attachmentProblem(items, layout = 'list') {
   const limit = MAX_ALBUM_ITEMS;
   if (items.length > limit)

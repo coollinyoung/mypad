@@ -1,0 +1,17 @@
+{
+  "appVersion": "0.2.66",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "teacherHomeLiveVerified": true,
+  "activityScheduleLiveVerified": true,
+  "capacity250Verified": false,
+  "notes": "Co-teacher names, email, role/self labels and refresh verified with two real Google accounts. Existing teacher home and activity schedule evidence retained. Full automatic installer researched, not implemented. No fresh installation in this release.",
+  "coTeacherDirectoryLiveVerified": true,
+  "fullAutomaticInstallerAvailable": false,
+  "automatedTests": {
+    "passed": 654,
+    "failed": 0,
+    "executedAt": "2026-12-07T09:34:03.641Z",
+    "googleServices": "mocked"
+  }
+}

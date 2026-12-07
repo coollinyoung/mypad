@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同儕互評的任務與回饋規則
  * 教師指定個人或小組及受評作品，略過自己或組員作品；回饋可見範圍限定教師、受派者與設定允許的作品作者。
  * 小組成員在派發時保存快照。服務端檢查參與資格、活動開關與時間；操作憑據避免重送重複寫入，課程分享及複製不帶走私人互評。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import {
@@ -34,15 +34,24 @@ const text = (value, max, required = false) => {
     fail('INVALID_INPUT', '請填妥互評欄位，且不要超過字數限制。');
   return value.trim();
 };
+/**
+ * operation：驗證操作識別碼與版本等重試條件。
+ */
 function operation(input) {
   if (!input || !/^[a-f0-9]{64}$/.test(input.operationId || ''))
     fail('INVALID_INPUT', '互評操作識別碼不正確。');
 }
+/**
+ * locate：查找指定互評活動並驗證其存在。
+ */
 function locate(b, input) {
   const activity = activities(b).find((a) => a.id === input?.activityId);
   if (!activity) fail('REVIEW_NOT_FOUND', '互評活動不存在，請重新載入。');
   return activity;
 }
+/**
+ * replay：檢查操作憑據，重試不得改成另一份內容。
+ */
 function replay(receipts, input, signature) {
   const old = (receipts || []).find((r) => r.id === input.operationId);
   if (!old) return false;
@@ -128,6 +137,9 @@ export function peerReviewState(board, identity) {
   }
   return result;
 }
+/**
+ * studentPeerReviewState：建立學生可見的互評狀態，依受派資格與作者可見設定過濾。
+ */
 export function studentPeerReviewState(board, identity) {
   requireStudentPreview(board, identity);
   return {
@@ -237,6 +249,9 @@ export function createPeerReview(board, identity, input, now) {
   return { changed: true, activityId: activity.id };
 }
 
+/**
+ * setPeerReviewOpen：教師切換互評活動是否接受回饋，既有內容保留。
+ */
 export function setPeerReviewOpen(board, identity, input) {
   requireTeacher(board, identity);
   operation(input);

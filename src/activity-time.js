@@ -2,7 +2,7 @@
  * 【繁體中文註解版】活動時間的共用判斷
  * 開始時間包含該秒，截止時間不包含該秒；資料保存 UTC，教師輸入及畫面固定臺北時間。
  * 全班與個別活動取交集；留言及表情只繼承投稿截止，不繼承投稿開始。瀏覽器以服務端時間校正，真正寫入仍由服務端時間決定。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 // Pure time rules shared by server authorization and browser status labels.
 // Start is inclusive; end is exclusive. Saved instants are UTC, UI is Taipei.
@@ -18,6 +18,9 @@ export const TIMED_FEATURES = {
 };
 export const scheduleKey = (kind, id = '') => (id ? kind + ':' + id : kind);
 const millis = (value) => (value == null ? null : Date.parse(value));
+/**
+ * windowState：依目前時間與起訖判斷尚未開始、開放中或已截止。
+ */
 export function windowState(window = {}, now = Date.now()) {
   const start = millis(window.startAt),
     end = millis(window.endAt),
@@ -76,6 +79,9 @@ export function requireActivityTime(board, kind, id = '', now = Date.now()) {
         : '活動已截止，既有內容仍保留，無法再新增或修改。';
   throw Object.assign(new Error(message), { code: 'ACTIVITY_TIME_CLOSED' });
 }
+/**
+ * windowLabel：把活動時間狀態轉成使用者可讀的中文提示。
+ */
 export function windowLabel(window, now = Date.now()) {
   const w = windowState(window, now),
     fmt = (value) =>
@@ -113,18 +119,30 @@ export function syncActivityClock(serverNow) {
   const at = Date.parse(serverNow);
   if (Number.isFinite(at)) clock = { at, tick: globalThis.performance?.now?.() ?? Date.now() };
 }
+/**
+ * activityNow：以伺服器時間校正前端時鐘，降低電腦時間錯誤造成的顯示偏差。
+ */
 export function activityNow() {
   return clock
     ? clock.at + (globalThis.performance?.now?.() ?? Date.now()) - clock.tick
     : Date.now();
 }
+/**
+ * clientWindow：為前端組合目前活動的時間窗及參與狀態。
+ */
 export function clientWindow(board, kind, id = '') {
   return activityWindow(board, kind, id, activityNow());
 }
+/**
+ * taipeiInput：將保存的時間轉成臺北時區的表單日期時間。
+ */
 export function taipeiInput(value) {
   if (!value) return '';
   return new Date(Date.parse(value) + 8 * 3600000).toISOString().slice(0, 19);
 }
+/**
+ * inputInstant：把臺北時間表單值轉為保存用的時間字串。
+ */
 export function inputInstant(value) {
   if (!value) return null;
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value))

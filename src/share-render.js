@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分享圖片與 PDF 的畫面排版
  * 依紙張、方向與講義／投影片選項產生可下載的視覺內容。
  * 大量內容需要分頁，輸出前要等需要的圖片載入；純資料匯出請看 share-data.js。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { highlightLabels } from './post-highlights.js';
 import { formatContentTime } from './content-time.js';
@@ -12,6 +12,9 @@ export const paperSize = (paper = 'a4', landscape = false) => {
     s = sizes[paper] || sizes.a4;
   return landscape ? [s[1], s[0]] : s;
 };
+/**
+ * wrapText：依畫布字寬將匯出文字分行。
+ */
 export function wrapText(text, maxWidth, measure) {
   const result = [];
   for (const paragraph of String(text ?? '').split('\n')) {
@@ -26,6 +29,9 @@ export function wrapText(text, maxWidth, measure) {
   }
   return result;
 }
+/**
+ * postBlocks：把貼文拆成可排版的文字與附件區塊。
+ */
 export function postBlocks(b, p, { comments = true } = {}) {
   const blocks = [
     { text: b.sections.find((s) => s.id === p.sectionId)?.name || '', style: 'section' },
@@ -89,6 +95,9 @@ export function postBlocks(b, p, { comments = true } = {}) {
   }
   return blocks;
 }
+/**
+ * loadImage：載入匯出圖片素材，處理載入失敗。
+ */
 async function loadImage(blob) {
   const url = URL.createObjectURL(blob);
   try {
@@ -103,6 +112,9 @@ async function loadImage(blob) {
   }
 }
 // Fixed-size pages avoid a giant canvas and preserve all long text with continuation pages.
+/**
+ * renderPages：依頁面大小與方向將內容排成匯出頁。
+ */
 export async function* renderPages(b, opts = {}, getAsset = async () => null, check = () => {}) {
   await document.fonts.ready;
   const [pw, ph] = paperSize(opts.paper, opts.landscape),
@@ -216,6 +228,9 @@ export async function* renderPages(b, opts = {}, getAsset = async () => null, ch
   }
   if (content) yield canvas;
 }
+/**
+ * canvasBytes：把畫布編碼成可下載圖片的位元組。
+ */
 export async function canvasBytes(canvas, type = 'image/png') {
   const blob = await new Promise((resolve, reject) =>
     canvas.toBlob((v) => (v ? resolve(v) : reject(Error('圖片產生失敗'))), type, 0.92),

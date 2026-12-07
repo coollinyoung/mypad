@@ -25,3 +25,6 @@
 .teacher-home-capture figcaption{padding:14px 18px;font-size:13px;color:#60716a;line-height:1.6}
 .home-course-map{align-self:center}.home-map-root{border-left:4px solid #225c4b;padding:12px 20px;background:#eef3ed}.home-map-root span{display:block;font-size:13px;color:#61756d}.home-map-root strong{display:block;margin-top:7px;font-size:23px}.home-map-children{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 22px}.home-map-children>div{border:1px solid #d8e4db;border-radius:10px;padding:18px 14px;background:#fff}.home-map-children b,.home-map-children span{display:block}.home-map-children b{font-size:16px}.home-map-children span{margin-top:12px;font-size:12px;color:#6b7f73}
 @media(max-width:760px){.teacher-home-lesson .slide-body{grid-template-columns:1fr}.home-map-children{grid-template-columns:1fr}}
+
+/* 教師名單截圖與安裝研究附錄，沿用既有兩版的字級及響應式排版。 */
+.co-teacher-lesson .teacher-home-capture{max-width:540px;justify-self:center}.co-teacher-lesson .teacher-home-capture svg{max-height:500px}.installation-roadmap .slide-body>div{border-top:2px solid var(--ink);padding-top:20px}.installation-roadmap .slide-body>div>h3{margin:0 0 22px}.installation-roadmap .instruction{margin-bottom:18px}.installation-roadmap .instruction p{font-size:19px;line-height:1.6}

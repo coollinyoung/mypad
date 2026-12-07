@@ -2,7 +2,7 @@
  * 【繁體中文註解版】本機靜態預覽伺服器
  * 提供建置完成的示範頁與安裝精靈，讓開發者先檢查畫面。
  * 預覽服務不是正式 MyPad 後端；正式教師資料仍需要自己的 Google 部署。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
  */
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';

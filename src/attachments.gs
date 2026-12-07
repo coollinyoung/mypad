@@ -2,7 +2,7 @@
  * 【繁體中文註解版】附件、背景圖片與 Google Picker 的服務端橋接
  * 瀏覽器使用附件的公開 id；真正的 Drive fileId 留在伺服器完整資料內。每次讀檔仍要確認目前身分能讀取對應貼文。
  * 本檔保留小檔／既有匯入路徑；大檔分塊傳輸請接著閱讀 transfers.gs。選取學生自己的 Drive 檔案時使用學生另行授權的 token。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 /* Attachments are private teacher-owned files. Every download rechecks post visibility. */
 function uploadBoardBackground(token, input) {
@@ -22,6 +22,12 @@ function uploadBoardBackground(token, input) {
     return saveAsset_(identity, input, bytes, 'background');
   });
 }
+/**
+ * setBoardAppearance：核對教師身分與外觀版號後，保存名稱、說明及背景引用。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function setBoardAppearance(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -34,6 +40,10 @@ function setBoardAppearance(token, input) {
     });
   });
 }
+/**
+ * getBoardBackground：只讀取當前看板可見的背景圖片，不接受任意 Drive 檔案讀取要求。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getBoardBackground(token, assetId) {
   return rpc_(() => {
     const identity = session_(token),
@@ -48,6 +58,9 @@ function getBoardBackground(token, assetId) {
     return Object.assign(MyPadCore.publicAsset(a), { base64: Utilities.base64Encode(bytes) });
   });
 }
+/**
+ * pickerSettings_：讀取並檢查此部署的 Google Picker 設定。
+ */
 function pickerSettings_() {
   const p = props_().getProperties();
   if (!p.GOOGLE_PICKER_API_KEY || !/^\d+$/.test(p.GOOGLE_PICKER_APP_ID || ''))
@@ -57,12 +70,19 @@ function pickerSettings_() {
     );
   return { apiKey: p.GOOGLE_PICKER_API_KEY, appId: p.GOOGLE_PICKER_APP_ID };
 }
+/**
+ * driveGrant_：取得目前身分另行授權的 Drive 存取資訊。
+ */
 function driveGrant_(token, identity) {
   const g = jsonCache_('drive:' + hash_(token));
   if (!g || g.sub !== identity.sub || g.expires <= now_())
     MyPadCore.fail('DRIVE_CONNECT', '請先連接目前帳號的 Google Drive。');
   return g;
 }
+/**
+ * getDrivePickerConfig：向已授權的使用者提供開啟自己 Drive 選檔器所需的設定。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getDrivePickerConfig(token) {
   return rpc_(() => {
     const identity = session_(token);
@@ -79,6 +99,9 @@ function getDrivePickerConfig(token) {
     }
   });
 }
+/**
+ * assetFingerprint_：為附件內容建立摘要，用於辨識同一份檔案與重試。
+ */
 function assetFingerprint_(meta, bytes) {
   return hash_(
     JSON.stringify([
@@ -88,6 +111,11 @@ function assetFingerprint_(meta, bytes) {
     ]),
   );
 }
+/**
+ * saveAsset_：把完成的附件索引寫入看板，保存前仍需核對投稿身分。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function saveAsset_(identity, input, bytes, source) {
   const meta = MyPadCore.fileMetadata(Object.assign({}, input, { size: bytes.length })),
     fingerprint = assetFingerprint_(meta, bytes);
@@ -168,6 +196,10 @@ function saveAsset_(identity, input, bytes, source) {
     return MyPadCore.publicAsset(a);
   });
 }
+/**
+ * uploadAttachment：處理小型附件上傳；較大的檔案由 transfers.gs 分塊傳輸。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function uploadAttachment(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -184,6 +216,9 @@ function uploadAttachment(token, input) {
     return saveAsset_(identity, input, bytes, input.source === 'camera' ? 'camera' : 'upload');
   });
 }
+/**
+ * userDrive_：以投稿者的 Drive 授權呼叫 Google API，不改用老師的身分讀取學生私人檔案。
+ */
 function userDrive_(grant, path) {
   const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/' + path, {
     headers: { Authorization: 'Bearer ' + grant.accessToken },
@@ -196,6 +231,10 @@ function userDrive_(grant, path) {
     MyPadCore.fail('DRIVE_IMPORT', '無法讀取這個檔案，請重新選取並確認可下載。');
   return r;
 }
+/**
+ * importDriveAttachment：匯入投稿者選取的 Drive 檔案，副本保存在本看板的資料夾。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function importDriveAttachment(token, input) {
   return rpc_(() => {
     const identity = session_(token),
@@ -248,6 +287,10 @@ function importDriveAttachment(token, input) {
     );
   });
 }
+/**
+ * getAttachment：核對貼文可見性後回傳附件內容，避免以附件識別碼繞過看板權限。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getAttachment(token, postId, assetId) {
   return rpc_(() => {
     const asset = readableAttachment_(session_(token), postId, assetId);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】共學牆的業務規則中心（瀏覽器與伺服器共用）
  * 這裡只操作傳入的看板物件，不直接呼叫 Drive 或修改 DOM。伺服器先驗證登入，再把可信的 identity 傳入；畫面上的角色標籤不能替代這一層檢查。
  * b 是可變的完整看板資料；函式常回傳 changed，讓呼叫端決定是否寫入 Drive。version 是全板同步版號，revision 則用來避免同一筆內容被舊畫面覆寫。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import { publicSchedules } from './activity-schedule.js';
@@ -27,11 +27,17 @@ export const VERSION = '0.2.46-prototype';
 // 程式使用二進位容量：100 × 1024 × 1024 bytes（100 MiB），介面簡寫為 100 MB。
 export const MAX_FILE_BYTES = 100 * 1024 * 1024;
 export const MAX_BACKGROUND_BYTES = 1024 * 1024;
+/**
+ * appearanceRevision：讀取外觀專用版本，避免改背景時覆蓋別人的新設定。
+ */
 export function appearanceRevision(b) {
   return Number.isInteger(b.appearanceRevision) && b.appearanceRevision > 0
     ? b.appearanceRevision
     : 1;
 }
+/**
+ * validBackgroundAsset：判斷附件是否可作為看板背景。
+ */
 function validBackgroundAsset(b, a) {
   return (
     a.source === 'background' &&
@@ -39,12 +45,18 @@ function validBackgroundAsset(b, a) {
     (a.ownerSub === b.ownerSub || a.backgroundTeacher === true)
   );
 }
+/**
+ * backgroundAsset：找出看板目前引用的背景附件。
+ */
 export function backgroundAsset(b) {
   if (b.backgroundTheme && b.backgroundTheme.type !== 'upload') return null;
   return (
     (b.assets || []).find((a) => a.id === b.backgroundId && validBackgroundAsset(b, a)) || null
   );
 }
+/**
+ * publicAppearance：建立可交給目前閱讀者的外觀資料，排除私人檔案資訊。
+ */
 export function publicAppearance(b) {
   const a = backgroundAsset(b);
   return {
@@ -62,6 +74,9 @@ export function requireTeacher(b, identity) {
   checkBoard(b);
   if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有這個看板的老師可以操作。');
 }
+/**
+ * validateBackground：驗證背景附件引用與可用狀態。
+ */
 export function validateBackground(input, bytes) {
   const meta = fileMetadata({ ...input, size: bytes.length }),
     b = Array.from(bytes, (n) => (n + 256) % 256);
@@ -147,6 +162,9 @@ export function setBoardAppearance(b, identity, input) {
   return { changed: true };
 }
 export const COLORS = ['ink', 'white', 'rose', 'amber', 'mint', 'blue', 'violet'];
+/**
+ * cleanLink：正規化外部連結並拒絕不允許的 URL 協定。
+ */
 export function cleanLink(raw) {
   if (typeof raw !== 'string' || raw.length > 2048 || /[\s<>"'`\\\x00-\x1f\x7f]/.test(raw))
     fail('INVALID_LINK', '請輸入完整的 http 或 https 網址。');
@@ -155,6 +173,9 @@ export function cleanLink(raw) {
     fail('INVALID_LINK', '請輸入完整的 http 或 https 網址。');
   return raw;
 }
+/**
+ * fileMetadata：整理檔名、類型與大小，供附件規則檢查。
+ */
 export function fileMetadata(input) {
   if (!input || typeof input.id !== 'string' || !/^[a-f0-9]{32,64}$/.test(input.id))
     fail('INVALID_FILE', '附件識別碼不正確。');
@@ -167,11 +188,17 @@ export function fileMetadata(input) {
     fail('FILE_SIZE', '每個附件須為 1 位元組至 100 MB。');
   return { id: input.id, name, mime, size: input.size };
 }
+/**
+ * assertCanPost：核對投稿身分、鎖定狀態與功能開關。
+ */
 export function assertCanPost(b, identity, now = Date.now(), timed = true) {
   requireMember(b, identity);
   if (b.locked && !isTeacher(b, identity)) fail('BOARD_LOCKED', '老師已暫停投稿，草稿仍保留。');
   if (timed && !isTeacher(b, identity)) requireActivityTime(b, 'posting', '', now);
 }
+/**
+ * assertCanPostInSection：在一般投稿資格之外，再核對目標欄位的學生分組限制。
+ */
 export function assertCanPostInSection(b, identity, sectionId, now = Date.now()) {
   assertCanPost(b, identity, now);
   if (!isTeacher(b, identity)) requireActivityTime(b, 'posting', sectionId, now);
@@ -186,6 +213,9 @@ export function assertCanPostInSection(b, identity, sectionId, now = Date.now())
 export function publicAsset(a) {
   return { id: a.id, name: a.name, mime: a.mime, size: a.size, source: a.source || 'upload' };
 }
+/**
+ * canReadPost：判斷此身分是否能查看指定貼文，涵蓋待審與刪除狀態。
+ */
 export function canReadPost(b, identity, p) {
   requireMember(b, identity);
   return (
@@ -193,21 +223,39 @@ export function canReadPost(b, identity, p) {
     (isTeacher(b, identity) || p.status === 'published' || p.authorSub === identity.sub)
   );
 }
+/**
+ * postRevision：取得貼文版本供樂觀鎖定使用。
+ */
 export function postRevision(p) {
   return Number.isInteger(p.revision) ? p.revision : 1;
 }
+/**
+ * postOrderRevision：取得全板貼文排序版本。
+ */
 export function postOrderRevision(b) {
   return Number.isInteger(b.postOrderRevision) ? b.postOrderRevision : 1;
 }
+/**
+ * touchPostOrder：更新排序版本，讓其他畫面能辨識排序已改變。
+ */
 function touchPostOrder(b) {
   b.postOrderRevision = postOrderRevision(b) + 1;
 }
+/**
+ * requiresModeration：判斷目前看板是否要求學生貼文先審核。
+ */
 export function requiresModeration(b) {
   return b.moderationRequired !== false;
 }
+/**
+ * moderationRevision：取得審核設定的版本。
+ */
 export function moderationRevision(b) {
   return Number.isInteger(b.moderationRevision) ? b.moderationRevision : 1;
 }
+/**
+ * submissionStatus：依角色與審核設定決定投稿後的狀態。
+ */
 function submissionStatus(b, identity) {
   return isTeacher(b, identity) || !requiresModeration(b) ? 'published' : 'pending';
 }
@@ -264,6 +312,9 @@ export function createBoard(owner, now) {
     createdAt: now,
   };
 }
+/**
+ * checkBoard：檢查看板結構與必要限制，拒絕不可處理的資料。
+ */
 export function checkBoard(b) {
   if (
     !b ||
@@ -281,6 +332,9 @@ export function checkBoard(b) {
 export function isOwner(b, identity) {
   return !!identity?.sub && identity.sub === b.ownerSub;
 }
+/**
+ * teacherEmail：正規化已驗證身分的 Email，供教師授權名單比對。
+ */
 export function teacherEmail(identity) {
   return typeof identity?.email === 'string' ? identity.email.trim().toLowerCase() : '';
 }
@@ -295,6 +349,9 @@ export function isTeacher(b, identity) {
       (b.coTeachers || []).some((t) => t.email === teacherEmail(identity)))
   );
 }
+/**
+ * memberOf：找出這個身分在看板中的成員紀錄。
+ */
 export function memberOf(b, identity) {
   return b.members.find((m) => m.sub === identity.sub);
 }
@@ -320,11 +377,17 @@ export function joinBoard(b, identity, now) {
   b.version++;
   return true;
 }
+/**
+ * content：驗證並整理貼文文字、附件及活動內容。
+ */
 function content(value, max, label, required = false) {
   if (typeof value !== 'string' || value.length > max || (required && !value.trim()))
     fail('INVALID_INPUT', `${label}格式不正確或超過 ${max} 字。`);
   return value.trim();
 }
+/**
+ * operation：驗證操作識別碼與版本等重試條件。
+ */
 function operation(input) {
   if (
     !input ||
@@ -333,6 +396,9 @@ function operation(input) {
   )
     fail('INVALID_INPUT', '操作識別碼不正確。');
 }
+/**
+ * pollOptions：驗證投票選項並建立可保存資料。
+ */
 function pollOptions(raw) {
   if (raw == null) return null;
   if (!raw || !Array.isArray(raw.options) || raw.options.length < 2 || raw.options.length > 6)
@@ -349,6 +415,9 @@ function pollOptions(raw) {
     fail('INVALID_POLL', '投票選項不可重複。');
   return { options };
 }
+/**
+ * samePoll：比對投票題目與選項是否相同。
+ */
 function samePoll(a, b) {
   return JSON.stringify(a?.options || null) === JSON.stringify(b?.options || null);
 }
@@ -418,6 +487,9 @@ function postContent(b, identity, input, postId) {
     ...draft,
   };
 }
+/**
+ * requirePostFeatures：確認貼文使用的附件或活動工具目前已開放。
+ */
 export function requirePostFeatures(b, fields, previous) {
   if (fields.whiteboardEnabled && !previous?.whiteboardEnabled) requireInteraction(b, 'whiteboard');
   if (fields.stickyNotes?.length) requireInteraction(b, 'whiteboard');
@@ -428,6 +500,9 @@ export function requirePostFeatures(b, fields, previous) {
     if (!(previous?.attachments || []).some((old) => old.id === a.id))
       requireInteraction(b, a.source === 'drive' ? 'drive' : 'uploads');
 }
+/**
+ * sameContent：比對貼文內容是否有實際變更。
+ */
 function sameContent(post, fields) {
   return (
     (fields.stickyDraftSignature === undefined ||
@@ -444,6 +519,9 @@ function sameContent(post, fields) {
     !!post.whiteboardEnabled === fields.whiteboardEnabled
   );
 }
+/**
+ * prepareStickyDraft：整理便利貼草稿並核對幾何與內容限制。
+ */
 function prepareStickyDraft(b, fields, identity, now) {
   if (!fields.stickyNotes) return;
   if (
@@ -620,6 +698,9 @@ export function moderate(b, identity, postId, decision, revision) {
 // Teacher curation has its own revision: it must not overwrite an author's
 // concurrent draft or pretend the post content was edited. Durable receipts
 // make a retry safe even when Drive saved successfully but the reply was lost.
+/**
+ * setPostHighlight：教師設定置頂或推薦標記，使用專用版號避免衝突。
+ */
 export function setPostHighlight(b, identity, input) {
   requireTeacher(b, identity);
   operation(input);
@@ -749,6 +830,9 @@ export function movePost(b, identity, input) {
   b.version++;
   return { changed: true };
 }
+/**
+ * setLocked：切換看板鎖定狀態，保存前確認教師權限。
+ */
 export function setLocked(b, identity, locked) {
   if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有老師可以調整投稿狀態。');
   if (typeof locked !== 'boolean') fail('INVALID_INPUT', '鎖定狀態不正確。');
@@ -758,6 +842,9 @@ export function setLocked(b, identity, locked) {
   b.version++;
   return true;
 }
+/**
+ * setModeration：切換學生貼文審核模式並保留既有作品。
+ */
 export function setModeration(b, identity, required, baseRevision) {
   checkBoard(b);
   if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有老師可以切換貼文審核模式。');
@@ -772,6 +859,9 @@ export function setModeration(b, identity, required, baseRevision) {
   return true;
 }
 export const SETTING_KEYS = FEATURE_KEYS;
+/**
+ * boardSettings：取得看板功能設定，為舊資料補上預設值。
+ */
 export function boardSettings(b) {
   return Object.fromEntries(
     SETTING_KEYS.map((key) => [
@@ -784,6 +874,9 @@ export function boardSettings(b) {
     ]),
   );
 }
+/**
+ * settingRevision：取得指定功能開關的版本。
+ */
 export function settingRevision(b, key) {
   const n =
     key === 'moderation'
@@ -793,9 +886,15 @@ export function settingRevision(b, key) {
         : b.interactionRevisions?.[key];
   return Number.isInteger(n) && n > 0 ? n : 1;
 }
+/**
+ * settingRevisions：整理全部功能開關的版本資訊。
+ */
 export function settingRevisions(b) {
   return Object.fromEntries(SETTING_KEYS.map((key) => [key, settingRevision(b, key)]));
 }
+/**
+ * requireInteraction：檢查加入資格與互動開關，阻擋未獲允許的寫入。
+ */
 export function requireInteraction(b, key) {
   if (!boardSettings(b)[key])
     fail('FEATURE_DISABLED', FEATURE_NAMES[key] + '已由老師暫停，原有紀錄仍保留。');
@@ -838,6 +937,9 @@ export function setBoardSetting(b, identity, input) {
   ].slice(-100);
   return { changed: true };
 }
+/**
+ * addSection：驗證教師權限後新增欄位並更新看板版本。
+ */
 export function addSection(b, identity, input) {
   checkBoard(b);
   if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有老師可以增加欄位。');
@@ -861,6 +963,9 @@ export function addSection(b, identity, input) {
   b.version++;
   return { section, changed: true };
 }
+/**
+ * sectionsRevision：取得欄位結構版本，供排序、更名與刪除衝突判斷。
+ */
 export function sectionsRevision(b) {
   return Number.isInteger(b.sectionsRevision) ? b.sectionsRevision : 1;
 }
@@ -962,6 +1067,9 @@ export function manageSection(b, identity, input, now) {
   b.version++;
   return { changed: true };
 }
+/**
+ * publicPoll：回傳可見投票選項、票數及自己的選擇，隱藏其他人的身分紀錄。
+ */
 export function publicPoll(p, identity) {
   if (!p.poll) return null;
   const votes = p.poll.votes || [],
@@ -1029,6 +1137,9 @@ export function publicBoard(b, identity) {
   requireMember(b, identity);
   return boardView(b, identity, isTeacher(b, identity));
 }
+/**
+ * requireStudentPreview：確認只有教師可以要求唯讀學生資料投影。
+ */
 export function requireStudentPreview(b, identity) {
   checkBoard(b);
   requireMember(b, identity);
@@ -1126,6 +1237,9 @@ function boardView(b, identity, owner) {
   };
 }
 
+/**
+ * responsePost：尋找允許互動的貼文，先檢查可見性與狀態。
+ */
 function responsePost(b, identity, input) {
   checkBoard(b);
   requireMember(b, identity);
@@ -1178,10 +1292,16 @@ export function publicResponses(b, p, identity) {
       .map((c) => ({ ...view(c), deletedAt: c.deletedAt })),
   };
 }
+/**
+ * setPostLike：切換貼文表情，支援再次點擊取消與改選。
+ */
 export function setPostLike(b, identity, input) {
   const p = responsePost(b, identity, input);
   return setLike(b, p, identity, input, p.sectionId);
 }
+/**
+ * setCommentLike：切換留言表情，沿用留言可見性與全班互動限制。
+ */
 export function setCommentLike(b, identity, input) {
   const p = responsePost(b, identity, input),
     comment = (p.comments || []).find((c) => c.id === input.commentId);
@@ -1277,6 +1397,9 @@ export function addComment(b, identity, input, now) {
   b.version++;
   return { changed: true };
 }
+/**
+ * commentMutation：處理留言編輯、刪除或還原的身分與版本規則。
+ */
 function commentMutation(b, identity, input, now, kind) {
   const p = responsePost(b, identity, input),
     c = (p.comments || []).find((c) => c.id === input.commentId);

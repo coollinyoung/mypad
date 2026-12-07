@@ -2,7 +2,7 @@
  * 【繁體中文註解版】文字雲活動與答案的資料規則
  * 老師建立、改題、開關與清空活動；已加入的成員提交自己的詞彙。每次提交以同一身分的一份答案為單位。
  * 改題不清空答案；清空會增加 answerEpoch，拒絕舊視窗送來的已過時答案。公開結果只回傳詞頻與自己的答案。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import {
@@ -17,18 +17,30 @@ import {
 
 export const WORD_CLOUD_LIMITS = { words: 3, characters: 20, activities: 50 };
 const validId = (value) => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+/**
+ * member：確認填答者已加入看板。
+ */
 function member(b, identity) {
   checkBoard(b);
   requireMember(b, identity);
 }
+/**
+ * teacher：確認文字雲管理者具有看板教師權限。
+ */
 function teacher(b, identity) {
   member(b, identity);
   if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有老師可以管理文字雲活動。');
 }
+/**
+ * operation：驗證操作識別碼與版本等重試條件。
+ */
 function operation(input) {
   if (!input || !validId(input.operationId))
     fail('INVALID_INPUT', '操作代碼無效，請重新開啟活動。');
 }
+/**
+ * activity：尋找指定文字雲活動，未知識別碼回報錯誤。
+ */
 function activity(b, id) {
   const a = (b.wordClouds || []).find((a) => a.id === id);
   if (!a) fail('NOT_FOUND', '找不到這個文字雲活動。');
@@ -59,24 +71,36 @@ export function normalizeCloudWords(words) {
   }
   return result;
 }
+/**
+ * replay：檢查操作憑據，重試不得改成另一份內容。
+ */
 function replay(operations, input, signature) {
   const old = (operations || []).find((o) => o.id === input.operationId);
   if (!old) return false;
   if (old.signature !== signature) fail('OPERATION_CONFLICT', '重試內容不同，請重新載入活動。');
   return true;
 }
+/**
+ * receipt：保存操作憑據，避免網路重送產生重複變更。
+ */
 function receipt(target, input, signature) {
   target.operations = [...(target.operations || []), { id: input.operationId, signature }].slice(
     -8,
   );
 }
 const answerEpoch = (a) => a.answerEpoch || 1;
+/**
+ * question：驗證文字雲題目內容與字數上限。
+ */
 function question(value) {
   const title = typeof value === 'string' ? value.trim() : '';
   if (!title || [...title].length > 120 || /[\u0000-\u001f\u007f]/u.test(title))
     fail('INVALID_INPUT', '請填寫 1～120 字的活動題目，不可包含換行。');
   return title;
 }
+/**
+ * createWordCloud：教師建立新的文字雲題目與活動。
+ */
 export function createWordCloud(b, identity, input, now) {
   teacher(b, identity);
   operation(input);
@@ -150,6 +174,9 @@ export function clearWordCloudResults(b, identity, input) {
   b.version++;
   return { activity: a, changed: true };
 }
+/**
+ * setWordCloudOpen：教師切換文字雲是否接受填答，保留既有答案。
+ */
 export function setWordCloudOpen(b, identity, input) {
   teacher(b, identity);
   operation(input);
@@ -241,6 +268,9 @@ export function publicWordCloud(b, identity, id) {
     myRevision: mine?.revision || 0,
   };
 }
+/**
+ * publicStudentWordCloud：建立學生可見的題目、詞頻與自己的答案，隱藏全班個別作答明細。
+ */
 export function publicStudentWordCloud(b, identity, id) {
   requireStudentPreview(b, identity);
   return { ...publicWordCloud(b, identity, id), myWords: [], myRevision: 0 };

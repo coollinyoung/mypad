@@ -2,10 +2,10 @@
  * 【繁體中文註解版】Apps Script 網路入口與應用服務
  * 瀏覽器透過 google.script.run 呼叫公開函式；結尾為底線的函式是伺服器內部輔助程式。MyPadCore 由 build.mjs 打包而來。
  * 本檔處理登入、session、Script Lock、JSON 保存與快取；權限及內容規則交給 core.js 等純資料模組。請沿「session_ → locked_ → readBoard_ → 規則函式 → writeBoard_」閱讀寫入流程。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.65', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.66', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -25,15 +25,27 @@ function rpc_(work) {
     };
   }
 }
+/**
+ * props_：取得目前看板使用的 Script Properties 設定介面。
+ */
 function props_() {
   return scopedProps_();
 }
+/**
+ * cache_：取得短期快取服務；快取可被移除，不能取代 Drive 保存。
+ */
 function cache_() {
   return CacheService.getScriptCache();
 }
+/**
+ * now_：取得伺服器目前時間。
+ */
 function now_() {
   return Math.floor(Date.now() / 1000);
 }
+/**
+ * random_：產生登入及操作所需的隨機識別資料。
+ */
 function random_() {
   return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
 }
@@ -47,6 +59,9 @@ function newJoinCode_() {
   } while (n >= 4294000000);
   return String(n % 1000000).padStart(6, '0');
 }
+/**
+ * joinCodeState_：讀取目前班級碼與其版本。
+ */
 function joinCodeState_() {
   const raw = props_().getProperty('MYPAD_JOIN_CODE_STATE');
   if (!raw) return { code: props_().getProperty('MYPAD_JOIN_CODE'), revision: 1, operations: [] };
@@ -65,6 +80,10 @@ function joinCodeState_() {
     MyPadCore.fail('JOIN_CODE_STATE', '班級代碼設定無法讀取，請老師檢查設定。');
   return state;
 }
+/**
+ * numericJoinCode_：沿用現有六位數字班級碼；只有舊格式才在鎖定後轉換並保存新碼。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ */
 function numericJoinCode_() {
   const current = joinCodeState_();
   if (/^\d{6}$/.test(current.code || ''))
@@ -149,17 +168,26 @@ function checkJoinCode_(identity, expected, input) {
   }
   cache_().remove(key);
 }
+/**
+ * hash_：產生 SHA-256 摘要，用於索引、內容比對或隨機識別處理。
+ */
 function hash_(value) {
   return Utilities.base64EncodeWebSafe(
     Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, value, Utilities.Charset.UTF_8),
   ).replace(/=+$/, '');
 }
+/**
+ * equal_：比較敏感字串，避免直接依第一個不相同字元提前返回。
+ */
 function equal_(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
   let n = 0;
   for (let i = 0; i < a.length; i++) n |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return n === 0;
 }
+/**
+ * jsonCache_：讀取 JSON 快取，無效或已失效時交由來源重建。
+ */
 function jsonCache_(key) {
   const v = cache_().get(key);
   if (!v) return null;
@@ -169,12 +197,18 @@ function jsonCache_(key) {
     return null;
   }
 }
+/**
+ * requireConfig_：核對必要部署設定，缺少時回傳可理解的安裝錯誤。
+ */
 function requireConfig_() {
   const p = props_().getProperties();
   if (!p.MYPAD_DATA_ID || !p.MYPAD_OWNER_SUB)
     MyPadCore.fail('SETUP_REQUIRED', '老師尚未完成 MyPad 初始化。');
   return p;
 }
+/**
+ * validWebUrl_：驗證 Apps Script 網頁部署網址格式。
+ */
 function validWebUrl_(url) {
   return (
     typeof url === 'string' &&
@@ -236,10 +270,16 @@ function readBoard_(config) {
     MyPadCore.fail('PROTOTYPE_LIMIT', '資料超過原型可處理範圍，請老師備份。');
   return MyPadCore.checkBoard(JSON.parse(text));
 }
+/**
+ * syncCachePrefix_：為同步快取建立包含看板身分的鍵前綴。
+ */
 function syncCachePrefix_(config) {
   return 'sync:' + MP.VERSION + ':' + (config || requireConfig_()).MYPAD_DATA_ID + ':';
 }
 // Count UTF-8 locally; Utilities.newBlob().getBytes() adds a service round trip.
+/**
+ * cacheFits_：確認序列化資料未超過快取大小限制。
+ */
 function cacheFits_(text) {
   let n = 0;
   for (let i = 0; i < text.length && n <= 90000; i++) {
@@ -358,6 +398,9 @@ function writeBoard_(board, config, activityId, timing) {
     }
   }
 }
+/**
+ * makeDriveFile_：建立新的 Drive 檔案並套用私人儲存處理。
+ */
 function makeDriveFile_(metadata) {
   return JSON.parse(
     drive_('drive/v3/files?fields=id,webViewLink&ignoreDefaultVisibility=true', {
@@ -528,6 +571,9 @@ function getShareInfo(token) {
 }
 // Cache only one activity and its access list, not posts, attachments or answer retry receipts.
 // The board epoch changes after every durable write; deleted boards and sessions are checked on every read.
+/**
+ * wordCloudSnapshot_：建立文字雲同步需要的快照。
+ */
 function wordCloudSnapshot_(epoch, board, id) {
   const a = (board.wordClouds || []).find((a) => a.id === id);
   if (!a || !epoch) return;
@@ -559,11 +605,17 @@ function wordCloudSnapshot_(epoch, board, id) {
   const snapshot = JSON.stringify({ epoch, expiresAt: Date.now() + 30000, board: light });
   return cacheFits_(snapshot) ? snapshot : null;
 }
+/**
+ * cacheWordCloudSnapshot_：保存文字雲短期快照，降低每次輪詢讀取 Drive 的成本。
+ */
 function cacheWordCloudSnapshot_(prefix, epoch, board, id) {
   const snapshot = wordCloudSnapshot_(epoch, board, id);
   if (snapshot && cache_().get(prefix + 'epoch') === epoch)
     cache_().put(prefix + 'cloud:' + id, snapshot, 30);
 }
+/**
+ * readWordCloudForSync_：先核對身分，再從有效快照或 Drive 取得文字雲同步資料。
+ */
 function readWordCloudForSync_(id) {
   assertBoardActive_();
   if (typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id))
@@ -586,6 +638,10 @@ function readWordCloudForSync_(id) {
   } catch (_) {}
   return board;
 }
+/**
+ * getWordCloud：取得目前身分可見的文字雲結果與本人答案。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getWordCloud(token, activityId, knownRevision) {
   return rpc_(() => {
     const identity = session_(token),
@@ -639,21 +695,40 @@ function wordCloudMutation_(kind, token, input) {
     });
   });
 }
+/**
+ * createWordCloud：教師建立新的文字雲題目與活動。
+ */
 function createWordCloud(token, input) {
   return wordCloudMutation_('createWordCloud', token, input);
 }
+/**
+ * submitWordCloud：保存學生自己的答案，核對活動時間與清空世代以拒絕過期重送。
+ */
 function submitWordCloud(token, input) {
   return wordCloudMutation_('submitWordCloud', token, input);
 }
+/**
+ * setWordCloudOpen：教師切換文字雲是否接受填答，保留既有答案。
+ */
 function setWordCloudOpen(token, input) {
   return wordCloudMutation_('setWordCloudOpen', token, input);
 }
+/**
+ * updateWordCloudTitle：教師修改題目文字，既有答案保持不變。
+ */
 function updateWordCloudTitle(token, input) {
   return wordCloudMutation_('updateWordCloudTitle', token, input);
 }
+/**
+ * clearWordCloudResults：教師確認後清空全班答案並更新世代，阻止舊視窗把舊答案補回。
+ */
 function clearWordCloudResults(token, input) {
   return wordCloudMutation_('clearWordCloudResults', token, input);
 }
+/**
+ * getEmbedBoard：回傳嵌入模式可見的看板資料，不授予寫入或教師權限。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getEmbedBoard(token, knownVersion) {
   return rpc_(() => {
     const identity = session_(token),
@@ -664,9 +739,15 @@ function getEmbedBoard(token, knownVersion) {
     return MyPadCore.shareSnapshot(MyPadCore.publicBoard(b, identity));
   });
 }
+/**
+ * beginLogin：建立包含 state、nonce 與 PKCE 的 Google 登入流程。
+ */
 function beginLogin(verifierHash, view) {
   return beginOAuth_(verifierHash, null, null, view === 'home');
 }
+/**
+ * beginDriveConnect：建立額外 Drive 授權流程，讓使用者選取自己的檔案。
+ */
 function beginDriveConnect(token, verifierHash) {
   return beginOAuth_(verifierHash, token);
 }
@@ -743,6 +824,9 @@ function beginOAuth_(verifierHash, driveSession, grantKind, returnHome = false) 
     };
   });
 }
+/**
+ * googleKeys_：取得並快取 Google JWT 驗證所需的公開金鑰。
+ */
 function googleKeys_(force) {
   const cached = !force && jsonCache_('google:keys');
   if (cached) return cached;
@@ -758,12 +842,18 @@ function googleKeys_(force) {
   cache_().put('google:keys', text, 3600);
   return keys;
 }
+/**
+ * escape_：將文字轉義為安全 HTML，避免回跳頁插入未處理內容。
+ */
 function escape_(s) {
   return String(s).replace(
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 }
+/**
+ * callbackPage_：建立 Google 登入完成後的回跳頁，交接短期代碼並保留目標看板。
+ */
 function callbackPage_(title, body) {
   return HtmlService.createHtmlOutput(
     '<!doctype html><html lang="zh-Hant"><head><base target="_top"><meta name="referrer" content="no-referrer"><style>body{font:17px/1.8 system-ui;margin:0;background:#f1f5f9;color:#172b39}main{max-width:640px;margin:8vh auto;padding:32px;background:white;border-radius:18px}h1{font-size:26px}a{display:inline-block;padding:12px 24px;background:#176b70;color:white;border-radius:8px;text-decoration:none}input{width:95%;padding:12px;font-size:14px}</style></head><body><main><h1>' +
@@ -948,6 +1038,10 @@ function session_(token) {
     MyPadCore.fail('LOGIN_REQUIRED', '登入已過期，請重新登入；作品仍保存在老師 Drive。');
   return session.identity;
 }
+/**
+ * logout：使目前 MyPad session 失效，不登出整個瀏覽器的 Google 帳號。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function logout(token) {
   return rpc_(() => {
     session_(token);
@@ -968,6 +1062,9 @@ function getBoard(token, knownVersion) {
     MyPadCore.requireMember(board, identity);
     const teacher = MyPadCore.isTeacher(board, identity),
       join = teacher ? numericJoinCode_() : null;
+    // Keep display names separate from course files: reading a board must not
+    // rewrite coursework, trigger a storage migration, or depend on Drive quota.
+    if (teacher) rememberTeacherName_(identity);
     if (Number.isInteger(knownVersion) && knownVersion === board.version && !join?.changed)
       return Object.assign(
         { notModified: true, version: board.version, serverNow: new Date().toISOString() },
@@ -999,6 +1096,10 @@ function getStudentBoard(token, knownVersion) {
       : MyPadCore.publicStudentBoard(board, identity);
   });
 }
+/**
+ * getStudentWordCloud：提供教師唯讀學生檢視用的文字雲資料。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getStudentWordCloud(token, activityId, knownRevision) {
   return rpc_(() => {
     const identity = session_(token),
@@ -1020,6 +1121,12 @@ function getStudentWordCloud(token, activityId, knownRevision) {
       : view;
   });
 }
+/**
+ * joinClass：使用正確班級碼將已驗證的帳號加入目前看板。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function joinClass(token, joinCode) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1032,6 +1139,12 @@ function joinClass(token, joinCode) {
     });
   });
 }
+/**
+ * submitPost：驗證投稿內容、權限與活動時間後保存貼文。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function submitPost(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1043,6 +1156,12 @@ function submitPost(token, input) {
     });
   });
 }
+/**
+ * mutatePost_：統一貼文及留言變更的 session、鎖定與持久化處理。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function mutatePost_(kind, token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1060,15 +1179,30 @@ function mutatePost_(kind, token, input) {
     });
   });
 }
+/**
+ * updatePost：保存作者有權修改的貼文，檢查版本防止覆蓋他人更新。
+ */
 function updatePost(token, input) {
   return mutatePost_('updatePost', token, input);
 }
+/**
+ * deletePost：依作者及教師權限軟刪除貼文，保留還原所需內容。
+ */
 function deletePost(token, input) {
   return mutatePost_('deletePost', token, input);
 }
+/**
+ * restorePost：依目前權限還原已刪除貼文，重新核對欄位投稿與活動限制。
+ */
 function restorePost(token, input) {
   return mutatePost_('restorePost', token, input);
 }
+/**
+ * castVote：保存目前使用者的選項，再次改票取代先前選擇。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function castVote(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1085,6 +1219,12 @@ function castVote(token, input) {
     });
   });
 }
+/**
+ * moderatePost：教師核准或退回待審貼文。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function moderatePost(token, id, decision, revision) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1095,6 +1235,12 @@ function moderatePost(token, id, decision, revision) {
     });
   });
 }
+/**
+ * lockBoard：教師切換看板鎖定狀態。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function lockBoard(token, locked) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1105,6 +1251,12 @@ function lockBoard(token, locked) {
     });
   });
 }
+/**
+ * setModeration：切換學生貼文審核模式並保留既有作品。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function setModeration(token, required, baseRevision) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1119,6 +1271,12 @@ function setModeration(token, required, baseRevision) {
     });
   });
 }
+/**
+ * addSection：驗證教師權限後新增欄位並更新看板版本。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function addSection(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1130,6 +1288,12 @@ function addSection(token, input) {
     });
   });
 }
+/**
+ * manageSection：教師修改、刪除或調整欄位順序，使用版本避免衝突。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function manageSection(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1141,6 +1305,12 @@ function manageSection(token, input) {
     });
   });
 }
+/**
+ * setPostHighlight：教師設定置頂或推薦標記，使用專用版號避免衝突。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function setPostHighlight(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1152,6 +1322,12 @@ function setPostHighlight(token, input) {
     });
   });
 }
+/**
+ * movePost：核對來源與目的欄位資格後移動貼文，學生只可移動自己的作品。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function movePost(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1163,6 +1339,12 @@ function movePost(token, input) {
     });
   });
 }
+/**
+ * setBoardSetting：教師切換指定功能開關，既有紀錄不因此刪除。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function setBoardSetting(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1174,6 +1356,12 @@ function setBoardSetting(token, input) {
     });
   });
 }
+/**
+ * copyItem：驗證欄位或貼文複製的權限、版本與重送憑據後建立副本。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
+ * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
+ */
 function copyItem(token, input) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1199,24 +1387,46 @@ function responseMutation_(kind, token, input) {
     });
   });
 }
+/**
+ * setPostLike：切換貼文表情，支援再次點擊取消與改選。
+ */
 function setPostLike(token, input) {
   return responseMutation_('setPostLike', token, input);
 }
+/**
+ * setCommentLike：切換留言表情，沿用留言可見性與全班互動限制。
+ */
 function setCommentLike(token, input) {
   return responseMutation_('setCommentLike', token, input);
 }
+/**
+ * addComment：保存貼文留言或針對原留言的回覆。
+ */
 function addComment(token, input) {
   return responseMutation_('addComment', token, input);
 }
+/**
+ * deleteComment：核對作者或教師管理權後軟刪除留言。
+ */
 function deleteComment(token, input) {
   return responseMutation_('deleteComment', token, input);
 }
+/**
+ * restoreComment：依作者與教師權限還原留言，重新檢查互動限制。
+ */
 function restoreComment(token, input) {
   return responseMutation_('restoreComment', token, input);
 }
+/**
+ * updateComment：只允許具資格的作者修改自己的留言內容。
+ */
 function updateComment(token, input) {
   return responseMutation_('updateComment', token, input);
 }
+/**
+ * exportBoard：輸出教師可取得的完整資料索引，與跨教師課程分享包用途不同。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function exportBoard(token) {
   return rpc_(() => {
     const identity = session_(token),
@@ -1226,6 +1436,10 @@ function exportBoard(token) {
     return JSON.stringify(board, null, 2);
   });
 }
+/**
+ * getLotteryState：回傳教師可見的抽籤名單、設定與歷史。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getLotteryState(token) {
   return rpc_(() => {
     const identity = session_(token);
@@ -1259,22 +1473,39 @@ function lotteryMutation_(kind, token, input) {
     });
   });
 }
+/**
+ * saveLotterySettings：保存抽籤名單與模式，確認操作版本以避免覆蓋。
+ */
 function saveLotterySettings(token, input) {
   return lotteryMutation_('saveLotterySettings', token, input);
 }
+/**
+ * resetLotteryRound：開始新的抽籤輪次，重設本輪候選狀態。
+ */
 function resetLotteryRound(token, input) {
   return lotteryMutation_('resetLotteryRound', token, input);
 }
+/**
+ * drawLottery：從可抽候選中決定結果並保存，動畫只呈現這個結果。
+ */
 function drawLottery(token, input) {
   return lotteryMutation_('drawLottery', token, input);
 }
 
+/**
+ * getStickyBoard：取得目前身分可見的便利貼白板資料。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getStickyBoard(token, postId) {
   return rpc_(() => {
     const identity = session_(token);
     return MyPadCore.publicStickyBoard(readBoardForSync_(), identity, postId);
   });
 }
+/**
+ * getStudentStickyBoard：提供唯讀學生檢視所需的便利貼投影。
+ * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
+ */
 function getStudentStickyBoard(token, postId) {
   return rpc_(() => {
     const identity = session_(token);

@@ -15,12 +15,14 @@ const archive = new URL(`release/MyPad-v${version}.zip`, root);
 const bytes = await readFile(archive);
 const entries = unzipSync(bytes);
 const prefix = `MyPad-v${version}/`;
-const expected = [...Object.keys(TEACHER_FILES), 'SHA256SUMS.txt'].map(p => prefix + p).sort();
+const expected = [...Object.keys(TEACHER_FILES), 'SHA256SUMS.txt'].map((p) => prefix + p).sort();
 if (JSON.stringify(Object.keys(entries).sort()) !== JSON.stringify(expected)) {
   throw Error('ZIP contains unexpected or missing files');
 }
-const digest = data => createHash('sha256').update(data).digest('hex');
-const checksumLines = strFromU8(entries[prefix + 'SHA256SUMS.txt']).trim().split('\n');
+const digest = (data) => createHash('sha256').update(data).digest('hex');
+const checksumLines = strFromU8(entries[prefix + 'SHA256SUMS.txt'])
+  .trim()
+  .split('\n');
 const checked = new Set();
 for (const line of checksumLines) {
   const match = /^([a-f0-9]{64})  (.+)$/.exec(line);
@@ -49,7 +51,19 @@ if (/\/\*WIZARD_JS\*\/|\/\*WIZARD_CSS\*\/|__CODE__|__PAGE__|__MANIFEST__/.test(s
   throw Error('Installer contains unresolved build placeholders');
 }
 const report = JSON.parse(strFromU8(entries[prefix + 'INSTALLER-REPORT.json']));
-if (report.appVersion !== version || report.automatedTests?.failed !== 0 || report.automatedTests?.passed < 1) {
+if (
+  report.appVersion !== version ||
+  report.automatedTests?.failed !== 0 ||
+  report.automatedTests?.passed < 1
+) {
   throw Error('Missing successful test report for this version');
 }
-console.log(JSON.stringify({version, files: expected.length, bytes: bytes.length, sha256: zipHash, passed: report.automatedTests.passed}));
+console.log(
+  JSON.stringify({
+    version,
+    files: expected.length,
+    bytes: bytes.length,
+    sha256: zipHash,
+    passed: report.automatedTests.passed,
+  }),
+);

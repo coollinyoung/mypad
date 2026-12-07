@@ -1,4 +1,4 @@
-MyPad v0.2.65 — 教師快速安裝部署包（功能基準 v0.2.65）
+MyPad v0.2.66 — 教師快速安裝部署包（功能基準 v0.2.66）
 
 第一次安裝
 1. 完整解壓縮本包，用 Chrome 或 Edge 開啟 START.html。
@@ -12,9 +12,9 @@ MyPad v0.2.65 — 教師快速安裝部署包（功能基準 v0.2.65）
 
 免登入研習：https://coollinyoung.github.io/mypad/
 教師操作手冊：https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
-版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.65
+版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.66
 
-MyPad v0.2.65 — 學生分組與欄位投稿權限
+MyPad v0.2.66 — 學生分組與欄位投稿權限
 
 1. 齒輪 → 班級與資料 → 學生分組與欄位投稿權限。
 2. 建立組別（例如：第一組），勾選學生，選擇組別後按「套用至已選學生」。
@@ -155,3 +155,6 @@ SHA256SUMS.txt           包內檔案校驗碼
 我的看板教師首頁
 一般入口登入 → 搜尋／點選課程卡片 → 進入課程；按「我的看板」回首頁。可直接建立空白看板、分類查看自己的課程及協同教學。首頁只列出目前部署內可管理的看板；學生連結與 QR 請在特定課程的分享視窗取得。
 操作說明：https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md
+
+協同教師名單：齒輪 → 班級與資料 → 協同教師，可查看姓名、完整 Email、角色與「您」標示。未登入過的教師先顯示帳號，登入後取得姓名。
+安裝自動化研究（尚未提供全自動安裝器）：https://github.com/coollinyoung/mypad/blob/main/docs/INSTALLATION-AUTOMATION.md

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】建立全新空白看板的對話框
  * 收集看板名稱，以唯一 operationId 請求伺服器建立，成功後前往該看板的正式分享入口。
  * 空白牆從一個「新欄位」開始，資料夾與 board.json 由服務端建立；不能只在瀏覽器複製空白畫面。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 /**
  * setupBlankBoards — 收集看板名稱，以唯一 operationId 請求伺服器建立，成功後前往該看板的正式分享入口。

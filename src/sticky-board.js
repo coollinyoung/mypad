@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文內便利貼白板的規則
  * 便利貼保存文字、六色之一、座標、寬高、作者及版號。學生修改自己的便利貼，老師可管理可讀白板上的便利貼。
  * 修改一張便利貼同時增加白板、貼文與看板的版號，讓縮圖與滿版視圖都知道要更新。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import {
@@ -19,6 +19,9 @@ import {
 } from './core.js';
 import { STICKY_COLORS, stickySize, validStickyRect } from './sticky-layout.js';
 export { STICKY_COLORS, STICKY_WIDTH, STICKY_HEIGHT } from './sticky-layout.js';
+/**
+ * postFor：找出便利貼所屬貼文並檢查存取狀態。
+ */
 function postFor(b, identity, postId, preview = false) {
   checkBoard(b);
   requireMember(b, identity);
@@ -65,6 +68,9 @@ export function publicStickyBoard(b, identity, postId, preview = false) {
       })),
   };
 }
+/**
+ * fields：驗證便利貼內容、顏色與幾何欄位。
+ */
 function fields(input, kind, note) {
   const out = {};
   if (kind === 'add' || kind === 'edit') {

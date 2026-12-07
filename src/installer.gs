@@ -2,7 +2,7 @@
  * 【繁體中文註解版】安裝精靈在教師 Apps Script 執行的設定端
  * 只允許教師在自己的編輯器執行。精靈產生的暫存 Setup.gs 呼叫這裡，把設定寫入 Script Properties 並核對私人 Drive 資料夾。
  * 驗證結果只輸出可核對的報告，不能把 client secret 或存取 token 放入紀錄。暫存 Setup.gs 用完須刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.65 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 // Editor-only installer. Trailing underscores prevent google.script.run exposure.
 // Never accept an owner identity, Drive ID or arbitrary property map from a web caller.
@@ -157,12 +157,18 @@ function setupMyPadFromWizard_(c) {
   });
 }
 
+/**
+ * installerServiceUrl_：取得並正規化目前 Apps Script 的網頁部署網址。
+ */
 function installerServiceUrl_() {
   return String(ScriptApp.getService().getUrl() || '').replace(
     /^https:\/\/script\.google\.com\/(?:a\/macros\/[^/]+\/s|a\/[^/]+\/macros\/s)\//,
     'https://script.google.com/macros/s/',
   );
 }
+/**
+ * verifyInstallerDeployment_：檢查安裝網址確實對應此程式部署，避免設定到其他看板。
+ */
 function verifyInstallerDeployment_(url) {
   const message =
     '無法確認正式部署屬於這個專案。請先將最新版 Code.gs 儲存並更新原部署，確認使用其 /exec 網址後重試；部署版本不得包含暫存 Setup.gs 的密鑰。';
@@ -193,6 +199,9 @@ function verifyInstallerDeployment_(url) {
     cache.remove(key);
   }
 }
+/**
+ * installerDeploymentProof_：建立安裝部署核對所需的證明資料。
+ */
 function installerDeploymentProof_(challenge) {
   let proof = '';
   if (typeof challenge === 'string' && /^[a-f0-9]{64}$/.test(challenge)) {

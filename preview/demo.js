@@ -2,7 +2,7 @@
  * 【繁體中文註解版】本機示範資料與模擬 RPC
  * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
  * 這不是正式 Google 登入或 Drive 保存；重新開啟示範頁不保證保留資料。不能用示範成功證明線上容量。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；v0.2.67 文字雲可靠保存變更見 docs/WORD-CLOUD-RELIABILITY.md。
  */
 import { activityScheduleState, setActivitySchedule } from '../src/activity-schedule.js';
 import * as peerReview from '../src/peer-review.js';
@@ -564,10 +564,11 @@ window.MYPAD_DEMO = {
         return cloud.publicWordCloud(board, identity, args[1]);
       case 'createWordCloud':
       case 'submitWordCloud':
+      case 'queueWordCloud':
       case 'setWordCloudOpen':
       case 'updateWordCloudTitle':
       case 'clearWordCloudResults': {
-        const r = cloud[name](board, identity, args[1], new Date().toISOString());
+        const r = cloud[name === 'queueWordCloud' ? 'submitWordCloud' : name](board, identity, args[1], new Date().toISOString());
         return {
           saved: true,
           activity: cloud.publicWordCloud(board, identity, r.activity.id),

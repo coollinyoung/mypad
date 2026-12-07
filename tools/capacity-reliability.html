@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>MyPad 可靠保存實測</title>
+<style>body{font:17px/1.7 system-ui;max-width:760px;margin:40px auto;padding:20px;color:#163e3c;background:#f6f4eb}button{padding:14px 20px;margin:8px;border:0;border-radius:12px;background:#176b70;color:white;font:inherit}button:disabled{opacity:.4}pre{white-space:pre-wrap;background:white;padding:22px;border-radius:12px}</style>
+<h1>250 位虛擬學生：可靠保存實測</h1><p>僅限專案擁有者。建立獨立測試看板，由本機工具透過正式填答流程送出。連線檔含限時測試憑證，請勿公開或上傳 GitHub。</p>
+<button id="begin">建立測試並下載連線檔</button><button id="connections">下載目前測試連線檔</button><pre id="status">尚未開始；不修改原課程資料。</pre>
+<script>
+// 測試憑證只在擁有者頁面下載；不放入網址、DOM 文字、localStorage 或結果報告。
+const rpc=method=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[method]());
+async function downloadConnections(){const cfg=await rpc('capacityConnections');const url=URL.createObjectURL(new Blob([JSON.stringify(cfg)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='MyPad-private-capacity-connections.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='連線檔已產生。有效 30 分鐘，250 位虛擬學生；請交由本機測試工具執行。';}
+for(const id of ['begin','connections'])document.getElementById(id).onclick=async()=>{const b=document.getElementById(id);b.disabled=true;try{if(id==='begin')await rpc('capacityBegin');await downloadConnections();}catch(e){document.getElementById('status').textContent=e.message||String(e);}finally{b.disabled=false;}};
+</script></html>

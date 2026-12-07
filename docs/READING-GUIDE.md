@@ -84,6 +84,7 @@ b.version++;                        // 讓整個看板知道要更新
 | 功能開關名稱與分類 | `src/feature-settings.js`、`src/menu-client.js` |
 | 貼文內容與作者權限 | `src/core.js` 的 `postContent`、`authorPost`、`updatePost` |
 | 文字雲題目／清空 | `src/word-cloud.js`、`src/word-cloud-client.js` |
+| 文字雲排隊保存／補送／防重複 | `src/word-cloud-queue.gs`、`src/cloud-polling.js`；先讀 [可靠保存說明](WORD-CLOUD-RELIABILITY.md) |
 | 白板顏色／尺寸 | `src/sticky-layout.js`、`src/sticky-board.js`、`src/sticky-client.js` |
 | QR 與班級碼 | `src/share-client.js`、`src/share-qr.js`、`src/join-code-client.js` |
 | 跨看板複製附件 | `src/board-copy.js`、`src/boards.gs`、`src/storage.gs` |

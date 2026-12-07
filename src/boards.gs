@@ -2,7 +2,7 @@
  * 【繁體中文註解版】多看板管理與 RPC 路由
  * 一個 Apps Script 部署可以管理多個共學牆，各自有資料夾、班級碼及教師名單。MP_BOARD_CONTEXT 只在一次同步 RPC 呼叫中暫時切換。
  * 新增、複製、刪除、還原都重新核對目標看板權限。刪除是標記狀態，並非把 Drive 檔案永久刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；v0.2.67 文字雲可靠保存變更見 docs/WORD-CLOUD-RELIABILITY.md。
  */
 // 看板上下文只在一次 RPC 內使用；呼叫者只能選擇已登錄看板，不能指定任意 Drive 檔案。
 let MP_BOARD_CONTEXT = null;
@@ -543,6 +543,7 @@ function boardRpc(boardId, name, args) {
         getWordCloud,
         createWordCloud,
         submitWordCloud,
+        queueWordCloud,
         setWordCloudOpen,
         updateWordCloudTitle,
         clearWordCloudResults,

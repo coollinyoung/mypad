@@ -2,10 +2,10 @@
  * 【繁體中文註解版】Apps Script 網路入口與應用服務
  * 瀏覽器透過 google.script.run 呼叫公開函式；結尾為底線的函式是伺服器內部輔助程式。MyPadCore 由 build.mjs 打包而來。
  * 本檔處理登入、session、Script Lock、JSON 保存與快取；權限及內容規則交給 core.js 等純資料模組。請沿「session_ → locked_ → readBoard_ → 規則函式 → writeBoard_」閱讀寫入流程。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.66', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.67', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -422,6 +422,7 @@ function initializeMyPad() {
     throw new Error('請由程式擁有者在 Apps Script 編輯器執行初始化。');
   return locked_(() => {
     const p = props_();
+    ensureWordCloudWorker_();
     if (p.getProperty('MYPAD_DATA_ID')) {
       console.log('MyPad 已初始化；既有資料保持不變。');
       return { initialized: true };
@@ -644,8 +645,11 @@ function readWordCloudForSync_(id) {
  */
 function getWordCloud(token, activityId, knownRevision) {
   return rpc_(() => {
-    const identity = session_(token),
-      a = MyPadCore.publicWordCloud(readWordCloudForSync_(activityId), identity, activityId);
+    const identity = session_(token);
+    // 先核對閱讀權限，再嘗試批次保存。讀取失敗不刪除待辦，也不阻止查看既有結果。
+    MyPadCore.publicWordCloud(readWordCloudForSync_(activityId), identity, activityId);
+    try { drainCloudBoard_(false); } catch (_) {}
+    const a = MyPadCore.publicWordCloud(readWordCloudForSync_(activityId), identity, activityId);
     return knownRevision === a.revision
       ? {
           notModified: true,

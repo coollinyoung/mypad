@@ -1,7 +1,8 @@
 /**
  * 檢查註解與排版是否改變 JavaScript 程式結構。
  * AST（抽象語法樹）會忽略註解、行號與引號排版，仍保留運算子、字串值及控制流程。
- * 基準來自本次註解前的 v0.2.66；公開版 build.mjs 的去識別化封裝設定另行記錄。
+ * 基準是 v0.2.67 已審閱的功能發行；舊版的純註解比對結果保留在歷史發布報告。
+ * 這次包含可靠保存功能修改，不把本版基準通過說成與 v0.2.66 行為相同。
  * 這不是形式化證明，也不涵蓋 HTML/CSS 或 Google 線上行為，仍須搭配 npm test。
  */
 import { readFile } from 'node:fs/promises';
@@ -49,8 +50,8 @@ for (const file of report.files) {
   if (hash !== file.semanticSha256) failures.push(file.path);
 }
 if (failures.length) {
-  console.error('程式結構與註解前基準不同：\n' + failures.join('\n'));
+  console.error('程式結構與已審閱發行基準不同：\n' + failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`${report.files.length} 個模組通過語法樹比對；註解與排版未改變基準程式結構。`);
+  console.log(`${report.files.length} 個模組符合 ${report.sourceVersion} 發行基準；跨版本功能異動請參閱發布說明。`);
 }

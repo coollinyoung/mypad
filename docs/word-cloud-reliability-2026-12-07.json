@@ -1,0 +1,124 @@
+{
+  "testedAt": "2026-12-07T10:26:10.31Z",
+  "finishedAt": "2026-12-07T10:37:51.318Z",
+  "students": 250,
+  "realGoogleLogins": 0,
+  "fullBrowserRenderingTested": false,
+  "transport": "temporary HTTPS POST adapter -> production boardRpc",
+  "acceptance": "Apps Script / Drive reliability; 5-second synchronization is not an acceptance condition",
+  "maxInflightPerStudent": 1,
+  "pollIntervalMs": 10000,
+  "answersComplete": true,
+  "allStudentsConfirmed": true,
+  "saveConfirmationFromRunStartMs": {
+    "count": 250,
+    "p50Ms": 215292,
+    "p95Ms": 474758,
+    "maxMs": 587843
+  },
+  "renamePreservedAnswers": true,
+  "clearPersisted": true,
+  "checks": [
+    {
+      "phase": "before",
+      "participants": 0,
+      "uniqueStudents": 0,
+      "matchingAnswers": 0,
+      "pendingAnswers": 0,
+      "missingStudentsCount": 250
+    },
+    {
+      "phase": "after-submissions",
+      "participants": 250,
+      "uniqueStudents": 250,
+      "matchingAnswers": 250,
+      "pendingAnswers": 0,
+      "missingStudentsCount": 0
+    },
+    {
+      "phase": "after-rename",
+      "participants": 250,
+      "uniqueStudents": 250,
+      "matchingAnswers": 250,
+      "pendingAnswers": 0,
+      "missingStudentsCount": 0
+    },
+    {
+      "phase": "after-clear",
+      "participants": 0,
+      "uniqueStudents": 0,
+      "matchingAnswers": 0,
+      "pendingAnswers": 0,
+      "missingStudentsCount": 250
+    }
+  ],
+  "phases": [
+    {
+      "kind": "rename",
+      "teacherSaved": true,
+      "teacherAckMs": 4045,
+      "updatedStudents": 250,
+      "fromTeacherClick": {
+        "count": 250,
+        "p50Ms": 9087,
+        "p95Ms": 18143,
+        "maxMs": 25387
+      },
+      "within5Seconds": 21,
+      "fromSaveAcknowledgement": {
+        "count": 250,
+        "p50Ms": 5042,
+        "p95Ms": 14098,
+        "maxMs": 21342
+      },
+      "errors": {},
+      "requests": 774
+    },
+    {
+      "kind": "clear",
+      "teacherSaved": true,
+      "teacherAckMs": 4004,
+      "updatedStudents": 250,
+      "fromTeacherClick": {
+        "count": 250,
+        "p50Ms": 8887,
+        "p95Ms": 17019,
+        "maxMs": 21182
+      },
+      "within5Seconds": 38,
+      "fromSaveAcknowledgement": {
+        "count": 250,
+        "p50Ms": 4883,
+        "p95Ms": 13015,
+        "maxMs": 17178
+      },
+      "errors": {},
+      "requests": 779
+    }
+  ],
+  "totalRequests": 3395,
+  "cleanup": {
+    "finished": true,
+    "testDataRetained": true,
+    "revokedSessions": 250,
+    "remainingSessions": 0,
+    "rootUnchanged": true
+  },
+  "deploymentCleanupVerified": true,
+  "deploymentCleanup": {
+    "checkedAt": "2026-12-07T10:45:36.854Z",
+    "deploymentVersion": 31,
+    "ownerDevPageVerifiedManually": true,
+    "postStatus": 200,
+    "doPostMissing": true,
+    "getStatus": 200,
+    "testPagePresent": false,
+    "normalEntryPresent": true,
+    "cleanupVerified": true
+  },
+  "localTests": {
+    "failed": 0,
+    "skipped": 0,
+    "passed": 670
+  }
+}

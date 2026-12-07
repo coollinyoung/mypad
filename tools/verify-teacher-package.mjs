@@ -51,6 +51,22 @@ if (/\/\*WIZARD_JS\*\/|\/\*WIZARD_CSS\*\/|__CODE__|__PAGE__|__MANIFEST__/.test(s
   throw Error('Installer contains unresolved build placeholders');
 }
 const report = JSON.parse(strFromU8(entries[prefix + 'INSTALLER-REPORT.json']));
+// 測試轉接器只供限時負載測試；分送包不能包含其入口或測試身分產生器。
+const productionCode = strFromU8(entries[prefix + 'Code.gs']);
+if (/function (?:doPost|capacityBegin_|capacityOwner_)\s*\(/.test(productionCode)) {
+  throw Error('Temporary capacity test entry must not ship');
+}
+const cloudReport = JSON.parse(strFromU8(entries[prefix + 'WORD-CLOUD-TEST.json']).replace(/^\uFEFF/, ''));
+if (!cloudReport.answersComplete || !cloudReport.allStudentsConfirmed ||
+    !cloudReport.deploymentCleanupVerified || cloudReport.realGoogleLogins !== 0 ||
+    cloudReport.saveConfirmationFromRunStartMs?.maxMs !== 587843) {
+  throw Error('Missing accurate virtual-student reliability evidence');
+}
+const manifest = JSON.parse(strFromU8(entries[prefix + 'appsscript.json']));
+if (!manifest.oauthScopes.includes('https://www.googleapis.com/auth/script.scriptapp') ||
+    !productionCode.includes('function flushWordCloudQueue_(')) {
+  throw Error('Word-cloud background save worker or scope missing');
+}
 if (
   report.appVersion !== version ||
   report.automatedTests?.failed !== 0 ||

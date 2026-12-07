@@ -1,0 +1,20 @@
+{
+  "appVersion": "0.2.67",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "teacherHomeLiveVerified": true,
+  "activityScheduleLiveVerified": true,
+  "capacity250Verified": false,
+  "notes": "250 virtual RPC clients saved 250 exact answers to real Drive. Slowest save confirmation 587843 ms from run start; rename/clear synchronization maxima 25387/21182 ms from teacher action. No 250 real Google logins or full browser rendering test. Fresh teacher installation not rerun. Existing deployment initialized and temporary test adapter removed.",
+  "coTeacherDirectoryLiveVerified": true,
+  "fullAutomaticInstallerAvailable": false,
+  "wordCloud250VirtualPersistenceVerified": true,
+  "wordCloudFiveSecondSyncVerified": false,
+  "wordCloudReport": "WORD-CLOUD-TEST.json",
+  "automatedTests": {
+    "passed": 670,
+    "failed": 0,
+    "executedAt": "2026-12-07T11:00:18.237Z",
+    "googleServices": "mocked"
+  }
+}

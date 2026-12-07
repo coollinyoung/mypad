@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器主控制器：把各功能接到實際畫面
  * Index.html 提供固定元素 ID，本檔以 state 保存目前登入、看板快照、草稿與操作狀態，再把相依函式注入各 setup… 模組。
  * sendAPI 統一處理 Apps Script RPC；功能模組不直接掌握 Google 密鑰。非同步回應可能晚於登出或切換看板，因此需比對 token、refreshId 或操作代次。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；v0.2.67 文字雲可靠保存變更見 docs/WORD-CLOUD-RELIABILITY.md。
  */
 import { setupTeacherHome } from './teacher-home-client.js';
 import { wantsTeacherHome } from './teacher-home.js';
@@ -2599,7 +2599,7 @@ const postViewerUI = setupPostViewer({
 });
 const boardPolling = createBoardPolling({
   run: readLatestBoard,
-  enabled: () => !!state.token && !homeUI.active,
+  enabled: () => !!state.token && !homeUI.active && !$('wordCloudDialog').open,
   hidden: () => document.hidden,
   failures: () => state.failures,
 });

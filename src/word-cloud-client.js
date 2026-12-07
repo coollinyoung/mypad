@@ -2,7 +2,7 @@
  * 【繁體中文註解版】文字雲題目、填答、QR 與結果畫面
  * 把活動專用輪詢、老師管理視窗與學生填答串起來，依活動 revision 拒絕舊回應。
  * 清空前顯示確認；送出時帶確認當下的版本，避免把確認期間新增的答案默默刪掉。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 保存／重試與較寬鬆同步週期的設計，請見 docs/WORD-CLOUD-RELIABILITY.md。
  */
 import { syncActivityClock, activityNow, windowState, windowLabel } from './activity-time.js';
 import QRCode from 'qrcode';
@@ -10,7 +10,7 @@ import { layoutCloud, wordCloudURL } from './word-cloud-layout.js';
 import { normalizeCloudWords } from './word-cloud.js';
 import { createCloudPolling } from './cloud-polling.js';
 
-export const WORD_CLOUD_SYNC_MS = 500;
+export const WORD_CLOUD_SYNC_MS = 10000;
 /**
  * setupWordCloud — 把活動專用輪詢、老師管理視窗與學生填答串起來，依活動 revision 拒絕舊回應。
  * 相依介面由主控制器注入；註冊事件後回傳同步／重置方法，讓登入切換與資料刷新能統一管理這個功能。
@@ -59,6 +59,22 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
         ].includes(method)));
   const answersEpoch = (a) => a?.answerEpoch || 1;
   let syncFailures = 0;
+  let retryTimer = null, retryFailures = 0, retryPaused = false;
+  const setRetryTimer = polling.setTimer || setTimeout,
+    clearRetryTimer = polling.clearTimer || clearTimeout,
+    random = polling.random || Math.random;
+  function stopRetry() {
+    if (retryTimer !== null) clearRetryTimer(retryTimer);
+    retryTimer = null;
+  }
+  // 固定操作編號持續確認；不會因重試次數用完而丟棄未保存的答案。
+  function scheduleRetry(initial = false) {
+    stopRetry();
+    if (!pending || busy || retryPaused || !context().token || context().board?.studentView) return;
+    const delay = initial ? random() * 3000 :
+      Math.min(60000, 5000 * 2 ** Math.min(retryFailures, 4)) * (0.7 + random() * 0.6);
+    retryTimer = setRetryTimer(() => { retryTimer = null; void commit(); }, delay);
+  }
   // Read the open activity directly: do not wait for a board RPC followed by a second RPC.
   const poll = createCloudPolling({
     run: () => load(),
@@ -69,7 +85,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
         context().token &&
         context().board &&
         !context().board.deleted &&
-        !busy
+        !busy && !pending
       ),
     failures: () => syncFailures,
     interval: () => WORD_CLOUD_SYNC_MS,
@@ -113,6 +129,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     ) {
       pending = null;
       savePending();
+      stopRetry();
       message = '老師已清空結果，舊答案不會重新送出。';
     }
     return true;
@@ -297,7 +314,9 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
       } catch {
         pending = null;
       }
-      message = pending ? '上次操作尚未確認，請按「確認／重試」。' : '';
+      retryPaused = false;
+      message = pending ? '正在接續確認上次的保存結果，請稍候。' : '';
+      scheduleRetry(true);
     }
     const list = board.wordClouds || [],
       signature = JSON.stringify(list.map((a) => [a.id, a.title, a.open]));
@@ -341,7 +360,9 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     if (next) $('cloudActivity').value = next;
   }
   async function commit() {
-    if (busy || !pending || !allowed(pending.method)) return;
+    if (busy || !pending || !context().token || context().board?.studentView ||
+        document.body.dataset.embed || (pending.method !== 'submitWordCloud' && !allowed(pending.method))) return;
+    stopRetry();
     const token = context().token,
       g = epoch,
       job = pending;
@@ -351,8 +372,14 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     message = '正在保存…';
     controls();
     try {
-      const r = await api(job.method, token, job.input);
+      const r = await api(job.method === 'submitWordCloud' ? 'queueWordCloud' : job.method, token, job.input);
       if (g !== epoch || token !== context().token) return;
+      if (r.queued && !r.saved) {
+        retryFailures = 0;
+        if (r.activity) acceptActivity(r.activity);
+        message = pending ? '答案已收到，正在等待存入 Drive；完成後會自動確認。' : message;
+        return;
+      }
       if (!r.saved) throw new Error('尚未確認保存。');
       if (document.body.dataset.syncDebug === '1' && canManage() && r.timing) {
         $('cloudTiming').hidden = false;
@@ -360,13 +387,14 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
           '保存計時 ' + JSON.stringify({ clientMs: Date.now() - started, ...r.timing });
       }
       pending = null;
+      retryFailures = 0;
       savePending();
       acceptActivity(r.activity);
       selected = current.id;
       if (job.method === 'submitWordCloud') {
         store.remove(draftKey());
         fillAnswer();
-        message = '答案已保存，文字雲已更新。';
+        message = '答案已存入 Drive，文字雲已更新。';
       } else if (job.method === 'createWordCloud') {
         $('cloudTitleInput').value = '';
         fillAnswer();
@@ -395,28 +423,37 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
           'NOT_FOUND',
           'OPERATION_CONFLICT',
           'PROTOTYPE_LIMIT',
+          'JOIN_REQUIRED',
+          'BOARD_DELETED',
+          'BOARD_NOT_FOUND',
         ].includes(e.code)
       ) {
         pending = null;
         savePending();
         await load(true);
       }
-      message =
-        (e.message || '連線中斷，尚未確認保存。') + (pending ? ' 請按「確認／重試」。' : '');
-      if (e.code === 'LOGIN_REQUIRED') handle(e);
+      retryFailures++;
+      message = (e.message || '連線中斷，尚未確認保存。') +
+        (pending ? ' 草稿已保留，系統會自動確認／重試。' : '');
+      if (e.code === 'LOGIN_REQUIRED') { retryPaused = true; handle(e); }
     } finally {
       if (g === epoch) {
         busy = false;
         controls();
         poll.schedule();
+        scheduleRetry();
       }
     }
   }
   function start(method, input) {
     if (busy || pending || !allowed(method)) return;
     pending = { method, input: { ...input, operationId: id() } };
+    retryPaused = false;
+    retryFailures = 0;
     savePending();
-    commit();
+    if (method === 'submitWordCloud') {
+      message = '準備送出，請稍候…'; controls(); scheduleRetry(true);
+    } else commit();
   }
   async function qr() {
     if (!current) return;
@@ -458,6 +495,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     clearPlan = null;
     $('cloudTitleDialog').close();
     $('cloudClearDialog').close();
+    void refresh();
   });
   $('cloudActivity').onchange = () => choose($('cloudActivity').value);
   $('cloudCreateForm').onsubmit = (e) => {
@@ -594,6 +632,8 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     pendingTarget: () => target || selected,
     reset() {
       poll.stop();
+      stopRetry();
+      retryPaused = false;
       rememberDraft();
       epoch++;
       loading = false;

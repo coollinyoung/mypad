@@ -1,12 +1,12 @@
 # 快速安裝與部署
 
-本指南對應這份 v0.2.66 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
+本指南對應這份 v0.2.67 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
 
 ## 先取得安裝精靈
 
-老師可直接下載 [MyPad v0.2.66 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.66/MyPad-v0.2.66.zip)，完整解壓縮，進入 `MyPad-v0.2.66` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.66)。
+老師可直接下載 [MyPad v0.2.67 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.67/MyPad-v0.2.67.zip)，完整解壓縮，進入 `MyPad-v0.2.67` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.67)。
 
-請下載明確命名的 `MyPad-v0.2.66.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
+請下載明確命名的 `MyPad-v0.2.67.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
 
 只有開發者修改原始碼後需要重新產生部署包時，才在專案目錄執行：
 
@@ -15,7 +15,7 @@ npm ci
 npm run package
 ```
 
-將 `release/MyPad-v0.2.66.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
+將 `release/MyPad-v0.2.67.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
 
 也可先執行 `npm run preview`，用 [本機安裝精靈](http://127.0.0.1:4173/START.html) 操作。預覽伺服器只綁定本機，不是給學生連線的正式服務。
 
@@ -85,7 +85,7 @@ API key 供選檔使用，不是教師的 Drive OAuth token。精靈不會將它
 
 使用 `INSTALL.html` 的升級段落，保留原專案及 Script Properties、看板索引與 Drive 資料，以新建置程式更新原部署版本。不要把首次安裝當成重設工具，不要刪除 board.json，也不要把新空白板資料覆寫舊板。
 
-由 v0.2.65 或更早版本升級至 v0.2.66，將本包 Code.gs、Index.html 及 appsscript.json 更新至原專案並儲存。在「管理部署作業」編輯原部署，版本選「新版本」後發布，維持原網址。保留 Script Properties、Drive 資料與看板索引。活動時間不需要新增 API、Google 授權、觸發器，也不需重跑 Setup.gs。
+由 v0.2.66 或更早版本升級至 v0.2.67：將本包 Code.gs、Index.html、appsscript.json 更新至原 Apps Script 專案並儲存。由部署老師執行 initializeMyPad 一次，審閱 Google 新增的排程授權，成功後自動建立每分鐘背景補送工作。接著在「部署 → 管理部署作業」編輯原部署，版本選「新版本」發布，維持原網址。保留 Script Properties、Drive 資料與看板索引，不重跑 Setup.gs。學生不需新增授權。
 
 ## 問題定位
 
@@ -127,16 +127,23 @@ https://www.googleapis.com/auth/classroom.profile.emails
 完整規則與實作見 [教師操作手冊](TEACHER-GUIDE.md#activity-time)，已完成的線上驗證見 [活動時間實測](ACTIVITY-TIME-TEST.md)。
 
 <a id="upgrade"></a>
-## 升級至 v0.2.66：啟用教師首頁
+## 升級至 v0.2.67：啟用文字雲背景補送
 
-1. 保留原 Apps Script、部署 ID、Script Properties、Drive 資料及所有看板索引。
-2. 將本包 Code.gs、Index.html、appsscript.json 更新至原專案，儲存後在「部署 → 管理部署作業」編輯原部署，選「新版本」並發布。
-3. 使用預設共用入口者直接重新整理。使用學校自架入口者，還須用本包 hosted-entry 檔案更新原 HTTPS 入口，保留自己的 config.js 部署設定。
-4. 教師從一般入口登入後看到「我的看板」。若舊書籤指定某個課程，仍直達該課程，按「我的看板」即可返回。
-5. 選擇課程後，再從該課程的分享視窗提供學生連結或 QR 碼。
+1. 先備份原 Drive 看板資料夾，保留原 Apps Script、部署 ID、Script Properties 及看板索引。
+2. 將本包 `Code.gs`、`Index.html`、`appsscript.json` 更新至原專案並儲存。
+3. 在函式選單選 `initializeMyPad`，由部署教師執行一次並審閱 Google 新增的排程授權。這會保留既有看板資料並建立每分鐘背景補送工作。
+4. 可在 Apps Script「觸發條件」確認 `flushWordCloudQueue_`。重複初始化不會重複建立相同工作。
+5. 部署 → 管理部署作業 → 編輯原部署 → 新版本 → 部署。保持原執行身分與存取設定，重新整理原看板入口。
+6. 用測試文字雲送出答案，等到「答案已存入 Drive」再結束。
 
-此功能不需新增 Google 授權、API、觸發器或重跑首次安裝；不搬移或重建 Drive 作品。首頁限目前部署內可管理的看板，不掃描其他教師的獨立部署。
+此權限 `script.scriptapp` 屬於老師的 Apps Script，不加入學生 OAuth 範圍。新安裝精靈在 `runMyPadSetup` 已自動初始化。既有老師不必重建 Cloud 專案、不重跑 Setup.gs，也不需 Firestore 或信用卡。未安裝背景工作時保留同步保存；每分鐘是排程頻率，不保證一分鐘內完成。
+
+### 課堂等待與同步限制
+
+250 個虛擬學生線上實測：250／250 份答案完整存入 Drive，無缺漏或重複。收到保存確認的中位數 215.3 秒、P95 474.8 秒、最慢 587.8 秒（約 9 分 48 秒）。老師改題後全班最慢 25.4 秒更新，清空後最慢 21.2 秒更新；同步時間由教師操作起算。未達 5 秒同步，未涵蓋 250 個真實 Google 登入或完整瀏覽器繪圖。
+
+學生送出後請保留分頁。重新整理可接續同一操作；尚未由伺服器收件時，關閉分頁或清除網站資料可能失去草稿。正式課程請先依實際規模試用，預留等待時間。詳見 [可靠保存與實測紀錄](WORD-CLOUD-RELIABILITY.md)。
 
 ## 安裝能否再自動化
 
-官方 API 能支援授權後建立、上傳與發布程式，但安裝器需要另行取得管理權限，Google 本人驗證與適用的 OAuth 設定仍保留。詳見 [可行性、建議流程與驗收條件](INSTALLATION-AUTOMATION.md)。v0.2.66 尚未提供全自動安裝器。
+官方 API 能支援授權後建立、上傳與發布程式，但安裝器需要另行取得管理權限，Google 本人驗證與適用的 OAuth 設定仍保留。詳見 [可行性、建議流程與驗收條件](INSTALLATION-AUTOMATION.md)。v0.2.67 尚未提供全自動安裝器。

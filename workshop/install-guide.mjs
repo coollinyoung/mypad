@@ -23,14 +23,14 @@ const guide=(number,{phase,title,where,steps,done,tip='',image,ui,links=[],notes
  chapter:2,type:'install',kicker:`圖解安裝 ${String(number).padStart(2,'0')} / ${phase}`,title,lead:where,
  body:`<div class="install-visual">${googleScreenshots[number]?captureGallery(number,title):`<button class="install-figure" data-zoom-title="${e(title)}" aria-label="放大圖解：${e(title)}">${image?`<img data-tutorial-asset="${image}" alt="MyPad 安裝精靈實際畫面（擷取自 v0.2.58，操作相同），藍色 1、2、3 對應操作步驟">`:diagram(ui)}<span class="zoom-label">放大圖解</span></button><p class="figure-note">${image?'實際精靈畫面 · 使用虛構示範資料':'介面定位示意 · 依目前畫面操作'}</p>`}${tip?`<p class="install-tip">${tip}</p>`:''}</div><ol class="install-actions">${steps.map((s,i)=>`<li ${Array.isArray(googleScreenshots[number])?`data-capture-action="${i}" tabindex="0" role="button" aria-label="步驟 ${i+1}：${e(s[0])}，顯示對應截圖" aria-pressed="${i===0}"`:''}><span class="action-number">${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol><div class="install-done"><span>完成畫面</span><p>${done}</p>${links.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div>`,
  notes:`圖中 1、2、3 依序對應右側文字。可點圖放大，再按 Esc 返回。${notes} ${tip}`,
- sources:[['MyPad v0.2.66 部署指引',source],...captureSources(number),...(phase.includes('Google')?[['Google OAuth 官方說明',googleAuth]]:phase.includes('程式')||phase.includes('部署')?[['Apps Script 官方說明',googleWeb]]:[])]
+ sources:[['MyPad v0.2.67 部署指引',source],...captureSources(number),...(phase.includes('Google')?[['Google OAuth 官方說明',googleAuth]]:phase.includes('程式')||phase.includes('部署')?[['Apps Script 官方說明',googleWeb]]:[])]
 });
 export const installSlides=[
- guide(1,{phase:'取得部署包',title:'先下載正確的教師部署包。',where:'所在位置：GitHub → coollinyoung/mypad → Releases → v0.2.66',
-  ui:{app:'GitHub Releases',title:'MyPad v0.2.66',side:['Releases','版本說明'],rows:[['展開下載檔案','Assets'],['下載教師部署包','MyPad-v0.2.66.zip'],['確認瀏覽器已下載完成','下載項目中出現 ZIP 檔']]},
-  steps:[['展開 Assets','開啟下方下載頁，找到版本底部的 Assets。'],['點教師 ZIP','選 MyPad-v0.2.66.zip，不選 Source code。'],['等下載完成','到瀏覽器的下載項目或電腦「下載」資料夾查看。']],done:'電腦中有 MyPad-v0.2.66.zip。',links:[['開啟下載頁','https://github.com/coollinyoung/mypad/releases/tag/v0.2.66']],tip:'這是已建置的教師包，不需要 Node.js 或 Git。'}),
- guide(2,{phase:'開啟安裝精靈',title:'完整解壓縮，再開啟 START.html。',where:'所在位置：電腦「下載」資料夾 → 解壓縮後的 MyPad-v0.2.66',
-  ui:{app:'檔案總管／Finder',title:'MyPad-v0.2.66',side:['下載','文件','桌面'],rows:[['Windows：ZIP 右鍵','全部解壓縮'],['進入解壓縮後的資料夾','MyPad-v0.2.66'],['用 Chrome 或 Edge 開啟','START.html']]},
+ guide(1,{phase:'取得部署包',title:'先下載正確的教師部署包。',where:'所在位置：GitHub → coollinyoung/mypad → Releases → v0.2.67',
+  ui:{app:'GitHub Releases',title:'MyPad v0.2.67',side:['Releases','版本說明'],rows:[['展開下載檔案','Assets'],['下載教師部署包','MyPad-v0.2.67.zip'],['確認瀏覽器已下載完成','下載項目中出現 ZIP 檔']]},
+  steps:[['展開 Assets','開啟下方下載頁，找到版本底部的 Assets。'],['點教師 ZIP','選 MyPad-v0.2.67.zip，不選 Source code。'],['等下載完成','到瀏覽器的下載項目或電腦「下載」資料夾查看。']],done:'電腦中有 MyPad-v0.2.67.zip。',links:[['開啟下載頁','https://github.com/coollinyoung/mypad/releases/tag/v0.2.67']],tip:'這是已建置的教師包，不需要 Node.js 或 Git。'}),
+ guide(2,{phase:'開啟安裝精靈',title:'完整解壓縮，再開啟 START.html。',where:'所在位置：電腦「下載」資料夾 → 解壓縮後的 MyPad-v0.2.67',
+  ui:{app:'檔案總管／Finder',title:'MyPad-v0.2.67',side:['下載','文件','桌面'],rows:[['Windows：ZIP 右鍵','全部解壓縮'],['進入解壓縮後的資料夾','MyPad-v0.2.67'],['用 Chrome 或 Edge 開啟','START.html']]},
   steps:[['解壓縮整個 ZIP','Windows 選「全部解壓縮」；Mac 可雙擊 ZIP。'],['進入資料夾','找到 START.html、INSTALL.html 等檔案。'],['開啟 START.html','以 Chrome 或 Edge 開啟，先保留這個分頁。']],done:'看到「設定一次，開始共學。」與四步驟導覽。',tip:'不要在 ZIP 預覽內直接開啟 HTML；其餘檔案也要一起保留。'}),
  guide(3,{phase:'精靈步驟 1',title:'填自己的信箱，建立程式專案。',where:'所在位置：START.html → 1 建立 MyPad',image:'wizard-start.png',
   steps:[['填教師 Email','輸入日後保存教材與作品的 Google 信箱。'],['開啟 Google','按「登入 Google，建立程式」，用同一個教師帳號登入。'],['保留三個複製按鈕','下一頁開始逐一複製程式碼、網頁、資訊清單。']],done:'精靈分頁保留；另一個分頁開啟 Apps Script。',tip:'圖中的 teacher@example.edu 只是示範，請填自己的信箱。'}),
@@ -88,7 +88,7 @@ export const installSlides=[
   steps:[['核對摘要','教師信箱、MyPad、私人 Drive 與新入口設定應正確。'],['複製套用程式','按「複製套用程式」。若瀏覽器不允許，依視窗提示手動複製。'],['回原 Apps Script 專案','接著新增 Setup 指令碼，下一頁逐項操作。']],done:'套用程式已複製，尚未執行或建立新資料夾。',tip:'這段程式含您的設定與密鑰，只貼到自己的 Apps Script。'}),
  guide(23,{phase:'套用程式',title:'新增 Setup.gs，執行 runMyPadSetup。',where:'所在位置：Apps Script → 編輯器',
   ui:{app:'Google Apps Script',title:'套用安裝設定',side:['程式碼.gs','Index.html','appsscript.json','Setup.gs'],kind:'editor',rows:[['檔案 ＋ → 指令碼','名稱輸入 Setup'],['貼入剛才複製的內容','儲存'],['工具列函式選單','runMyPadSetup → 執行']]},
-  steps:[['新增指令碼 Setup','按檔案旁 ＋，選「指令碼」，名稱輸入 Setup。'],['貼入並儲存','將套用程式完整貼入您新增的 Setup.gs，按工具列儲存。'],['改選 runMyPadSetup','圖示為既有專案的工具列；務必改選 runMyPadSetup，再按執行。']],done:'下方「執行記錄」出現 MyPad 設定完成，才繼續。',tip:'截圖未包含設定程式與密鑰，僅標示工具列位置。不要執行圖中原先選取的其他函式。'}),
+  steps:[['新增指令碼 Setup','按檔案旁 ＋，選「指令碼」，名稱輸入 Setup。'],['貼入並儲存','將套用程式完整貼入您新增的 Setup.gs，按工具列儲存。'],['改選 runMyPadSetup','圖示為既有專案的工具列；務必改選 runMyPadSetup，再按執行。']],done:'完成 Google 授權（含背景補送排程），執行記錄出現 MyPad 設定完成才繼續。',tip:'截圖未包含設定程式與密鑰，僅標示工具列位置。不要執行圖中原先選取的其他函式。'}),
  guide(24,{phase:'Drive 保存空間',title:'確認資料夾已建立，不必公開分享。',where:'所在位置：Google Drive → 我的雲端硬碟',
   ui:{app:'Google Drive',title:'MyPad 自動建立的保存空間',side:['我的雲端硬碟','最近使用','垃圾桶'],rows:[['老師帳號的根資料夾','MyPad 教學作品 …'],['每個看板的獨立子資料夾','對應看板名稱的資料夾'],['內容隨使用增加','board.json、附件與背景相關檔案']]},
   steps:[['用同一帳號開 Drive','找 MyPad 教學作品資料夾；名稱後可能有識別字。'],['開啟看板子資料夾','每個共學牆有獨立保存空間。'],['確認資料在自己帳號','初次安裝通常只有基本資料；附件與背景會在使用後出現。']],done:'自己的 Drive 中已有 MyPad 根資料夾及看板資料。',tip:'學生從 MyPad 入口參與，不需要將 Drive 資料夾改成公開。'}),

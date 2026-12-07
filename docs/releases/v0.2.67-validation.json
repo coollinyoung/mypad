@@ -1,0 +1,88 @@
+{
+  "version": "0.2.67",
+  "verifiedAt": "2026-12-07T11:00:37.182Z",
+  "automatedTests": {
+    "passed": 670,
+    "failed": 0,
+    "executedAt": "2026-12-07T11:00:18.237Z",
+    "googleServices": "mocked"
+  },
+  "annotationModules": 110,
+  "annotationBaseline": "v0.2.67 reviewed release, including functional reliability changes; not an equivalence assertion against v0.2.66",
+  "workshop": {
+    "pages": 164,
+    "issues": [],
+    "mobileChecks": 42,
+    "errors": []
+  },
+  "installer": {
+    "version": "0.2.67",
+    "fromExtractedZip": true,
+    "steps": 4,
+    "offlineOpened": true,
+    "callbackPerDeployment": true,
+    "refreshPreservesProgress": true,
+    "secretAbsentFromLocalStorage": true,
+    "errors": []
+  },
+  "offlineWorkshop": {
+    "pages": 82,
+    "checks": [
+      {
+        "edition": "blue",
+        "offlineOpened": true,
+        "coTeacherScreenshotEmbedded": true,
+        "qrProjection": true,
+        "qrDownload": true,
+        "escapeAndCloseReturn": true
+      },
+      {
+        "edition": "green",
+        "offlineOpened": true,
+        "coTeacherScreenshotEmbedded": true,
+        "qrProjection": true,
+        "qrDownload": true,
+        "escapeAndCloseReturn": true
+      }
+    ],
+    "errors": []
+  },
+  "qr": {
+    "decodedCases": 6,
+    "target": "https://coollinyoung.github.io/mypad/",
+    "anonymous": true
+  },
+  "wordCloudLiveReport": "../word-cloud-reliability-2026-12-07.json",
+  "wordCloud": {
+    "virtualStudents": 250,
+    "exactAnswersSaved": 250,
+    "realGoogleLogins": 0,
+    "fullBrowserRenderingTested": false,
+    "maxSaveConfirmationFromRunStartMs": 587843,
+    "maxRenameSyncFromTeacherActionMs": 25387,
+    "maxClearSyncFromTeacherActionMs": 21182,
+    "fiveSecondSyncPassed": false,
+    "testEndpointRemoved": true,
+    "testSessionsRevoked": 250
+  },
+  "teacherPackage": {
+    "whitelistEntries": 28,
+    "extractedFileHashesVerified": true,
+    "testEntryExcluded": true,
+    "reportIncluded": true,
+    "backgroundWorkerIncluded": true
+  },
+  "artifacts": [
+    {
+      "file": "release/MyPad-v0.2.67.zip",
+      "bytes": 10935832,
+      "sha256": "46354b1260083b1dcd4156475ed38508548cdb9e6f07b28f065f0149e0e9ffe8"
+    },
+    {
+      "file": "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11734904,
+      "sha256": "e584645e87de65b0bcbbc639fdde4d6007a433d44649f6bf9048058069a920af"
+    }
+  ],
+  "scope": "Local packaged installer and offline/browser checks plus the earlier same-day production Apps Script/Drive virtual-client test. No fresh Google installation or 250 real-account capacity guarantee claimed."
+}

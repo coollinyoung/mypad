@@ -8,7 +8,7 @@ flowchart LR
   H <-->|受限 postMessage| F[Apps Script iframe：Index.html + client.js]
   F -->|google.script.run| S[server.gs / boardRpc]
   S --> C[MyPadCore 純資料規則]
-  S --> P[Script Properties：部署設定及看板索引]
+  S --> P[Script Properties：部署設定、看板索引及文字雲待保存日誌]
   S --> K[CacheService：短期 session 與快照]
   S --> D[老師私人 Drive：每板資料夾]
   U --> G[Google 帳號選擇與授權]
@@ -52,7 +52,7 @@ sequenceDiagram
 
 ## 更新速度從哪裡來
 
-`board-polling.js` 前景以 3 秒為基準排程，只保留一個在途讀取；重複刷新合併成後續一次。`cloud-polling.js` 允許兩個文字雲短讀取交錯，控制器選擇較短間隔。
+`board-polling.js` 前景以 3 秒為基準排程，只保留一個在途讀取；重複刷新合併成後續一次。開啟文字雲時暫停整板輪詢，`cloud-polling.js` 改為單一在途讀取，前次回應後等待約 10～15 秒；錯誤時延長間隔，避免全班反覆增加請求。
 
 伺服器用短期快照減少重讀 Drive；版本不變可少傳資料。資料保存完成仍以 Drive 為準。這套設計降低延遲，但不把 Google 網路、配額與執行時間變成可保證的 5 秒服務承諾。
 
@@ -83,3 +83,9 @@ flowchart TD
 ## 教師首頁與課程路由
 
 無指定課程的一般入口先列出當前部署中可管理的看板；`view=home` 明確返回首頁，原始課程以 `view=board` 區分，子看板保留 `board` 參數。OAuth state 的目的地經服務端驗證與保留。首頁不輪詢目前課程內容；每次清單與背景讀取都核對管理權限，舊身分的晚到回應不能重建畫面。
+
+## v0.2.67 文字雲可靠保存
+
+`word-cloud-queue.gs` 先在 Script Properties 保存經身分與內容驗證的待辦，再共用 Script Lock 批次寫入 Drive。學生重試、讀取及每分鐘背景工作都可推進待辦；只有核對 Drive 寫入後，才回覆保存成功。操作編號與清空世代避免重複計算或復活已清空答案。
+
+250 個虛擬學生實測全部保存，但最慢確認為 587.8 秒；改題與清空全班同步最慢為 25.4／21.2 秒。此結果不是 250 個真實 Google 登入或 5 秒服務保證。資料流、授權與測試細節見 [文字雲可靠保存報告](WORD-CLOUD-RELIABILITY.md)。

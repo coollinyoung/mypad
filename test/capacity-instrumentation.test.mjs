@@ -48,3 +48,13 @@ test('read benchmark seed is explicit, isolated and does not count as concurrent
  assert.throws(()=>h.ctx.capacityTeacher(r.id,'deleteBoard',{activityId:r.activityId}),/Invalid/);
  h.setActive('student@example.test');assert.throws(()=>h.ctx.capacityInspect(r.id),/owner/);assert.throws(()=>h.ctx.capacitySeedForReadTest(r.id),/owner/);assert.throws(()=>h.ctx.capacityTeacher(r.id,'clearWordCloudResults',{activityId:r.activityId}),/owner/);assert.throws(()=>h.ctx.capacityFinish(r.id),/owner/);
 });
+test('queue transport admits only the synthetic answer and reports pending versus Drive persisted',()=>{
+ const h=setup(),r=h.ctx.capacityBegin(),m=h.ctx.capacityConnections();
+ const msg={id:r.id,entryKey:m.entryKey,method:'queueWordCloud',...m.students[0],input:{operationId:'f'.repeat(64),activityId:r.activityId,baseRevision:0,answerEpoch:1,words:h.ctx.capacityWords_(0)}};
+ h.cache.set('cloud-drain:'+JSON.parse(h.properties.get('MYPAD_CAPACITY_RUN')).dataId,String(Date.now()+60000));
+ assert.throws(()=>h.ctx.capacityHttp_({...msg,input:{...msg.input,words:['非測試答案']}}),/Denied/);
+ const queued=h.ctx.capacityHttp_(msg);assert.equal(queued.ok,true);assert.equal(queued.value.queued,true);assert.equal(queued.value.saved,false);
+ assert.equal(h.ctx.capacityInspect(r.id).participants,0);assert.equal(h.ctx.capacityInspect(r.id).pendingAnswers,1);
+ h.ctx.flushWordCloudQueue_();assert.equal(h.ctx.capacityInspect(r.id).matchingAnswers,1);assert.equal(h.ctx.capacityInspect(r.id).pendingAnswers,0);
+ assert.equal(h.ctx.capacityHttp_(msg).value.saved,true);
+});

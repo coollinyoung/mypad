@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.66",
+  "sourceVersion": "0.2.67",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Captured before this comment pass. Matches current application apart from documented release metadata and sanitized packaging.",
+  "note": "Reviewed functional release baseline. Not a claim that v0.2.67 is semantically identical to v0.2.66. See release notes and automated/live validation.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -96,8 +96,8 @@
     },
     {
       "path": "src/boards.gs",
-      "semanticSha256": "eb368ddfe0460d4c23b806a0d9f8a987bb1bb3c8e21173f575408c912d793838",
-      "annotatedBytes": 27453
+      "semanticSha256": "5a31a8cbf757dfa80e10bac1dd420b3a8ad1015ff746fa9761d816930615eff6",
+      "annotatedBytes": 27477
     },
     {
       "path": "src/bundle.js",
@@ -121,13 +121,13 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "1cd0659c3ecb619e99c0e947bcaa5e54dc9b7d91d70d1927c613a8853d124a9d",
-      "annotatedBytes": 87636
+      "semanticSha256": "2188ddc40c56b9f5552f718e9020ad23d788934263a7fdb55bd36f3ef0ec2179",
+      "annotatedBytes": 87666
     },
     {
       "path": "src/cloud-polling.js",
-      "semanticSha256": "4506eb9273a5980955e3448d9e0d8506ad09ec07b19ab9e2a2ea25b984869545",
-      "annotatedBytes": 1927
+      "semanticSha256": "ddbff61c312273aa8ea711116c43a1a93f43ff60056393d37310c2168c844d2f",
+      "annotatedBytes": 1601
     },
     {
       "path": "src/co-teachers-client.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "eb4f00d4945cdf99d4044680ea276303ff157d745acc27560b25c61b3c578c83",
-      "annotatedBytes": 59094
+      "semanticSha256": "239e5707a945a83c65b9318843923fe2f9237ab968a96cb55fdb3f875953dcfc",
+      "annotatedBytes": 59396
     },
     {
       "path": "src/share-client.js",
@@ -436,8 +436,8 @@
     },
     {
       "path": "src/word-cloud-client.js",
-      "semanticSha256": "5790610fa7e1b5f65a7360643a3edcf87860c345d2aef80d4dbc5cf357eac58d",
-      "annotatedBytes": 22872
+      "semanticSha256": "74b5d3f70aa8e71adbe20355199610b85fc21dbaf80662b6a455ad9856be4349",
+      "annotatedBytes": 24667
     },
     {
       "path": "src/word-cloud-layout.js",
@@ -496,13 +496,13 @@
     },
     {
       "path": "preview/demo.js",
-      "semanticSha256": "8fd674ce440febb5227e012bd252233f04baab21d0d034610b1bcd73555e57d2",
-      "annotatedBytes": 31789
+      "semanticSha256": "42cfbaaa3f9ce0a86ea94be2bad66dcbd5be7ffc340180df27ddc33acd9aaa6d",
+      "annotatedBytes": 31866
     },
     {
       "path": "tools/build-capacity-test.mjs",
-      "semanticSha256": "e015589266accda454c58e87d2efa60ef471a56b9115adb24e44e4dd6089df17",
-      "annotatedBytes": 1732
+      "semanticSha256": "3893f1cd3df065d9981b53cba5165c582187edfe5ca3ab6b4943c69d48ed66f3",
+      "annotatedBytes": 1751
     },
     {
       "path": "tools/build-installer.mjs",
@@ -511,14 +511,14 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "b42f88b49104ead59e1845b4ea94e04bca15971659d24d18780f5540b3aaf854",
-      "annotatedBytes": 5852,
+      "semanticSha256": "8fc1e5edcd7d0171298256f66b330e3db4a834f9a5f14b4658642fa9504ee18a",
+      "annotatedBytes": 6095,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
       "path": "tools/capacity-server.gs",
-      "semanticSha256": "da647826fa372fcbb8b0439c3a77737454616e1622521317d216aba64479853d",
-      "annotatedBytes": 13878
+      "semanticSha256": "35196b3165b6ffdbefba6913eb23484c2bbbd90e0ea86373a654a60b1619100a",
+      "annotatedBytes": 14177
     },
     {
       "path": "tools/package-workshop.mjs",
@@ -537,19 +537,39 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "ff895d482345431be2d84d76b1960d3e0196b9a3bf32e00dd402e280162ba04b",
-      "annotatedBytes": 3126,
+      "semanticSha256": "0b666e8cb3d8bc2ca402758ff0b583a77d3bcc287388f48357690c71890a35b3",
+      "annotatedBytes": 3264,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
       "path": "tools/verify-annotations.mjs",
-      "semanticSha256": "4634c2561f210ecb60077d585a3f4025c403a47e8e22c3ba09d153e61078d45f",
-      "annotatedBytes": 1919
+      "semanticSha256": "d27220285813ef81e7aeb3d960ee51ba09abe375c54ba5a365478a74767b05f1",
+      "annotatedBytes": 2049
     },
     {
       "path": "tools/verify-teacher-package.mjs",
-      "semanticSha256": "4fa03db432baa043f635ef193b4b4bfa004b26bd34fef4499c94953f3207a3d5",
-      "annotatedBytes": 3020
+      "semanticSha256": "4025ee72ae7d318d6d54c13bdfd5ec9ac146d07791c5d451cdd6ca53c833884f",
+      "annotatedBytes": 4046
+    },
+    {
+      "path": "src/word-cloud-queue.gs",
+      "semanticSha256": "4856dbb1be170d5a3bf2ecd99060629fc70ffb30d54687b3318510829fd6bbcb",
+      "annotatedBytes": 10638
     }
+  ],
+  "changedFromPreviousBaseline": [
+    "src/boards.gs",
+    "src/client.js",
+    "src/cloud-polling.js",
+    "src/server.gs",
+    "src/word-cloud-client.js",
+    "preview/demo.js",
+    "tools/build-capacity-test.mjs",
+    "tools/build.mjs",
+    "tools/capacity-server.gs",
+    "tools/teacher-package.mjs",
+    "tools/verify-annotations.mjs",
+    "tools/verify-teacher-package.mjs",
+    "src/word-cloud-queue.gs"
   ]
 }

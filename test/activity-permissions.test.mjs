@@ -86,10 +86,10 @@ test('student UI offers cloud answers and blocks forced teacher controls',async(
  const state={token:s.h.session('alice'),identity:{sub:'alice'},board:s.view()},calls=[],saved=new Map();
  const api=async(method,token,...args)=>{calls.push(method);const result=s.h.ctx[method](token,...args);if(!result.ok)throw result.error;return result.value;};
  const options={api,context:()=>state,id:s.op,store:{get:k=>saved.get(k),set:(k,v)=>saved.set(k,v),remove:k=>saved.delete(k)},refresh(){},handle(){}};
- const ui=setupWordCloud({...options,polling:{setTimer:()=>1,clearTimer:()=>{}}});ui.sync();$('wordCloudButton').onclick();await tick();$('cloudActivity').value=s.activity.id;$('cloudActivity').onchange();await tick();
+ const ui=setupWordCloud({...options,polling:{random:()=>0,setTimer:(fn,ms)=>{if(!ms)queueMicrotask(fn);return 1;},clearTimer:()=>{}}});ui.sync();$('wordCloudButton').onclick();await tick();$('cloudActivity').value=s.activity.id;$('cloudActivity').onchange();await tick();
  assert.equal($('cloudCreateForm').hidden,true);assert.equal($('cloudToggle').hidden,true);assert.equal($('cloudSubmit').disabled,false);
  const before=[...s.h.files];$('cloudTitleInput').value='學生改題';$('cloudCreateForm').onsubmit({preventDefault(){}});assert.equal(calls.includes('createWordCloud'),false);
  $('cloudToggle').onclick();await tick();assert.equal(calls.includes('setWordCloudOpen'),false);assert.deepEqual([...s.h.files],before);assert.equal(s.cloud().open,true);
- $('cloudWord1').value='介面填答';$('cloudAnswerForm').onsubmit({preventDefault(){}});await tick();assert.deepEqual(s.cloud().answers.find(a=>a.sub==='alice').words,['介面填答']);assert.equal(s.cloud().answers.find(a=>a.sub==='bob').words[0],'bob 的答案');
+ $('cloudWord1').value='介面填答';$('cloudAnswerForm').onsubmit({preventDefault(){}});await tick();s.h.ctx.flushWordCloudQueue_();assert.deepEqual(s.cloud().answers.find(a=>a.sub==='alice').words,['介面填答']);assert.equal(s.cloud().answers.find(a=>a.sub==='bob').words[0],'bob 的答案');
  setupLottery({...options,context:()=>({...state,role:state.board.role})});await $('lotteryButton').onclick();assert.equal($('lotteryDialog').open,false);assert.equal(calls.includes('getLotteryState'),false);
 });

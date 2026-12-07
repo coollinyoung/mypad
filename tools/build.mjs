@@ -1,8 +1,8 @@
 /**
  * 【繁體中文註解版】建置可部署的 Apps Script 與安裝精靈
  * 先打包共用規則，再合併服務端 .gs；瀏覽器程式、CSS 與 PDF 資源組成 Index.html。
- * 此註解版只移除個人線上驗證報告的打包引用，並使用公開版建置資訊；應用程式邏輯與原 v0.2.66 相同。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 公開建置不含私人線上報告；新增的文字雲可靠保存模組在此明確納入部署檔。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md、docs/WORD-CLOUD-RELIABILITY.md。
  */
 import { build } from 'esbuild';
 import { buildInstaller } from './build-installer.mjs';
@@ -82,6 +82,7 @@ const code =
   server +
   '\n' +
   (await readFile(path.join(root, 'src/activity-schedule.gs'), 'utf8')) +
+  '\n' + (await readFile(path.join(root, 'src/word-cloud-queue.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/peer-review.gs'), 'utf8')) +
   '\n' +
@@ -150,9 +151,11 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.66',
+      version: '0.2.67',
       edition: 'zh-TW-annotated',
-      capacity250Verified: false,
+      capacity250Verified: false, // 整體效能與 250 個真實帳號尚未驗收。
+      wordCloud250VirtualPersistenceVerified: true,
+      wordCloudFiveSecondSyncVerified: false,
       generatedAt: new Date().toISOString(),
     },
     null,
@@ -162,5 +165,5 @@ await writeFile(
 console.log(
   'Built Apps Script package: ' +
     Buffer.byteLength(code) +
-    ' bytes; See VALIDATION.txt for live feature checks; 250-person capacity pending.',
+    ' bytes; See VALIDATION.txt for live feature checks; 250 virtual word-cloud answers saved; high load remains slow; 5-second sync not met.',
 );

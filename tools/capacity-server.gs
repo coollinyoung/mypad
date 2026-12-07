@@ -145,6 +145,9 @@ function capacityInspectData_(r) {
     .map((sub) => Number(sub.split('_').at(-1)));
   return {
     participants: a.answers.length,
+    pendingAnswers: Object.entries(PropertiesService.getScriptProperties().getProperties())
+      .filter(([key, raw]) => key.startsWith(CLOUD_QUEUE_PREFIX) &&
+        JSON.parse(raw).dataId === r.dataId && JSON.parse(raw).status === 'queued').length,
     uniqueStudents: new Set(a.answers.map((a) => a.sub)).size,
     matchingAnswers: a.answers.filter(
       (a) => JSON.stringify(a.words) === JSON.stringify(expected.get(a.sub)),
@@ -357,7 +360,7 @@ function capacityHttp_(m) {
       return capacityTeacherWork_(r, m.method, m.input);
   }
   if (
-    !['getWordCloud', 'submitWordCloud'].includes(m.method) ||
+    !['getWordCloud', 'submitWordCloud', 'queueWordCloud'].includes(m.method) ||
     !Number.isInteger(m.index) ||
     m.index < 0 ||
     m.index >= 250
@@ -366,7 +369,7 @@ function capacityHttp_(m) {
   const identity = session_(m.token);
   if (identity.sub !== 'capacity_' + r.id.slice(0, 16) + '_' + m.index) throw Error('Denied');
   if (
-    m.method === 'submitWordCloud' &&
+    ['submitWordCloud', 'queueWordCloud'].includes(m.method) &&
     (m.input?.activityId !== r.activityId ||
       JSON.stringify(m.input.words) !== JSON.stringify(capacityWords_(m.index)))
   )

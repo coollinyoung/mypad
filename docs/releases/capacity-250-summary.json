@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-07",
+  "students": 250,
+  "realGoogleLogins": 0,
+  "transport": "temporary HTTPS POST adapter -> unchanged production boardRpc",
+  "fullBrowserRenderingTested": false,
+  "firstBurst": {
+    "elapsedMs": 5434,
+    "success": 2,
+    "errors": 248
+  },
+  "checks": [
+    {
+      "label": "before",
+      "participants": 0,
+      "matchingAnswers": 0
+    },
+    {
+      "label": "after-simultaneous-submit",
+      "participants": 2,
+      "matchingAnswers": 2
+    },
+    {
+      "label": "after-explicit-retries",
+      "participants": 239,
+      "matchingAnswers": 239
+    },
+    {
+      "label": "after-rename",
+      "participants": 239,
+      "matchingAnswers": 239
+    },
+    {
+      "label": "after-clear",
+      "participants": 0,
+      "matchingAnswers": 0
+    }
+  ],
+  "phases": [
+    {
+      "kind": "rename",
+      "teacherSaved": false,
+      "teacherError": "HTTP_200",
+      "teacherAckMs": null,
+      "latency": {
+        "count": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "updatedStudents": 0,
+      "updatedWithin5Seconds": 0,
+      "allWithin5Seconds": false
+    },
+    {
+      "kind": "clear",
+      "teacherSaved": true,
+      "teacherError": null,
+      "teacherAckMs": 5337,
+      "latency": {
+        "count": 250,
+        "p50Ms": 6381,
+        "p95Ms": 8715,
+        "maxMs": 15581
+      },
+      "updatedStudents": 250,
+      "updatedWithin5Seconds": 0,
+      "allWithin5Seconds": false
+    }
+  ],
+  "answersComplete": false,
+  "clearPersisted": true,
+  "temporaryEntryRemoved": true,
+  "sessionsRevoked": 250,
+  "acceptance": "failed",
+  "note": "Explicit retries were needed. Rename did not save under load; unchanged answers cannot establish successful rename. Isolated synthetic test, not 250 Google accounts."
+}

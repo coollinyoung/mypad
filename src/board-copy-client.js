@@ -2,7 +2,7 @@
  * 【繁體中文註解版】我的看板及整板複製介面
  * 讓老師選擇看板、輸入副本名稱並追蹤分段複製進度。大型附件可能需要多次請求才能完成。
  * 操作重試保留 operationId；畫面不能在伺服器確認所有附件完成之前宣稱副本已可使用。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 import { setupBoardDeletion } from './board-delete-client.js';
 /**

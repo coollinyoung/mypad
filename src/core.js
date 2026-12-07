@@ -2,8 +2,11 @@
  * 【繁體中文註解版】共學牆的業務規則中心（瀏覽器與伺服器共用）
  * 這裡只操作傳入的看板物件，不直接呼叫 Drive 或修改 DOM。伺服器先驗證登入，再把可信的 identity 傳入；畫面上的角色標籤不能替代這一層檢查。
  * b 是可變的完整看板資料；函式常回傳 changed，讓呼叫端決定是否寫入 Drive。version 是全板同步版號，revision 則用來避免同一筆內容被舊畫面覆寫。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { activityWindow, requireActivityTime } from './activity-time.js';
+import { publicSchedules } from './activity-schedule.js';
+import { highlightRevision } from './post-highlights.js';
 import { FEATURE_KEYS, FEATURE_NAMES } from './feature-settings.js';
 import { normalizeStickyDraft, stickyPreview } from './sticky-layout.js';
 import { isPhoto, MAX_ALBUM_ITEMS, MAX_POST_BYTES } from './photo-album.js';
@@ -164,12 +167,14 @@ export function fileMetadata(input) {
     fail('FILE_SIZE', '每個附件須為 1 位元組至 100 MB。');
   return { id: input.id, name, mime, size: input.size };
 }
-export function assertCanPost(b, identity) {
+export function assertCanPost(b, identity, now = Date.now(), timed = true) {
   requireMember(b, identity);
   if (b.locked && !isTeacher(b, identity)) fail('BOARD_LOCKED', '老師已暫停投稿，草稿仍保留。');
+  if (timed && !isTeacher(b, identity)) requireActivityTime(b, 'posting', '', now);
 }
-export function assertCanPostInSection(b, identity, sectionId) {
-  assertCanPost(b, identity);
+export function assertCanPostInSection(b, identity, sectionId, now = Date.now()) {
+  assertCanPost(b, identity, now);
+  if (!isTeacher(b, identity)) requireActivityTime(b, 'posting', sectionId, now);
   if (!b.sections.some((s) => s.id === sectionId))
     fail('SECTION_NOT_FOUND', '目的欄位已不存在，請重新選擇。');
   if (!sectionGroupAllowed(b, identity, sectionId, isTeacher(b, identity)))
@@ -470,7 +475,7 @@ export function submitPost(b, identity, input, now) {
   }
   if (b.locked && !isTeacher(b, identity))
     fail('BOARD_LOCKED', '老師已暫停投稿，草稿仍保留在此裝置。');
-  assertCanPostInSection(b, identity, fields.sectionId);
+  assertCanPostInSection(b, identity, fields.sectionId, now);
   if (b.posts.length >= 1000) fail('PROTOTYPE_LIMIT', '原型目前最多保存 1,000 篇，請先匯出。');
   requirePostFeatures(b, fields, old);
   prepareStickyDraft(b, fields, identity, now);
@@ -547,7 +552,7 @@ export function updatePost(b, identity, input, now) {
   assertCanPost(b, identity);
   requirePostFeatures(b, fields, p);
   assertCanPostInSection(b, identity, p.sectionId);
-  assertCanPostInSection(b, identity, fields.sectionId);
+  assertCanPostInSection(b, identity, fields.sectionId, now);
   if (p.poll?.votes?.length && !samePoll(p.poll, fields.poll))
     fail(
       'POLL_HAS_VOTES',
@@ -612,6 +617,45 @@ export function moderate(b, identity, postId, decision, revision) {
   b.version++;
   return true;
 }
+// Teacher curation has its own revision: it must not overwrite an author's
+// concurrent draft or pretend the post content was edited. Durable receipts
+// make a retry safe even when Drive saved successfully but the reply was lost.
+export function setPostHighlight(b, identity, input) {
+  requireTeacher(b, identity);
+  operation(input);
+  const { postId, kind, value, baseRevision } = input;
+  if (
+    typeof postId !== 'string' ||
+    !['pinned', 'recommended'].includes(kind) ||
+    typeof value !== 'boolean' ||
+    !Number.isInteger(baseRevision) ||
+    baseRevision < 1
+  )
+    fail('INVALID_INPUT', '貼文標記設定不正確。');
+  const signature = JSON.stringify({ sub: identity.sub, postId, kind, value, baseRevision });
+  const receipt = (b.postHighlightOperations || []).find((r) => r.id === input.operationId);
+  if (receipt) {
+    if (receipt.signature !== signature)
+      fail('OPERATION_CONFLICT', '重送的標記設定不同，請重新操作。');
+    return { changed: false };
+  }
+  const p = b.posts.find((p) => p.id === postId);
+  if (!p || p.deletedAt) fail('NOT_FOUND', '貼文已移除，請重新整理看板。');
+  const revision = highlightRevision(p);
+  if (baseRevision !== revision)
+    fail('HIGHLIGHT_CONFLICT', '老師已更新這篇貼文的標記，請載入最新看板後再操作。');
+  if ((p[kind] === true) !== value) {
+    p[kind] = value;
+    p.highlightRevision = revision + 1;
+    if (kind === 'pinned') touchPostOrder(b);
+  }
+  b.postHighlightOperations = [
+    ...(b.postHighlightOperations || []),
+    { id: input.operationId, signature },
+  ].slice(-100);
+  b.version++;
+  return { changed: true };
+}
 /**
  * movePost — 學生只能移動自己的貼文，教師可調整可管理貼文。除了貼文本身版號，也核對整板排序版號，防止兩次拖曳互相覆蓋。
  */
@@ -669,6 +713,8 @@ export function movePost(b, identity, input) {
       !canReadPost(b, identity, anchor)
     )
       fail('POST_ORDER_CONFLICT', '目的位置已變更或無法使用，請重新選擇。');
+    if ((anchor.pinned === true) !== (p.pinned === true))
+      fail('POST_ORDER_CONFLICT', '置頂與一般貼文分區排序，請在同一區內選擇位置。');
   }
   const next = b.posts.filter((post) => post.id !== p.id);
   let at;
@@ -961,6 +1007,7 @@ export function castVote(b, identity, input) {
     fail('VOTE_CONFLICT', '你已在其他視窗投票，請重新整理後再選擇。');
   if (mine?.optionId === input.optionId) return { post: p, changed: false };
   requireInteraction(b, 'polls');
+  requireActivityTime(b, 'polls', p.id);
   const vote = {
     sub: identity.sub,
     optionId: input.optionId,
@@ -1001,6 +1048,8 @@ export function publicStudentBoard(b, identity) {
  */
 function boardView(b, identity, owner) {
   return {
+    serverNow: new Date().toISOString(),
+    schedules: publicSchedules(b, owner),
     appearance: publicAppearance(b),
     settings: boardSettings(b),
     settingRevisions: settingRevisions(b),
@@ -1043,6 +1092,9 @@ function boardView(b, identity, owner) {
         title: p.title,
         body: p.body,
         sectionId: p.sectionId,
+        pinned: p.pinned === true,
+        recommended: p.recommended === true,
+        highlightRevision: highlightRevision(p),
         authorName: p.authorName,
         copiedFromName: p.copiedFromName || null,
         status: p.status,
@@ -1128,19 +1180,19 @@ export function publicResponses(b, p, identity) {
 }
 export function setPostLike(b, identity, input) {
   const p = responsePost(b, identity, input);
-  return setLike(b, p, identity, input);
+  return setLike(b, p, identity, input, p.sectionId);
 }
 export function setCommentLike(b, identity, input) {
   const p = responsePost(b, identity, input),
     comment = (p.comments || []).find((c) => c.id === input.commentId);
   if (!comment) fail('COMMENT_NOT_FOUND', '找不到這則留言。');
   if (comment.deletedAt) fail('COMMENT_DELETED', '這則留言已刪除，無法按讚或取消讚。');
-  return setLike(b, comment, identity, input);
+  return setLike(b, comment, identity, input, p.sectionId);
 }
 /**
  * setLike — 套用明確的喜歡／取消狀態而非單純反轉。搭配版號與操作識別，避免網路重送把讚又取消一次。
  */
-function setLike(b, target, identity, input) {
+function setLike(b, target, identity, input, sectionId) {
   if (
     typeof input.liked !== 'boolean' ||
     !Number.isInteger(input.baseRevision) ||
@@ -1160,6 +1212,7 @@ function setLike(b, target, identity, input) {
     fail('LIKE_CONFLICT', '你已在其他視窗變更按讚，請查看最新狀態後再操作。');
   if (storedReaction(mine) === reaction) return { changed: false };
   requireInteraction(b, 'likes');
+  requireActivityTime(b, 'likes', sectionId);
   const value = {
     sub: identity.sub,
     liked: input.liked,
@@ -1200,6 +1253,7 @@ export function addComment(b, identity, input, now) {
     return { changed: false };
   }
   requireInteraction(b, 'comments');
+  requireActivityTime(b, 'comments', p.sectionId, now);
   if (parentId) {
     const parent = (p.comments || []).find((c) => c.id === parentId);
     if (!parent) fail('COMMENT_NOT_FOUND', '找不到要回覆的留言。');
@@ -1251,6 +1305,7 @@ function commentMutation(b, identity, input, now, kind) {
   if (kind === 'edit') {
     if (c.body === body) return { changed: false };
     requireInteraction(b, 'comments');
+    requireActivityTime(b, 'comments', p.sectionId, now);
     // Preserve the creation receipt when an older add request is retried after an edit.
     if (c.initialBody === undefined) c.initialBody = c.body;
     c.body = body;
@@ -1258,7 +1313,10 @@ function commentMutation(b, identity, input, now, kind) {
   } else {
     if (!!c.deletedAt === (kind === 'delete')) return { changed: false };
     if (kind === 'delete') c.deletedAt = now;
-    else delete c.deletedAt;
+    else {
+      requireActivityTime(b, 'comments', p.sectionId, now);
+      delete c.deletedAt;
+    }
   }
   c.revision = (c.revision || 1) + 1;
   c.lastMutation = { id: input.operationId, signature };

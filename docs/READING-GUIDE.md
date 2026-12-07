@@ -97,3 +97,13 @@ b.version++;                        // 讓整個看板知道要更新
 - `reactions.js`／`reactions-client.js` 管理四種表情摘要與抽屜互動。
 - `classroom.js`／`.gs`／`-client.js` 分別負責名單規則、唯讀 OAuth 與選班畫面。
 - `group-access.js` 是投稿資格判斷；`groups.js` 是分組規則；`groups.gs` 與 `groups-client.js` 負責保存及介面。
+
+## v0.2.64 新增模組
+
+- `activity-time.js` 負責解析時間、計算全班與個別時段交集及檢查學生參與資格；服務端時間是最終依據。
+- `activity-schedule.js` 驗證教師排程修改，`activity-schedule.gs` 在鎖內讀取並保存，`activity-schedule-client.js` 提供齒輪內的時間設定畫面及自動狀態更新。
+- `content-time.js` 統一臺北時區與精確到秒的顯示；無效舊時間不偽造日期。
+- `post-highlights.js` 與 `post-highlights-client.js` 分別處理置頂／教師推薦規則及選單。
+- `peer-review.js`、`peer-review.gs` 與 `peer-review-client.js` 分別處理指定互評、私人回饋保存與操作畫面。
+
+先讀 `test/activity-schedule.test.mjs` 的具體情境，再沿「畫面 → RPC → 共用規則 → Drive 保存」追蹤。線上驗證的範圍與限制見 [活動時間實測](ACTIVITY-TIME-TEST.md) 及 [驗證記錄](VALIDATION.md)。

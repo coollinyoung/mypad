@@ -1,8 +1,9 @@
 /**
- * 【繁體中文註解版】選用的模擬容量測試服務端
- * 用於受控測試而非一般教學 RPC；這個檔案不會併入正式 Code.gs。
- * 本註解版沒有執行線上 250 人負載測試，不能因為工具存在就宣稱容量已驗證。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 容量實測專用服務，僅供開發者在隔離測試看板使用。
+ * 產生 250 個虛構身分，經實際 RPC 寫入、核對答案並量測同步。
+ * HTTP 測試入口限制測試批次、身分與方法；完成後撤銷所有虛擬 session。
+ * 一般 build/package 不會包含本檔，亦不可保留在正式部署。
+ * 2026-12-07 線上結果未達容量標準，請見 docs/releases/capacity-250-summary.json。
  */
 // DEVELOPMENT-ONLY instrumentation. Never include in the release or production deployment.
 // Open using Apps Script's editor-only /dev URL; restore the original Code.gs afterwards.
@@ -59,10 +60,17 @@ function capacityBegin() {
     { operationId: activityId, title: '250 人文字雲負載測試' },
     now,
   );
-  const dataId = makeDriveFile_({
-    name: b.title + '.json',
-    mimeType: 'application/json',
+  const rootHash = hash_(storageRead_(config.MYPAD_DATA_ID));
+  const folderId = makeDriveFile_({
+    name: b.title,
+    mimeType: 'application/vnd.google-apps.folder',
     parents: [config.MYPAD_ROOT_ID],
+  }).id;
+  b.storage = { schema: 2, folderId };
+  const dataId = makeDriveFile_({
+    name: 'board.json',
+    mimeType: 'application/json',
+    parents: [folderId],
   }).id;
   drive_('upload/drive/v3/files/' + encodeURIComponent(dataId) + '?uploadType=media', {
     method: 'patch',
@@ -72,6 +80,7 @@ function capacityBegin() {
   const entry = {
     id,
     dataId,
+    folderId,
     title: b.title,
     status: 'ready',
     joinCode: uniqueBoardJoinCode_(),
@@ -79,18 +88,29 @@ function capacityBegin() {
     postCount: 0,
     createdAt: now,
   };
+  saveStorageState_(id, { phase: 'ready', folderId, folderCreated: true, dataId });
   p.setProperty(MP_BOARD_META_PREFIX + id, JSON.stringify(entry));
   p.setProperty('MYPAD_BOARD_' + id + '_MYPAD_JOIN_CODE', entry.joinCode);
-  const r = { id, activityId, dataId, expires: Date.now() + 1800000 };
+  const r = { id, activityId, dataId, folderId, rootHash, expires: Date.now() + 1800000 };
   p.setProperty('MYPAD_CAPACITY_RUN', JSON.stringify(r));
   const keys = Object.keys(sessions);
   for (let i = 0; i < 5; i++)
     p.setProperty('MYPAD_CAPACITY_KEYS_' + i, JSON.stringify(keys.slice(i * 50, (i + 1) * 50)));
   cache_().putAll(sessions, 1800);
-  return { id, activityId, students, version: MP.VERSION, expires: r.expires };
+  return {
+    id,
+    activityId,
+    students,
+    version: MP.VERSION,
+    expires: r.expires,
+    folderUrl: 'https://drive.google.com/drive/folders/' + folderId,
+  };
 }
 function capacityInspect(id) {
-  const r = capacityRun_(id),
+  return capacityInspectData_(capacityRun_(id));
+}
+function capacityInspectData_(r) {
+  const id = r.id,
     b = JSON.parse(drive_('drive/v3/files/' + r.dataId + '?alt=media').getContentText()),
     a = b.wordClouds.find((a) => a.id === r.activityId);
   const expected = new Map(
@@ -99,19 +119,38 @@ function capacityInspect(id) {
       capacityWords_(i),
     ]),
   );
+  const missing = [...expected.keys()]
+    .filter((sub) => !a.answers.some((row) => row.sub === sub))
+    .map((sub) => Number(sub.split('_').at(-1)));
   return {
     participants: a.answers.length,
     uniqueStudents: new Set(a.answers.map((a) => a.sub)).size,
     matchingAnswers: a.answers.filter(
       (a) => JSON.stringify(a.words) === JSON.stringify(expected.get(a.sub)),
     ).length,
+    missingStudents: missing,
     answersHash: hash_(JSON.stringify(a.answers.map((a) => [a.sub, a.words]).sort())),
     title: a.title,
     revision: a.revision,
     settingsRevision: a.settingsRevision,
     answerEpoch: a.answerEpoch || 1,
     privateDriveRead: true,
+    independentFolder: storageMeta_(r.dataId).parents.includes(r.folderId),
   };
+}
+function capacityArchive(id) {
+  const r = capacityRun_(id),
+    text = storageRead_(r.dataId),
+    b = JSON.parse(text),
+    a = b.wordClouds.find((a) => a.id === r.activityId);
+  if (a.answers.length !== 250) throw Error('Archive requires 250 saved answers.');
+  const file = makeDriveFile_({
+    name: 'answers-before-clear.json',
+    mimeType: 'application/json',
+    parents: [r.folderId],
+  });
+  storageWrite_(file.id, b);
+  return { archived: true, answers: 250, sha256: hash_(text) };
 }
 function capacitySeedForReadTest(id) {
   const r = capacityRun_(id);
@@ -146,7 +185,10 @@ function capacitySeedForReadTest(id) {
   });
 }
 function capacityTeacher(id, method, input) {
-  const r = capacityRun_(id);
+  return capacityTeacherWork_(capacityRun_(id), method, input);
+}
+function capacityTeacherWork_(r, method, input) {
+  const id = r.id;
   if (
     !['updateWordCloudTitle', 'clearWordCloudResults'].includes(method) ||
     input.activityId !== r.activityId
@@ -166,13 +208,122 @@ function capacityTeacher(id, method, input) {
   }
 }
 function capacityFinish(id) {
-  capacityRun_(id);
+  capacityOwner_();
+  const p = PropertiesService.getScriptProperties(),
+    r = JSON.parse(p.getProperty('MYPAD_CAPACITY_RUN') || 'null');
+  if (!r || r.id !== id) throw Error('Test run not found.');
+  return capacityFinishData_(r);
+}
+function capacityFinishData_(r) {
   const p = PropertiesService.getScriptProperties();
+  const keys = [];
   for (let i = 0; i < 5; i++) {
     const key = 'MYPAD_CAPACITY_KEYS_' + i;
-    for (const sessionKey of JSON.parse(p.getProperty(key) || '[]')) cache_().remove(sessionKey);
+    for (const sessionKey of JSON.parse(p.getProperty(key) || '[]')) {
+      cache_().remove(sessionKey);
+      keys.push(sessionKey);
+    }
     p.deleteProperty(key);
   }
   p.deleteProperty('MYPAD_CAPACITY_RUN');
-  return { finished: true, testDataRetained: true };
+  return {
+    finished: true,
+    testDataRetained: true,
+    revokedSessions: keys.length,
+    remainingSessions: Object.keys(cache_().getAll(keys)).length,
+    rootUnchanged: hash_(storageRead_(requireConfig_().MYPAD_DATA_ID)) === r.rootHash,
+  };
+}
+// This manifest is downloaded locally by the script owner, never included in results.
+function capacityConnections() {
+  capacityOwner_();
+  const p = PropertiesService.getScriptProperties(),
+    r = JSON.parse(p.getProperty('MYPAD_CAPACITY_RUN') || 'null');
+  if (!r) throw Error('Create a capacity run first.');
+  for (let i = 0; i < 5; i++)
+    for (const key of JSON.parse(p.getProperty('MYPAD_CAPACITY_KEYS_' + i) || '[]'))
+      cache_().remove(key);
+  const students = [],
+    sessions = {},
+    entryKey = random_(),
+    teacherKey = random_();
+  for (let i = 0; i < 250; i++) {
+    const token = random_();
+    students.push({ index: i, token });
+    sessions['session:' + hash_(token)] = JSON.stringify({
+      identity: {
+        sub: 'capacity_' + r.id.slice(0, 16) + '_' + i,
+        name: '虛擬學生 ' + (i + 1),
+        email: 'virtual-' + i + '@example.invalid',
+      },
+      expires: now_() + 2100,
+    });
+  }
+  const keys = Object.keys(sessions);
+  for (let i = 0; i < 5; i++)
+    p.setProperty('MYPAD_CAPACITY_KEYS_' + i, JSON.stringify(keys.slice(i * 50, (i + 1) * 50)));
+  cache_().putAll(sessions, 2100);
+  r.entryHash = hash_(entryKey);
+  r.teacherHash = hash_(teacherKey);
+  r.expires = Date.now() + 1800000;
+  p.setProperty('MYPAD_CAPACITY_RUN', JSON.stringify(r));
+  return {
+    id: r.id,
+    activityId: r.activityId,
+    endpoint: requireConfig_().MYPAD_WEB_APP_URL,
+    expires: r.expires,
+    entryKey,
+    teacherKey,
+    students,
+    version: MP.VERSION,
+    folderUrl: 'https://drive.google.com/drive/folders/' + r.folderId,
+  };
+}
+// TEMPORARY transport adapter: same production boardRpc, authentication and Drive writes.
+// Only the synthetic board/activity is reachable; capability expires in 30 minutes.
+function doPost(e) {
+  let out;
+  try {
+    out = capacityHttp_(JSON.parse(e.postData.contents));
+  } catch (_) {
+    out = { ok: false, error: { code: 'TEST_REJECTED', message: 'Test request rejected.' } };
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(
+    ContentService.MimeType.JSON,
+  );
+}
+function capacityHttp_(m) {
+  const r = JSON.parse(
+    PropertiesService.getScriptProperties().getProperty('MYPAD_CAPACITY_RUN') || 'null',
+  );
+  if (!r || r.id !== m.id || !equal_(hash_(String(m.entryKey || '')), r.entryHash))
+    throw Error('Denied');
+  const teacher = equal_(hash_(String(m.teacherKey || '')), r.teacherHash);
+  if (m.method === 'finish' && teacher) return { ok: true, value: capacityFinishData_(r) };
+  if (r.expires < Date.now()) throw Error('Expired');
+  if (teacher) {
+    if (m.method === 'inspect') return { ok: true, value: capacityInspectData_(r) };
+    if (m.method === 'updateWordCloudTitle' || m.method === 'clearWordCloudResults')
+      return capacityTeacherWork_(r, m.method, m.input);
+  }
+  if (
+    !['getWordCloud', 'submitWordCloud'].includes(m.method) ||
+    !Number.isInteger(m.index) ||
+    m.index < 0 ||
+    m.index >= 250
+  )
+    throw Error('Denied');
+  const identity = session_(m.token);
+  if (identity.sub !== 'capacity_' + r.id.slice(0, 16) + '_' + m.index) throw Error('Denied');
+  if (
+    m.method === 'submitWordCloud' &&
+    (m.input?.activityId !== r.activityId ||
+      JSON.stringify(m.input.words) !== JSON.stringify(capacityWords_(m.index)))
+  )
+    throw Error('Denied');
+  return boardRpc(
+    r.id,
+    m.method,
+    m.method === 'getWordCloud' ? [m.token, r.activityId, m.knownRevision] : [m.token, m.input],
+  );
 }

@@ -2,8 +2,9 @@
  * 【繁體中文註解版】教師抽籤的名單與不重複抽取規則
  * 將名單、已抽結果、輪次與操作憑據放入看板。抽籤亂數由呼叫端傳入，方便在測試中重現。
  * 圓盤與方塊只是同一抽籤結果的動畫；不能讓前端動畫停在哪裡決定已保存的結果。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { requireActivityTime } from './activity-time.js';
 import { fail, isTeacher, checkBoard, requireInteraction } from './core.js';
 
 function owner(board, identity) {
@@ -134,6 +135,7 @@ export function drawLottery(board, identity, input, now, random = Math.random) {
     return { changed: false, result: old };
   }
   requireInteraction(board, 'lottery');
+  requireActivityTime(board, 'lottery', '', now);
   fresh(s, input);
   const candidates = lotteryCandidates(s);
   if (!candidates.length)

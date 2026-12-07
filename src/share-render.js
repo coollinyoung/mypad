@@ -2,8 +2,10 @@
  * 【繁體中文註解版】分享圖片與 PDF 的畫面排版
  * 依紙張、方向與講義／投影片選項產生可下載的視覺內容。
  * 大量內容需要分頁，輸出前要等需要的圖片載入；純資料匯出請看 share-data.js。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { highlightLabels } from './post-highlights.js';
+import { formatContentTime } from './content-time.js';
 import { orderedPosts } from './share-data.js';
 export const paperSize = (paper = 'a4', landscape = false) => {
   const sizes = { a4: [210, 297], letter: [215.9, 279.4], legal: [215.9, 355.6] },
@@ -32,7 +34,9 @@ export function postBlocks(b, p, { comments = true } = {}) {
       text:
         p.authorName +
         ' · ' +
-        p.createdAt.replace('T', ' ').slice(0, 16) +
+        '投稿：' +
+        formatContentTime(p.createdAt) +
+        (p.updatedAt ? ' · 更新：' + formatContentTime(p.updatedAt) : '') +
         ' · ' +
         p.likeCount +
         ' 個讚',
@@ -40,6 +44,8 @@ export function postBlocks(b, p, { comments = true } = {}) {
     },
     { text: p.body, style: 'body' },
   ];
+  if (highlightLabels(p).length)
+    blocks.splice(1, 0, { text: highlightLabels(p).join(' · '), style: 'section' });
   for (const url of p.links) blocks.push({ text: url, style: 'link' });
   for (const a of p.attachments) blocks.push({ text: '附件：' + a.name, style: 'meta', asset: a });
   if (p.poll) {
@@ -68,7 +74,15 @@ export function postBlocks(b, p, { comments = true } = {}) {
       blocks.push({
         text: c.deleted
           ? '[這則留言已刪除]'
-          : prefix + c.authorName + '：' + c.body + '  ♡ ' + c.likeCount,
+          : prefix +
+            c.authorName +
+            '：' +
+            c.body +
+            '  ♡ ' +
+            c.likeCount +
+            ' · 送出：' +
+            formatContentTime(c.createdAt) +
+            (c.updatedAt ? ' · 已編輯：' + formatContentTime(c.updatedAt) : ''),
         style: 'comment',
       });
     }

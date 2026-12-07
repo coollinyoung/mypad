@@ -2,8 +2,9 @@
  * 【繁體中文註解版】貼文拖曳排序與跨欄移動
  * 將指標位置轉成目標欄位與插入錨點，再提交貼文版號與全板排序版號。
  * 拖曳期間避免輪詢重建 DOM 破壞操作；學生只取得自己貼文的移動控制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { pinnedFirst } from './post-highlights.js';
 import { mayPostToSection } from './group-access.js';
 /**
  * setupPostMovement — 將指標位置轉成目標欄位與插入錨點，再提交貼文版號與全板排序版號。
@@ -27,8 +28,12 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
   const canMove = (p) =>
     context().board?.role === 'teacher' ||
     (p.isMine && !context().board?.locked && mayPostToSection(context().board, p.sectionId));
-  const visiblePosts = (sectionId) =>
-    context().board.posts.filter((p) => p.sectionId === sectionId);
+  const visiblePosts = (sectionId, pin) =>
+    pinnedFirst(
+      context().board.posts.filter(
+        (p) => p.sectionId === sectionId && (p.pinned === true) === (pin === true),
+      ),
+    );
   const plan = (p, targetSectionId, beforePostId = null) => ({
     operationId: id(),
     postId: p.id,
@@ -40,10 +45,10 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
   function fillPositions(selected = '') {
     const select = $('movePostPosition');
     select.replaceChildren();
-    const end = element('option', '', '放在最後');
+    const end = element('option', '', edit.post.pinned ? '放在置頂區最後' : '放在一般貼文區最後');
     end.value = '';
     select.append(end);
-    for (const p of visiblePosts($('movePostTarget').value))
+    for (const p of visiblePosts($('movePostTarget').value, edit.post.pinned))
       if (p.id !== edit.post.id) {
         const option = element('option', '', '放在「' + p.title.slice(0, 55) + '」之前');
         option.value = p.id;
@@ -132,7 +137,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
   }
   function step(p, direction) {
     if (busy) return;
-    const posts = visiblePosts(p.sectionId),
+    const posts = visiblePosts(p.sectionId, p.pinned),
       at = posts.findIndex((x) => x.id === p.id);
     if ((direction < 0 && at === 0) || (direction > 0 && at === posts.length - 1)) return;
     commit(p, plan(p, p.sectionId, direction < 0 ? posts[at - 1].id : posts[at + 2]?.id || null));
@@ -145,6 +150,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
   }
   function decorate(card, p) {
     card.dataset.postId = p.id;
+    card.dataset.pinned = String(p.pinned === true);
     if (!canMove(p)) return;
     const grip = element('button', 'post-drag-handle post-move-control', '⠿');
     grip.type = 'button';
@@ -173,7 +179,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
       menu.append(summary, actions);
       grip.after(menu);
     }
-    const posts = visiblePosts(p.sectionId),
+    const posts = visiblePosts(p.sectionId, p.pinned),
       at = posts.findIndex((x) => x.id === p.id);
     for (const [text, fn, unavailable] of [
       ['向上移動', () => step(p, -1), at === 0],
@@ -228,7 +234,11 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
     });
     if (!column || !mayPostToSection(context().board, column.dataset.sectionId)) return null;
     const cards = column.querySelector('.cards'),
-      posts = [...cards.querySelectorAll('.card')].filter((c) => c.dataset.postId !== drag.post.id);
+      posts = [...cards.querySelectorAll('.card')].filter(
+        (c) =>
+          c.dataset.postId !== drag.post.id &&
+          c.dataset.pinned === String(drag.post.pinned === true),
+      );
     const anchor = posts.find((c) => {
       const r = c.getBoundingClientRect();
       return drag.y < r.top + r.height / 2;

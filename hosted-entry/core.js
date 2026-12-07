@@ -2,10 +2,19 @@
  * 【繁體中文註解版】多帳號入口的訊息協定與儲存規則
  * 外殼頁與 Apps Script iframe 經 postMessage 溝通；驗證 origin、source、nonce 後才接受訊息。
  * 持久化資料依部署隔離，且只允許 session、草稿及限時 pending-login 等鍵，不能接受任意儲存要求。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ */
+/**
+ * 【繁體中文註解版】多帳號入口的訊息協定與儲存規則
+ * 外殼頁與 Apps Script iframe 經 postMessage 溝通；驗證 origin、source、nonce 後才接受訊息。
+ * 持久化資料依部署隔離，且只允許 session、草稿及限時 pending-login 等鍵，不能接受任意儲存要求。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 export const protocol = 'mypad-entry-v1';
 const hex = /^[a-f0-9]{64}$/;
+/**
+ * googleLoginURL — 只接受 Google 指定授權端點且含選帳號與 state 的網址，避免把 postMessage 變成任意網址跳轉。
+ */
 /**
  * googleLoginURL — 只接受 Google 指定授權端點且含選帳號與 state 的網址，避免把 postMessage 變成任意網址跳轉。
  */
@@ -50,6 +59,9 @@ export function frameURL(deployment, location, nonce) {
 /**
  * callbackURL — 檢查 Google callback 的 state、code／error 數量及長度，再組出指定部署的服務端回跳 URL。
  */
+/**
+ * callbackURL — 檢查 Google callback 的 state、code／error 數量及長度，再組出指定部署的服務端回跳 URL。
+ */
 export function callbackURL(deployment, location) {
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(deployment))
     throw Error('看板入口設定不正確。');
@@ -77,6 +89,9 @@ export function callbackURL(deployment, location) {
 /**
  * validWrite — 檢查儲存區、鍵名、值長度與 pending-login 時效，避免受嵌入頁要求寫入任意 localStorage。
  */
+/**
+ * validWrite — 檢查儲存區、鍵名、值長度與 pending-login 時效，避免受嵌入頁要求寫入任意 localStorage。
+ */
 export function validWrite(area, key, value, now = Date.now()) {
   if (typeof key !== 'string' || (typeof value !== 'string' && value !== null)) return false;
   if (area === 'session')
@@ -101,6 +116,9 @@ export function validWrite(area, key, value, now = Date.now()) {
     return false;
   }
 }
+/**
+ * createPersistence — 以部署識別加前綴隔離各老師入口的瀏覽器資料；資料寫入仍需 validWrite 白名單檢查。
+ */
 /**
  * createPersistence — 以部署識別加前綴隔離各老師入口的瀏覽器資料；資料寫入仍需 validWrite 白名單檢查。
  */
@@ -142,6 +160,9 @@ export function createPersistence(session, local, installation) {
     },
   };
 }
+/**
+ * attachHost — 只接受符合協定、隨機 nonce、Google iframe origin 與實際來源視窗的訊息，再處理受限儲存及 Google 登入導向。
+ */
 /**
  * attachHost — 只接受符合協定、隨機 nonce、Google iframe origin 與實際來源視窗的訊息，再處理受限儲存及 Google 登入導向。
  */

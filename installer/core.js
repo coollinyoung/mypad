@@ -2,6 +2,12 @@
  * 【繁體中文註解版】快速安裝精靈的純資料規則
  * 建立四步驟狀態、正規化 Apps Script 網址、推導新入口與 OAuth callback，並產生暫存設定程式。
  * safeState 採白名單保存進度；密鑰獨立放在 secrets，只能存在記憶體及老師主動產生的暫存設定中。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
+ */
+/**
+ * 【繁體中文註解版】快速安裝精靈的純資料規則
+ * 建立四步驟狀態、正規化 Apps Script 網址、推導新入口與 OAuth callback，並產生暫存設定程式。
+ * safeState 採白名單保存進度；密鑰獨立放在 secrets，只能存在記憶體及老師主動產生的暫存設定中。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
  */
 // Installer data stays on this device. Only explicit, non-secret fields may persist.
@@ -51,6 +57,9 @@ export function newState(nonce) {
 /**
  * entryFor — 由部署 /exec 網址及入口基底推導 app、callback，讓其他教師不用手動改寫 PCPS 專用網址。
  */
+/**
+ * entryFor — 由部署 /exec 網址及入口基底推導 app、callback，讓其他教師不用手動改寫 PCPS 專用網址。
+ */
 export function entryFor(s) {
   return entryURLs(webUrl(s.webAppUrl), entryBase(s.entryBase || DEFAULT_ENTRY_BASE));
 }
@@ -91,6 +100,9 @@ export function clientId(value) {
     throw Error('Google 用戶端 ID 應以 .apps.googleusercontent.com 結尾。');
   return s;
 }
+/**
+ * credentials — 解析 Google 網頁應用程式 OAuth JSON，確認 client ID、secret 與重新導向 URI 符合這次安裝；拒絕桌面應用程式用戶端。
+ */
 /**
  * credentials — 解析 Google 網頁應用程式 OAuth JSON，確認 client ID、secret 與重新導向 URI 符合這次安裝；拒絕桌面應用程式用戶端。
  */
@@ -156,6 +168,9 @@ export function configFor(s, secrets) {
 /**
  * setupSource — 產生只供老師貼入自己編輯器的暫存 Setup.gs，內容含密鑰，不可放進 GitHub 或分送包；執行成功後刪除。
  */
+/**
+ * setupSource — 產生只供老師貼入自己編輯器的暫存 Setup.gs，內容含密鑰，不可放進 GitHub 或分送包；執行成功後刪除。
+ */
 export function setupSource(s, secrets) {
   const c = configFor(s, secrets);
   return (
@@ -166,6 +181,9 @@ export function setupSource(s, secrets) {
     ');\n}\n'
   );
 }
+/**
+ * reportMatches — 核對安裝結果確實對應本次 nonce、Email、部署網址及入口設定，而非接受其他專案的舊成功報告。
+ */
 /**
  * reportMatches — 核對安裝結果確實對應本次 nonce、Email、部署網址及入口設定，而非接受其他專案的舊成功報告。
  */
@@ -236,6 +254,9 @@ function cleanReport(r) {
 /**
  * safeState — 以明列欄位建立可保存的進度，不直接序列化整個執行狀態。client secret、Picker API key 等密鑰不得加入白名單。
  */
+/**
+ * safeState — 以明列欄位建立可保存的進度，不直接序列化整個執行狀態。client secret、Picker API key 等密鑰不得加入白名單。
+ */
 export function safeState(s) {
   const out = newState('');
   for (const k of strings) out[k] = typeof s[k] === 'string' ? s[k].slice(0, 2000) : '';
@@ -244,6 +265,9 @@ export function safeState(s) {
   if (reportMatches(s.report, out)) out.report = cleanReport(s.report);
   return out;
 }
+/**
+ * restoreState — 讀回非密鑰安裝進度並相容舊版狀態；格式或版本不符時拒絕，不把匯入的任意 JSON 原樣採用。
+ */
 /**
  * restoreState — 讀回非密鑰安裝進度並相容舊版狀態；格式或版本不符時拒絕，不把匯入的任意 JSON 原樣採用。
  */

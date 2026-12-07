@@ -15,6 +15,7 @@ test('250 distinct authenticated RPC identities preserve exact answers, rename a
  const h=setup(),r=h.ctx.capacityBegin(),root=h.files.get(h.properties.get('MYPAD_DATA_ID')),call=(method,token,...args)=>h.ctx.boardRpc(r.id,method,[token,...args]);
  for(const s of r.students){const input={operationId:String(s.index+1).padStart(64,'0'),activityId:r.activityId,baseRevision:0,answerEpoch:1,words:h.ctx.capacityWords_(s.index)};assert.equal(call('submitWordCloud',s.token,input).value.saved,true);assert.equal(call('submitWordCloud',s.token,input).value.saved,true);}
  const before=h.ctx.capacityInspect(r.id);assert.equal(before.participants,250);assert.equal(before.uniqueStudents,250);assert.equal(before.matchingAnswers,250);
+ assert.equal(before.independentFolder,true);assert.equal(before.missingStudents.length,0);assert.equal(h.ctx.capacityArchive(r.id).answers,250);
  for(const s of r.students){const a=call('getWordCloud',s.token,r.activityId).value;assert.equal(a.participants,250);assert.deepEqual([...a.myWords],[...h.ctx.capacityWords_(s.index)]);assert.equal(a.terms.find(t=>t.text==='合作').count,250);}
  const rename={operationId:'a'.repeat(64),activityId:r.activityId,baseRevision:before.settingsRevision,title:'250 人改題保存'};
  assert.equal(call('updateWordCloudTitle',r.students[0].token,rename).error.code,'FORBIDDEN');
@@ -23,7 +24,23 @@ test('250 distinct authenticated RPC identities preserve exact answers, rename a
  const clear={operationId:'b'.repeat(64),activityId:r.activityId,baseRevision:renamed.revision,confirm:true};
  assert.equal(h.ctx.capacityTeacher(r.id,'clearWordCloudResults',clear).value.saved,true);
  for(const s of r.students){const a=call('getWordCloud',s.token,r.activityId).value;assert.equal(a.participants,0);assert.equal(a.myWords.length,0);assert.equal(a.answerEpoch,2);assert.equal(call('submitWordCloud',s.token,{operationId:String(s.index+1).padStart(64,'0'),activityId:r.activityId,baseRevision:0,answerEpoch:1,words:h.ctx.capacityWords_(s.index)}).error.code,'CLOUD_RESET');}
- h.ctx.capacityFinish(r.id);for(const s of r.students)assert.equal(call('getWordCloud',s.token,r.activityId).error.code,'LOGIN_REQUIRED');assert.equal(h.files.get(h.properties.get('MYPAD_DATA_ID')),root);
+ const finished=h.ctx.capacityFinish(r.id);assert.equal(finished.revokedSessions,250);assert.equal(finished.remainingSessions,0);assert.equal(finished.rootUnchanged,true);for(const s of r.students)assert.equal(call('getWordCloud',s.token,r.activityId).error.code,'LOGIN_REQUIRED');assert.equal(h.files.get(h.properties.get('MYPAD_DATA_ID')),root);
+});
+test('expired test runs can still revoke all virtual sessions without touching real sessions',()=>{
+ const h=setup(),r=h.ctx.capacityBegin(),real=h.session('real-student');const run=JSON.parse(h.properties.get('MYPAD_CAPACITY_RUN'));run.expires=0;h.properties.set('MYPAD_CAPACITY_RUN',JSON.stringify(run));assert.throws(()=>h.ctx.capacityInspect(r.id),/expired/);assert.equal(h.ctx.capacityFinish(r.id).remainingSessions,0);assert.equal(h.ctx.getBoard(real).error.code,'JOIN_REQUIRED');
+});
+test('temporary HTTP adapter is limited to the run, synthetic identities and approved methods',()=>{
+ const h=setup(),r=h.ctx.capacityBegin(),m=h.ctx.capacityConnections(),base={id:r.id,entryKey:m.entryKey};
+ assert.throws(()=>h.ctx.capacityHttp_({...base,entryKey:'wrong',method:'inspect',teacherKey:m.teacherKey}),/Denied/);
+ assert.throws(()=>h.ctx.capacityHttp_({...base,method:'inspect'}),/Denied/);
+ assert.throws(()=>h.ctx.capacityHttp_({...base,method:'deleteBoard',teacherKey:m.teacherKey}),/Denied/);
+ assert.throws(()=>h.ctx.capacityHttp_({...base,method:'getWordCloud',index:1,token:m.students[0].token}),/Denied/);
+ h.setActive('');assert.equal(h.ctx.capacityHttp_({...base,method:'inspect',teacherKey:m.teacherKey}).value.participants,0);
+ const s=m.students[0];assert.equal(h.ctx.capacityHttp_({...base,method:'submitWordCloud',...s,input:{operationId:'e'.repeat(64),activityId:r.activityId,baseRevision:0,answerEpoch:1,words:h.ctx.capacityWords_(0)}}).value.saved,true);
+ assert.equal(h.ctx.capacityHttp_({...base,method:'getWordCloud',...s}).value.participants,1);
+ const run=JSON.parse(h.properties.get('MYPAD_CAPACITY_RUN'));run.expires=0;h.properties.set('MYPAD_CAPACITY_RUN',JSON.stringify(run));assert.throws(()=>h.ctx.capacityHttp_({...base,method:'getWordCloud',...s}),/Expired/);
+ assert.equal(h.ctx.capacityHttp_({...base,method:'finish',teacherKey:m.teacherKey}).value.remainingSessions,0);
+ assert.throws(()=>h.ctx.capacityHttp_({...base,method:'inspect',teacherKey:m.teacherKey}),/Denied/);
 });
 test('read benchmark seed is explicit, isolated and does not count as concurrent answer saves',()=>{
  const h=setup(),r=h.ctx.capacityBegin();assert.equal(h.ctx.capacityInspect(r.id).participants,0);

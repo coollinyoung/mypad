@@ -2,8 +2,9 @@
  * 【繁體中文註解版】滿版便利貼牆的操作控制器
  * 開啟白板後處理六色輸入、拖曳、邊緣縮放與 Esc／返回；以畫布座標保存資料。
  * 指標移動時先更新視覺位置，完成一次手勢後才送出保存，避免每個像素都呼叫 Apps Script。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { clientWindow, windowLabel, activityNow } from './activity-time.js';
 import { appendStickyText } from './sticky-links.js';
 import {
   STICKY_COLORS,
@@ -58,7 +59,8 @@ export function setupStickyBoard({
   const readOnly = () =>
     !!context().board?.studentView ||
     context().board?.settings?.whiteboard === false ||
-    !data?.canWrite;
+    !data?.canWrite ||
+    (!draft && !clientWindow(context().board, 'whiteboard', selected).open);
   const palette = $('stickyPalette');
   for (const color of STICKY_COLORS) {
     const b = el('button', 'sticky-color-choice', STICKY_LABELS[color]);
@@ -144,7 +146,12 @@ export function setupStickyBoard({
       const value = await api('getStickyBoard', token, postId);
       if (run !== generation || token !== context().token) return;
       accept(value);
-      message(readOnly() ? '唯讀檢視' : '選顏色開始輸入；拖曳移動，拉動邊緣調整大小。');
+      message(
+        readOnly()
+          ? '唯讀檢視 · ' +
+              windowLabel(clientWindow(context().board, 'whiteboard', selected), activityNow())
+          : '選顏色開始輸入；拖曳移動，拉動邊緣調整大小。',
+      );
       $('stickyRetry').hidden = true;
     } catch (e) {
       if (run !== generation) return;
@@ -555,7 +562,8 @@ export function setupStickyBoard({
         data.canWrite !==
           (context().board.settings?.whiteboard !== false &&
             !context().board.studentView &&
-            (!context().board.locked || context().board.role === 'teacher')))
+            (!context().board.locked || context().board.role === 'teacher') &&
+            clientWindow(context().board, 'whiteboard', selected).open))
     )
       void load();
   }

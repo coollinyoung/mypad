@@ -1,12 +1,12 @@
 # 快速安裝與部署
 
-本指南對應這份 v0.2.62 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
+本指南對應這份 v0.2.64 程式及內建四步驟安裝精靈。Google 管理介面的名稱可能調整；實際執行身分與存取選項，請參照 [Apps Script 網頁應用程式官方說明](https://developers.google.com/apps-script/guides/web)。
 
 ## 先取得安裝精靈
 
-老師可直接下載 [MyPad v0.2.63 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.63/MyPad-v0.2.63.zip)，完整解壓縮，進入 `MyPad-v0.2.63` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.63)。
+老師可直接下載 [MyPad v0.2.64 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.64/MyPad-v0.2.64.zip)，完整解壓縮，進入 `MyPad-v0.2.64` 資料夾，用電腦版 Chrome 或 Edge 開啟 `START.html`。不需要 Node.js、Git 或自行建置。版本說明與校驗檔在 [GitHub Releases](https://github.com/coollinyoung/mypad/releases/tag/v0.2.64)。
 
-請下載明確命名的 `MyPad-v0.2.63.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
+請下載明確命名的 `MyPad-v0.2.64.zip`；GitHub 自動提供的 `Source code` 壓縮檔是原始碼，不含建置好的精靈。
 
 只有開發者修改原始碼後需要重新產生部署包時，才在專案目錄執行：
 
@@ -15,7 +15,7 @@ npm ci
 npm run package
 ```
 
-將 `release/MyPad-v0.2.63.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
+將 `release/MyPad-v0.2.64.zip` 交給老師，解壓縮後開啟 `START.html`。同一包可分給不同老師，但每位老師要建立自己的 Apps Script、Google 用戶端與 Drive 保存空間。ZIP 不包含任何既有教師的密鑰。
 
 也可先執行 `npm run preview`，用 [本機安裝精靈](http://127.0.0.1:4173/START.html) 操作。預覽伺服器只綁定本機，不是給學生連線的正式服務。
 
@@ -85,7 +85,7 @@ API key 供選檔使用，不是教師的 Drive OAuth token。精靈不會將它
 
 使用 `INSTALL.html` 的升級段落，保留原專案及 Script Properties、看板索引與 Drive 資料，以新建置程式更新原部署版本。不要把首次安裝當成重設工具，不要刪除 board.json，也不要把新空白板資料覆寫舊板。
 
-若目前已是 v0.2.62，不需只為註解重新部署。由 v0.2.58–61 升級，更新 Code.gs、Index.html 與 appsscript.json，保留 Script Properties、原部署 ID 及資料夾；在「管理部署作業」選新版本，維持既有網址。Classroom 是選用功能，另依下方設定額外授權。
+由 v0.2.63 或更早版本升級至 v0.2.64，將本包 Code.gs、Index.html 及 appsscript.json 更新至原專案並儲存。在「管理部署作業」編輯原部署，版本選「新版本」後發布，維持原網址。保留 Script Properties、Drive 資料與看板索引。活動時間不需要新增 API、Google 授權、觸發器，也不需重跑 Setup.gs。
 
 ## 問題定位
 
@@ -117,6 +117,11 @@ https://www.googleapis.com/auth/classroom.profile.emails
 
 一般登入不要求這些額外授權。名單是匯入時的快照，相同 Email 合併，最多 250 名；重新匯入不移除舊名單中未出現的學生。學生仍須登入及加入看板。學校政策與 Google 的 OAuth 驗證要求仍適用；按「發布應用程式」不等於取得驗證核准。範圍用途已於 2026-12-07 核對 [Google Classroom 官方說明](https://developers.google.com/workspace/classroom/guides/auth) 與 [OAuth 正式使用要求](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance)。
 
-## v0.2.63 安裝包修正
+## 升級後設定活動時間
 
-此維護版修正精靈右上角版本顯示，由建置自動填入部署包版本；應用功能仍以 v0.2.62 為基準。已部署 v0.2.62 的看板不需要為此再更新。
+1. 老師與學生重新整理自己的看板，確認回到原看板。
+2. 老師開啟齒輪 → 活動時間，選「學生投稿」或個別活動。
+3. 填寫開始與截止（臺北時間，精確到秒），選擇截止後是否保留留言／表情，再按「儲存時間」。
+4. 舊看板沒有排程時保持不限時間。建議先用獨立測試活動確認，再設定正式課程。
+
+完整規則與實作見 [教師操作手冊](TEACHER-GUIDE.md#activity-time)，已完成的線上驗證見 [活動時間實測](ACTIVITY-TIME-TEST.md)。

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】文字雲較密集的讀取排程器
  * 允許最多兩個短讀取交錯進行，降低單次 RPC 回傳延遲造成的畫面等待；不在 Apps Script 執行中長時間等待。
  * 停止排程不代表已發出的網路請求被取消，使用端仍需核對活動／身分及回應版號。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 // Stagger short reads while the previous response is travelling back to the browser.
 // Never keep an Apps Script execution waiting, and never allow more than two reads.

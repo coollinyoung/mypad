@@ -2,7 +2,7 @@
  * 【繁體中文註解版】教師分組的資料規則
  * 合併 Classroom 名單與已加入成員，提供批次分組、組名及欄位限制設定；每位學生只有一組。
  * 管理操作先驗證教師，再核對版號及操作憑據；仍被欄位引用的組別不能刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 import { requireTeacher, isTeacher, teacherEmail, fail, sectionsRevision } from './core.js';
 import { studentKey } from './group-access.js';

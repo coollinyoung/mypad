@@ -2,8 +2,9 @@
  * 【繁體中文註解版】貼文內便利貼白板的規則
  * 便利貼保存文字、六色之一、座標、寬高、作者及版號。學生修改自己的便利貼，老師可管理可讀白板上的便利貼。
  * 修改一張便利貼同時增加白板、貼文與看板的版號，讓縮圖與滿版視圖都知道要更新。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { activityWindow, requireActivityTime } from './activity-time.js';
 import {
   checkBoard,
   requireMember,
@@ -37,8 +38,14 @@ function postFor(b, identity, postId, preview = false) {
  */
 export function publicStickyBoard(b, identity, postId, preview = false) {
   const p = postFor(b, identity, postId, preview),
-    canWrite = !preview && boardSettings(b).whiteboard && (!b.locked || isTeacher(b, identity));
+    canWrite =
+      !preview &&
+      boardSettings(b).whiteboard &&
+      (!b.locked || isTeacher(b, identity)) &&
+      activityWindow(b, 'whiteboard', p.id).open;
   return {
+    serverNow: new Date().toISOString(),
+    timeWindow: activityWindow(b, 'whiteboard', p.id),
     postId: p.id,
     title: p.title,
     revision: p.whiteboardRevision || 0,
@@ -143,8 +150,9 @@ export function mutateStickyNote(b, identity, input, now) {
       fail('NOTE_CONFLICT', '便利貼已變更，請查看最新內容後再修改。');
     if (note.deletedAt) fail('NOTE_NOT_FOUND', '便利貼已刪除。');
   }
-  assertCanPost(b, identity);
+  assertCanPost(b, identity, now, false);
   requireInteraction(b, 'whiteboard');
+  requireActivityTime(b, 'whiteboard', p.id, now);
   if (kind === 'add') {
     if (
       notes.length >= 500 ||

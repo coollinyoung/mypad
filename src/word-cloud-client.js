@@ -2,8 +2,9 @@
  * 【繁體中文註解版】文字雲題目、填答、QR 與結果畫面
  * 把活動專用輪詢、老師管理視窗與學生填答串起來，依活動 revision 拒絕舊回應。
  * 清空前顯示確認；送出時帶確認當下的版本，避免把確認期間新增的答案默默刪掉。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { syncActivityClock, activityNow, windowState, windowLabel } from './activity-time.js';
 import QRCode from 'qrcode';
 import { layoutCloud, wordCloudURL } from './word-cloud-layout.js';
 import { normalizeCloudWords } from './word-cloud.js';
@@ -38,6 +39,10 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     context().board?.role === 'teacher' &&
     !context().board?.studentView &&
     !document.body.dataset.embed;
+  const answerOpen = () =>
+    !!(current?.activityOpen ?? current?.open) &&
+    featureOpen() &&
+    windowState(current?.timeWindow, activityNow()).open;
   const featureOpen = () =>
     context().board?.settings?.wordCloud !== false && current?.enabled !== false;
   const allowed = (method) =>
@@ -95,6 +100,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     if (current?.id === next.id && next.revision < current.revision) return false;
     const cleared = current?.id === next.id && answersEpoch(next) !== answersEpoch(current);
     current = next;
+    syncActivityClock(next.serverNow);
     if (cleared) {
       store.remove(draftKey());
       fields.forEach((f) => (f.value = ''));
@@ -140,14 +146,15 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     $('cloudCreate').disabled = paused || busy || !!pending;
     $('cloudTitleInput').disabled = paused || busy || !!pending;
     $('cloudActivity').disabled = busy || !!pending;
-    $('cloudToggle').textContent = current?.open ? '結束填答' : '重新開放填答';
+    $('cloudToggle').textContent =
+      (current?.activityOpen ?? current?.open) ? '結束填答' : '重新開放填答';
     $('cloudSubmit').disabled =
-      paused || !!context().board?.studentView || busy || !!pending || !current?.open;
+      paused || !!context().board?.studentView || busy || !!pending || !answerOpen();
     $('cloudSubmit').textContent = current?.myRevision ? '更新我的答案' : '送出答案';
     fields.forEach(
       (f) =>
         (f.disabled =
-          paused || !!context().board?.studentView || busy || !!pending || !current?.open),
+          paused || !!context().board?.studentView || busy || !!pending || !answerOpen()),
     );
     $('cloudReloadAnswer').disabled =
       !!context().board?.studentView || busy || !!pending || !current;
@@ -169,9 +176,14 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     if (!current) return;
     $('cloudQuestion').textContent = current.title;
     $('cloudParticipants').textContent = current.participants + ' 人已填答';
-    $('cloudState').textContent = current.open ? '開放填答中' : '已結束填答';
-    $('cloudState').dataset.open = String(current.open);
-    $('cloudAnswerHint').textContent = current.open
+    $('cloudState').textContent = current.timeWindow?.configured
+      ? windowLabel(current.timeWindow, activityNow()) +
+        (current.activityOpen ? '' : ' · 老師已結束填答')
+      : answerOpen()
+        ? '開放填答中'
+        : '已結束填答';
+    $('cloudState').dataset.open = String(answerOpen());
+    $('cloudAnswerHint').textContent = answerOpen()
       ? '每人 1～3 個詞，每詞最多 20 字；相同詞彙每人計算一次，可修改自己的答案。'
       : '活動已結束，無法新增或修改答案。';
     $('cloudNoAnswers').hidden = current.terms.length > 0;
@@ -226,6 +238,22 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
       const r = await api('getWordCloud', token, selection, force ? undefined : current?.revision);
       if (g !== epoch || token !== context().token || selection !== selected) return;
       syncFailures = 0;
+      syncActivityClock(r.serverNow);
+      if (r.notModified && current && r.timeWindow) {
+        Object.assign(current, {
+          timeWindow: r.timeWindow,
+          open: r.open,
+          activityOpen: r.activityOpen,
+          enabled: r.enabled,
+        });
+        controls();
+        $('cloudState').textContent =
+          windowLabel(r.timeWindow, activityNow()) +
+          (current.activityOpen ? '' : ' · 老師已結束填答');
+        $('cloudAnswerHint').textContent = answerOpen()
+          ? '每人 1～3 個詞，可修改自己的答案。'
+          : '目前不開放填答，草稿保留。';
+      }
       if (!r.notModified) {
         const initial = !current;
         if (!acceptActivity(r)) return;
@@ -357,6 +385,8 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
       if (g !== epoch) return;
       if (
         [
+          'ACTIVITY_TIME_CLOSED',
+          'FEATURE_DISABLED',
           'INVALID_INPUT',
           'FORBIDDEN',
           'CLOUD_CONFLICT',
@@ -437,7 +467,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
   };
   $('cloudAnswerForm').onsubmit = (e) => {
     e.preventDefault();
-    if (!current?.open || !allowed('submitWordCloud')) return;
+    if (!answerOpen() || !allowed('submitWordCloud')) return;
     try {
       const words = normalizeCloudWords(fields.map((f) => f.value).filter((v) => v.trim()));
       start('submitWordCloud', {
@@ -456,7 +486,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     if (current)
       start('setWordCloudOpen', {
         activityId: selected,
-        open: !current.open,
+        open: !(current.activityOpen ?? current.open),
         baseRevision: current.settingsRevision,
       });
   };

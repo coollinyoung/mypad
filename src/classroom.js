@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 名單的驗證與匯入規則
  * 正規化姓名與 Email，以 Email 去重且限制最多 250 名；保留既有學生及作品。
  * 這是名單快照，不會自動授予學生登入資格或回寫 Classroom。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 import { requireTeacher, teacherEmail, isTeacher, fail } from './core.js';
 

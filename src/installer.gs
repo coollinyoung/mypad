@@ -2,7 +2,7 @@
  * 【繁體中文註解版】安裝精靈在教師 Apps Script 執行的設定端
  * 只允許教師在自己的編輯器執行。精靈產生的暫存 Setup.gs 呼叫這裡，把設定寫入 Script Properties 並核對私人 Drive 資料夾。
  * 驗證結果只輸出可核對的報告，不能把 client secret 或存取 token 放入紀錄。暫存 Setup.gs 用完須刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 // Editor-only installer. Trailing underscores prevent google.script.run exposure.
 // Never accept an owner identity, Drive ID or arbitrary property map from a web caller.

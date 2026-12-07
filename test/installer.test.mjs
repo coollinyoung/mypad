@@ -9,7 +9,8 @@ import {startWizard} from '../installer/client.js';
 import {TEACHER_FILES,teacherArchive} from '../tools/teacher-package.mjs';
 import {unzipSync,strFromU8} from 'fflate';
 import {createHash} from 'node:crypto';
-const secret='GOCSPX-synthetic-install-secret',picker='AIzaSyntheticPickerKey_1234567890';
+// Explicitly fictional values used only to verify that credentials are never persisted.
+const secret='FICTIONAL_OAUTH_SECRET_FOR_MEMORY_TEST',picker='FICTIONAL_PICKER_KEY_FOR_MEMORY_TEST';
 function state(){return{...newState('a'.repeat(32)),email:'teacher@example.test',scriptUrl:'https://script.google.com/home/projects/SCRIPT_TEST/edit',webAppUrl:'https://script.google.com/macros/s/TEST/exec',cloudProjectId:'mypad-test',clientId:'123456789012-test.apps.googleusercontent.com',projectNumber:'123456789012'};}
 function server(){const h=harness();h.ctx.ScriptApp.getScriptId=()=>'SCRIPT_TEST';h.ctx.ScriptApp.getService=()=>({getUrl:()=>state().webAppUrl});h.ctx.Drive.Files.get=id=>{assert.ok(h.files.has(id));return{id,permissions:h.fileMetadata.get(id)?.permissions};};h.logs=[];h.ctx.console.log=x=>h.logs.push(x);return h;}
 const secrets={clientSecret:secret,pickerKey:picker};

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 唯讀 OAuth 與班級讀取
  * 使用目前教師的授權列出授課班級，重新驗證該教師是選定班級的教師後才讀取名單。
  * 短期授權及匯入快照綁定 session、帳號與看板；不向前端傳回 token。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 /* Optional, read-only Classroom integration. OAuth tokens stay in expiring
  * server cache; the browser receives only teacher-authorized course/roster data. */

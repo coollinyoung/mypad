@@ -1,0 +1,40 @@
+{
+  "version": "0.2.64",
+  "verifiedAt": "2026-12-07T04:25:54.658Z",
+  "automatedTests": {
+    "passed": 641,
+    "failed": 0,
+    "executedAt": "2026-12-07T04:23:40.841Z",
+    "googleServices": "mocked"
+  },
+  "annotationModules": 104,
+  "workshop": {
+    "pages": 148,
+    "issues": [],
+    "mobileChecks": 24,
+    "errors": []
+  },
+  "installer": {
+    "version": "0.2.64",
+    "fromExtractedZip": true,
+    "steps": 4,
+    "offlineOpened": true,
+    "callbackPerDeployment": true,
+    "refreshPreservesProgress": true,
+    "secretAbsentFromLocalStorage": true,
+    "errors": []
+  },
+  "artifacts": [
+    {
+      "file": "release/MyPad-v0.2.64.zip",
+      "bytes": 10885487,
+      "sha256": "cdf9710b37ac6715bbe5ee8057fb29c717244e12d5a7a168ab41c501c509fd28"
+    },
+    {
+      "file": "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11030649,
+      "sha256": "5073d005ce8444d80db0e0ac593bc097b95d71428792fae7d21a62cee4a1c9e6"
+    }
+  ],
+  "scope": "Local release validation; real-account activity schedule evidence is a separate report. This is not a 250-person performance pass."
+}

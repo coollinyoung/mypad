@@ -1,5 +1,7 @@
 <!doctype html><html lang="zh-Hant">
 <!-- 繁體中文註解版：這是畫面骨架，元素 id 由對應 client.js 綁定事件。
+     MYPAD_* 佔位符在建置時替換；請修改來源，不要直接維護 dist 產物。 -->
+<!-- 繁體中文註解版：這是畫面骨架，元素 id 由對應 client.js 綁定事件。
      MYPAD_* 佔位符在建置時替換；請修改來源，不要直接維護 dist 產物。 --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>MyPad 快速安裝</title><style>/*WIZARD_CSS*/</style></head><body>
 <header><a class="brand" href="START.html">MyPad<span>快速安裝</span></a><span class="version">v0.2.53</span></header>
 <main><aside><p class="eyebrow">你的帳號，你的共學牆</p><h1>設定一次，<br>開始共學。</h1><p>已選好 MyPad 的標準設定。只需完成 Google 的必要操作，免逐項勾選、免回貼報告。</p><nav id="steps" aria-label="安裝步驟"></nav><details class="resume"><summary>繼續安裝／保存進度</summary><p id="saveStatus" role="status">進度保存在這台電腦；密鑰不保存。</p><button id="exportProgress" class="quiet">下載進度</button><label class="file-button quiet">載入舊進度<input id="importProgress" type="file" accept=".json,application/json"></label><button id="reset" class="text-button">重新開始</button></details></aside>

@@ -2,8 +2,14 @@
  * 【繁體中文註解版】瀏覽器主控制器：把各功能接到實際畫面
  * Index.html 提供固定元素 ID，本檔以 state 保存目前登入、看板快照、草稿與操作狀態，再把相依函式注入各 setup… 模組。
  * sendAPI 統一處理 Apps Script RPC；功能模組不直接掌握 Google 密鑰。非同步回應可能晚於登出或切換看板，因此需比對 token、refreshId 或操作代次。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { setupActivitySchedules } from './activity-schedule-client.js';
+import { clientWindow, windowLabel, syncActivityClock, activityNow } from './activity-time.js';
+import { setupPeerReview } from './peer-review-client.js';
+import { pinnedFirst } from './post-highlights.js';
+import { setupPostHighlights } from './post-highlights-client.js';
+import { createContentTimestamps, formatContentTime } from './content-time.js';
 import { setupGroups } from './groups-client.js';
 import { mayPostToSection } from './group-access.js';
 import { setupClassroom } from './classroom-client.js';
@@ -368,7 +374,8 @@ function pollBox(post) {
       !!state.board?.studentView ||
       voting.has(post.id) ||
       post.status !== 'published' ||
-      state.board?.settings?.polls === false;
+      state.board?.settings?.polls === false ||
+      !clientWindow(state.board, 'polls', post.id).open;
     fill.style.width = percent + '%';
     fill.setAttribute('aria-hidden', 'true');
     if (selected) label.prepend(el('span', 'poll-check', '✓ '));
@@ -376,6 +383,9 @@ function pollBox(post) {
     button.onclick = () => vote(post, o.id);
     box.append(button);
   });
+  const time = clientWindow(state.board, 'polls', post.id);
+  if (time.configured)
+    box.append(el('small', 'activity-time-hint', windowLabel(time, activityNow())));
   box.append(el('div', 'poll-total', '共 ' + poll.total + ' 人投票'));
   const status = el('p', 'poll-status');
   status.setAttribute('role', 'status');
@@ -383,14 +393,16 @@ function pollBox(post) {
     ? '學生檢視為唯讀，顯示目前投票結果。'
     : state.board?.settings?.polls === false
       ? '老師已暫停投票，結果仍保留。'
-      : voting.has(post.id)
-        ? '正在保存投票…'
-        : voteMessages.get(post.id) ||
-          (post.status !== 'published'
-            ? '發布後即可投票。'
-            : poll.myOptionId
-              ? '已投票，點選其他選項可更改。'
-              : '點選一個選項即可投票。');
+      : !time.open
+        ? '目前不開放投票，結果仍保留。'
+        : voting.has(post.id)
+          ? '正在保存投票…'
+          : voteMessages.get(post.id) ||
+            (post.status !== 'published'
+              ? '發布後即可投票。'
+              : poll.myOptionId
+                ? '已投票，點選其他選項可更改。'
+                : '點選一個選項即可投票。');
   box.append(status, el('small', 'poll-sync', '自己的票即時確認；其他票每 3 秒檢查更新。'));
   return box;
 }
@@ -407,7 +419,8 @@ async function vote(post, optionId) {
   if (
     voting.has(post.id) ||
     optionId === post.poll.myOptionId ||
-    state.board?.settings?.polls === false
+    state.board?.settings?.polls === false ||
+    !clientWindow(state.board, 'polls', post.id).open
   )
     return;
   const token = state.token,
@@ -486,9 +499,12 @@ function resetLogin() {
   coTeacherUI.reset();
   classroomUI.reset();
   groupsUI.reset();
+  peerReviewUI.reset();
+  activityScheduleUI.reset();
   shareUI.reset();
   responseUI.reset();
   postUI.reset();
+  highlightUI.reset();
   sectionUI.reset();
   $('sectionDialog').close();
   $('sectionName').value = '';
@@ -585,11 +601,14 @@ async function toggleStudentView() {
   coTeacherUI.reset();
   classroomUI.reset();
   groupsUI.reset();
+  peerReviewUI.reset();
+  activityScheduleUI.reset();
   shareUI.reset();
   responseUI.reset();
   lotteryUI.reset();
   sectionUI.reset();
   postUI.reset();
+  highlightUI.reset();
   document.querySelectorAll('dialog[open]').forEach((dialog) => dialog.close());
   $('editorOverlay').hidden = true;
   imageObserver.disconnect();
@@ -639,6 +658,7 @@ async function readLatestBoard() {
       ? api(readMethod, token)
       : api(readMethod, token, knownVersion));
     if (!current()) return;
+    syncActivityClock(b.serverNow);
     if (!b.notModified) {
       if (
         !b.deleted &&
@@ -783,6 +803,7 @@ function renderDeletedBoard() {
     shareUI.reset();
     responseUI.reset();
     postUI.reset();
+    highlightUI.reset();
     sectionUI.reset();
     lotteryUI.reset();
     document.querySelectorAll('dialog[open]').forEach((d) => {
@@ -804,6 +825,8 @@ function renderDeletedBoard() {
   coTeacherUI.sync();
   classroomUI.sync();
   groupsUI.sync();
+  peerReviewUI.sync();
+  activityScheduleUI.sync();
   [
     'board',
     'boardTools',
@@ -848,6 +871,8 @@ function render(force = false) {
   coTeacherUI.sync();
   classroomUI.sync();
   groupsUI.sync();
+  peerReviewUI.sync();
+  activityScheduleUI.sync();
   joinCodeUI.sync();
   appearanceUI.sync();
   albumUI.sync();
@@ -869,7 +894,8 @@ function render(force = false) {
   $('boardTitle').textContent = b.title;
   $('description').textContent = b.description;
   $('newPostButton').hidden = b.locked && b.role !== 'teacher';
-  $('newPostButton').disabled = !!b.studentView || !b.sections.some((s) => s.canPost !== false);
+  $('newPostButton').disabled =
+    !!b.studentView || !b.sections.some((s) => mayPostToSection(b, s.id));
   $('newPostButton').title = b.sections.some((s) => s.canPost !== false)
     ? ''
     : '目前沒有可投稿的欄位，請聯絡老師分組';
@@ -877,6 +903,7 @@ function render(force = false) {
   $('lotteryButton').disabled = b.settings?.lottery === false;
   renderReviewMode();
   if (!$('editorOverlay').hidden && pollLocked() && !$('removePoll').disabled) renderPollEditor();
+  if (!$('editorOverlay').hidden) publishState();
   if (
     !force &&
     state.renderedVersion === b.version &&
@@ -904,23 +931,28 @@ function render(force = false) {
     };
     $('sectionJump').append(option());
     const postOption = option();
-    postOption.disabled = s.canPost === false;
-    if (postOption.disabled) postOption.textContent += '（限 ' + s.postingGroupName + '）';
+    postOption.disabled = !mayPostToSection(b, s.id);
+    if (postOption.disabled)
+      postOption.textContent +=
+        s.canPost === false ? '（限 ' + s.postingGroupName + '）' : '（目前不開放投稿）';
     $('postSection').append(postOption);
     const col = el('section', 'column');
     col.id = 'section-' + s.id;
     col.dataset.sectionId = s.id;
-    const posts = b.posts.filter((p) => p.sectionId === s.id),
+    const posts = pinnedFirst(b.posts.filter((p) => p.sectionId === s.id)),
       head = el('div', 'column-header');
     head.append(el('h2', '', s.name), el('span', 'count', String(posts.length)));
     sectionUI.decorate(head, col, s, index);
     copyUI.section(head, s);
     groupsUI.decorate(head, s);
     col.append(head);
+    const time = clientWindow(b, 'posting', s.id);
+    if (time.configured)
+      col.append(el('p', 'activity-time-hint', windowLabel(time, activityNow())));
     if ((!b.locked || b.role === 'teacher') && s.canPost !== false) {
       const add = el('button', 'add', '＋');
       add.setAttribute('aria-label', '在「' + s.name + '」新增貼文');
-      add.disabled = !!b.studentView;
+      add.disabled = !!b.studentView || !mayPostToSection(b, s.id);
       add.title = b.studentView ? '學生檢視為唯讀' : '';
       add.onclick = () => openEditor(s.id);
       col.append(add);
@@ -1013,12 +1045,7 @@ function render(force = false) {
       const meta = el('div', 'card-meta');
       meta.append(
         el('span', '', p.authorName + (p.isMine ? ' · 我' : '')),
-        el(
-          'time',
-          '',
-          (p.updatedAt ? '已更新 · ' : '') +
-            new Date(p.updatedAt || p.createdAt).toLocaleDateString('zh-TW'),
-        ),
+        createContentTimestamps(p),
       );
       card.append(meta);
       if (p.copiedFromName && p.copiedFromName !== p.authorName)
@@ -1045,6 +1072,7 @@ function render(force = false) {
         card.append(actions);
       }
       postUI.decorate(card, p);
+      highlightUI.decorate(card, p);
       copyUI.post(card, p);
       responseUI.decorate(card, p);
       postViewerUI.decorate(card, p);
@@ -1167,8 +1195,8 @@ async function createSection(e) {
 }
 function openEditor(section, post) {
   if (state.busy) return;
-  if (!state.board?.sections.some((s) => s.canPost !== false)) {
-    tell('目前沒有可投稿的欄位，請聯絡老師分組。', true);
+  if (!state.board?.sections.some((s) => mayPostToSection(state.board, s.id))) {
+    tell('目前沒有可投稿的欄位，請確認活動時間或聯絡老師分組。', true);
     return;
   }
   if ((section || post) && !mayPostToSection(state.board, section || post.sectionId)) {
@@ -1752,7 +1780,7 @@ function renderTrash() {
       text = el('div');
     text.append(
       el('strong', '', p.title),
-      el('small', 'hint', '刪除於 ' + new Date(p.deletedAt).toLocaleString('zh-TW')),
+      el('small', 'hint', '刪除於 ' + formatContentTime(p.deletedAt)),
     );
     const btn = el('button', 'secondary small', '還原貼文'),
       input = { postId: p.id, baseRevision: p.revision, operationId: id() };
@@ -2030,11 +2058,14 @@ async function init() {
       coTeacherUI.reset();
       classroomUI.reset();
       groupsUI.reset();
+      peerReviewUI.reset();
+      activityScheduleUI.reset();
       shareUI.reset();
       responseUI.reset();
       lotteryUI.reset();
       sectionUI.reset();
       postUI.reset();
+      highlightUI.reset();
       state.identity = window.MYPAD_DEMO.toggle();
       state.editorIdentity = null;
       mediaCache.forEach((url) => URL.revokeObjectURL(url));
@@ -2152,6 +2183,7 @@ const boardScroll = setupBoardScroll({
   next: $('boardScrollRight'),
 });
 function applyBoardChange(board) {
+  syncActivityClock(board.serverNow);
   if (viewAccess.active || !state.board) return;
   if (board.version < state.board.version) {
     refresh();
@@ -2176,6 +2208,16 @@ const sectionUI = setupSections({
   handle,
 });
 const postUI = setupPostMovement({
+  api,
+  id,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  refresh,
+  render,
+  tell,
+  handle,
+});
+const highlightUI = setupPostHighlights({
   api,
   id,
   context: () => ({ token: state.token, identity: state.identity, board: state.board }),
@@ -2220,6 +2262,24 @@ const classroomUI = setupClassroom({
     if (window.MYPAD_DEMO) return;
     openGoogleAuthorization(window, url);
   },
+});
+const activityScheduleUI = setupActivitySchedules({
+  api,
+  id,
+  store,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  apply: applyBoardChange,
+  render,
+  handle,
+});
+const peerReviewUI = setupPeerReview({
+  api,
+  id,
+  store,
+  context: () => ({ token: state.token, identity: state.identity, board: state.board }),
+  handle,
+  apply: applyBoardChange,
+  openPost: (post) => postViewerUI.open(post),
 });
 const groupsUI = setupGroups({
   api,

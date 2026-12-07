@@ -1,0 +1,14 @@
+{
+  "appVersion": "0.2.64",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "automatedTests": {
+    "passed": 641,
+    "failed": 0,
+    "executedAt": "2026-12-07T04:23:40.841Z",
+    "googleServices": "mocked"
+  },
+  "activityScheduleLiveVerified": true,
+  "capacity250Verified": false,
+  "notes": "Activity schedule verified with one actual teacher and one actual student on an isolated board. Public package excludes credentials, board IDs, rosters and private operational reports."
+}

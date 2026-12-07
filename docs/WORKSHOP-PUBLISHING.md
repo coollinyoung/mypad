@@ -9,7 +9,7 @@
 | 路徑 | 用途 |
 | --- | --- |
 | `docs/index.html` | 藍白風格的公開研習首頁 |
-| `docs/workshop/MyPad-workshop-blue.html` | 68 頁藍白版單檔簡報 |
+| `docs/workshop/MyPad-workshop-blue.html` | 74 頁藍白版單檔簡報 |
 | `docs/workshop/MyPad-workshop-green.html` | 相同內容的墨綠版 |
 | `docs/workshop/使用說明.txt` | 操作方式、教學安排、實際截圖來源與版本差異 |
 | `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip` | 兩版簡報及使用說明的離線包 |
@@ -36,7 +36,7 @@
 
 ## 教材版本與來源
 
-教材日期為 2026-12-07，依 MyPad v0.2.62 編寫。第 1–18 頁為研習導覽，第 19–46 頁為安裝帶做，第 47–68 頁為功能附錄。Google 操作使用實測截圖；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `workshop/使用說明.txt`。
+教材日期為 2026-12-07，依 MyPad v0.2.62 編寫。第 1–18 頁為研習導覽，第 19–46 頁為安裝帶做，第 47–74 頁為功能附錄。Google 操作使用實測截圖；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `workshop/使用說明.txt`。
 
 簡報中的互動是單人教學示範，不連線至正式班級看板。只有目前頁碼與研習勾選狀態保存在使用者自己的瀏覽器中。
 

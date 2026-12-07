@@ -2,8 +2,10 @@
  * 【繁體中文註解版】貼文留言、回覆及按讚介面
  * 以貼文回應資料建立留言串，處理自己的留言編輯／刪除／還原，以及貼文與留言的切換按讚。
  * 同一功能在看板卡片與放大閱讀中可能同時出現，保存後須同步兩處；晚到的回應不能覆蓋已切換的身分。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { clientWindow, windowLabel, activityNow } from './activity-time.js';
+import { createContentTimestamps } from './content-time.js';
 import { setupReactionPicker } from './reactions-client.js';
 import { reactionLabel } from './reactions.js';
 /**
@@ -90,6 +92,7 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
     } catch (error) {
       if (epoch !== generation || token !== context().token) return;
       const definite = [
+        'ACTIVITY_TIME_CLOSED',
         'FEATURE_DISABLED',
         'INVALID_INPUT',
         'FORBIDDEN',
@@ -147,8 +150,18 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
     const box = el('section', 'post-responses'),
       bar = el('div', 'response-bar');
     box.setAttribute('aria-label', '留言與表情：' + p.title);
-    const commentsEnabled = context().board?.settings?.comments !== false,
-      likesEnabled = context().board?.settings?.likes !== false;
+    const commentsTime = clientWindow(context().board, 'comments', p.sectionId),
+      likesTime = clientWindow(context().board, 'likes', p.sectionId),
+      commentsEnabled = context().board?.settings?.comments !== false && commentsTime.open,
+      likesEnabled = context().board?.settings?.likes !== false && likesTime.open;
+    if (commentsTime.configured)
+      box.append(
+        el('small', 'activity-time-hint', '留言：' + windowLabel(commentsTime, activityNow())),
+      );
+    if (likesTime.configured)
+      box.append(
+        el('small', 'activity-time-hint', '表情：' + windowLabel(likesTime, activityNow())),
+      );
     const available = p.status === 'published',
       busy = pending.has(p.id) || !!context().board?.studentView,
       d = draft(p.id);
@@ -288,18 +301,7 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
         return placeholder;
       }
       const row = el('div', 'comment-item'),
-        meta = el('div', 'comment-meta'),
-        time = el(
-          'time',
-          '',
-          new Date(c.createdAt).toLocaleString('zh-TW', {
-            month: 'numeric',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          }),
-        );
-      time.dateTime = c.createdAt;
+        meta = el('div', 'comment-meta');
       row.dataset.commentId = c.id;
       const actions = el('div', 'comment-actions');
       if (c.parentId) {
@@ -313,13 +315,11 @@ export function setupResponses({ api, id, context, apply, refresh, render, tell,
           ),
         );
       }
-      meta.append(el('strong', '', c.authorName + (c.isMine ? ' · 我' : '')), time);
+      meta.append(
+        el('strong', '', c.authorName + (c.isMine ? ' · 我' : '')),
+        createContentTimestamps(c, 'comment'),
+      );
       row.append(meta, el('p', 'comment-body', c.body));
-      if (c.updatedAt) {
-        const edited = el('small', 'comment-edited', '已編輯');
-        edited.title = '最後修改：' + new Date(c.updatedAt).toLocaleString('zh-TW');
-        meta.append(edited);
-      }
       if (!deleted)
         actions.append(
           reactions.create({

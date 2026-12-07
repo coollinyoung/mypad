@@ -2,8 +2,9 @@
  * 【繁體中文註解版】教師抽籤操作與保存流程
  * 收集抽籤名單、模式與不重複設定，先取得服務端結果再播放動畫。
  * resetRound 是開新輪次，必須由老師操作；動畫結束不代表另一次抽籤。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { clientWindow, windowLabel, activityNow } from './activity-time.js';
 import { lotteryCandidates, normalizeLotteryNames } from './lottery.js';
 import { wheelTarget, ringPath, rosterLines } from './lottery-view.js';
 
@@ -73,7 +74,12 @@ export function setupLottery({ api, context, id, store, handle }) {
       'seatCount',
       'loadLotteryNames',
     ].forEach((k) => ($(k).disabled = blocked || !saved));
-    $('lotteryStart').disabled = blocked || !saved || ui.dirty || !available().length;
+    $('lotteryStart').disabled =
+      blocked ||
+      !saved ||
+      ui.dirty ||
+      !available().length ||
+      !clientWindow(context().board, 'lottery').open;
     $('retryLottery').hidden = !ui.pending;
     $('retryLottery').disabled = ui.busy;
     $('lotteryReset').disabled = blocked || !ui.data?.entries.length;
@@ -86,6 +92,9 @@ export function setupLottery({ api, context, id, store, handle }) {
         ui.data.round +
         ' 輪'
       : '載入名單中…';
+    if (clientWindow(context().board, 'lottery').configured)
+      $('lotteryRemaining').textContent +=
+        ' · ' + windowLabel(clientWindow(context().board, 'lottery'), activityNow());
     $('lotteryDraftNotice').hidden = !ui.dirty;
     $('lotteryWheelTab').setAttribute('aria-pressed', String(ui.style === 'wheel'));
     $('lotteryRingTab').setAttribute('aria-pressed', String(ui.style === 'ring'));

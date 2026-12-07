@@ -2,7 +2,7 @@
  * 【繁體中文註解版】跨教師課程分享資料格式
  * 白名單輸出教學內容及附件描述，排除留言、表情、學生、組別、投票紀錄與文字雲答案。
  * 匯入時重新建立識別碼、作者與班級代碼；不直接採用不可信 JSON 的權限欄位。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 // Portable teaching content: an allowlist, never a copy of the private board JSON.
 // Account IDs, class membership, comments, likes and activity responses stay behind.
@@ -79,6 +79,8 @@ export function courseSnapshot(board, identity) {
         title: p.title,
         body: p.body,
         section: board.sections.findIndex((s) => s.id === p.sectionId),
+        pinned: p.pinned === true,
+        recommended: p.recommended === true,
         color: p.color || 'ink',
         status: p.status,
         links: [...(p.links || [])],
@@ -190,6 +192,8 @@ export function validateCourse(raw) {
         notesCount += notes.length;
         if (notesCount > 5000 || (!p.whiteboardEnabled && notes.length)) bad();
         return {
+          pinned: p.pinned === undefined ? false : bool(p.pinned),
+          recommended: p.recommended === undefined ? false : bool(p.recommended),
           title: text(p.title, 120, true),
           body: text(p.body, 10000),
           section: p.section,
@@ -215,7 +219,11 @@ export function validateCourse(raw) {
     if (used.size !== files.length) bad();
     const interactions = {};
     for (const k of FEATURE_KEYS)
-      interactions[k] = field('功能開關 ' + k, () => bool(raw.interactions?.[k]));
+      interactions[k] = field('功能開關 ' + k, () =>
+        bool(
+          k === 'peerReview' && raw.interactions?.[k] === undefined ? true : raw.interactions?.[k],
+        ),
+      );
     return {
       format: COURSE_FORMAT,
       version: COURSE_VERSION,
@@ -303,6 +311,8 @@ export function buildCourseBoard(manifest, source, identity, operationId, title,
       },
       now,
     );
+    r.post.pinned = p.pinned;
+    r.post.recommended = p.recommended;
     r.post.status = p.status;
     delete r.post.stickyDraftSignature;
   }

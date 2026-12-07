@@ -2,13 +2,7 @@
  * 【繁體中文註解版】建立給教師使用的部署 ZIP
  * 先建置並跑測試，再依 teacher-package.mjs 白名單收集檔案，輸出雜湊與測試摘要。
  * 測試是模擬 Google 服務，不代表 250 位真實使用者的線上負載測試已完成。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
- */
-/**
- * 【繁體中文註解版】建立給教師使用的部署 ZIP
- * 先建置並跑測試，再依 teacher-package.mjs 白名單收集檔案，輸出雜湊與測試摘要。
- * 測試是模擬 Google 服務，不代表 250 位真實使用者的線上負載測試已完成。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';

@@ -1,68 +1,92 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.62",
+  "sourceVersion": "0.2.64",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
   "note": "Application modules preserve original AST. tools/build.mjs uses the sanitized public packaging configuration as baseline.",
   "files": [
     {
       "path": "hosted-entry/app.js",
       "semanticSha256": "c50c30a46a42beafe93dd69010415549f35932e97edc1afc68bfa2399c919073",
-      "originalBytes": 1123,
-      "annotatedBytes": 1670
+      "originalBytes": 1670,
+      "annotatedBytes": 2090
     },
     {
       "path": "hosted-entry/config.example.js",
       "semanticSha256": "0a4d3e5435938cc903c6ffe333717046c083ada77aacac62e1967338b9ce9a2a",
-      "originalBytes": 243,
-      "annotatedBytes": 574
+      "originalBytes": 574,
+      "annotatedBytes": 901
     },
     {
       "path": "hosted-entry/config.js",
       "semanticSha256": "abfa01364168b23a1c08a113e7a290c21422032b4bfdb93b1b795ba118463939",
-      "originalBytes": 268,
-      "annotatedBytes": 597
+      "originalBytes": 597,
+      "annotatedBytes": 919
     },
     {
       "path": "hosted-entry/core.js",
       "semanticSha256": "003a0ce1abc22255abd3be8deeeeda6b51ddc5b5893c70d5be896e55a67f6477",
-      "originalBytes": 5089,
-      "annotatedBytes": 7539
+      "originalBytes": 7539,
+      "annotatedBytes": 8717
     },
     {
       "path": "hosted-entry/oauth.js",
       "semanticSha256": "bd27b231bb91c83fed169fe41113b0bd44a938dd688a1c7405388af22787ca17",
-      "originalBytes": 748,
-      "annotatedBytes": 1171
+      "originalBytes": 1171,
+      "annotatedBytes": 1519
     },
     {
       "path": "hosted-entry/routing.js",
       "semanticSha256": "6ac4727985af4cb415a06428450400f140cb959e164864404ab779dce73f98db",
-      "originalBytes": 1929,
-      "annotatedBytes": 2631
+      "originalBytes": 2631,
+      "annotatedBytes": 3071
     },
     {
       "path": "installer/client.js",
       "semanticSha256": "37ed6dd225571702bd61e6c0dd87990cc930f3dd681908760c69a80e965978c5",
-      "originalBytes": 11484,
-      "annotatedBytes": 14854
+      "originalBytes": 14854,
+      "annotatedBytes": 15246
     },
     {
       "path": "installer/core.js",
       "semanticSha256": "7ebaca6461c82c5eac36a1848faae52406b991e70aaae3eaff83e0f6ddfba676",
-      "originalBytes": 7622,
-      "annotatedBytes": 10451
+      "originalBytes": 10451,
+      "annotatedBytes": 11850
     },
     {
       "path": "preview/demo.js",
-      "semanticSha256": "5938aac08501a621cd020aecd0da9800d27ebcb38a2583a798be0bc8faf0c4b2",
-      "originalBytes": 21907,
-      "annotatedBytes": 29527
+      "semanticSha256": "ac79e8423618216de49ca2a56a1f1032cfc19eb49bf00bbf930607a997bc1dd0",
+      "originalBytes": 22832,
+      "annotatedBytes": 30705
     },
     {
       "path": "src/account-identity-client.js",
       "semanticSha256": "610ed08b416f17bdb06242562438b974cb2d8add5b7a0738a95ba1a96c54d15c",
       "originalBytes": 355,
       "annotatedBytes": 787
+    },
+    {
+      "path": "src/activity-schedule-client.js",
+      "semanticSha256": "a07ba3cc9660b6ad9b6c0a0b95959793701473de70d702b6727d6fd723c44d8a",
+      "originalBytes": 8200,
+      "annotatedBytes": 11210
+    },
+    {
+      "path": "src/activity-schedule.gs",
+      "semanticSha256": "8a1589ddc0e5749231ce0db2b2ed37f5d71c691903c140c913c1bee6ebce112a",
+      "originalBytes": 488,
+      "annotatedBytes": 997
+    },
+    {
+      "path": "src/activity-schedule.js",
+      "semanticSha256": "b30cff46e1fe76a73fb75b0f02ac6a848a29f75dc46b8203352b4f796baa74f7",
+      "originalBytes": 4761,
+      "annotatedBytes": 6469
+    },
+    {
+      "path": "src/activity-time.js",
+      "semanticSha256": "4c702e4995e7117b8909c806c472ad634cc073c326036f58c19018c1b967f552",
+      "originalBytes": 3812,
+      "annotatedBytes": 5443
     },
     {
       "path": "src/album-client.js",
@@ -114,9 +138,9 @@
     },
     {
       "path": "src/board-copy.js",
-      "semanticSha256": "66524843fd96bb4cdc09affdcd44759d3fc4e1b87063e02eade26804bbec553b",
-      "originalBytes": 4552,
-      "annotatedBytes": 6595
+      "semanticSha256": "47dcc2b9ced49e2df4a03d372b9557cbd75a73651b94b736cd45607aef3c9aad",
+      "originalBytes": 4608,
+      "annotatedBytes": 6675
     },
     {
       "path": "src/board-create-client.js",
@@ -144,15 +168,15 @@
     },
     {
       "path": "src/boards.gs",
-      "semanticSha256": "a38c49d29d5ba6c36e8b274bcc2abc8d37746b1a1373ec86bfa002065160c845",
-      "originalBytes": 15715,
-      "annotatedBytes": 21773
+      "semanticSha256": "c9d1cbc3b83fb9d8483ca3496c3678b256211e5935d1744f8828ae621db5d13e",
+      "originalBytes": 15862,
+      "annotatedBytes": 21992
     },
     {
       "path": "src/bundle.js",
-      "semanticSha256": "99b3db9624f531f79ef6b2936028a2fc5db9b89e04c71ac9109ec241ae6006f8",
-      "originalBytes": 612,
-      "annotatedBytes": 1022
+      "semanticSha256": "5d407fd8cf5b394519a6fa4606c5ee2a7deea872495960c66285e10a242a815f",
+      "originalBytes": 690,
+      "annotatedBytes": 1097
     },
     {
       "path": "src/classroom-client.js",
@@ -174,9 +198,9 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "97a7d4918477c85974e5bcfd1bdb1fdf9392a8b521f211321388c47607a327f2",
-      "originalBytes": 62025,
-      "annotatedBytes": 79040
+      "semanticSha256": "15fc8e20b4d3251c784102abe948da1f188dfd7aae46967eb9fc8f65393a6f24",
+      "originalBytes": 63936,
+      "annotatedBytes": 81202
     },
     {
       "path": "src/cloud-polling.js",
@@ -197,22 +221,28 @@
       "annotatedBytes": 3274
     },
     {
+      "path": "src/content-time.js",
+      "semanticSha256": "ea7d0a1315fba9535c29f34876d35e9f6a9bfbdc161c252d880b66e40f0a7d20",
+      "originalBytes": 1459,
+      "annotatedBytes": 2052
+    },
+    {
       "path": "src/copy-client.js",
-      "semanticSha256": "fe6ad53c42768b67f3f616fd29cd31fb57b43964bf331357dd511b33b34a8c12",
-      "originalBytes": 4724,
-      "annotatedBytes": 6778
+      "semanticSha256": "316b50ab2efa561c00d1b09c389e1203a727868bfaa5cc0df9786f8ae8f79fe0",
+      "originalBytes": 4747,
+      "annotatedBytes": 6806
     },
     {
       "path": "src/copying.js",
-      "semanticSha256": "02679b518e588123457a2d1854337df10989c2a35dc1fbe3591deb4d6f83f0db",
-      "originalBytes": 6867,
-      "annotatedBytes": 8967
+      "semanticSha256": "f90327760a76b541902697c69ec6ef2c5706f4106f554b4f349c735921c276dc",
+      "originalBytes": 6951,
+      "annotatedBytes": 9079
     },
     {
       "path": "src/core.js",
-      "semanticSha256": "79fa81dba4804e6ec96230e4d9afeb3f315ca0428e8a05ab45a4d5eb2fb5d22f",
-      "originalBytes": 42448,
-      "annotatedBytes": 54627
+      "semanticSha256": "3251350d4561ea5d30e50b314abb9b570da6d94ec88b7072ba00f6c5184d703b",
+      "originalBytes": 44914,
+      "annotatedBytes": 57399
     },
     {
       "path": "src/course-archive.js",
@@ -234,9 +264,9 @@
     },
     {
       "path": "src/course-package.js",
-      "semanticSha256": "df2f187429687702440be64d113f0e95874766272fa418f527a8e173fd2648a6",
-      "originalBytes": 8255,
-      "annotatedBytes": 11715
+      "semanticSha256": "8e751bd3b43ad3868911949c7863634babd40713b5f0fc7c46efc5ca6e1c9c6f",
+      "originalBytes": 8537,
+      "annotatedBytes": 12118
     },
     {
       "path": "src/crypto.js",
@@ -246,9 +276,9 @@
     },
     {
       "path": "src/feature-settings.js",
-      "semanticSha256": "a94438b35afa90b2aea0f4e82c0d1ba224bf558f4aa5568b8145689dec570173",
-      "originalBytes": 2263,
-      "annotatedBytes": 3176
+      "semanticSha256": "4fdbdeddc249fbde7b5193db051b996046d9d69c85e6885369af5270bec045c3",
+      "originalBytes": 2476,
+      "annotatedBytes": 3405
     },
     {
       "path": "src/fullscreen.js",
@@ -258,9 +288,9 @@
     },
     {
       "path": "src/group-access.js",
-      "semanticSha256": "211a47e33d7e897af8c6108d97a7e23a0665959b5730bc94b4724b1231e5bdd3",
-      "originalBytes": 1057,
-      "annotatedBytes": 1590
+      "semanticSha256": "ea30147a75a1ba14b7a1c69d1e93b61a0272eb0d65b6ad64f05dbe2b8c34777f",
+      "originalBytes": 1203,
+      "annotatedBytes": 1747
     },
     {
       "path": "src/groups-client.js",
@@ -324,9 +354,9 @@
     },
     {
       "path": "src/lottery-client.js",
-      "semanticSha256": "ac844cd8e831e196c5a11f1a9d726f2915a8d59964c0981ef0ab165e4a02994b",
-      "originalBytes": 13183,
-      "annotatedBytes": 17676
+      "semanticSha256": "4505126e7db2748843a3975b090611d9dc8425b02530429f47da11363c5187f8",
+      "originalBytes": 13467,
+      "annotatedBytes": 18024
     },
     {
       "path": "src/lottery-view.js",
@@ -336,15 +366,15 @@
     },
     {
       "path": "src/lottery.js",
-      "semanticSha256": "4b006d6f86ffe964a253804521a0ff822de7c681accbfc82ef3d949dfdfab4c5",
-      "originalBytes": 4968,
-      "annotatedBytes": 6197
+      "semanticSha256": "ded6eb9a5fc3dee68a9aa152131b10c8b55559f46c39b4369b0f70f880dce57e",
+      "originalBytes": 5069,
+      "annotatedBytes": 6305
     },
     {
       "path": "src/menu-client.js",
-      "semanticSha256": "9134c4d72747f9410dd222a558f3eea94c36c4483950dd4d8fc0a6d7d0396b4f",
-      "originalBytes": 6952,
-      "annotatedBytes": 9322
+      "semanticSha256": "b124437d7c2512485c030b4ee647fd0664c475ca7c21d9f3424d1b0fe361af3c",
+      "originalBytes": 7048,
+      "annotatedBytes": 9422
     },
     {
       "path": "src/pdf-reader.js",
@@ -359,22 +389,52 @@
       "annotatedBytes": 1666
     },
     {
+      "path": "src/peer-review-client.js",
+      "semanticSha256": "720a083b154de42ca83093fae1b3a65aaa7b3640b1e9f5a8f7f611e0c6e1b1d5",
+      "originalBytes": 16009,
+      "annotatedBytes": 20915
+    },
+    {
+      "path": "src/peer-review.gs",
+      "semanticSha256": "ff18c1460e965c80341219b8a0196fb7142baa03560be45165012852ee2cfc20",
+      "originalBytes": 1108,
+      "annotatedBytes": 1634
+    },
+    {
+      "path": "src/peer-review.js",
+      "semanticSha256": "b4cf5e102bed3947bfe52c3acb6062a86a137fdeb51abde11054b1b7798a0248",
+      "originalBytes": 8782,
+      "annotatedBytes": 11572
+    },
+    {
       "path": "src/photo-album.js",
       "semanticSha256": "00b601948d927d195174b70efbf2f1fec95848c04ce900663270bc26a4ec9e37",
       "originalBytes": 1189,
       "annotatedBytes": 1743
     },
     {
+      "path": "src/post-highlights-client.js",
+      "semanticSha256": "872e18a14ad9da557ccfd521a7bd3f9bf6423035974f2e1d40716530978a4b9e",
+      "originalBytes": 3814,
+      "annotatedBytes": 5265
+    },
+    {
+      "path": "src/post-highlights.js",
+      "semanticSha256": "cd97953ba648ad7966005388a22fb8c3f580408032ae2e25f0aaea1b7a29e93a",
+      "originalBytes": 546,
+      "annotatedBytes": 986
+    },
+    {
       "path": "src/post-move-client.js",
-      "semanticSha256": "6fa87f3a6ec20883a10f096e30fb089119ad737f7341347edae80ee530e7c4bd",
-      "originalBytes": 11002,
-      "annotatedBytes": 14143
+      "semanticSha256": "b2dfbbe5655523eba86ce89ccc8b1e47243f9048e66590e65d26d0baf5f22fde",
+      "originalBytes": 11293,
+      "annotatedBytes": 14531
     },
     {
       "path": "src/post-viewer.js",
-      "semanticSha256": "8015b6ec8fe812867e73545dd9b94ee3236e13150c6a9d03dc7402b725c0cf00",
-      "originalBytes": 8730,
-      "annotatedBytes": 11485
+      "semanticSha256": "f76719c765339ff230f06cd6f4a770d546075419586bd2606ae22c31100905df",
+      "originalBytes": 8860,
+      "annotatedBytes": 11550
     },
     {
       "path": "src/raster-pdf.js",
@@ -402,9 +462,9 @@
     },
     {
       "path": "src/responses-client.js",
-      "semanticSha256": "d77d6b810b1a33eeaa9db68c0e91b0c2b1ffc658db0b4969eff30acda14a8074",
-      "originalBytes": 16319,
-      "annotatedBytes": 22579
+      "semanticSha256": "45284bd0ada463d5a3f150fb77dd021f5a5b6327392e98e4dc16a0059c744ed1",
+      "originalBytes": 16586,
+      "annotatedBytes": 22800
     },
     {
       "path": "src/section-client.js",
@@ -414,21 +474,21 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "7d2f07726106ea0a27ee232acc3366469e2cbecfa450671259a41719d0e565db",
-      "originalBytes": 35765,
-      "annotatedBytes": 47427
+      "semanticSha256": "b9b14e615533c1d5dafaa540082552483595d2819f2b45f18b0061b373eada4d",
+      "originalBytes": 36490,
+      "annotatedBytes": 48466
     },
     {
       "path": "src/share-client.js",
-      "semanticSha256": "85cb6a0706a546791da4a9348a0e01db0bb8fe89b2ad8ebae37e239004105215",
-      "originalBytes": 18971,
-      "annotatedBytes": 26524
+      "semanticSha256": "bb3e8579dff2926147899b842557e18667627342a2204968c47aba485a8d8d5a",
+      "originalBytes": 19271,
+      "annotatedBytes": 26905
     },
     {
       "path": "src/share-data.js",
-      "semanticSha256": "9613b78bc93a473b4f215722779184b3791b0eefe609f099b50f19f071d9fb36",
-      "originalBytes": 7704,
-      "annotatedBytes": 11226
+      "semanticSha256": "b80330243a9024d532b979478fc804a37a59ba4855530ef13e613378309726b6",
+      "originalBytes": 7909,
+      "annotatedBytes": 11500
     },
     {
       "path": "src/share-invitation.js",
@@ -450,21 +510,21 @@
     },
     {
       "path": "src/share-render.js",
-      "semanticSha256": "109640098fe4707785eac58e5002843b342189f6a01bcfacd0e282b5ea71e81b",
-      "originalBytes": 4663,
-      "annotatedBytes": 6725
+      "semanticSha256": "09aa840af7c3d7d170801241d00a53e3f9a95331fe776dfc178157b4d62ee40a",
+      "originalBytes": 5091,
+      "annotatedBytes": 7267
     },
     {
       "path": "src/sticky-board.js",
-      "semanticSha256": "6a803b9813c56829519235d00a72386642ba71097eb28f1bf7f98b317879d3d9",
-      "originalBytes": 4609,
-      "annotatedBytes": 6851
+      "semanticSha256": "34c21615bb3141b6d2eab296dd67767e8728ba8e7a785e788727f14e59990a5b",
+      "originalBytes": 4860,
+      "annotatedBytes": 7154
     },
     {
       "path": "src/sticky-client.js",
-      "semanticSha256": "9cfc00f7cf36f654f53fee9f91ef00efd6ccad4b25e4f58e71b63bcbbc9be1a1",
-      "originalBytes": 15781,
-      "annotatedBytes": 21908
+      "semanticSha256": "8824efa9c4ae01ea9513df2cb8984871148600fff58422ad9e8f9fc0c5184ab9",
+      "originalBytes": 16063,
+      "annotatedBytes": 22277
     },
     {
       "path": "src/sticky-layout.js",
@@ -486,9 +546,9 @@
     },
     {
       "path": "src/student-view.js",
-      "semanticSha256": "ac793e836a5c0ba3aadfde661ef704f35f37e6c7cbebc1a71f3fe012d1311d97",
-      "originalBytes": 1370,
-      "annotatedBytes": 1968
+      "semanticSha256": "8ee15f7b451c5d0fff3ab98199e8f2b01b5f6461e709d722883308eaa5b3f807",
+      "originalBytes": 1426,
+      "annotatedBytes": 2031
     },
     {
       "path": "src/transfer-client.js",
@@ -504,9 +564,9 @@
     },
     {
       "path": "src/word-cloud-client.js",
-      "semanticSha256": "d6662ae2a9514b0c7653fbfbc6e3d99ecb90ece5800df1ece4d67e45c3710c75",
-      "originalBytes": 16695,
-      "annotatedBytes": 21654
+      "semanticSha256": "5790610fa7e1b5f65a7360643a3edcf87860c345d2aef80d4dbc5cf357eac58d",
+      "originalBytes": 17625,
+      "annotatedBytes": 22872
     },
     {
       "path": "src/word-cloud-layout.js",
@@ -516,9 +576,9 @@
     },
     {
       "path": "src/word-cloud.js",
-      "semanticSha256": "3c7056460e1fdffaa1087265f3b3baa21dae8736b58d777dac18d07fdd024c51",
-      "originalBytes": 7497,
-      "annotatedBytes": 10079
+      "semanticSha256": "c3a21752ce3e028499188c28414472f1198e41d7020d9a22df361f7da3d9d838",
+      "originalBytes": 7734,
+      "annotatedBytes": 10338
     },
     {
       "path": "src/youtube.js",
@@ -529,45 +589,44 @@
     {
       "path": "tools/build-capacity-test.mjs",
       "semanticSha256": "e015589266accda454c58e87d2efa60ef471a56b9115adb24e44e4dd6089df17",
-      "originalBytes": 1233,
-      "annotatedBytes": 1693
+      "originalBytes": 1693,
+      "annotatedBytes": 2095
     },
     {
       "path": "tools/build-installer.mjs",
       "semanticSha256": "17c58ea9c380bf5588fed8b7c6534762f5f2d231c69727cff40b981b5e78fabf",
-      "originalBytes": 1077,
-      "annotatedBytes": 2016
+      "originalBytes": 2016,
+      "annotatedBytes": 2433
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "a5f2fc1b030c43c4b5ebf267a7897c63cbd0e460b9650c97c498ff42ea97bd1d",
-      "originalBytes": 4512,
-      "annotatedBytes": 5605
+      "semanticSha256": "4c5d03b5b71b1d7c19292139efbc7cd1c2c9805624305d0151318bdf3b6f901f",
+      "originalBytes": 5757,
+      "annotatedBytes": 6201
     },
     {
       "path": "tools/capacity-server.gs",
-      "semanticSha256": "467493163bd0fd869f983a8396280b7f5da97084aea6276f37f8793f177effd6",
-      "originalBytes": 4854,
-      "annotatedBytes": 6345
+      "semanticSha256": "da647826fa372fcbb8b0439c3a77737454616e1622521317d216aba64479853d",
+      "originalBytes": 9369,
+      "annotatedBytes": 11770
     },
     {
       "path": "tools/package.mjs",
       "semanticSha256": "8fc6654a01765452e236aae6ab707dda5894a72757590452c27a9d5ab6fa0d45",
-      "originalBytes": 2833,
-      "annotatedBytes": 3216
+      "originalBytes": 3216,
+      "annotatedBytes": 3599
     },
     {
       "path": "tools/preview.mjs",
       "semanticSha256": "cdbfe0a08781ef59c3aaf601bfdf84ea4e1e96dbfd347ed07a1858496db159ab",
-      "originalBytes": 1039,
-      "annotatedBytes": 1564
+      "originalBytes": 1564,
+      "annotatedBytes": 1909
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "3a352684b1014368827578ad0d6da4ad1ca14e024cbf0453c3486dfaad7c39e4",
-      "originalBytes": 2398,
-      "annotatedBytes": 2991
+      "semanticSha256": "0f7e023982bcbb74e1bc0f8fc8e9aa99a66d4b71ebffd130927bed7fe4f53cd6",
+      "originalBytes": 2991,
+      "annotatedBytes": 3409
     }
-  ],
-  "packagingRevision": "0.2.63: installer display version derives from package.json; teacher package report and build metadata use 0.2.63. Application modules remain equivalent to 0.2.62."
+  ]
 }

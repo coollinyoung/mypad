@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Apps Script 網路入口與應用服務
  * 瀏覽器透過 google.script.run 呼叫公開函式；結尾為底線的函式是伺服器內部輔助程式。MyPadCore 由 build.mjs 打包而來。
  * 本檔處理登入、session、Script Lock、JSON 保存與快取；權限及內容規則交給 core.js 等純資料模組。請沿「session_ → locked_ → readBoard_ → 規則函式 → writeBoard_」閱讀寫入流程。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
 const MP = {
@@ -532,6 +532,10 @@ function wordCloudSnapshot_(epoch, board, id) {
   const light = {
     schemaVersion: 1,
     version: board.version,
+    activitySchedules: {
+      wordCloud: board.activitySchedules?.wordCloud,
+      ['wordCloud:' + id]: board.activitySchedules?.['wordCloud:' + id],
+    },
     interactions: board.interactions,
     ownerSub: board.ownerSub,
     coTeachers: board.coTeachers,
@@ -584,7 +588,17 @@ function getWordCloud(token, activityId, knownRevision) {
   return rpc_(() => {
     const identity = session_(token),
       a = MyPadCore.publicWordCloud(readWordCloudForSync_(activityId), identity, activityId);
-    return knownRevision === a.revision ? { notModified: true, revision: a.revision } : a;
+    return knownRevision === a.revision
+      ? {
+          notModified: true,
+          revision: a.revision,
+          serverNow: a.serverNow,
+          timeWindow: a.timeWindow,
+          open: a.open,
+          activityOpen: a.activityOpen,
+          enabled: a.enabled,
+        }
+      : a;
   });
 }
 /**
@@ -644,7 +658,7 @@ function getEmbedBoard(token, knownVersion) {
       b = readBoardForSync_();
     MyPadCore.requireMember(b, identity);
     if (Number.isInteger(knownVersion) && knownVersion === b.version)
-      return { notModified: true, version: b.version };
+      return { notModified: true, version: b.version, serverNow: new Date().toISOString() };
     return MyPadCore.shareSnapshot(MyPadCore.publicBoard(b, identity));
   });
 }
@@ -951,7 +965,7 @@ function getBoard(token, knownVersion) {
       join = teacher ? numericJoinCode_() : null;
     if (Number.isInteger(knownVersion) && knownVersion === board.version && !join?.changed)
       return Object.assign(
-        { notModified: true, version: board.version },
+        { notModified: true, version: board.version, serverNow: new Date().toISOString() },
         teacher ? { joinCode: join.code, joinCodeRevision: join.revision } : {},
       );
     const view = MyPadCore.publicBoard(board, identity);
@@ -976,7 +990,7 @@ function getStudentBoard(token, knownVersion) {
       board = readBoardForSync_();
     MyPadCore.requireStudentPreview(board, identity);
     return Number.isInteger(knownVersion) && knownVersion === board.version
-      ? { notModified: true, version: board.version }
+      ? { notModified: true, version: board.version, serverNow: new Date().toISOString() }
       : MyPadCore.publicStudentBoard(board, identity);
   });
 }
@@ -988,7 +1002,17 @@ function getStudentWordCloud(token, activityId, knownRevision) {
         identity,
         activityId,
       );
-    return knownRevision === view.revision ? { notModified: true, revision: view.revision } : view;
+    return knownRevision === view.revision
+      ? {
+          notModified: true,
+          revision: view.revision,
+          serverNow: view.serverNow,
+          timeWindow: view.timeWindow,
+          open: view.open,
+          activityOpen: view.activityOpen,
+          enabled: view.enabled,
+        }
+      : view;
   });
 }
 function joinClass(token, joinCode) {
@@ -1107,6 +1131,17 @@ function manageSection(token, input) {
     return locked_(() => {
       const b = readBoard_(),
         r = MyPadCore.manageSection(b, identity, input, new Date().toISOString());
+      if (r.changed) writeBoard_(b);
+      return { saved: true, board: MyPadCore.publicBoard(b, identity) };
+    });
+  });
+}
+function setPostHighlight(token, input) {
+  return rpc_(() => {
+    const identity = session_(token);
+    return locked_(() => {
+      const b = readBoard_(),
+        r = MyPadCore.setPostHighlight(b, identity, input);
       if (r.changed) writeBoard_(b);
       return { saved: true, board: MyPadCore.publicBoard(b, identity) };
     });

@@ -1,4 +1,4 @@
-MyPad v0.2.63 — 教師快速安裝部署包（功能基準 v0.2.62）
+MyPad v0.2.64 — 教師快速安裝部署包（功能基準 v0.2.64）
 
 第一次安裝
 1. 完整解壓縮本包，用 Chrome 或 Edge 開啟 START.html。
@@ -8,13 +8,13 @@ MyPad v0.2.63 — 教師快速安裝部署包（功能基準 v0.2.62）
 
 已有 MyPad
 請先看 INSTALL.html「升級」；保留原部署、Script Properties 及 Drive 資料。
-已在 v0.2.62 的教師不需只為註解重新部署。
+已在 v0.2.64 的教師不需只為註解重新部署。
 
 免登入研習：https://coollinyoung.github.io/mypad/
 教師操作手冊：https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
-版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.63
+版本及下載：https://github.com/coollinyoung/mypad/releases/tag/v0.2.64
 
-MyPad v0.2.62 — 學生分組與欄位投稿權限
+MyPad v0.2.64 — 學生分組與欄位投稿權限
 
 1. 齒輪 → 班級與資料 → 學生分組與欄位投稿權限。
 2. 建立組別（例如：第一組），勾選學生，選擇組別後按「套用至已選學生」。
@@ -148,3 +148,6 @@ SHA256SUMS.txt           包內檔案校驗碼
 新共用入口的 Google 全流程仍須另用新教師帳號實測。250 人負載測試仍暫停。
 
 便利貼白板：在新增／編輯貼文的最後一個工具選「便利貼白板」，發布後點卡片開啟滿版畫布。可新增、改色、拖曳、編輯與刪除；http/https 網址另開分頁。學生只管理自己的便利貼，老師可管理全部。內容隨貼文保存在看板資料夾，複製貼文／欄位／看板時會複製為獨立資料。
+
+新版活動時間
+齒輪 → 活動時間 → 選擇活動 → 填開始／截止（臺北時間，精確到秒）→ 設定截止後是否保留留言與表情 → 儲存時間。留空表示不限時間；清除時間不刪作品。個別與全班時段須同時符合，手動關閉優先。升級保留原部署、Script Properties 與 Drive 資料，不需新增 Google 授權或觸發器。

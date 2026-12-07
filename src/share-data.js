@@ -2,8 +2,9 @@
  * 【繁體中文註解版】匯出資料整理
  * 把可見貼文與回應轉為表格、CSV 或試算表資料結構。
  * 匯出依目前可見資料，不能繞過服務端角色過濾；試算表文字要避免被誤判成可執行公式。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { pinnedFirst } from './post-highlights.js';
 import { normalizeBackgroundTheme } from './backgrounds.js';
 import { zipSync, strToU8 } from 'fflate';
 
@@ -88,6 +89,8 @@ export function shareSnapshot(board) {
         sectionId: p.sectionId,
         title: p.title,
         body: p.body,
+        pinned: p.pinned === true,
+        recommended: p.recommended === true,
         authorName: p.authorName,
         createdAt: p.createdAt,
         updatedAt: p.updatedAt || '',
@@ -123,7 +126,7 @@ export function shareSnapshot(board) {
   };
 }
 export function orderedPosts(b) {
-  return b.sections.flatMap((s) => b.posts.filter((p) => p.sectionId === s.id));
+  return b.sections.flatMap((s) => pinnedFirst(b.posts.filter((p) => p.sectionId === s.id)));
 }
 export function exportTables(b) {
   const posts = [
@@ -140,6 +143,8 @@ export function exportTables(b) {
         '連結',
         '附件',
         '投票結果',
+        '置頂',
+        '教師推薦',
       ],
     ],
     comments = [
@@ -171,6 +176,8 @@ export function exportTables(b) {
       p.links.join('\n'),
       p.attachments.map((a) => a.name).join('\n'),
       p.poll?.options.map((o) => o.label + ': ' + o.count).join('\n') || '',
+      p.pinned === true ? '是' : '否',
+      p.recommended === true ? '是' : '否',
     ]);
     for (const c of p.comments)
       if (!c.deleted)

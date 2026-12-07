@@ -2,8 +2,9 @@
  * 【繁體中文註解版】文字雲活動與答案的資料規則
  * 老師建立、改題、開關與清空活動；已加入的成員提交自己的詞彙。每次提交以同一身分的一份答案為單位。
  * 改題不清空答案；清空會增加 answerEpoch，拒絕舊視窗送來的已過時答案。公開結果只回傳詞頻與自己的答案。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { activityWindow, requireActivityTime } from './activity-time.js';
 import {
   checkBoard,
   requireMember,
@@ -185,6 +186,7 @@ export function submitWordCloud(b, identity, input, now) {
   if (replay(answer?.operations, input, signature)) return { activity: a, changed: false };
   requireInteraction(b, 'wordCloud');
   if (!a.open) fail('CLOUD_CLOSED', '老師已結束填答，答案仍保留在文字雲中。');
+  requireActivityTime(b, 'wordCloud', a.id, now);
   if (input.baseRevision !== (answer?.revision || 0))
     fail('CLOUD_CONFLICT', '你的回答已在其他視窗更新，請重新載入自己的答案後再修改。');
   if (!answer && a.answers.length >= 251)
@@ -221,10 +223,13 @@ export function publicWordCloud(b, identity, id) {
       (a, b) => b.count - a.count || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0),
     ),
     mine = a.answers.find((r) => r.sub === identity.sub);
+  const timeWindow = activityWindow(b, 'wordCloud', a.id);
   return {
+    serverNow: new Date().toISOString(),
+    timeWindow,
     id: a.id,
     title: a.title,
-    open: a.open && boardSettings(b).wordCloud,
+    open: a.open && boardSettings(b).wordCloud && timeWindow.open,
     activityOpen: a.open,
     enabled: boardSettings(b).wordCloud,
     revision: a.revision,

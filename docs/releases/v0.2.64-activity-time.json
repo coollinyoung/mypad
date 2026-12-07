@@ -1,0 +1,41 @@
+{
+  "release": "0.2.64",
+  "date": "2026-12-07",
+  "environment": "Google production, isolated test board; one actual teacher and one actual student",
+  "status": "passed",
+  "method": "Browser UI; user refreshed both authenticated windows; no direct API bypass attempted",
+  "windowTaipei": {
+    "end": "2026-12-07 10:58:08",
+    "start": "2026-12-07 10:55:08"
+  },
+  "finalSettings": {
+    "target": "posting",
+    "timezone": "Asia/Taipei",
+    "start": "2026-12-07T10:55:08",
+    "end": "2026-12-07T10:58:08",
+    "keepComments": false,
+    "keepLikes": false
+  },
+  "retainedRecords": {
+    "posts": 2,
+    "comments": 2,
+    "postLikes": 1,
+    "commentLikes": 1,
+    "originalTimestampsRetained": true
+  },
+  "checks": [
+    "before start: student new post and open-draft publish disabled",
+    "at start: student publish enabled automatically and saved one post",
+    "at deadline: open draft and new post disabled without refresh",
+    "after deadline: comments and likes allowed when configured",
+    "comments and reactions tested independently",
+    "both off: comment send/reply/edit and post/comment reactions disabled",
+    "teacher and student reload: stored times, both options and existing records retained"
+  ],
+  "originalCourseModified": false,
+  "limitations": [
+    "No 250-user schedule load test",
+    "Per-activity variants covered by mock-service tests; live end-to-end exercise used student posting and after-deadline discussion"
+  ],
+  "privateIdentifiersOmitted": true
+}

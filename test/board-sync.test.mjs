@@ -6,7 +6,7 @@ function setup(){const h=harness();h.init();h.token=h.session('teacher');h.file=
 const clearSync=h=>{for(const key of h.cache.keys())if(key.startsWith(h.prefix))h.cache.delete(key);};
 test('shared snapshots reduce Drive reads and unchanged versions return only a lightweight response',()=>{
  const h=setup();clearSync(h);const first=h.ctx.getBoard(h.token);assert.equal(first.ok,true);const reads=h.driveReads,version=first.value.version;assert.equal(h.ctx.getBoard(h.token).ok,true);assert.equal(h.driveReads,reads);
- const unchanged=h.ctx.getBoard(h.token,version);assert.deepEqual(JSON.parse(JSON.stringify(unchanged.value)),{notModified:true,version,joinCode:first.value.joinCode,joinCodeRevision:first.value.joinCodeRevision});assert.equal(h.driveReads,reads);assert.ok(h.ctx.getBoard(h.token,'invalid').value.posts);
+ const unchanged=h.ctx.getBoard(h.token,version);assert.ok(Number.isFinite(Date.parse(unchanged.value.serverNow)));const {serverNow,...unchangedData}=JSON.parse(JSON.stringify(unchanged.value));assert.deepEqual(unchangedData,{notModified:true,version,joinCode:first.value.joinCode,joinCodeRevision:first.value.joinCodeRevision});assert.equal(h.driveReads,reads);assert.ok(h.ctx.getBoard(h.token,'invalid').value.posts);
 });
 test('cached reads and unchanged responses always authenticate and check current board membership',()=>{
  const h=setup(),view=h.ctx.getBoard(h.token).value;assert.equal(h.ctx.getBoard('invalid',view.version).error.code,'LOGIN_REQUIRED');h.session('student');assert.equal(h.ctx.getBoard(h.token,view.version).error.code,'JOIN_REQUIRED');h.ctx.joinClass(h.token,h.properties.get('MYPAD_JOIN_CODE'));assert.equal(h.ctx.getBoard(h.token).value.role,'student');

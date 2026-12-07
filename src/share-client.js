@@ -2,8 +2,10 @@
  * 【繁體中文註解版】分享視窗的總控制器
  * 整合連結、班級碼、QR、嵌入、圖片、PDF、CSV、Excel 與附件下載入口。
  * 分享網址以伺服器設定的公開入口為準，不從當前沙盒 iframe 位址拼接，避免多帳號回跳問題。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { createHighlightBadges } from './post-highlights-client.js';
+import { createContentTimestamps } from './content-time.js';
 import { attachmentBlob } from './transfer-client.js';
 import QRCode from 'qrcode';
 import { RasterPDF } from './raster-pdf.js';
@@ -623,10 +625,12 @@ export function setupSharing({ api, context, handle }) {
       for (const p of shown) {
         const card = el('article', 'embedded-card');
         card.append(
+          createHighlightBadges(p),
           el('small', '', b.sections.find((s) => s.id === p.sectionId)?.name || ''),
           el('h2', '', p.title),
           el('p', '', p.body),
           el('small', '', p.authorName + ' · ' + p.likeCount + ' 個讚'),
+          createContentTimestamps(p),
         );
         if (p.poll)
           card.append(
@@ -679,16 +683,20 @@ export function setupSharing({ api, context, handle }) {
               '留言與回覆（' + p.comments.filter((c) => !c.deleted).length + '）',
             );
           discussion.append(summary);
-          for (const c of p.comments)
-            discussion.append(
+          for (const c of p.comments) {
+            const comment = el('div', 'embedded-comment');
+            comment.append(
               el(
                 'p',
-                'embedded-comment',
+                '',
                 c.deleted
                   ? '[這則留言已刪除]'
                   : (c.parentId ? '↳ ' : '') + c.authorName + '：' + c.body + ' ♡ ' + c.likeCount,
               ),
             );
+            if (!c.deleted) comment.append(createContentTimestamps(c, 'comment'));
+            discussion.append(comment);
+          }
           card.append(discussion);
         }
         target.append(card);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】附件、背景圖片與 Google Picker 的服務端橋接
  * 瀏覽器使用附件的公開 id；真正的 Drive fileId 留在伺服器完整資料內。每次讀檔仍要確認目前身分能讀取對應貼文。
  * 本檔保留小檔／既有匯入路徑；大檔分塊傳輸請接著閱讀 transfers.gs。選取學生自己的 Drive 檔案時使用學生另行授權的 token。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 /* Attachments are private teacher-owned files. Every download rechecks post visibility. */
 function uploadBoardBackground(token, input) {

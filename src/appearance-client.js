@@ -2,7 +2,7 @@
  * 【繁體中文註解版】看板名稱、說明及背景的編輯介面
  * 將純色、紋理、漸層、內建照片及自訂上傳組成外觀草稿；背景檔完成上傳後才提交引用。
  * 保存使用外觀專用版號，遇到其他教師同時修改會保留草稿並要求重新核對。更名後伺服器會同步 Drive 資料夾名稱。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 import { appearanceTheme, backgroundStyle, backgroundName } from './backgrounds.js';
 import { setupBackgroundPicker } from './background-picker.js';

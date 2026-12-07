@@ -2,7 +2,7 @@
  * 【繁體中文註解版】多看板管理與 RPC 路由
  * 一個 Apps Script 部署可以管理多個共學牆，各自有資料夾、班級碼及教師名單。MP_BOARD_CONTEXT 只在一次同步 RPC 呼叫中暫時切換。
  * 新增、複製、刪除、還原都重新核對目標看板權限。刪除是標記狀態，並非把 Drive 檔案永久刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
 // Context is set for one RPC only. Callers can select a registered board, never a Drive file.
 let MP_BOARD_CONTEXT = null;
@@ -393,6 +393,14 @@ function boardRpc(boardId, name, args) {
         ].includes(name),
       );
       const methods = {
+        getActivitySchedules,
+        setActivitySchedule,
+        getPeerReviews,
+        getStudentPeerReviews,
+        createPeerReview,
+        setPeerReviewOpen,
+        submitPeerReview,
+        setPostHighlight,
         getStudentGroups,
         manageStudentGroups,
         beginClassroomConnect,

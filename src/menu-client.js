@@ -2,8 +2,9 @@
  * 【繁體中文註解版】齒輪設定面板的開關與導覽
  * 以老師／學生角色及學生檢視狀態決定可操作項目；各功能對話框由主控制器傳入回呼開啟。
  * 設定修改須等待 RPC 確認並同步新版本。關閉互動功能保留既有內容，不等於刪除資料。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { mayPostToSection } from './group-access.js';
 import { showAccountIdentity } from './account-identity-client.js';
 import { FEATURES, FEATURE_GROUPS, FEATURE_NAMES } from './feature-settings.js';
 /**
@@ -60,7 +61,7 @@ export function setupMenu({
   let page = null;
   function showPage(value) {
     const teacher = context().board?.role === 'teacher' && !document.body.dataset.embed;
-    page = !teacher && ['appearance', 'classroom'].includes(value) ? 'tools' : value;
+    page = !teacher && ['appearance', 'classroom', 'schedule'].includes(value) ? 'tools' : value;
     dialog.querySelectorAll('[data-settings-page]').forEach((b) => {
       b.hidden = b.hasAttribute('data-teacher-page') && !teacher;
       b.setAttribute('aria-current', String(b.dataset.settingsPage === page));
@@ -95,7 +96,7 @@ export function setupMenu({
       !!board?.studentView ||
       !board ||
       (board.locked && !teacher) ||
-      !board.sections?.some((s) => s.canPost !== false);
+      !board.sections?.some((s) => mayPostToSection(board, s.id));
     if (sub !== identity?.sub) {
       sub = identity?.sub;
       try {
@@ -212,6 +213,7 @@ export function setupMenu({
     'classAccessButton',
     'shareButton',
     'wordCloudButton',
+    'peerReviewButton',
     'menuNewPost',
     'menuAddSection',
     'lotteryButton',

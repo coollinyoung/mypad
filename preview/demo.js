@@ -2,8 +2,10 @@
  * 【繁體中文註解版】本機示範資料與模擬 RPC
  * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
  * 這不是正式 Google 登入或 Drive 保存；重新開啟示範頁不保證保留資料。不能用示範成功證明線上容量。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.62 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.64 的應用程式行為。
  */
+import { activityScheduleState, setActivitySchedule } from '../src/activity-schedule.js';
+import * as peerReview from '../src/peer-review.js';
 import { groupRoster, manageGroups } from '../src/groups.js';
 import { classroomRoster, mergeClassroomRoster } from '../src/classroom.js';
 import { courseSnapshot, validateCourse, buildCourseBoard } from '../src/course-package.js';
@@ -247,6 +249,32 @@ window.MYPAD_DEMO = {
     )
       core.fail('BOARD_DELETED', '老師已刪除此看板，目前無法開啟。');
     switch (name) {
+      case 'getActivitySchedules':
+        return activityScheduleState(board, identity);
+      case 'setActivitySchedule':
+        setActivitySchedule(board, identity, args[1]);
+        persistDemoBoards();
+        return {
+          saved: true,
+          state: activityScheduleState(board, identity),
+          board: core.publicBoard(board, identity),
+        };
+      case 'getPeerReviews':
+        return peerReview.peerReviewState(board, identity);
+      case 'getStudentPeerReviews':
+        return peerReview.studentPeerReviewState(board, identity);
+      case 'createPeerReview':
+      case 'setPeerReviewOpen':
+      case 'submitPeerReview': {
+        const r = peerReview[name](board, identity, args[1], new Date().toISOString());
+        persistDemoBoards();
+        return {
+          saved: true,
+          activityId: r.activityId || args[1].activityId,
+          state: peerReview.peerReviewState(board, identity),
+          board: core.publicBoard(board, identity),
+        };
+      }
       case 'getStudentGroups':
         return groupRoster(board, identity);
       case 'manageStudentGroups': {
@@ -629,6 +657,7 @@ window.MYPAD_DEMO = {
         core.movePost(board, identity, args[1]);
         return { saved: true, board: core.publicBoard(board, identity) };
       }
+      case 'setPostHighlight':
       case 'setPostLike':
       case 'setCommentLike':
       case 'addComment':

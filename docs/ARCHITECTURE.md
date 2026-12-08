@@ -1,19 +1,19 @@
 # 系統架構與資料流
 
+新安裝採 Google 直接入口，`MYPAD_ENTRY_MODE=google`。`hosted-entry/` 僅保留舊部署相容性；教師包不包含外部網站。
+
 ## 執行位置
 
 ```mermaid
 flowchart LR
-  U[老師／學生瀏覽器] --> H[HTTPS 入口 app.html]
-  H <-->|受限 postMessage| F[Apps Script iframe：Index.html + client.js]
+  U[老師／學生瀏覽器] --> F[老師的 Apps Script /exec：Index.html + client.js]
   F -->|google.script.run| S[server.gs / boardRpc]
   S --> C[MyPadCore 純資料規則]
   S --> P[Script Properties：部署設定、看板索引及文字雲待保存日誌]
   S --> K[CacheService：短期 session 與快照]
   S --> D[老師私人 Drive：每板資料夾]
   U --> G[Google 帳號選擇與授權]
-  G --> O[HTTPS oauth.html]
-  O --> S
+  G -->|原 /exec 的 OAuth callback| S
 ```
 
 `src/*.js` 不一定都在瀏覽器執行。`bundle.js` 將核心規則打包成 `MyPadCore`，供 Apps Script 使用；瀏覽器也匯入部分共用規則。`*.gs` 只能在 Apps Script 執行，不能用 Node 直接當正式服務啟動。
@@ -39,16 +39,16 @@ sequenceDiagram
 
 瀏覽器只能把操作請求送進來，不能指定自己是老師，也不能以任意 Drive fileId 下載資料。公開附件只有 MyPad 的附件識別，服務端再核對該附件是否仍附屬於可讀貼文。
 
-## 登入與多帳號回跳
+## Google 直接登入與回跳
 
 1. `login-client.js` 點擊時建立 verifier，保存後先等待 `flush`，確保導向後還能取回。
 2. `beginLogin` 產生短期登入請求，Google 畫面讓使用者選 Gmail 或學校帳號。
 3. Google 回到設定的 HTTPS `oauth.html`，外殼再交給相同 Apps Script 部署處理。
 4. 服務端交換授權碼、驗證簽章及 token 聲明，產生短期交接碼。
 5. 原看板以交接碼加 verifier 完成 `finishLogin`，取得 MyPad session。
-6. session 由新入口依部署隔離保存，刷新可恢復；過期仍需重新登入。這不是永久登入保證。
+6. 直接入口使用 Apps Script 網頁內的瀏覽器儲存接續 session；過期或儲存失效需重新登入。Google 驗證與頁面重新整理仍須真實帳號實測。
 
-外殼採用 credentialless iframe 與受限訊息，降低一般瀏覽器同時登入多個 Google 帳號造成的 Apps Script 導向問題。入口與 callback 皆須對應正確部署，且瀏覽器需要支援所用能力；實際帳號登入仍應在目標瀏覽器測試。
+v0.2.69 的 google 模式不使用外部外殼；登入回跳與分享由 boardURL_、hostedEntry_ 統一取得原 /exec。舊部署未轉換時，仍可使用 credentialless 外殼；該相容路徑不代表新直接入口支援多帳號。每個瀏覽器設定檔只登入一個 Google 帳號。
 
 ## 更新速度從哪裡來
 

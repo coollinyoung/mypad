@@ -16,9 +16,10 @@ export const TEACHER_FILES = {
   'PREVIEW.html': 'dist/PREVIEW.html',
   'README.txt': 'tools/TEACHER-README.txt',
   'VALIDATION.txt': 'tools/INSTALLER-VALIDATION.txt',
-  'INSTALLER-REPORT.json': 'docs/installer-v0.2.68.json',
+  'INSTALLER-REPORT.json': 'docs/installer-v0.2.69.json',
   'FUNCTIONAL-REVIEW.md': 'docs/FUNCTIONAL-REVIEW-2026-12-07.md',
   'FUNCTIONAL-REVIEW.json': 'docs/functional-review-2026-12-07.json',
+  'GOOGLE-ONLY-ENTRY.md': 'docs/GOOGLE-ONLY-ENTRY.md',
   'WORD-CLOUD-RELIABILITY.md': 'docs/WORD-CLOUD-RELIABILITY.md',
   'WORD-CLOUD-TEST.json': 'docs/word-cloud-reliability-2026-12-07.json',
   'TEST-REPORT.txt': 'dist/TEST-REPORT.txt',
@@ -27,16 +28,6 @@ export const TEACHER_FILES = {
   'FORGE-LICENSE.txt': 'dist/FORGE-LICENSE.txt',
   'QRCODE-LICENSE.txt': 'dist/QRCODE-LICENSE.txt',
   'FFLATE-LICENSE.txt': 'dist/FFLATE-LICENSE.txt',
-  'hosted-entry/README.txt': 'hosted-entry/README.txt',
-  'hosted-entry/app.html': 'hosted-entry/app.html',
-  'hosted-entry/oauth.html': 'hosted-entry/oauth.html',
-  'hosted-entry/app.js': 'hosted-entry/app.js',
-  'hosted-entry/oauth.js': 'hosted-entry/oauth.js',
-  'hosted-entry/core.js': 'hosted-entry/core.js',
-  'hosted-entry/entry.css': 'hosted-entry/entry.css',
-  'hosted-entry/config.example.js': 'hosted-entry/config.example.js',
-  'hosted-entry/config.js': 'hosted-entry/config.js',
-  'hosted-entry/routing.js': 'hosted-entry/routing.js',
 };
 /**
  * teacherArchive：依白名單封裝教師 ZIP，重新解開比對每個檔案並附上 SHA-256。

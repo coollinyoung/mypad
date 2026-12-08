@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.68",
+  "sourceVersion": "0.2.69",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed functional release baseline: peer-review control separation, section revision synchronization, release version and package manifest updates. Not a claim of semantic equivalence with v0.2.67 or full live acceptance.",
+  "note": "Reviewed functional changes: Google-only installer default, guarded non-destructive entry migration, direct home URL, version and package whitelist. Legacy hosted entry remains compatible. No claim of semantic equivalence to 0.2.68 or real Google login acceptance.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -216,8 +216,8 @@
     },
     {
       "path": "src/hosted-entry.gs",
-      "semanticSha256": "642e90b353e8919dedb925d3e4a2000f60ea7a352f6959723a8fb8ae17fcb5ff",
-      "annotatedBytes": 1753
+      "semanticSha256": "e1906cb3adba0d0b14d315306c2ec574d4a80202009fd9fcc4da66f0f4ea1d95",
+      "annotatedBytes": 3781
     },
     {
       "path": "src/hosted-storage.js",
@@ -226,8 +226,8 @@
     },
     {
       "path": "src/installer.gs",
-      "semanticSha256": "57ec448bc1ed5ab5323c15756025cd6845783810916a82cfb56c16e83281fab8",
-      "annotatedBytes": 9417
+      "semanticSha256": "cce2631138bdeaab7d1db2a5140a2d626dc127ca7dbc6db05a410db8bf4eccb9",
+      "annotatedBytes": 10263
     },
     {
       "path": "src/join-code-client.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "59814e7d8e7eb44b6a39286deb946e33af6b1efdfefbcd64cf1e45e1016dc06e",
-      "annotatedBytes": 59558
+      "semanticSha256": "a0f5cd9fa572e63c7b84a584b9e1d1de50af3c19f26a810953e38897f47e665e",
+      "annotatedBytes": 59698
     },
     {
       "path": "src/share-client.js",
@@ -456,13 +456,13 @@
     },
     {
       "path": "installer/client.js",
-      "semanticSha256": "37ed6dd225571702bd61e6c0dd87990cc930f3dd681908760c69a80e965978c5",
-      "annotatedBytes": 15414
+      "semanticSha256": "89d5dfc7a57b3d2f43762da2aab24295823df7bd12433b8fa0e5c652a73a88e0",
+      "annotatedBytes": 15688
     },
     {
       "path": "installer/core.js",
-      "semanticSha256": "7ebaca6461c82c5eac36a1848faae52406b991e70aaae3eaff83e0f6ddfba676",
-      "annotatedBytes": 11895
+      "semanticSha256": "87b30f754087e66aff4d17ac7d7c8de056edeb79d4ece28e565d8a44180bfc08",
+      "annotatedBytes": 12339
     },
     {
       "path": "hosted-entry/app.js",
@@ -511,8 +511,8 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "4360e66e3a97774c97d3ce8354fa2a694943f3aee0064a67174bb23dd07943ef",
-      "annotatedBytes": 6095,
+      "semanticSha256": "88a67f957c5b342d3e2c1fc009fd6649aad315ccb2b2e936ec8b499c61dde772",
+      "annotatedBytes": 6264,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "57f8a5cf6d3bdce8144024c6f48abefffb07e9b9b0e0b568fd659e095a460d2e",
-      "annotatedBytes": 3400,
+      "semanticSha256": "f5b41680f798fd6a7830f524601158b7f5fb5a81bf6abbf622c16c634dec95f2",
+      "annotatedBytes": 2964,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -562,6 +562,15 @@
     "src/peer-review-client.js",
     "src/server.gs",
     "preview/demo.js",
+    "tools/build.mjs",
+    "tools/teacher-package.mjs"
+  ],
+  "reviewedFunctionalChanges": [
+    "src/hosted-entry.gs",
+    "src/installer.gs",
+    "src/server.gs",
+    "installer/client.js",
+    "installer/core.js",
     "tools/build.mjs",
     "tools/teacher-package.mjs"
   ]

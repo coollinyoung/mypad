@@ -6,9 +6,11 @@
 
 讓老師用自己的 Google 帳號建立共學牆，教材、學生作品、附件與背景保存在老師自己的 Google Drive。學生以 Google 帳號登入，再用六位數班級代碼加入。
 
-目前發布 **v0.2.68 教師部署包**。本版修正互評活動開關與齒輪選單衝突，以及新增欄位後立即更名的版號競態。保留既有功能、中文註解、原看板與 Drive 資料。本機回歸通過；尚缺的真實帳號情境明列於功能檢查報告，不宣稱所有線上情境皆已驗收。
+目前發布 **v0.2.69 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
-[本次功能檢查](docs/FUNCTIONAL-REVIEW-2026-12-07.md) · [發布驗證](docs/releases/v0.2.68-validation.json)
+[直接入口與資料保留轉換指引](docs/GOOGLE-ONLY-ENTRY.md)。本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
+
+[前版功能檢查](docs/FUNCTIONAL-REVIEW-2026-12-07.md) · [發布驗證](docs/releases/v0.2.69-validation.json)
 
 > **250 人完整保存已通過，等待時間仍長。** v0.2.67 的單次線上測試中，250 個虛擬學生全部保存，最後一位約等 **9 分 48 秒**收到確認；老師改題、清空後全班最慢分別 **25.4 秒、21.2 秒**更新。**不保證 5 秒同步**。本版依使用者決定未重跑負載測試。詳細數據與測試範圍見 [文字雲可靠保存實測](docs/WORD-CLOUD-RELIABILITY.md)。
 
@@ -31,7 +33,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-教材更新日期：2026-12-07，下載與安裝步驟對應 v0.2.68 部署包，功能基準為 v0.2.68。這份 ZIP 是**研習簡報**；要安裝 MyPad，請使用下一節的**教師部署包**。
+教材更新日期：2026-12-08，下載與安裝步驟對應 v0.2.69 部署包，功能基準為 v0.2.69。這份 ZIP 是**研習簡報**；要安裝 MyPad，請使用下一節的**教師部署包**。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 
@@ -51,21 +53,21 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 ## 教師直接下載安裝（不需建置）
 
-**[下載 MyPad v0.2.68 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.68/MyPad-v0.2.68.zip)**
+**[下載 MyPad v0.2.69 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.69/MyPad-v0.2.69.zip)**
 
-[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.68) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.68/MyPad-v0.2.68.zip.sha256)
+[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.69) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.69/MyPad-v0.2.69.zip.sha256)
 
-1. 下載上方的 **MyPad-v0.2.68.zip**，完整解壓縮到電腦上的資料夾。
-2. 進入解壓縮後的 **MyPad-v0.2.68** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
+1. 下載上方的 **MyPad-v0.2.69.zip**，完整解壓縮到電腦上的資料夾。
+2. 進入解壓縮後的 **MyPad-v0.2.69** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
 3. 依安裝精靈完成四步：「建立 MyPad → Google 登入 → Drive 選檔 → 套用並開啟」。每位老師使用自己的 Google 帳號與部署設定。
 4. 在最後一步執行暫存設定程式、完成 Google 授權，刪除暫存 **Setup.gs** 後發布新版本，再按「開啟我的 MyPad」。
 5. 教師登入後先到「我的看板」，點選課程卡片，或按「建立空白看板」準備新課程。進入課程後才開啟齒輪，設定背景與功能、取得學生分享連結與六位數班級代碼。
 
 部署包已包含安裝精靈與建置好的程式，**老師不必安裝 Node.js、Git 或執行 npm**。Google 登入、授權、OAuth／API 設定與發布等必要操作仍依精靈指引完成；學校帳號可能需要管理員開放服務。
 
-想先看介面可開啟包內 **PREVIEW.html**；它是示範資料，不會保存至 Google Drive。既有看板升級請看 **INSTALL.html** 的升級指引。由 v0.2.67 升級不增加授權；更早版本須依指引初始化背景補送。
+想先看介面可開啟包內 **PREVIEW.html**；它是示範資料，不會保存至 Google Drive。既有看板升級請看 **INSTALL.html** 的升級指引。既有看板改用直接入口前須新增 /exec 回跳 URI；更早版本另須依指引初始化背景補送。
 
-GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.68.zip**。
+GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.69.zip**。
 
 ## 可以做什麼
 
@@ -89,7 +91,7 @@ GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Co
 
 活動時間已用一位教師與一位學生的真實帳號驗證：開始前阻擋、開始後投稿、截止後停止、兩項討論開關與重新整理保留均通過。詳見 [實測報告](docs/ACTIVITY-TIME-TEST.md)。
 
-新功能逐步操作見 [教師操作手冊](docs/TEACHER-GUIDE.md)，本次內容見 [v0.2.68 發布說明](docs/releases/v0.2.68.md)。
+新功能逐步操作見 [教師操作手冊](docs/TEACHER-GUIDE.md)，本次內容見 [v0.2.69 發布說明](docs/releases/v0.2.69.md)。
 
 各功能的實際權限以服務端規則為準。教師可控制開關；關閉功能通常保留既有內容，暫停新增或修改互動。
 
@@ -115,7 +117,7 @@ npm run preview
 npm run package
 ```
 
-此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.68.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
+此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.69.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
 
 ## 從哪些檔案開始
 
@@ -129,7 +131,7 @@ npm run package
 | [`src/storage.gs`](src/storage.gs) | 每板獨立 Drive 資料夾、檔案複製與遷移 |
 | [`src/transfers.gs`](src/transfers.gs) | 大型附件分塊傳輸 |
 | [`installer/`](installer/) | 四步驟快速安裝精靈及非密鑰進度保存 |
-| [`hosted-entry/`](hosted-entry/) | 支援一般 Chrome 多帳號的 HTTPS 入口與回跳頁 |
+| [`hosted-entry/`](hosted-entry/) | 舊版外部入口相容原始碼；新安裝不使用，也不加入教師包 |
 | [`workshop/`](workshop/) | 兩版 HTML 研習簡報來源、實際截圖及講師提示 |
 | [`test/`](test/) | 核心規則、權限、UI 與模擬 Google 服務測試 |
 | [`tools/`](tools/) | 建置、預覽、教師包封裝與註解一致性檢查 |
@@ -152,19 +154,19 @@ npm run package
 
 初次安裝的既有根看板資料夾可帶識別後綴；新空白牆以看板名稱建立對應資料夾。程式依 **Drive ID** 定位資料，不靠名稱猜測。協同教師取得的是指定看板的 MyPad 管理權，資料仍由部署教師保存，並非直接共用整個 Drive 資料夾。
 
-## 登入與分享入口
+## 網站入口與使用限制
 
-快速安裝會由老師自己的 `/exec` 部署網址推導公開入口及 OAuth 回跳網址，分享連結與 QR 使用同一設定。預設入口基底是：
+本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
-`https://coollinyoung.github.io/Google-padlet/mypad-entry/v1/`
+GitHub 只提供程式與教材下載；教師無須擁有 GitHub 帳號。看板用自己的 Apps Script 運作。舊外部入口保留相容性，但新部署包不再分送外部網站檔案。
 
-這是目前程式的**外部共用入口依賴**，不在此儲存庫內自動上線。程式已附 `hosted-entry/`，可自行代管 HTTPS 入口並在精靈進階設定變更。複製本儲存庫不代表新的 GitHub Pages 已發布；也不能把其他老師的部署網址、用戶端或密鑰直接拿來使用。
+既有看板先更新原專案三個正式檔案並更新原部署，再於 Google OAuth 新增原 /exec 為重新導向 URI。從新版 START.html 第一步產生入口轉換程式，由部署擁有者執行 runMyPadGoogleOnlyUpgrade，刪除暫存檔並更新原部署。保留原 Drive、Script Properties 與部署 ID；不重跑新安裝。重新登入後再分享新連結與 QR。
 
-詳見 [部署指南的入口設定](docs/DEPLOYMENT.md#公開入口與多帳號登入)。
+[完整說明](docs/GOOGLE-ONLY-ENTRY.md)。
 
 ## 驗證範圍與限制
 
-- 本版包含互評與欄位功能修正，保留中文註解；110 個模組按已審閱的 v0.2.68 基準核對，不把 AST 比對當成完整功能驗收。
+- 本版包含互評與欄位功能修正，保留中文註解；110 個模組按已審閱的 v0.2.69 基準核對，不把 AST 比對當成完整功能驗收。
 - 自動測試使用虛構身分及模擬 Google 服務。最新執行結果見 [驗證記錄](docs/VALIDATION.md)。
 - 250 個虛擬學生線上實測：250／250 份答案完整存入 Drive，無缺漏或重複。收到保存確認的中位數 215.3 秒、P95 474.8 秒、最慢 587.8 秒（約 9 分 48 秒）。老師改題後全班最慢 25.4 秒更新，清空後最慢 21.2 秒更新；同步時間由教師操作起算。未達 5 秒同步，未涵蓋 250 個真實 Google 登入或完整瀏覽器繪圖。 詳見 [容量測試結果](docs/WORD-CLOUD-RELIABILITY.md)。
 - 單檔上限 100 MiB、單篇附件合計 1 GiB；相片集最多 20 張。介面將二進位容量簡寫為 MB／GB。

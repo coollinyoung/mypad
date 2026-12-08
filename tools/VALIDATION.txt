@@ -1,23 +1,8 @@
-MyPad v0.2.68 教師部署包 — 2026-12-07
+MyPad v0.2.69 驗證範圍 — 2026-12-08
 
-本版修正互評活動開關與齒輪選單衝突，以及新增欄位後立即更名的版號競態。保留既有功能、中文註解、原看板與 Drive 資料。本機回歸通過；尚缺的真實帳號情境明列於功能檢查報告，不宣稱所有線上情境皆已驗收。
-最終自動測試數目見 TEST-REPORT.txt；本機 Google 服務為模擬物件，不是負載測試。
-本次未重跑 250 人線上測試；歷史結果及同步限制保留在下方。
-升級：已使用 v0.2.67：將 Code.gs、Index.html、appsscript.json 更新至原 Apps Script 專案並儲存，在「部署 → 管理部署作業」編輯原部署，選「新版本」發布，再重新整理原看板。保留原部署 ID、Script Properties 與 Drive 資料；不重跑 Setup.gs，本次不新增授權或觸發器。v0.2.66 或更早版本另須由部署老師執行一次 initializeMyPad，完成 v0.2.67 引入的背景補送排程授權。
-完整功能檢查：FUNCTIONAL-REVIEW.md／FUNCTIONAL-REVIEW.json。
+本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
-以下為 v0.2.67 歷史驗證紀錄。
+本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
-MyPad v0.2.67 教師部署包 — 2026-12-07
-
-活動時間：實際教師與學生帳號，在獨立測試看板完成開始前阻擋、開始後投稿、自然截止及截止後留言／按讚獨立開關。兩邊重新整理後時間及兩項關閉設定保留，2 則貼文、2 則留言、貼文 1 讚與留言 1 讚完整。
-時間：2026-12-07 10:55:08 至 10:58:08（臺北）。
-本機自動測試使用模擬 Google 服務，結果見 TEST-REPORT.txt。
-104 個模組已比對註解前後語法樹，註解及排版不改變應用規則。
-250 個虛擬學生線上實測：250／250 份答案完整存入 Drive，無缺漏或重複。收到保存確認的中位數 215.3 秒、P95 474.8 秒、最慢 587.8 秒（約 9 分 48 秒）。老師改題後全班最慢 25.4 秒更新，清空後最慢 21.2 秒更新；同步時間由教師操作起算。未達 5 秒同步，未涵蓋 250 個真實 Google 登入或完整瀏覽器繪圖。 臨時測試入口及 250 個虛擬身分已移除，原看板資料雜湊未變。
-請先依實際班級規模試用，不保證所有操作在 5 秒內同步。
-本包未放入真實教師憑證、班級名單、測試看板識別碼或私人紀錄。
-完整說明：https://github.com/coollinyoung/mypad/releases/tag/v0.2.64
-
-既有部署升級：將本包 Code.gs、Index.html、appsscript.json 更新至原 Apps Script 專案並儲存。由部署老師執行 initializeMyPad 一次，審閱 Google 新增的排程授權，成功後自動建立每分鐘背景補送工作。接著在「部署 → 管理部署作業」編輯原部署，版本選「新版本」發布，維持原網址。保留 Script Properties、Drive 資料與看板索引，不重跑 Setup.gs。學生不需新增授權。
-詳細實測：WORD-CLOUD-RELIABILITY.md／WORD-CLOUD-TEST.json。
+本機測試總數由 TEST-REPORT.txt 與 INSTALLER-REPORT.json 記錄。新增直接入口、QR 解碼、模擬師生 OAuth 回跳、轉換擁有者檢查、Drive 逐位元組保留與密鑰隔離回歸。
+歷史實測見 FUNCTIONAL-REVIEW.md 與 WORD-CLOUD-TEST.json，不能當成本版重新執行。

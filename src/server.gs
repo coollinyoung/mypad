@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.68', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.69', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -498,7 +498,8 @@ function doGet(e) {
   }
   const hosted = hostedEntry_(),
     attrs = [];
-  if (hosted) attrs.push('data-home-url="' + escape_(boardURL_('', 'home')) + '"');
+  // 已設定的直接入口也傳入教師首頁網址；尚未安裝時保留原來的設定提示。
+  if (props_().getProperty('MYPAD_WEB_APP_URL')) attrs.push('data-home-url="' + escape_(boardURL_('', 'home')) + '"');
   if (['home', 'board'].includes(q.view)) attrs.push('data-view="' + q.view + '"');
   if (boardId) attrs.push('data-board="' + boardId + '"');
   if (q.syncDebug === '1') attrs.push('data-sync-debug="1"');

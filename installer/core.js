@@ -6,10 +6,8 @@
  */
 
 // 安裝進度只保存在目前裝置；只有白名單內、不含密鑰的欄位能寫入儲存空間。
-import { DEFAULT_ENTRY_BASE, entryBase, entryURLs } from '../hosted-entry/routing.js';
-export { DEFAULT_ENTRY_BASE };
 // 這是安裝設定資料的相容版本，並非產品版號；須與伺服器接受的格式一起調整。
-export const VERSION = '0.2.59';
+export const VERSION = '0.2.69';
 export const STEP_NAMES = ['建立 MyPad', 'Google 登入', 'Drive 選檔', '套用並開啟'];
 const compatibleVersions = [
   '0.2.48',
@@ -21,6 +19,8 @@ const compatibleVersions = [
   '0.2.54',
   '0.2.55',
   '0.2.56',
+  '0.2.58',
+  '0.2.59',
   VERSION,
 ];
 const strings = [
@@ -31,7 +31,6 @@ const strings = [
   'clientId',
   'projectNumber',
   'nonce',
-  'entryBase',
 ];
 /**
  * newState：建立全新安裝進度與預設入口，不填入其他教師的部署資料。
@@ -48,17 +47,18 @@ export function newState(nonce) {
     cloudProjectId: '',
     clientId: '',
     projectNumber: '',
-    entryBase: DEFAULT_ENTRY_BASE,
     pickerEnabled: true,
     report: null,
   };
 }
 /**
- * entryFor — 由部署 /exec 網址及入口基底推導 app、callback，讓其他教師不用手動改寫 PCPS 專用網址。
+ * entryFor：Google 直接入口的看板與登入回跳都使用同一個正式 /exec 網址。
+ * 不讀取舊進度中的 entryBase，避免誤連其他老師或舊共用網站。
  */
 
 export function entryFor(s) {
-  return entryURLs(webUrl(s.webAppUrl), entryBase(s.entryBase || DEFAULT_ENTRY_BASE));
+  const url = webUrl(s.webAppUrl);
+  return { app: url, callback: url };
 }
 /**
  * projectNumber：從 OAuth client ID 取得數字專案編號，減少重複手動輸入。
@@ -128,7 +128,7 @@ export function credentials(text, url) {
     throw Error('JSON 中缺少用戶端密鑰。');
   if (!Array.isArray(w.redirect_uris) || !w.redirect_uris.includes(url))
     throw Error(
-      'JSON 的重新導向 URI 與這個看板不同。請在 Google 用戶端加入精靈提供的完整 oauth.html 網址（含 ?deployment=…）並重新下載。',
+      'JSON 的重新導向 URI 與這個看板不同。請在 Google 用戶端加入精靈提供的完整 /exec 網址（不含參數）並重新下載。',
     );
   return {
     clientId: w.client_id,
@@ -152,6 +152,7 @@ export function configFor(s, secrets) {
     clientId: clientId(s.clientId),
     clientSecret: String(secrets.clientSecret || '').trim(),
     pickerEnabled: !!s.pickerEnabled,
+    entryMode: 'google',
   };
   const entry = entryFor(s);
   result.publicAppUrl = entry.app;
@@ -200,6 +201,7 @@ export function reportMatches(r, s) {
       r?.schema === 1 &&
       r.version === VERSION &&
       r.entryConfigured === true &&
+      r.entryMode === 'google' &&
       r.publicAppUrl === e.app &&
       r.oauthRedirectUrl === e.callback &&
       r.nonce === s.nonce &&
@@ -246,6 +248,7 @@ function cleanReport(r) {
     'publicAppUrl',
     'oauthRedirectUrl',
     'entryConfigured',
+    'entryMode',
     'email',
     'clientId',
     'pickerConfigured',
@@ -294,8 +297,9 @@ export function restoreState(text) {
   )
     throw Error('進度檔版本不符，請選擇 MyPad 安裝進度檔。');
   if (x.schema === 1) x = { ...x, step: [0, 0, 0, 0, 1, 2, 3, 3][x.step] ?? 0 };
-  if (!['0.2.51', '0.2.52', '0.2.53', '0.2.54', '0.2.55', '0.2.56', VERSION].includes(x.version))
-    x = { ...x, step: Math.min(x.step || 0, 1), report: null, entryBase: DEFAULT_ENTRY_BASE };
+  // 舊安裝進度保留教師與專案資料，但必須重新設定 Google 的 /exec 回跳。
+  if (x.version !== VERSION)
+    x = { ...x, step: Math.min(x.step || 0, 1), report: null };
   if (!x.projectNumber) x.projectNumber = projectNumber(x.clientId);
   return safeState(x);
 }
@@ -304,6 +308,15 @@ export function restoreState(text) {
  */
 export function invalidate(s) {
   s.report = null;
+}
+/**
+ * googleOnlyUpgradeSource：既有部署只切換入口，不重設 OAuth 密鑰或建立 Drive 資料。
+ * 產生前檢查網址；執行時伺服器還會核對專案、擁有者及原網址。
+ */
+export function googleOnlyUpgradeSource(s) {
+  return '// 先在 Google OAuth 用戶端新增此 /exec 回跳網址，再執行。\n' +
+    'function runMyPadGoogleOnlyUpgrade() {\n  configureGoogleOnlyEntry_(' +
+    JSON.stringify(webUrl(s.webAppUrl)) + ');\n}\n';
 }
 /**
  * stepError：依目前步驟檢查必要輸入，回傳清楚的補填原因。

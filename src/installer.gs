@@ -24,12 +24,16 @@ function setupMyPadFromWizard_(c) {
       '0.2.55',
       '0.2.58',
       '0.2.59',
+      '0.2.69',
     ].includes(c.version) ||
     !/^[a-f0-9]{32}$/.test(c.nonce || '') ||
     c.scriptId !== ScriptApp.getScriptId()
   )
     throw Error('安裝設定不屬於這個專案，請重新複製正確的編輯器網址。');
   verifyInstallerDeployment_(c.webAppUrl);
+  const googleOnly = c.version === '0.2.69';
+  if (googleOnly && (c.entryMode !== 'google' || c.publicAppUrl !== c.webAppUrl || c.oauthRedirectUrl !== c.webAppUrl))
+    throw Error('Google 直接入口與回跳必須都是這個專案的正式 /exec 網址。');
   const entry = ['0.2.51', '0.2.52', '0.2.53', '0.2.54', '0.2.55', '0.2.58', '0.2.59'].includes(
     c.version,
   )
@@ -77,6 +81,12 @@ function setupMyPadFromWizard_(c) {
     GOOGLE_CLIENT_ID: c.clientId,
     GOOGLE_CLIENT_SECRET: c.clientSecret,
   };
+  if (googleOnly) {
+    // 舊部署須先走專用轉換流程，不讓新安裝精靈靜默切換正在使用的入口。
+    if ((p.getProperty('MYPAD_PUBLIC_APP_URL') || p.getProperty('MYPAD_OAUTH_REDIRECT_URL')) && p.getProperty('MYPAD_ENTRY_MODE') !== 'google')
+      throw Error('既有看板請先依 Google 直接入口升級指引切換；本精靈不會覆寫舊入口。');
+    settings.MYPAD_ENTRY_MODE = 'google';
+  }
   if (entry) {
     settings.MYPAD_PUBLIC_APP_URL = entry.app;
     settings.MYPAD_OAUTH_REDIRECT_URL = entry.callback;
@@ -136,6 +146,7 @@ function setupMyPadFromWizard_(c) {
       scriptId: c.scriptId,
       email: c.email,
       webAppUrl: c.webAppUrl,
+      ...(googleOnly ? { entryMode: 'google', publicAppUrl: c.webAppUrl, oauthRedirectUrl: c.webAppUrl, entryConfigured: true } : {}),
       ...(entry
         ? { publicAppUrl: entry.app, oauthRedirectUrl: entry.callback, entryConfigured: true }
         : {}),

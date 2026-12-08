@@ -1,0 +1,47 @@
+{
+  "version": "0.2.69",
+  "date": "2026-12-08",
+  "entryMode": "google",
+  "automatedTests": {
+    "passed": 678,
+    "failed": 0,
+    "executedAt": "2026-12-08T08:04:27.658Z",
+    "googleServices": "mocked"
+  },
+  "annotationModules": 110,
+  "annotationBaseline": "reviewed functional changes, not semantic equivalence to previous version",
+  "installerBrowser": {
+    "errors": [],
+    "entry": "https://script.google.com/macros/s/EXAMPLE/exec",
+    "progressRetained": true,
+    "secretsNotStored": true,
+    "screenshots": 6,
+    "googleServices": "not accessed"
+  },
+  "workshopBrowser": {
+    "slides": 84,
+    "desktopChecks": 168,
+    "mobileChecks": 16,
+    "issues": [],
+    "errors": []
+  },
+  "archives": [
+    {
+      "file": "release/MyPad-v0.2.69.zip",
+      "sha256": "0b20a05e291cb83374710630c3e13a40f784939666563e8a2089050d76b67e14",
+      "bytes": 10927029,
+      "entries": 21
+    },
+    {
+      "file": "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "sha256": "aef7bd71d04677b32e524865a9db591e3cc4f3a17a53df98cd80c8ec50d533d1",
+      "bytes": 11723581,
+      "entries": 3
+    }
+  ],
+  "realGoogleLoginTested": false,
+  "existingPCPSDeploymentChanged": false,
+  "load250Rerun": false,
+  "fiveSecondGuarantee": false,
+  "notes": "Direct entry is verified with mocked Google OAuth/Drive and local Chrome. Existing live deployments require owner migration after adding the exec redirect URI. Historical live results are not a new acceptance test."
+}

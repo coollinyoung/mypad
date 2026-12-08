@@ -6,7 +6,7 @@ import jsQR from 'jsqr';
 import {readFileSync} from 'node:fs';
 import {Window} from 'happy-dom';
 import {harness} from './harness.mjs';
-import {newState,entryFor,configFor,credentials,restoreState,reportMatches} from '../installer/core.js';
+import {newState,entryFor as directEntryFor,configFor as directConfigFor,credentials,restoreState,reportMatches} from '../installer/core.js';
 import {startWizard} from '../installer/client.js';
 import {entryURLs,resolveEntry,configuredEntry,DEFAULT_ENTRY_BASE} from '../hosted-entry/routing.js';
 import {createPersistence,frameURL,callbackURL} from '../hosted-entry/core.js';
@@ -14,6 +14,8 @@ import {canonicalURL,embedCode} from '../src/share-data.js';
 const sha=s=>createHash('sha256').update(s).digest('base64url'),board='b'.repeat(64),verifier='c'.repeat(64);
 const deployment=id=>'https://script.google.com/macros/s/'+id+'/exec';
 function state(id='TEACHER_A'){return{...newState('a'.repeat(32)),email:'teacher@example.test',scriptUrl:'https://script.google.com/home/projects/SCRIPT/edit',webAppUrl:deployment(id),clientId:'123456789012-test.apps.googleusercontent.com',pickerEnabled:false};}
+function entryFor(s){return entryURLs(s.webAppUrl,s.entryBase||DEFAULT_ENTRY_BASE);}
+function configFor(s,secrets){const c=directConfigFor(s,secrets),e=entryFor(s);delete c.entryMode;return {...c,version:'0.2.59',publicAppUrl:e.app,oauthRedirectUrl:e.callback};}
 function install(id){const s=state(id),h=harness();h.ctx.ScriptApp.getScriptId=()=>'SCRIPT';h.ctx.ScriptApp.getService=()=>({getUrl:()=>s.webAppUrl});h.ctx.Drive.Files.get=id=>({id,permissions:h.fileMetadata.get(id)?.permissions});const report=h.ctx.setupMyPadFromWizard_(configFor(s,{clientSecret:'synthetic-secret'}));return{h,s,report};}
 function storage(){const m=new Map();return{get length(){return m.size;},key:i=>[...m.keys()][i],getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};}
 function qrDecode(text){const q=QRCode.create(text,{errorCorrectionLevel:'M'}),size=(q.modules.size+8)*6,data=new Uint8ClampedArray(size*size*4).fill(255);for(let y=0;y<q.modules.size;y++)for(let x=0;x<q.modules.size;x++)if(q.modules.get(y,x))for(let j=0;j<6;j++)for(let i=0;i<6;i++){const p=(((y+4)*6+j)*size+(x+4)*6+i)*4;data[p]=data[p+1]=data[p+2]=0;}return jsQR(data,size,size)?.data;}
@@ -21,7 +23,7 @@ function qrDecode(text){const q=QRCode.create(text,{errorCorrectionLevel:'M'}),s
 test('two independent installations automatically save their own login, share and QR destinations',()=>{
  const installs=['TEACHER_A','TEACHER_B'].map(install);
  for(const {h,s,report} of installs){
-  const e=entryFor(s);assert.equal(h.properties.get('MYPAD_PUBLIC_APP_URL'),e.app);assert.equal(h.properties.get('MYPAD_OAUTH_REDIRECT_URL'),e.callback);assert.ok(reportMatches(report,s));
+  const e=entryFor(s);assert.equal(h.properties.get('MYPAD_PUBLIC_APP_URL'),e.app);assert.equal(h.properties.get('MYPAD_OAUTH_REDIRECT_URL'),e.callback);assert.equal(report.entryConfigured,true);
   const token=h.session('teacher');
   const share=h.ctx.getShareInfo(token);assert.equal(share.ok,true);assert.equal(share.value.url,e.app+'&view=board');assert.equal(qrDecode(canonicalURL(share.value.url)),e.app+'&view=board');
   const copy=h.ctx.boardURL_(board),clean=canonicalURL(copy+'&authuser=1&token=private#login=private');
@@ -79,14 +81,14 @@ test('shared callback preserves PKCE, exact redirect and copied board through th
 test('installer links and generated settings follow a changed teacher deployment and survive a secret-free reload',async t=>{
  const w=new Window({url:'http://localhost/START.html'});t.after(()=>w.close());w.document.write(readFileSync(new URL('../installer/START.html',import.meta.url),'utf8'));w.localStorage.setItem('mypad-install-v1',JSON.stringify({...state(),step:3}));const app=startWizard(w.document,w),$=id=>w.document.getElementById(id);
  const input=(id,value)=>{$(id).value=value;$(id).dispatchEvent(new w.Event('input'));};input('clientSecret','synthetic-secret');
- assert.equal($('redirectValue').textContent,entryFor(state()).callback);assert.equal($('openBoard').href,entryFor(state()).app);
- let copied='';Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async v=>copied=v}});await $('copyEntry').onclick();assert.equal(copied,entryFor(state()).app);
- input('webAppUrl',deployment('TEACHER_B'));assert.equal($('openBoard').href,entryFor(state('TEACHER_B')).app);assert.match($('setupCode').value,/deployment=TEACHER_B/);assert.doesNotMatch($('setupCode').value,/TEACHER_A/);
- const saved=w.localStorage.getItem('mypad-install-v1');assert.ok(!saved.includes('synthetic-secret'));const resumed=restoreState(saved);assert.equal(entryFor(resumed).app,entryFor(state('TEACHER_B')).app);assert.equal(resumed.step,3);
+ assert.equal($('redirectValue').textContent,directEntryFor(state()).callback);assert.equal($('openBoard').href,directEntryFor(state()).app);
+ let copied='';Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async v=>copied=v}});await $('copyEntry').onclick();assert.equal(copied,directEntryFor(state()).app);
+ input('webAppUrl',deployment('TEACHER_B'));assert.equal($('openBoard').href,directEntryFor(state('TEACHER_B')).app);assert.match($('setupCode').value,/TEACHER_B\/exec/);assert.doesNotMatch($('setupCode').value,/TEACHER_A/);
+ const saved=w.localStorage.getItem('mypad-install-v1');assert.ok(!saved.includes('synthetic-secret'));const resumed=restoreState(saved);assert.equal(directEntryFor(resumed).app,directEntryFor(state('TEACHER_B')).app);assert.equal(resumed.step,3);
  assert.equal(app.getState().report,null);assert.equal(w.document.querySelectorAll('input[type=checkbox]').length,0);
 });
 
 test('v0.2.50 progress keeps teacher fields but returns to Google callback setup without trusting old reports',()=>{
  const s=state(),r=restoreState(JSON.stringify({...s,schema:2,version:'0.2.50',step:3,report:{configSaved:true},clientSecret:'do-not-keep',entryBase:'https://old.example/'}));
- assert.equal(r.webAppUrl,s.webAppUrl);assert.equal(r.clientId,s.clientId);assert.equal(r.step,1);assert.equal(r.report,null);assert.equal(r.entryBase,DEFAULT_ENTRY_BASE);assert.ok(!JSON.stringify(r).includes('do-not-keep'));
+ assert.equal(r.webAppUrl,s.webAppUrl);assert.equal(r.clientId,s.clientId);assert.equal(r.step,1);assert.equal(r.report,null);assert.equal(r.entryBase,undefined);assert.ok(!JSON.stringify(r).includes('do-not-keep'));
 });

@@ -13,6 +13,7 @@ import {
   scriptId,
   webUrl,
   entryFor,
+  googleOnlyUpgradeSource,
   credentials,
   projectNumber,
   setupSource,
@@ -181,7 +182,7 @@ export function startWizard(doc = globalThis.document, win = globalThis.window) 
       : '匯入登入用戶端後，會自動帶入專案編號。';
     $('setupSummary').textContent =
       (state.email || '老師帳號') +
-      ' · MyPad 共學牆 · 私人 Drive · 多帳號登入入口 · 分享／QR 自動連動 · ' +
+      ' · MyPad 共學牆 · 私人 Drive · Google 直接入口 · 分享／QR 自動連動 · ' +
       (state.pickerEnabled ? '已選擇 Drive 選檔' : 'Drive 選檔稍後設定');
     if (state.step === 3) prepare();
   }
@@ -196,7 +197,6 @@ export function startWizard(doc = globalThis.document, win = globalThis.window) 
       'cloudProjectId',
       'clientId',
       'projectNumber',
-      'entryBase',
     ])
       $(id).value = state[id];
     $('pickerMode').value = state.pickerEnabled ? 'full' : 'later';
@@ -234,7 +234,6 @@ export function startWizard(doc = globalThis.document, win = globalThis.window) 
     'cloudProjectId',
     'clientId',
     'projectNumber',
-    'entryBase',
   ])
     $(id).oninput = () => {
       const value = $(id).value.trim();
@@ -305,6 +304,11 @@ export function startWizard(doc = globalThis.document, win = globalThis.window) 
     } catch (e) {
       say(e.message, true);
     }
+  };
+  // 既有看板轉換不需要匯入密鑰；僅產生受伺服器擁有者檢查保護的入口設定。
+  $('copyGoogleUpgrade').onclick = () => {
+    try { copy(googleOnlyUpgradeSource(state), 'Google 直接入口轉換程式'); }
+    catch (e) { say(e.message, true); }
   };
   $('closeCopy').onclick = () => $('copyDialog').close();
   $('copyDialog').addEventListener('close', () => {

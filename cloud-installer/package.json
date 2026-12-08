@@ -1,0 +1,27 @@
+{
+  "name": "mypad-cloud-installer",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "description": "MyPad 雲端安裝與更新工具：首次設定、原網址更新與版本復原",
+  "author": "coollinyoung",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "prepare:bundle": "node tools/prepare-bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "start": "electron .",
+    "dist": "npm run prepare:bundle && npm test && electron-builder --win nsis --x64",
+    "pack": "npm run prepare:bundle && electron-builder --dir --win --x64"
+  },
+  "devDependencies": { "electron": "45.6.1", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "tw.mypad.cloud.installer",
+    "productName": "MyPad Cloud Installer",
+    "directories": { "output": "release" },
+    "files": ["desktop/**", "lib/**", "ui/**", "payload/**", "package.json", "README.md"],
+    "extraResources": [{"from":"README.md","to":"使用說明.md"},{"from":"GUIDE.html","to":"使用說明.html"}],
+    "win": { "target": "nsis", "icon":"resources/icon.ico", "artifactName": "MyPad-Cloud-Installer-${version}-${arch}.exe" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "MyPad 雲端安裝與更新", "deleteAppDataOnUninstall": false },
+    "publish": null
+  }
+}

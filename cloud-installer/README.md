@@ -1,0 +1,103 @@
+# MyPad 雲端安裝與更新工具
+
+Windows 11 x64 工具 **0.1.0-beta.1**，內附 MyPad 雲端 **0.2.71**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
+
+首次完成 Google 必要設定後，工具會保存原專案與部署。下次開啟按「一鍵更新原看板」，自動備份程式、上傳、核對、建立版本並更新原部署。學生繼續使用原 `/exec` 網址。
+
+**驗證範圍：** 已完成本機自動測試，涵蓋實際 loopback HTTP 回跳、模擬 Google API 更新／中斷／復原，以及呼叫真正 MyPad 安裝函式的模擬 Drive 整合測試。**尚未完成此工具的真實 Google 雲端安裝／更新驗收，請先用獨立測試專案。** 原正式看板未被這次開發更動。不要將本機測試標示為真實 Google 實測。
+
+## 教師使用
+
+1. 執行 `MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
+2. 開啟桌面「MyPad 雲端安裝與更新」。左側「首次 Google 設定」會逐步引導。
+3. 完成以下一次性設定並匯入 JSON，按「連接 Google 帳號」親自選帳號及允許權限。
+4. 新老師使用「建立新的 MyPad」；已有看板的老師使用「更新原有 MyPad」。後者不需重做看板的登入用戶端。
+5. 完成一項安裝或更新後，首頁會記住此帳號的看板，日後可直接按「一鍵更新原看板」。需要換專案時仍可從下方清單選擇。
+
+此版本使用**安裝包內附的固定雲端版本**，不從任意網址下載程式。發布下一版工具後，安裝新版工具即會使用新負載；本機登入與工作記錄保留。網路中斷可從「工作與版本復原」接續；切換 Windows 使用者或移到另一台電腦時，需重新授權，不能搬用原機加密權杖。
+
+## 首次必要 Google 設定
+
+### A. 讓 Windows 工具取得管理權限（每位教師一次）
+
+1. 在 [Apps Script 使用者設定](https://script.google.com/home/usersettings) 開啟 **Google Apps Script API** 存取。
+2. 在自己可管理的 Google Cloud 專案啟用 **Apps Script API** 與 **Google Drive API**。可沿用原 MyPad Cloud 專案，不必刪除原用戶端。
+3. 在 Google Auth Platform 完成品牌／使用對象；測試模式加入老師 Email。資料存取權加入：
+
+   ```text
+   openid
+   https://www.googleapis.com/auth/userinfo.email
+   https://www.googleapis.com/auth/script.projects
+   https://www.googleapis.com/auth/script.deployments
+   https://www.googleapis.com/auth/drive.metadata.readonly
+   ```
+
+4. 建立 OAuth **「電腦版應用程式」** 用戶端，下載 JSON，按工具的「匯入電腦版 OAuth JSON」。這個類型使用臨時 localhost 回跳，不需填網頁 URI。
+5. 按「連接 Google 帳號」，在系統瀏覽器親自完成 Google 授權，回到工具。
+
+工具只讀取 Drive **檔案中繼資料**，用來列出老師的 Apps Script 專案與核對安裝回條，不讀取課程檔案內容。學校政策可能禁止 API 或 OAuth 範圍；這類限制需管理員處理。Google 撤銷／到期時需重新登入，不能保證永久不再授權。
+
+### B. 建立全新 MyPad 的登入用戶端（每個獨立系統一次）
+
+1. 按「開始安裝」，工具自動建立私人專案、上傳完整程式、建立只有老師可開啟的安裝部署並取得 `/exec`。
+2. 畫面會停在「需要首次 Google 設定」。複製重新導向 URI；在 Google 建立 OAuth **「網頁應用程式」** 用戶端，將完整 URI 加到「已授權的重新導向 URI」，下載 JSON 並匯入工具。不要誤填到 JavaScript 來源。
+3. 看板登入所需基本範圍為 `openid`、`userinfo.email`、`userinfo.profile`。授權畫面與使用對象須依 Google 政策設定；測試模式需加入實測帳號。工具不會代替教師接受政策或調整組織限制。
+4. 工具開啟 Google 私人安裝頁。老師親自完成要求的 Google 授權後，程式自動建立私人 Drive 資料夾、保存看板登入設定並產生回條。
+5. 工具讀回成功回條後，移除暫存安裝程式，以**相同部署 ID／網址**發布正式看板並開啟。
+
+看板的網站、登入回跳、分享連結與 QR 均使用老師自己的 Apps Script `/exec`。不需 GitHub Pages、Cloudflare、學校伺服器或 Firestore。Google 的藍色來源提示列仍由 Google 控制。多 Google 帳號環境仍依雲端版直接入口限制處理，本工具不會取消 Google 的限制。
+
+初次自動安裝預設不啟用 Drive 選檔器及 Classroom，減少初始 API／金鑰設定；一般附件上傳仍保留。之後可依雲端文件選配。**更新既有看板時會沿用原選配功能與設定。**
+
+## 已有看板如何更新
+
+連接原擁有者 Google 帳號 → 載入專案 → 選擇原正式部署 →「備份並更新原看板」。首次選定後，後續按首頁「一鍵更新原看板」。
+
+工具自動執行：
+
+1. 核對擁有者、MyPad 程式與原正式版本，拒絕未發布草稿或暫存密鑰程式。
+2. 將原始碼及部署設定加密備份在本機，備份成功才上傳。
+3. 更新主程式、`Index.html` 與必要 manifest；保留其他客製檔案、既有額外範圍及資料庫依賴。
+4. 上傳後逐檔 SHA-256 比對，再建立不可變版本並讀回核對。
+5. 更新原 `deploymentId`，核對網址、執行身分與存取設定沿用。
+
+**不重新初始化，不讀寫既有 Script Properties、Drive 課程、附件或背景。** 這也是更新保留原 OAuth 登入設定與課程資料的做法；程式備份不是完整課程備份。未來版本若需要額外 Google 範圍，會先停下來要求必要授權。
+
+按「復原更新前版本」可恢復程式與部署版本；新收到的學生作品不回溯。若其他人同時修改程式／部署，工具會停止，避免覆寫。Apps Script API 沒有跨檔案及部署的原子交易，更新期間請勿同時在編輯器或其他工具修改同一專案。
+
+## 機密與本機檔案
+
+- OAuth JSON、權杖、工作記錄及來源備份，使用 Electron `safeStorage`／Windows DPAPI 加密。加密不可用時不會降級成明文。
+- 本機位置一般為 `%APPDATA%\mypad-cloud-installer\vault`；實際以 Electron 的 `app.getPath('userData')` 為準。每個檔案為 `.bin`，不同 Google 帳號的工作與預設看板分開。
+- 首次設定上傳的暫存來源只有 AES-GCM 密文，解密金鑰放私人安裝頁 URL fragment，不進入 HTTP 查詢字串。正式部署不含暫存安裝入口。
+- 不要將 Google 下載的 JSON 或帶 fragment 的私人安裝連結分享給學生／上傳 GitHub。JSON 是老師自行下載的原始檔，工具不會自動刪除它。
+- 安裝檔目前未購買 Windows 程式碼簽章；發行時需明確標示版本與 SHA-256。若 Windows 顯示安全提示，應由教師自行確認來源，工具不會代為略過。
+
+## 開發與建置
+
+```powershell
+# 先在雲端 repo 根目錄建置與安裝依賴
+npm ci
+npm run build
+cd cloud-installer
+npm ci
+npm run prepare:bundle
+npm test
+npm run dist
+```
+
+安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
+
+- `desktop/main.cjs`：Electron 特權層，驗證 IPC 來源、串行工作、檔案匯入及 DPAPI。
+- `lib/auth.mjs`：系統瀏覽器 OAuth PKCE、一次性 state 與 loopback callback。
+- `lib/google.mjs`：Google REST API 包裝，不將權杖寫入訊息。
+- `lib/engine.mjs`：可接續工作、更新、私人安裝回條與復原。
+- `lib/bootstrap.mjs`：暫時的私人安裝頁，正式發布前移除。
+- `lib/model.mjs`：部署／來源驗證及合併規則。
+- `ui/`：繁體中文介面，sandbox＋contextIsolation，不接收機密。
+
+## 為什麼仍有少量手動步驟
+
+Google 不提供程式化建立 OAuth 用戶端的正式方式；本人登入、同意權限、使用對象及組織政策仍需在 Google 完成。官方依據：[OAuth 最佳實務](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)、[啟用 Apps Script API 與帳號存取](https://developers.google.com/apps-script/api/how-tos/enable)、[桌面 OAuth 與 loopback](https://developers.google.com/identity/protocols/oauth2/native-app)。
+
+此工具使用 REST 建立與更新專案／部署，沒有使用需要共用標準 Cloud 專案的 `scripts.run`。私人安裝階段透過 Apps Script 自己的授權頁執行初始化。下一步驗收應使用獨立測試專案，確認 Google 實際授權頁、Drive 回條、同網址發布及既有課程保存，再擴大使用。

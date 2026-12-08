@@ -1,0 +1,194 @@
+/**
+ * 可中斷接續的部署工作。每次可能變更雲端前，先寫入本機加密日誌。
+ * 更新不執行初始化、不讀寫 Script Properties 或課程 Drive 檔案。
+ */
+import {id,clone,cleanFiles,digest,entry,identify,mergeUpdate,withWeb,seal,publicJob} from './model.mjs';
+import {bootstrapFiles} from './bootstrap.mjs';
+export class Engine {
+  constructor({api,store,bundle,open,onChange=()=>{}}) { Object.assign(this,{api,store,bundle,open,onChange});this.busy=false; }
+  async save(job) { await this.store.put(job.id,job);this.onChange(publicJob(job)); }
+  async owned(scriptId,account) {
+    const meta=await this.api.owner(scriptId);
+    if(meta.trashed||!meta.owners?.some(o=>o.me&&o.emailAddress?.toLowerCase()===account.email)) throw Error('只有原專案擁有者可安裝或更新這個 MyPad。');
+    return meta;
+  }
+  async newInstall(account,title='MyPad 共學牆') {
+    const job={id:id(),mode:'install',phase:'create-project',account:clone(account),startedAt:new Date().toISOString(),bundleVersion:this.bundle.version};
+    job.title=(String(title).trim().slice(0,70)||'MyPad 共學牆')+' · '+job.id.slice(0,8);
+    job.receiptName='MyPad 安裝回條 - '+job.id;job.receiptNonce=id();
+    await this.save(job);return job;
+  }
+  async newUpdate(account,scriptId,deploymentId) {
+    const meta=await this.owned(scriptId,account), original=cleanFiles((await this.api.content(scriptId)).files);
+    identify(original);
+    const deployed=await this.api.deployment(scriptId,deploymentId), web=entry(deployed);
+    if(!deployed.deploymentConfig.versionNumber) throw Error('不能更新測試部署，請選擇正式 /exec 部署。');
+    // 若有未發布的程式修改，先停止，避免替老師把尚未完成的草稿發布出去。
+    const live=cleanFiles((await this.api.content(scriptId,deployed.deploymentConfig.versionNumber)).files);
+    if(digest(original)!==digest(live)) throw Error('專案存在尚未發布的修改。請先保存並處理編輯器草稿，再使用一鍵更新。');
+    const desired=mergeUpdate(original,this.bundle.files,web);
+    const job={id:id(),mode:'update',phase:'upload',account:clone(account),scriptId,deploymentId,title:meta.name,webUrl:web.url,webConfig:web.entryPointConfig,original,desired,originalDigest:digest(original),desiredDigest:digest(desired),oldConfig:clone(deployed.deploymentConfig),oldVersion:deployed.deploymentConfig.versionNumber,startedAt:new Date().toISOString(),bundleVersion:this.bundle.version};
+    // 完整來源備份先持久化；包含客製檔案但不送回前端、不上傳 GitHub。
+    await this.save(job);return job;
+  }
+  async sameDeployment(job,allowNew=true) {
+    const d=await this.api.deployment(job.scriptId,job.deploymentId),w=entry(d);
+    if(w.url!==job.webUrl||(![job.oldVersion,...(allowNew?[job.newVersion]:[])].filter(Boolean).includes(d.deploymentConfig.versionNumber))) throw Error('雲端部署已被其他操作變更，工具已停止，避免覆蓋他人的更新。');
+    if(job.mode==='update'&&['access','executeAs'].some(k=>w.entryPointConfig[k]!==job.webConfig[k])) throw Error('原部署的存取設定已變更，停止更新。');
+    return d;
+  }
+  async upload(job,files,allowedDigests) {
+    const current=cleanFiles((await this.api.content(job.scriptId)).files),target=digest(files);
+    if(digest(current)===target)return;
+    if(!allowedDigests.includes(digest(current))) throw Error('雲端程式已被其他視窗修改，停止覆蓋；原備份仍保留。');
+    await this.api.putContent(job.scriptId,files);
+    if(digest((await this.api.content(job.scriptId)).files)!==target) throw Error('上傳後內容比對不符，尚未切換正式部署。');
+  }
+  async version(job,key,files) {
+    const description='MyPad '+this.bundle.version+' / '+job.id+' / '+key;
+    const matches=(await this.api.versions(job.scriptId)).filter(v=>v.description===description);
+    let version=matches[0];
+    if(!version){
+      if(job.pendingVersion===key) throw Error('上次建立版本的結果尚未確認，請稍後再按繼續；工具不會重複建立版本。');
+      job.pendingVersion=key;await this.save(job);
+      try { version=await this.api.createVersion(job.scriptId,description); }
+      catch(error){if(error.status && error.status<500){job.pendingVersion=null;await this.save(job);}throw error;}
+    }
+    if(digest((await this.api.content(job.scriptId,version.versionNumber)).files)!==digest(files)) throw Error('雲端版本內容比對不符，停止發布。');
+    job.pendingVersion=null;await this.save(job);return version.versionNumber;
+  }
+  async run(job,account) {
+    if(this.busy)throw Error('正在處理另一項操作，請稍候。');
+    if(job.account.sub!==account.sub)throw Error('請使用建立這項工作的原教師帳號。');
+    if(job.bundleVersion!==this.bundle.version)throw Error('此工作使用不同的雲端版本，請以原安裝工具完成或復原。');
+    this.busy=true;job.error='';
+    try {
+      if(job.mode==='update') await this.update(job);
+      else await this.install(job);
+      return publicJob(job);
+    }catch(e){job.error=e.message;await this.save(job);throw e;}finally{this.busy=false;}
+  }
+  async update(job) {
+    await this.owned(job.scriptId,job.account);
+    if(job.phase==='upload'){
+      await this.sameDeployment(job,false);
+      await this.upload(job,job.desired,[job.originalDigest]);
+      job.phase='version';await this.save(job);
+    }
+    if(job.phase==='version'){
+      await this.sameDeployment(job,false);
+      if(digest((await this.api.content(job.scriptId)).files)!==job.desiredDigest) throw Error('版本建立前發現其他程式修改，已停止。');
+      job.newVersion=await this.version(job,'update',job.desired);job.phase='publish';await this.save(job);
+    }
+    if(job.phase==='publish'){
+      const d=await this.sameDeployment(job);
+      if(d.deploymentConfig.versionNumber!==job.newVersion)await this.api.updateDeployment(job.scriptId,job.deploymentId,{...job.oldConfig,versionNumber:job.newVersion,description:'MyPad '+job.bundleVersion});
+      const checked=await this.sameDeployment(job);
+      if(checked.deploymentConfig.versionNumber!==job.newVersion)throw Error('正式版本尚未確認，請繼續核對。');
+      job.phase='complete';job.completedAt=new Date().toISOString();await this.save(job);
+    }
+  }
+  async configure(job,client) {
+    if(job.mode!=='install'||job.phase!=='google-settings')throw Error('目前工作尚未到 Google 登入設定階段。');
+    if(!client.redirect_uris.includes(job.webUrl))throw Error('此 JSON 的重新導向 URI 未包含本看板網址。請在 Google 儲存正確 URI 後，重新下載 JSON 匯入。');
+    const config={schema:1,version:'0.2.69',nonce:id(),email:job.account.email,scriptId:job.scriptId,webAppUrl:job.webUrl,clientId:client.client_id,clientSecret:client.client_secret,pickerEnabled:false,entryMode:'google',publicAppUrl:job.webUrl,oauthRedirectUrl:job.webUrl};
+    const sealed=seal({jobId:job.id,receiptNonce:job.receiptNonce,config});
+    job.bootstrapKey=sealed.key;job.envelope=sealed.envelope;
+    job.configuredBootstrap=bootstrapFiles(this.bundle.files,job,sealed.envelope);job.phase='upload-settings';await this.save(job);
+  }
+  async install(job) {
+    if(job.phase==='create-project'){
+      const found=(await this.api.projects()).filter(x=>x.name===job.title);
+      if(found.length>1)throw Error('找到重複名稱的專案，請先確認要接續的專案。');
+      if(found.length)job.scriptId=found[0].id;
+      else {
+        if(job.projectRequested)throw Error('上次建立專案的結果仍未出現在清單，請稍後繼續；工具不會重複建立。');
+        job.projectRequested=true;await this.save(job);
+        try { job.scriptId=(await this.api.createProject(job.title)).scriptId; }
+        catch(error){if(error.status && error.status<500){job.projectRequested=false;await this.save(job);}throw error;}
+      }
+      job.phase='prepare-bootstrap';await this.save(job);
+    }
+    await this.owned(job.scriptId,job.account);
+    if(job.phase==='prepare-bootstrap'){
+      job.initialBootstrap=bootstrapFiles(this.bundle.files,job);
+      const current=cleanFiles((await this.api.content(job.scriptId)).files || []);
+      if(!job.initialDigest){
+        if(current.some(f=>f.type!=='JSON'))throw Error('新建專案已有其他程式，停止覆蓋。');
+        job.initialDigest=digest(current);await this.save(job);
+      }
+      await this.upload(job,job.initialBootstrap,[job.initialDigest]);
+      job.bootstrapVersion=await this.version(job,'private',job.initialBootstrap);
+      job.phase='private-deploy';await this.save(job);
+    }
+    if(job.phase==='private-deploy'){
+      const description='MyPad private install '+job.id;
+      let dep=(await this.api.deployments(job.scriptId)).find(d=>d.deploymentConfig.description===description);
+      if(!dep){
+        if(job.deploymentRequested)throw Error('上次部署結果尚未確認，請稍後繼續，避免建立重複入口。');
+        job.deploymentRequested=true;await this.save(job);
+        try { dep=await this.api.createDeployment(job.scriptId,{versionNumber:job.bootstrapVersion,manifestFileName:'appsscript',description}); }
+        catch(error){if(error.status && error.status<500){job.deploymentRequested=false;await this.save(job);}throw error;}
+      }
+      const web=entry(dep);if(web.entryPointConfig.access!=='MYSELF')throw Error('安裝入口未保持私人，停止處理。');
+      job.deploymentId=dep.deploymentId;job.webUrl=web.url;job.oldVersion=dep.deploymentConfig.versionNumber;
+      job.phase='google-settings';await this.save(job);return;
+    }
+    if(job.phase==='google-settings')return;
+    if(job.phase==='upload-settings'){
+      const d=await this.api.deployment(job.scriptId,job.deploymentId);
+      if(entry(d).entryPointConfig.access!=='MYSELF'||entry(d).url!==job.webUrl)throw Error('私人安裝部署被變更，已停止。');
+      await this.upload(job,job.configuredBootstrap,[digest(job.initialBootstrap)]);
+      job.configuredVersion=await this.version(job,'configured-private',job.configuredBootstrap);
+      job.phase='authorize';await this.save(job);
+    }
+    if(job.phase==='authorize'){
+      const d=await this.api.deployment(job.scriptId,job.deploymentId);
+      if(![job.oldVersion,job.configuredVersion].includes(d.deploymentConfig.versionNumber)||entry(d).entryPointConfig.access!=='MYSELF')throw Error('安裝部署已變更，請先核對。');
+      if(d.deploymentConfig.versionNumber!==job.configuredVersion)await this.api.updateDeployment(job.scriptId,job.deploymentId,{scriptId:job.scriptId,versionNumber:job.configuredVersion,manifestFileName:'appsscript',description:'MyPad private install '+job.id});
+      job.phase='awaiting-google';await this.save(job);
+      await this.open(job.webUrl+'#'+job.bootstrapKey);return;
+    }
+    if(job.phase==='awaiting-google'){
+      const receipts=await this.api.receipt(job.receiptName);
+      const receipt=receipts.map(r=>{try{return r.owners?.some(o=>o.me)?JSON.parse(r.description || ''):null;}catch{return null;}}).find(r=>r&&r.nonce===job.receiptNonce&&r.jobId===job.id&&r.scriptId===job.scriptId&&r.webAppUrl===job.webUrl&&r.configSaved&&r.driveReadBack&&r.independentFolder);
+      if(!receipt)return;
+      job.receiptVerified=true;job.phase='finalize';await this.save(job);
+    }
+    if(job.phase==='finalize'){
+      if(!job.receiptVerified)throw Error('尚未收到 Google 完成回條，不能公開看板。');
+      const d=await this.api.deployment(job.scriptId,job.deploymentId);
+      if(![job.configuredVersion,job.newVersion].filter(Boolean).includes(d.deploymentConfig.versionNumber))throw Error('部署版本已被修改，停止發布。');
+      const final=withWeb(this.bundle.files,'ANYONE_ANONYMOUS');
+      await this.upload(job,final,[digest(job.configuredBootstrap)]);
+      job.newVersion=await this.version(job,'public',final);job.phase='publish-install';await this.save(job);
+    }
+    if(job.phase==='publish-install'){
+      const d=await this.api.deployment(job.scriptId,job.deploymentId);
+      if(![job.configuredVersion,job.newVersion].includes(d.deploymentConfig.versionNumber)||entry(d).url!==job.webUrl)throw Error('正式入口已被修改，停止發布。');
+      if(d.deploymentConfig.versionNumber!==job.newVersion)await this.api.updateDeployment(job.scriptId,job.deploymentId,{scriptId:job.scriptId,versionNumber:job.newVersion,manifestFileName:'appsscript',description:'MyPad '+job.bundleVersion});
+      const checked=await this.api.deployment(job.scriptId,job.deploymentId);
+      if(entry(checked).url!==job.webUrl||entry(checked).entryPointConfig.access!=='ANYONE_ANONYMOUS'||checked.deploymentConfig.versionNumber!==job.newVersion)throw Error('尚未確認正式部署完成，請繼續核對。');
+      // 完成後清除本機安裝金鑰及密文來源；保留非機密稽核資料。
+      delete job.bootstrapKey;delete job.envelope;delete job.configuredBootstrap;delete job.initialBootstrap;
+      job.phase='complete';job.completedAt=new Date().toISOString();await this.save(job);
+      await this.open(job.webUrl);
+    }
+  }
+  async rollback(job,account) {
+    if(this.busy)throw Error('仍有工作進行中。');
+    if(job.mode!=='update'||job.account.sub!==account.sub||!job.original)throw Error('只能由原老師復原更新工作。');
+    this.busy=true;
+    try {
+      await this.owned(job.scriptId,account);await this.sameDeployment(job);
+      const current=cleanFiles((await this.api.content(job.scriptId)).files);
+      if(![job.originalDigest,job.desiredDigest].includes(digest(current)))throw Error('雲端有其他修改，工具不會用備份覆寫。');
+      // 先讓學生回到原版本，再恢復編輯器；途中斷線仍可重試。
+      await this.api.updateDeployment(job.scriptId,job.deploymentId,job.oldConfig);
+      await this.upload(job,job.original,[job.desiredDigest]);
+      const checked=await this.api.deployment(job.scriptId,job.deploymentId);
+      if(checked.deploymentConfig.versionNumber!==job.oldVersion||entry(checked).url!==job.webUrl)throw Error('復原結果尚未確認。');
+      job.phase='rolled-back';job.error='';await this.save(job);return publicJob(job);
+    }finally{this.busy=false;}
+  }
+}

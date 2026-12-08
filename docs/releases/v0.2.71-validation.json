@@ -14,6 +14,25 @@
     "per-course isolation"
   ],
   "realGoogleLoginRetested": false,
-  "productionCloudDeployed": false,
+  "productionCloudDeployed": true,
+  "productionCloudValidation": {
+    "checkedOn": "2026-12-08",
+    "scope": "Existing Apps Script-only cloud board; existing teacher session reused",
+    "deploymentUrlUnchanged": true,
+    "deployedScriptsAndStylesMatchBuild": true,
+    "joinedStudentCount": 1,
+    "joinedNamesAutomaticallyLoaded": true,
+    "savedRosterCount": 1,
+    "drawsPerformed": 1,
+    "round": 1,
+    "drawIndex": 1,
+    "browserReloadCompleted": true,
+    "rosterRetainedAfterReload": true,
+    "historyAndTimestampRetainedAfterReload": true,
+    "drawnStudentExclusionRetainedAfterReload": true,
+    "newGoogleLoginPerformed": false,
+    "newStudentJoinPerformed": false,
+    "loadTestPerformed": false
+  },
   "installedDesktopUpdated": false
 }

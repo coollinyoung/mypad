@@ -1,0 +1,240 @@
+# MyPad 雲端版｜AI 工作交接手冊
+
+文件更新：2026-12-08。對象：接手維護、修正、部署與發布本專案的 AI。
+
+此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
+
+## 1. 五分鐘掌握目前狀態
+
+| 項目 | 交接基準 |
+| --- | --- |
+| 正確本機目錄 | `C:\Users\user\Desktop\Mypad\github-workshop-publish` |
+| 倉庫 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) |
+| 遠端發布分支／版本 | `main`／`0.2.68` |
+| 此機工作分支 | `fix/word-cloud-capacity`；交接時與遠端 `main` 使用相同發布基準，修改前仍須核對 |
+| 已發布程式提交 | `147924f`，`release: publish v0.2.68 peer-review and section fixes` |
+| Release | [v0.2.68](https://github.com/coollinyoung/mypad/releases/tag/v0.2.68)，已公開、非 prerelease |
+| 既有 PCPS 看板入口 | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
+| 教師部署包 | [MyPad-v0.2.68.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.68/MyPad-v0.2.68.zip) |
+| 研習網站 | [coollinyoung.github.io/mypad](https://coollinyoung.github.io/mypad/) |
+| 資料保存 | Apps Script 操作部署教師的私人 Drive；每板獨立資料夾 |
+| 最新完整本機測試紀錄 | 2026-12-07：672 通過，Google 服務使用模擬環境 |
+| 尚未完成 | 全部真人情境的端到端驗收；完整全自動 Google 安裝器 |
+
+最後功能修正：互評活動開關與齒輪開關曾使用相同 DOM ID；新增欄位後立即更名曾使用舊欄位版號。兩項均已納入 v0.2.68。發布報告記錄 PCPS 原部署更新為 Google 第 32 版並完成匿名前端比對；**本次沒有重跑完整真實師生寫入**。日後部署前重新確認編輯器及版本，不能把「第 32 版」當成永遠不變的現況。
+
+### 勿從舊工作副本開始
+
+最外層 `C:\Users\user\Desktop\Mypad\package.json` 是 0.2.62，`annotated-source/package.json` 是 0.2.58。根目錄的 `src`、`README.txt`、`dist` 與舊發布腳本不是目前版本。**雲端修改、建置與 Git 操作均從本手冊所在倉庫開始。**
+
+Windows 專案在相鄰的 `mypad-standalone`，已有 SQLite 與新北 OpenID；這不代表雲端版也有新北登入。不要跨目錄覆蓋程式或部署包。[Windows 桌面版交接手冊](https://github.com/coollinyoung/mypad-standalone/blob/main/docs/AI-HANDOFF.md) 位於另一個倉庫。
+
+上述絕對路徑與工作分支只描述原維護電腦。其他 AI 由 GitHub 接手時，先 clone 本倉庫的 `main`，以自己的 checkout 根目錄執行本手冊指令；不需要建立同名 Windows 使用者或使用舊工作分支。`artifacts` 中的私有驗收資料不隨 GitHub 提供，公開驗收依下列文件核對。
+
+## 2. 先讀哪些文件
+
+按這個順序了解工作範圍：
+
+1. [README](../README.md)：目前產品能力、下載與限制。
+2. [程式閱讀指南](READING-GUIDE.md)、[架構](ARCHITECTURE.md)：模組與資料流。
+3. [部署指南](DEPLOYMENT.md)：首次安裝、升級、Google 額外服務。
+4. [v0.2.68 發布驗證](releases/v0.2.68-validation.json)：最新發布事實。
+5. [功能檢查](FUNCTIONAL-REVIEW-2026-12-07.md)：逐項功能與真人驗收缺口。
+6. [文字雲可靠保存](WORD-CLOUD-RELIABILITY.md)：250 個虛擬學生的實際數據。
+
+功能檢查文件保留了發布前的「暫不發布／尚未上線」原文；開頭的後續決定與 v0.2.68 發布驗證已說明後來獲准發布。不能只讀舊段落就認定修正還沒發布，也不能因已發布就把缺少的真人驗收改成通過。
+
+## 3. 產品與權限規則
+
+教師可管理多課程、建立空白牆、複製整板、刪除與還原、邀請看板專屬協同教師。教師首頁只彙整**目前這個部署**內具有管理權的看板，不會自動搜尋其他老師的獨立部署。
+
+主要功能包含：欄位與貼文排序／複製、分組投稿限制、留言與回覆、四種反應、投票、抽籤、文字雲、六色便利貼、活動起訖、同儕互評、推薦／置頂、相片集、PDF、YouTube、背景設定、QR／匯出、Classroom 名單與課程分享。
+
+維護時要保留的規則：
+
+- 每次服務端操作重新核對身分、看板資格、功能開關、活動時間與資料版號；不能只隱藏按鈕。
+- 學生只能修改、刪除、還原及拖曳自己的貼文與留言。教師設定、欄位管理、抽籤與文字雲管理限教師。
+- 指定組別限制欄位投稿／移入；其他組仍可依功能與時間設定留言、表情互動。
+- 協同教師權限限定受邀看板；原部署教師權限保留，不向協同教師交付 OAuth 密鑰。
+- 「學生檢視」是教師的畫面預覽，不能代替真實學生帳號驗收權限。
+- 關閉功能通常保留既有內容；活動截止不能清除原貼文、留言或反應。
+- 同儕互評依指派及設定控制可見範圍，不能把全班回饋傳給未授權學生再靠前端隱藏。
+- 相片集最多 20 張；大檔上傳上限以程式常數及實際位元組驗證為準，不能只改畫面文案。
+- 六位數班級代碼更換前確認；分享、QR、投影需使用同一份最新代碼與入口。
+
+## 4. 架構與檔案地圖
+
+```text
+一般瀏覽器
+  → HTTPS app.html 外殼
+    → Apps Script iframe（Index.html）
+      → google.script.run / boardRpc
+        → 身分、權限、Script Lock、資料規則
+          → 教師 Drive 的 board.json／附件／背景
+
+Google 登入 → HTTPS oauth.html → 原部署驗證與一次性交接
+Script Properties → 部署設定、索引、文字雲待保存日誌
+CacheService → 短期身分與快照；不能視為唯一持久資料
+```
+
+| 路徑 | 責任與修改原則 |
+| --- | --- |
+| `src/server.gs` | Apps Script 入口、登入、RPC 與核心保存流程；雲端沒有 `src/server/` 子目錄 |
+| `src/core.js`、`src/bundle.js` | 共用純資料規則，打包為服務端使用的 `MyPadCore` |
+| `src/boards.gs`、`src/storage.gs` | 多板、獨立資料夾、複製與遷移 |
+| `src/attachments.gs`、`src/transfers.gs` | 附件授權、分塊傳輸與匯入 |
+| `src/word-cloud-queue.gs` | 待保存日誌、批次補送、冪等及清空世代 |
+| `src/board-polling.js`、`src/cloud-polling.js` | 整板／文字雲查詢、在途限制與退避 |
+| `src/login-client.js`、`src/hosted-storage.js`、`src/hosted-entry.gs` | verifier、儲存橋接、回跳與新入口整合 |
+| `hosted-entry/` | HTTPS 外殼、OAuth callback 與部署路由 |
+| `src/Index.html`、`src/client.js`、`src/styles.css` | 看板頁面、主控制器與視覺 |
+| `src/*-client.js`、對應 `.js`／`.gs` | 個別功能的 UI、純規則與服務端接線 |
+| `installer/` | 四步快速安裝精靈來源；進度只保存白名單非密鑰資訊 |
+| `src/installer.gs`、`src/appsscript.json` | 初始化、設定與 Apps Script 權限資訊清單 |
+| `tools/build.mjs` | 產生 `dist/Code.gs`、`dist/Index.html`、資訊清單、安裝精靈及示範頁 |
+| `tools/package.mjs`、`tools/teacher-package.mjs` | 建置、測試、白名單教師包與校驗碼 |
+| `tools/verify-teacher-package.mjs` | 檢查實際 ZIP、檔案白名單、雜湊、版本及敏感值樣式 |
+| `test/` | 模擬 Google 服務、純函式、RPC、前端與安裝精靈測試 |
+| `docs/annotation-baseline.json` | 已審閱模組的 AST 基準；不是功能正確性的替代品 |
+| `workshop/` | 兩版簡報共同來源、真實 Google 截圖與互動 |
+| `docs/workshop/`、`docs/downloads/` | 公開簡報及離線教材產物 |
+| `artifacts/`、`release/`、`dist/` | 本機證據及建置產物，不能當作來源直接改完就交付 |
+
+## 5. 資料保存與不可破壞的邊界
+
+老師的 MyPad 根資料夾下，每個看板有獨立子資料夾，保存 `board.json`、附件及自訂背景。Drive 檔案維持私人，透過 MyPad 的身分與看板授權讀取；不要為了方便預覽而改成公開共用。
+
+跨看板複製會建立新識別碼及實體附件／背景副本，分段核對完成後才開放新板。刪除看板是軟刪除，保留附件供還原。舊資料夾整理會複製、回讀及比對後切換，舊檔留存；不要手動刪除備份或用空白 JSON 覆寫舊板。
+
+「課程分享包」是交給另一教師的教材：包含設定、欄位、貼文與教材附件，匯入為新獨立看板；不含留言、反應、班級名單、協同教師、投票紀錄、文字雲答案等互動資料。它不是整個部署的災難復原備份。
+
+保持 operationId、版本衝突檢查與冪等語意。不能為了消除錯誤而略過版號，或在 Drive 尚未確認寫入前顯示「已保存」。
+
+## 6. 登入、分享與外部依賴
+
+PCPS 既有入口為 `https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html`。教師包預設的共用入口基底則是：
+
+```text
+https://coollinyoung.github.io/Google-padlet/mypad-entry/v1/
+app.html?deployment=該老師部署ID
+oauth.html?deployment=該老師部署ID
+```
+
+不同入口用途不能混淆：
+
+- `coollinyoung/mypad` 的 Pages 是研習網站；推送它不等於更新 `Google-padlet` 的正式登入外殼。
+- Apps Script 的 `/exec` 是服務部署；一般分享應使用設定的新入口，避免多 Google 帳號導向錯誤。
+- Google 的授權重新導向 URI 必須與精靈產生的完整 callback 相符，包括部署參數。
+- 子板保留 `board`；首頁／原板使用既有 `view` 路由。登入後不能擅自丟掉原課程目的地。
+
+若需要改入口，必須核對實際靜態站、服務端設定、OAuth callback、分享及 QR；僅修改本倉庫來源不保證外部站已發布。私有專案 ID 或設定請從目前已登入的管理介面與專用本機紀錄定位，不在聊天輸出密鑰。
+
+Google 登入只有基本身分；Drive 與 Classroom 按需額外授權。Classroom 名單是匯入快照，不能宣稱持續與 Google 自動雙向同步。
+
+## 7. 本機開發與測試
+
+已知驗證環境：Windows、PowerShell、Node.js 24.13.0。先確認工作目錄：
+
+```powershell
+Set-Location 'C:\Users\user\Desktop\Mypad\github-workshop-publish'
+git status --short
+git log -1 --oneline
+node --version
+```
+
+新 checkout 或依賴需重建時執行 `npm ci`。一般功能修改可使用：
+
+```powershell
+npm run verify:annotations
+npm run build
+npm test
+npm run preview
+```
+
+`npm run preview` 預設服務於 `http://127.0.0.1:4173/`，是示範／本機驗證，不是正式 Google 保存。與改動相關的測試檔可先單獨執行，例如 `node --test test/section-management.test.mjs`。
+
+若只是加註解，AST 應與審閱基準一致；若是刻意功能修改，先檢查差異與功能測試，再記錄新的審閱基準，不能直接改雜湊讓檢查變綠。不要重新整理整個專案造成無關排版差異。
+
+## 8. 發布教師包與教材
+
+以下只在使用者要求發布時執行；本手冊本身不授權新的外部操作。
+
+1. 核對目標分支、遠端與未提交工作，更新 `package.json`、lockfile、版本文件及下載連結。
+2. 更新對應版本的 `docs/installer-v版本.json` 等封裝輸入；`tools/package.mjs` 會讀取它，不能只改 package 版本就期待成功。
+3. 跑相關功能檢查；最後執行下列封裝程序。`npm run package` 已包含建置及完整測試，不需要無理由重複跑同一批。
+
+```powershell
+npm run verify:annotations
+npm run package
+node tools/verify-teacher-package.mjs
+npm run workshop
+```
+
+4. 解壓實際教師 ZIP，檢查 `START.html` 四步、重新整理保留進度、密鑰不進 localStorage；預覽示範不能冒稱 Google 安裝成功。
+5. 檢查兩套簡報、手機版面、QR 解碼／放大／下載、離線 ZIP。主要簡報來源為 `workshop/deck.mjs`、`install-guide.mjs` 及各功能 slides 模組；不要只改 `docs/workshop` 的產物。
+6. 提交來源、文件與 Pages 所需教材，推送正確倉庫。教師包依白名單產生，不能壓縮整個工作目錄。
+7. 建立新 Release，附教師 ZIP、其 `.sha256`、研習 ZIP 及其 `.sha256`。本倉庫沒有與桌面版相同的正式 `tools/publish.mjs`；依可用 GitHub 工具或已審閱發布腳本操作，不假設有一鍵指令。
+8. 等待 Pages 部署完成，再以未登入的瀏覽器檢查公開網址；下載 Release 附件重新計算 SHA-256。
+9. 記錄提交、Release、Pages、實際雜湊與驗證範圍；不要覆蓋已發布固定版本的附件來偷換內容。
+
+GitHub Pages 來源是 `main` 的 `/docs`。研習共 84 頁／配色，安裝逐步帶做在第 19–46 頁；新增頁面時同步調整頁碼與測試。詳見 [研習網站維護](WORKSHOP-PUBLISHING.md)。
+
+## 9. 更新既有 PCPS 看板
+
+GitHub 發布和 Apps Script 部署是兩件事。更新線上看板時：
+
+1. 定位正確老師、原 Apps Script 專案與部署，備份原程式，核對資料歸屬。
+2. 將本次 `dist/Code.gs`、`dist/Index.html`、`appsscript.json` 更新至原專案，保留 Script Properties、Drive、看板索引與原部署 ID。
+3. 由 v0.2.67 升級 v0.2.68 不增加授權、也不重跑首次 `Setup.gs`。v0.2.66 或更早版本需依部署指南初始化文字雲背景補送。
+4. 若需要 `initializeMyPad`，由部署老師完成必要 Google 授權；核對每分鐘 `flushWordCloudQueue_` 工作。不要因每分鐘排程而承諾一分鐘完成。
+5. 編輯既有部署，選新版本發布，維持原網址；不是建立一個忘記串回原入口的新部署。
+6. 比對正式送出的 JavaScript／CSS 與建置結果；再用獨立測試課程驗證本次變更。
+7. 如涉及寫入，核對重新整理、另一身分及資料完整性。匿名取得 HTML 不能證明師生互動保存正常。
+
+回復時先回到已知正常的部署版本；若改動牽涉資料格式，不可只回舊程式而忽略資料相容性。必要時先暫停變更並核對備份，不能以重建空白看板代替修復。
+
+## 10. 文字雲：目前證據與限制
+
+使用者已選擇維持 **Apps Script／Drive**，暫不引入 Firestore，也暫不要求五秒達標；後續又要求略過重跑 250 人測試。新任 AI 不應自動開啟付費服務、改資料庫架構或重新壓測正式課程。
+
+v0.2.67 單次線上測試，250 個獨立虛擬學生：
+
+| 指標 | 結果 |
+| --- | --- |
+| 完整保存 | 250／250，無缺漏或重複 |
+| 保存確認中位數 | 215.3 秒 |
+| 保存確認 P95 | 474.8 秒 |
+| 最慢確認 | 587.8 秒，約 9 分 48 秒 |
+| 教師改題後全班最慢更新 | 25.4 秒 |
+| 清空後全班最慢更新 | 21.2 秒 |
+
+這不是 250 個真實 Google 帳號或完整瀏覽器繪圖測試，也不是服務時間保證。v0.2.68 未重跑負載。正式包已排除測試入口；倉庫 `tools/capacity-*` 是保留的測試來源，不代表線上入口啟用。未來若獲准測試，結束後仍需核對正式部署與包內沒有測試入口。
+
+整板前景更新基準為 3 秒；文字雲目前採單一在途請求與回應後約 10–15 秒等待、失敗退避。不能把輪詢常數改小就宣稱達成五秒更新。待辦保存於 Script Properties，由重試、讀取與背景工作推進；Drive 寫入確認才顯示成功。
+
+## 11. 尚待真實情境驗收
+
+以下是缺少證據，不等於已確認故障：
+
+- 真實師生重新驗證 v0.2.68 互評活動與齒輪開關分離，以及新增欄位後立即更名。
+- 教師指派互評、受派學生送出、受評作者與第三人核對回饋可見範圍。
+- 不同教師的獨立部署之間傳遞課程包，附件與背景逐檔比對。
+- 至少兩組真實學生驗證指定欄位投稿／移動、跨組討論與重新指派。
+- 學生留言表情、師生同時編輯便利貼、實體相機與觸控裝置。
+- 四步精靈的完整新教師安裝與未來 API 自動化部署器；研究可行不代表功能已實作。
+
+既有活動時間、協同教師名單、100 MB 附件與看板還原等歷史實測，請查對應報告，不必為純文件修改全部重做。安裝簡化研究見 [INSTALLATION-AUTOMATION.md](INSTALLATION-AUTOMATION.md)，若要實作，重新核對官方 API 與目前政策。
+
+## 12. 操作習慣、秘密與交接證據
+
+使用者偏好直接完成已授權工作，不希望重複逐項確認。讀現有對話以保留授權；只有新的必要資訊或當前工具明確要求本人操作時才請使用者協助，並說明原因及來源。Google 密碼、驗證碼與授權畫面不得代填或索取。
+
+禁止把 OAuth JSON、client secret、Picker key、token、session、真實班級資料與瀏覽器 profile 放入 GitHub、部署包、簡報或聊天。`Setup.gs` 是暫存密鑰載體，初始化後應移除；進度檔不得包含密鑰。不要印出整份 Script Properties。
+
+本機 `artifacts/release-v068/` 等資料可協助定位當時發布操作，但不是公開手冊，也不是每支腳本都能無條件重跑。先讀腳本、核對目標，再執行；不要重播帶有正式寫入或一次性授權的舊腳本。
+
+下一次交接請留下：需求、修改檔案、測試命令與結果、真人驗收身分角色／版本／範圍、已知缺口、部署／Release／Pages 是否完成，以及回復方式。未完成工作明列，不用「全部正常」取代證據。
+
+## 13. 給下一個 AI 的任務模板
+
+> 本次維護 MyPad 雲端版，目錄為 `C:\Users\user\Desktop\Mypad\github-workshop-publish`。先讀 `docs/AI-HANDOFF.md`、`README.md`、最新發布驗證與 Git 狀態。不要使用外層舊版 src，不要改桌面版或原課程資料。依本次需求修改、驗證及交付；只有使用者要求發布時才同步 Apps Script／GitHub／教材，並分別報告結果。真實帳號與模擬測試分開記錄。此次需求：＿＿＿＿。

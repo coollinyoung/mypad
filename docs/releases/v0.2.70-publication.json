@@ -1,0 +1,65 @@
+{
+  "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.70",
+  "commit": "63eb15cae133db22880da227acbf256e2718e5a5",
+  "method": "Direct GitHub Release API upload; local build/test and archive checks verified.",
+  "assets": [
+    {
+      "name": "MyPad-v0.2.70.zip",
+      "bytes": 10934357,
+      "sha256": "302e631bcfb2aed6132abb461a7718de91159c3799bad549ca3c96621e7e09a2",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip"
+    },
+    {
+      "name": "MyPad-v0.2.70.zip.sha256",
+      "bytes": 84,
+      "sha256": "eefe4b6da21b61d1e9903cc8b7c5e1f5eef9ee90c0b6cebf6b2fc898ff72df72",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip.sha256"
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11727625,
+      "sha256": "685a2346344f0e685b05a306d00abfdfb4b0c57278432bdcd4042283d1c9f136",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-Teacher-Workshop-RealScreenshots.zip"
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip.sha256",
+      "bytes": 109,
+      "sha256": "a59854d2a352337ab916afe865e83ed29bfd44f79c12b5d9b697d7fed8e6aac0",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256"
+    }
+  ],
+  "pages": {
+    "checkedAt": "2026-12-08T09:58:54.899Z",
+    "unauthenticated": true,
+    "records": [
+      {
+        "url": "https://coollinyoung.github.io/mypad/",
+        "bytes": 32579,
+        "sha256": "6da9616c4b3785dc1b0fcc9abc1adc76909018fc721399219e914b34925a53f3"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html",
+        "bytes": 8921378,
+        "sha256": "a309559a4661df2f0e10041bc416c24982f9863c39c1c4def8ba4b32a35e63b3"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html",
+        "bytes": 8904005,
+        "sha256": "117cacd974a625800fcea93b9ca277aaf7b0f334794778d318baac2c77a32906"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+        "bytes": 11727625,
+        "sha256": "685a2346344f0e685b05a306d00abfdfb4b0c57278432bdcd4042283d1c9f136"
+      },
+      {
+        "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip",
+        "sha256": "302e631bcfb2aed6132abb461a7718de91159c3799bad549ca3c96621e7e09a2"
+      }
+    ],
+    "errors": []
+  },
+  "htmlComparison": "normalized CRLF to LF to match Git attributes",
+  "existingPCPSDeploymentChanged": false,
+  "realGoogleLoginTested": false
+}

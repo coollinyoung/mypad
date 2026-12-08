@@ -1,29 +1,77 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyPad Google 直接入口安裝</title><style>body{background:#f4f7fa;color:#203e4d;font:18px/1.85 system-ui,"Microsoft JhengHei",sans-serif;margin:0}main{max-width:940px;margin:40px auto;padding:45px;background:#fff;border-radius:24px}h1{color:#16483f;font-size:38px}h2{margin-top:42px;border-top:1px solid #dbe5e8;padding-top:24px}a{color:#225ba0;overflow-wrap:anywhere}p{overflow-wrap:anywhere}@media(max-width:650px){main{padding:24px;margin:12px}}</style><main><a href="START.html">← 開啟安裝精靈</a><h1>MyPad v0.2.69 安裝與升級</h1>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyPad Google 直接入口安裝</title><style>body{background:#f4f7fa;color:#203e4d;font:18px/1.85 system-ui,"Microsoft JhengHei",sans-serif;margin:0}main{max-width:940px;margin:40px auto;padding:45px;background:#fff;border-radius:24px}h1{color:#16483f;font-size:38px}h2{margin-top:42px;border-top:1px solid #dbe5e8;padding-top:24px}a{color:#225ba0;overflow-wrap:anywhere}p{overflow-wrap:anywhere}@media(max-width:650px){main{padding:24px;margin:12px}}</style><main><a href="START.html">← 開啟安裝精靈</a><h1>MyPad v0.2.70 安裝與升級</h1>
 <p>本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。</p>
-<h2 id="">下載</h2>
-<p><a href="https://github.com/coollinyoung/mypad/releases/download/v0.2.69/MyPad-v0.2.69.zip">教師部署包 MyPad-v0.2.69.zip</a> · <a href="https://github.com/coollinyoung/mypad/releases/tag/v0.2.69">版本與校驗檔</a></p>
+<h2>下載</h2>
+<p><a href="https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip">教師部署包 MyPad-v0.2.70.zip</a> · <a href="https://github.com/coollinyoung/mypad/releases/tag/v0.2.70">版本與校驗檔</a></p>
 <p>完整解壓縮後開啟 START.html，不需 Node.js、Git 或自行建置。這是雲端版部署精靈，不是 Windows 桌面版安裝 EXE。</p>
-<h2 id="">四步快速安裝</h2>
-<p>1. <strong>建立 MyPad</strong>：以老師帳號在 Apps Script 新建專案，從精靈複製 Code.gs、Index.html、appsscript.json。部署網頁應用程式，執行身分選「我」，存取選「所有人／任何人」。完成 Google 授權，將編輯器與正式 /exec 網址貼回精靈。</p>
+<h2>四步快速安裝</h2>
+<p>1. <strong>建立 MyPad</strong>：以老師帳號在 Apps Script 新建專案，從同一份精靈複製 Code.gs、Index.html、appsscript.json。HTML 名稱只輸入 Index（大寫 I），Google 會自動加上 .html。部署網頁應用程式，執行身分選「我」，存取選「所有人／任何人」。完成 Google 授權，將編輯器與正式 /exec 網址貼回精靈。</p>
 <p>2. <strong>Google 登入</strong>：建立 Google Cloud 專案與 OAuth 品牌，依學校政策選內部或外部。基本登入範圍為 openid、userinfo.email、userinfo.profile。網頁應用程式用戶端的「已授權的重新導向 URI」貼入精靈產生的完整 /exec（不含參數）。下載自己的 JSON，匯入精靈，自動帶入其餘設定。</p>
 <p>3. <strong>Drive 選檔</strong>：預設啟用。啟用 Picker API 與 Drive API，API 金鑰限制 Google Picker API，網站來源使用精靈列出的 docs.google.com、script.google.com、*.googleusercontent.com。選檔需 drive.file 授權；也可在進階選項稍後設定，檔案上傳與老師 Drive 保存照常使用。</p>
 <p>4. <strong>套用並開啟</strong>：複製套用程式到暫存 Setup.gs，執行 runMyPadSetup 並授權。系統建立私人 Drive 資料夾及每分鐘文字雲補送工作。成功後刪除 Setup.gs，更新原部署為新版本。開啟 /exec、登入、選擇課程；從課程內取得學生連結與 QR。</p>
 <p>Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老師完成。精靈會自動填寫可推導欄位、產生設定並保留非密鑰進度；不用逐項勾選或回貼報告。密鑰不存進度、不上傳 GitHub。Google Cloud 是登入管理介面，並未額外架設伺服器或資料庫。</p>
-<h2 id="">學生使用</h2>
+<h2>安裝遇到問題</h2>
+<p><a href="#troubleshooting">完整排錯步驟：版本不一致、Index 大小寫、Google 提示列</a>。請先讀對應錯誤，不必重建專案或刪除課程資料。</p>
+<p>- 精靈與三個正式檔案使用同一份部署包；產品 v0.2.70 的 Setup 設定格式仍為 0.2.69，屬正常相容設定。</p>
+<p>- HTML 名稱須為 Index；修改後要更新原部署的新版本，只有儲存不會更新 /exec。</p>
+<p>- Google 藍色來源列不是安裝失敗，可按 × 暫時關閉；沒有公開的永久隱藏開關。</p>
+<h2>學生使用</h2>
 <p>老師選定課程後分享連結與六位代碼；學生在自己的電腦，以自己的 Google 帳號登入加入。每個瀏覽器設定檔請只登入一個 Google 帳號。若共用電腦，使用分開的 Chrome 設定檔；多帳號切換及學校政策限制請見 <a href="GOOGLE-ONLY-ENTRY.md">直接入口說明</a>。</p>
-<h2 id="">Google 發布與學校政策</h2>
+<h2>Google 發布與學校政策</h2>
 <p>測試中的專案按 Google 提示加入實測帳號；全班使用前依實際授權範圍完成發布、驗證及管理員核准。若驗證要求擁有可驗證網域，不可用本版免除要求，也不可填別人的網域。同校內部使用能否適用例外須依學校政策確認。</p>
-<h2 id="upgrade">升級</h2>
+<a id="upgrade"></a>
+<h2>升級</h2>
 <p>既有看板先更新原專案三個正式檔案並更新原部署，再於 Google OAuth 新增原 /exec 為重新導向 URI。從新版 START.html 第一步產生入口轉換程式，由部署擁有者執行 runMyPadGoogleOnlyUpgrade，刪除暫存檔並更新原部署。保留原 Drive、Script Properties 與部署 ID；不重跑新安裝。重新登入後再分享新連結與 QR。</p>
 <p><a href="GOOGLE-ONLY-ENTRY.md#既有看板轉換保留原資料">完整轉換、復原與不遺失資料的步驟</a>。v0.2.66 或更早版本須由老師另執行 initializeMyPad 完成背景補送排程授權。不要刪除 board.json，不要重設班級碼或憑證。</p>
-<h2 id="classroom">Classroom（選用）</h2>
+<h2>Classroom（選用）</h2>
 <p>啟用 Google Classroom API；新增 classroom.courses.readonly、classroom.rosters.readonly、classroom.profile.emails 三項範圍。在齒輪「班級與資料」連接老師帳號、選擇授課班級、預覽並匯入。只讀取名單，不修改 Classroom；Google 可能要求額外驗證或管理員批准。</p>
-<h2 id="">保存與驗證</h2>
+<h2>保存與驗證</h2>
 <p>每個看板有自己的 Drive 子資料夾，保存 board.json、附件及背景；複製看板會複製附件。Drive 不需設為公開。</p>
 <p>本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。</p>
-<p><a href="https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.69-validation.json">本版驗證</a> · <a href="WORD-CLOUD-RELIABILITY.md">歷史文字雲等待時間</a> · <a href="https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md">教師操作手冊</a></p>
-<h2 id="sources">官方資料</h2>
+<p><a href="https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.70-validation.json">本版驗證</a> · <a href="WORD-CLOUD-RELIABILITY.md">歷史文字雲等待時間</a> · <a href="https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md">教師操作手冊</a></p>
+<h2>官方資料</h2>
 <p>- <a href="https://developers.google.com/apps-script/guides/web">Apps Script 網頁應用程式</a></p>
 <p>- <a href="https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts">多 Google 帳號限制</a></p>
 <p>- <a href="https://developers.google.com/identity/protocols/oauth2/web-server">OAuth 精確回跳規則</a></p>
-<p>- <a href="https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance">正式發布與驗證規則</a></p></main></html>
+<p>- <a href="https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance">正式發布與驗證規則</a></p><h2 id="troubleshooting">MyPad 安裝排錯：版本、Index 檔名與 Google 提示列</h2>
+<p>適用於 v0.2.70 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。</p>
+<h3>先用同一份部署包</h3>
+<p>下載 <a href="https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip">MyPad-v0.2.70.zip</a>，完整解壓縮到新的資料夾。從這個資料夾開啟 <strong>START.html</strong>，並使用它提供的 <strong>Code.gs、Index.html、appsscript.json</strong>。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。</p>
+<p>精靈右上角與主程式 <code>MP.VERSION</code> 是產品版本。本包均為 <strong>0.2.70</strong>；暫存 Setup 設定中的 <code>version</code> 是設定格式版本，本版仍為 <strong>0.2.69</strong>，這是正常的。不要手動把所有版本字串改成相同數字。</p>
+<h3>1. 執行 runMyPadSetup：安裝設定不屬於這個專案</h3>
+<p><strong>畫面訊息：</strong>「安裝設定不屬於這個專案，請重新複製正確的編輯器網址。」</p>
+<p>這個訊息不一定代表網址填錯。程式會一起檢查設定格式、版本、識別碼與專案 ID；舊主程式搭配新精靈，也可能出現相同訊息。這次已在本機重現舊主程式拒絕新版設定的情況，不能只看錯誤行號就判定線上版本。</p>
+<p>1. 回到要安裝的 Apps Script 專案，確認目前登入的是保存作品的教師帳號。複製<strong>這個專案</strong>的編輯器網址，填入精靈第一步；不要填 Google Cloud 專案 ID 或 <code>/exec</code> 網址。</p>
+<p>2. 從同一份新版精靈重新複製三個正式檔案，完整取代原專案對應內容，按儲存。程式碼檔可保留名稱「程式碼.gs」；HTML 名稱須為 <code>Index.html</code>。</p>
+<p>3. 依下方「更新原部署」步驟發布這三個檔案。回到同一份精靈，保留自己的設定，重新匯入自己的 OAuth JSON（密鑰不保存於進度），重新產生並取代暫存 <code>Setup.gs</code>，再執行 <code>runMyPadSetup</code>。</p>
+<p>4. 看到「MyPad 設定完成」後，刪除暫存 <code>Setup.gs</code>、儲存，再次更新原部署，開啟原 <code>/exec</code> 網址。</p>
+<p><strong>預期結果：</strong>安裝設定完成，老師可登入自己的看板。若仍失敗，先比對專案 ID、教師帳號與同包來源；不要刪除檢查條件、只改 Setup 的版本數字，或重新初始化既有課程。</p>
+<p>已經安裝成功、只是更新說明文件的老師，不必重跑 Setup；尚未完成的新安裝才按以上步驟續做。既有外部入口轉換另見 <a href="GOOGLE-ONLY-ENTRY.md#既有看板轉換保留原資料">資料保留升級</a>。</p>
+<h3>2. 開啟看板：找不到名為「Index」的 HTML 檔案</h3>
+<p><strong>畫面訊息：</strong><code>Exception: 找不到名為「Index」的 HTML 檔案</code>。</p>
+<p>MyPad 以 <code>HtmlService.createTemplateFromFile(&#x27;Index&#x27;)</code> 載入網頁。<code>index.html</code> 的小寫 i 與 <code>Index.html</code> 不同。</p>
+<p>1. 在 Apps Script 左側找 HTML 檔。如果是 <code>index.html</code>，從檔案旁的選單重新命名，名稱輸入 <strong>Index</strong>（大寫 I）；Google 會加上 <code>.html</code>，不要輸入成 <code>Index.html.html</code>。</p>
+<p>2. 如果沒有 HTML 檔，按 <strong>＋ → HTML</strong>，名稱輸入 <strong>Index</strong>，再貼入同包精靈的「複製網頁」內容。不要建立成 <code>Index.gs</code> 指令碼。確認清單顯示 <code>Index.html</code> 並儲存。</p>
+<p>3. <strong>更新原部署為新版本</strong>，再重新整理原 <code>/exec</code>。只按儲存，已發布的網址仍可能執行舊版。</p>
+<p><strong>預期結果：</strong>網頁顯示 MyPad 登入頁或看板，不再出現找不到 Index。單純修正 HTML 名稱不需要重跑 <code>runMyPadSetup</code>，也不需要重建 Drive 資料夾。</p>
+<h3>每次改程式後：更新原部署</h3>
+<p>1. 先儲存專案，按 <strong>部署 → 管理部署作業</strong>，選擇正在使用的網頁應用程式。</p>
+<p>2. 按 <strong>鉛筆／編輯</strong>，在「版本」選 <strong>新版本</strong>。</p>
+<p>3. 按 <strong>部署</strong>，等待完成，再開啟原本結尾為 <code>/exec</code> 的網址並重新整理。</p>
+<p>這裡是編輯原部署，不是再次「新增部署作業」。保留原部署 ID、網址、Script Properties 與 Drive 資料夾。Google 的「版本 1、2、3」是部署版本編號，不必等於 MyPad 產品版號；<code>/dev</code> 測試網址也不能取代學生使用的 <code>/exec</code>。</p>
+<h3>3. 頂端藍色 Google 提示列</h3>
+<p><strong>畫面文字：</strong>「這個應用程式是由 Google Apps Script 的使用者建立」。</p>
+<p>這是 Google 提供的來源資訊列，不是 MyPad 安裝失敗，也不是「Google 尚未驗證這個應用程式」的 OAuth 授權警告。兩者處理方式不同。</p>
+<p>1. 若下方已正常顯示 MyPad，可直接使用；無須因這一列重新安裝或更改授權設定。</p>
+<p>2. 若要騰出投影空間，點提示列最右側 <strong>×</strong>。重新整理或下次開啟時，提示列可能再次出現。</p>
+<p>3. 關閉提示列後，可按 MyPad 的 <strong>全螢幕</strong> 進行教學，按 <strong>Esc</strong> 返回。這不會永久更改 Google 提示列。</p>
+<p>截至 2026-12-08，Google 的公開 Apps Script 設定與 HTML Service 文件沒有提供永久移除此列的開關。MyPad 位於 Google 的隔離框架內，不能靠自身 CSS／JavaScript 直接移除外層內容；本版維持 Apps Script＋Drive，不以外部入口或遮蓋手法處理。OAuth 驗證也不等於移除這個來源提示列。</p>
+<h3>若是「目前無法開啟這個檔案」</h3>
+<p>這是另一種問題，不能當成 Index 檔名錯誤。使用同一位教師、單一 Google 帳號的 Chrome 設定檔，從原專案「管理部署作業」重新複製完整 <code>/exec</code>；核對部署仍有效及其存取設定。不同學生可在不同電腦用自己的帳號，不必共用老師帳號。詳見 <a href="GOOGLE-ONLY-ENTRY.md">直接入口限制</a>。</p>
+<h3>求助時提供什麼</h3>
+<p>提供錯誤文字、發生步驟、精靈顯示的產品版本及是否已更新原部署即可。截圖請只擷取錯誤區；不要分享完整 Setup 程式、OAuth JSON、用戶端密鑰、API 金鑰或登入權杖。</p>
+<h3>教材與查證範圍</h3>
+<p>雙配色研習簡報第 <strong>83–85 頁</strong>依序示範這三種狀況，原第 <strong>19–46 頁</strong>安裝流程保留。新增頁的錯誤訊息卡是教學文字重現，不是真實 Google 截圖；既有 Google 操作截圖保留來源。這次使用者最後提供的畫面可確認教師已登入並顯示看板，不代表已重新驗收學生登入或全部功能。</p>
+<p>- <a href="https://developers.google.com/apps-script/concepts/deployments">Google：建立與更新部署</a></p>
+<p>- <a href="https://developers.google.com/apps-script/guides/html">Google：HTML 檔案與 Index 範例</a></p>
+<p>- <a href="https://developers.google.com/apps-script/guides/html/restrictions">Google：HTML Service 隔離限制</a></p>
+<p>- <a href="https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts">Google：多帳號限制</a></p></main></html>

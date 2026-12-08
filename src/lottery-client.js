@@ -2,7 +2,7 @@
  * 【繁體中文註解版】教師抽籤操作與保存流程
  * 收集抽籤名單、模式與不重複設定，先取得服務端結果再播放動畫。
  * resetRound 是開新輪次，必須由老師操作；動畫結束不代表另一次抽籤。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；首次帶入課程學生，保存後才更動正式抽籤名單。
  */
 import { clientWindow, windowLabel, activityNow } from './activity-time.js';
 import { lotteryCandidates, normalizeLotteryNames } from './lottery.js';
@@ -60,6 +60,23 @@ export function setupLottery({ api, context, id, store, handle }) {
   function available() {
     return ui.data ? lotteryCandidates(ui.data) : [];
   }
+  // 載入只建立草稿；老師保存才開始新輪次，避免新學生加入時清除既有已抽紀錄。
+  function joinedNamesToForm() {
+    const names = ui.data?.joinedNames || [];
+    if (!names.length) return false;
+    $('lotteryNames').value = names.join('\n');
+    ui.dirty = true;
+    persist();
+    return true;
+  }
+  function joinedRoster() {
+    const names = ui.data?.joinedNames || [];
+    $('lotteryJoinedSummary').textContent = '已加入課程學生（' + names.length + ' 位）';
+    const list = $('lotteryJoinedList');
+    list.replaceChildren();
+    names.forEach((name) => list.append(make('li', '', name)));
+    $('lotteryJoinedEmpty').hidden = !!names.length;
+  }
   function controls() {
     const saved = !!ui.data,
       paused = context().board?.settings?.lottery === false,
@@ -73,6 +90,7 @@ export function setupLottery({ api, context, id, store, handle }) {
       'generateSeats',
       'seatCount',
       'loadLotteryNames',
+      'loadJoinedLotteryNames',
     ].forEach((k) => ($(k).disabled = blocked || !saved));
     $('lotteryStart').disabled =
       blocked ||
@@ -252,6 +270,7 @@ export function setupLottery({ api, context, id, store, handle }) {
   }
   function render() {
     controls();
+    joinedRoster();
     wheel();
     ring();
     result();
@@ -282,6 +301,8 @@ export function setupLottery({ api, context, id, store, handle }) {
         $('lotteryExclude').checked = local.draft.withoutReplacement;
         ui.dirty = true;
       }
+      // 只在沒有保存名單、沒有本機草稿／待確認操作時自動帶入，舊課程設定保持原樣。
+      const autoLoaded = !local?.draft && !ui.pending && !saved.entries.length && joinedNamesToForm();
       ui.highlight = saved.lastResult?.entryId || null;
       ui.page = Math.max(0, Math.floor(saved.entries.findIndex((e) => e.id === ui.highlight) / 24));
       const index = saved.entries.findIndex((e) => e.id === ui.highlight);
@@ -289,6 +310,8 @@ export function setupLottery({ api, context, id, store, handle }) {
       message(
         ui.pending
           ? '上次操作尚未確認，請按「重試未確認操作」取回結果；不會多抽一次。'
+          : autoLoaded
+            ? '已帶入 ' + saved.joinedNames.length + ' 位已加入學生；請按「儲存名單並開始新一輪」後開始抽籤。'
           : ui.dirty
             ? '已還原尚未保存的名單，保存後才會套用。'
             : '名單與紀錄僅供老師查看，可放大畫面投影給全班。',
@@ -382,6 +405,7 @@ export function setupLottery({ api, context, id, store, handle }) {
         message('名單已就緒，開始新一輪；過去紀錄仍保留。');
       }
       history();
+      joinedRoster();
     } catch (e) {
       if (epoch !== ui.epoch) return;
       const definite = [
@@ -453,6 +477,30 @@ export function setupLottery({ api, context, id, store, handle }) {
     persist();
     controls();
     message('已載入保存的名單。');
+  };
+  $('loadJoinedLotteryNames').onclick = async () => {
+    if (ui.busy || ui.pending) return;
+    const epoch = ui.epoch;
+    ui.busy = true;
+    controls();
+    message('正在讀取已加入課程的學生…');
+    try {
+      const saved = await api('getLotteryState', context().token);
+      if (epoch !== ui.epoch) return;
+      ui.data = saved;
+      message(joinedNamesToForm()
+        ? '已帶入 ' + saved.joinedNames.length + ' 位學生；保存後開始新一輪，過去抽籤紀錄仍保留。'
+        : '目前沒有已加入的學生。請先讓學生用班級代碼加入；原名單保持不變。');
+    } catch (e) {
+      if (epoch !== ui.epoch) return;
+      message(e.message || '無法讀取學生名單，原名單保持不變。', true);
+      if (e.code === 'LOGIN_REQUIRED') handle(e);
+    } finally {
+      if (epoch === ui.epoch) {
+        ui.busy = false;
+        render();
+      }
+    }
   };
   $('saveLottery').onclick = () => {
     try {

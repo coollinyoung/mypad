@@ -1,0 +1,19 @@
+{
+  "version": "0.2.71",
+  "checkedOn": "2026-12-08",
+  "automatedTests": {
+    "passed": 685,
+    "failed": 0
+  },
+  "newChecks": [
+    "joined course students loaded as draft",
+    "teachers and removed members excluded",
+    "same-name students remain distinct",
+    "custom roster and past draw history preserved",
+    "teacher-only permission",
+    "per-course isolation"
+  ],
+  "realGoogleLoginRetested": false,
+  "productionCloudDeployed": false,
+  "installedDesktopUpdated": false
+}

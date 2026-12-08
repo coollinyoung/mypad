@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.70",
+  "sourceVersion": "0.2.71",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed changes from 0.2.69: product/build version literals and teacher package documentation whitelist/report path only. Authentication, setup-format version and board behavior unchanged. HTML help changes reviewed separately. No real Google acceptance claim.",
+  "note": "Reviewed v0.2.71 joined student lottery roster, client draft loading and version/package metadata; authentication and storage schema unchanged. HTML/CSS reviewed separately. 685 mocked-service tests passed.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -251,8 +251,8 @@
     },
     {
       "path": "src/lottery-client.js",
-      "semanticSha256": "4505126e7db2748843a3975b090611d9dc8425b02530429f47da11363c5187f8",
-      "annotatedBytes": 18024
+      "semanticSha256": "52bd213b4c2acb351fd8837987df0b8794e35d1e2b1085f3b52350d63e88e600",
+      "annotatedBytes": 20709
     },
     {
       "path": "src/lottery-view.js",
@@ -261,8 +261,8 @@
     },
     {
       "path": "src/lottery.js",
-      "semanticSha256": "ded6eb9a5fc3dee68a9aa152131b10c8b55559f46c39b4369b0f70f880dce57e",
-      "annotatedBytes": 7309
+      "semanticSha256": "6b412e99f1eae517b03ba693900eb086676d961704889d62d5d8ff5cfaf12bfe",
+      "annotatedBytes": 8446
     },
     {
       "path": "src/menu-client.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "6ede3103bf37ee0e00f82eca02bf5a9da295518a06b3cb05d34ca4358bd9ebf4",
-      "annotatedBytes": 59698
+      "semanticSha256": "e22d8a3461443ffe2ef2361327e56fcdf128a9d9453fca7277e857f376ab14d8",
+      "annotatedBytes": 61232
     },
     {
       "path": "src/share-client.js",
@@ -511,8 +511,8 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "14d0f4717fda531ecac6df59f261a8cc90613dcbeb0b2edc2e5e86a172782054",
-      "annotatedBytes": 6095,
+      "semanticSha256": "9d9e725a71e907c0687af22f94ffdcd2d263599ceb5cc9ba54c30f4d1983a555",
+      "annotatedBytes": 6264,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "a4b9527ddd7cd9592038fcdc7abca63bbff13c154dc849861bbe162ccd507c55",
-      "annotatedBytes": 2974,
+      "semanticSha256": "cecb07ba02394343139aae7e80c79a0b528352758dcace43d3dad4536bf12ec8",
+      "annotatedBytes": 3094,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -566,6 +566,8 @@
     "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
+    "src/lottery-client.js",
+    "src/lottery.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/teacher-package.mjs"

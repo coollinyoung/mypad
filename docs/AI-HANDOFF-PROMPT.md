@@ -18,7 +18,7 @@ https://github.com/coollinyoung/mypad
 2. docs/AI-HANDOFF.md
    https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md
 3. docs/ARCHITECTURE.md：程式架構。
-4. docs/DEPLOYMENT.md 與 docs/GOOGLE-ONLY-ENTRY.md：新安裝、原部署轉換與復原。
+4. docs/DEPLOYMENT.md、docs/INSTALL-TROUBLESHOOTING.md 與 docs/GOOGLE-ONLY-ENTRY.md：新安裝、三項排錯、原部署轉換與復原。
 5. docs/FUNCTIONAL-REVIEW-2026-12-07.md：功能查核與尚待驗收項目。
 6. docs/releases/ 中最新版本的發布驗證紀錄。
 
@@ -31,7 +31,7 @@ https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html
 研習網站：
 https://coollinyoung.github.io/mypad/
 
-交接基準為 v0.2.69；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
+交接基準為 v0.2.70；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
 
 【工作目錄】
 若在原維護電腦，正確目錄是：
@@ -45,7 +45,8 @@ C:\Users\user\Desktop\Mypad\github-workshop-publish
 - 先查看 Git 狀態，保留未提交工作；不要覆蓋另一個桌面版專案。
 - 維持既有課程、附件、背景、角色與權限。寫入測試使用獨立測試看板。
 - 修改 src 後再建置，不要只修改 dist 或公開簡報的產物。
-- v0.2.69 的程式、Release、教師包、兩版 84 頁簡報與離線包已公開，678 項本機測試通過。尚未切換 PCPS 正式部署或完成本版真實 Google 登入驗收。
+- v0.2.70 的程式、Release、教師包、兩版 87 頁簡報與離線包已公開，678 項本機測試通過。尚未切換 PCPS 正式部署或完成本版真實 Google 登入驗收。
+- v0.2.70新增安裝排錯；產品版號與Setup設定格式不同，後者仍為0.2.69。Index大小寫與更新原部署步驟見排錯文件；Google來源列只能暫時關閉。使用者教師登入截圖不能當成完整師生驗收。
 - GitHub 發布、Apps Script 部署與研習網站是不同項目，請分別確認；不再把外部入口當作新安裝必要條件。
 - 每個瀏覽器設定檔只登入一個 Google 帳號；不同學生可在不同電腦登入。同一瀏覽器多 Google 帳號仍受 Apps Script 限制。
 - 既有入口用受保護的 configureGoogleOnlyEntry_ 轉換，只設 MYPAD_ENTRY_MODE=google。先在原 OAuth 加入 /exec，保留原資料與密鑰；新安裝精靈不可覆寫既有設定。

@@ -18,20 +18,20 @@ https://github.com/coollinyoung/mypad
 2. docs/AI-HANDOFF.md
    https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md
 3. docs/ARCHITECTURE.md：程式架構。
-4. docs/DEPLOYMENT.md：安裝、升級與部署。
+4. docs/DEPLOYMENT.md 與 docs/GOOGLE-ONLY-ENTRY.md：新安裝、原部署轉換與復原。
 5. docs/FUNCTIONAL-REVIEW-2026-12-07.md：功能查核與尚待驗收項目。
 6. docs/releases/ 中最新版本的發布驗證紀錄。
 
 【專案定位】
-這是 Google Apps Script 雲端版，使用 Google 帳號登入，資料保存在部署教師的 Google Drive，每個看板有獨立資料夾。
+這是 Google Apps Script 雲端版，使用 Google 帳號登入，資料保存在部署教師的 Google Drive，每個看板有獨立資料夾。v0.2.69 起，新安裝只用老師自己的 Apps Script /exec 作入口及 OAuth 回跳；不需 GitHub Pages、Cloudflare 或學校伺服器。GitHub 僅分送程式與教材。
 
-既有 PCPS 看板入口：
+既有 PCPS 舊入口（本次未轉換，不能作為新安裝預設）：
 https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html
 
 研習網站：
 https://coollinyoung.github.io/mypad/
 
-交接基準為 v0.2.68；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
+交接基準為 v0.2.69；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
 
 【工作目錄】
 若在原維護電腦，正確目錄是：
@@ -45,7 +45,11 @@ C:\Users\user\Desktop\Mypad\github-workshop-publish
 - 先查看 Git 狀態，保留未提交工作；不要覆蓋另一個桌面版專案。
 - 維持既有課程、附件、背景、角色與權限。寫入測試使用獨立測試看板。
 - 修改 src 後再建置，不要只修改 dist 或公開簡報的產物。
-- GitHub、Apps Script 部署、登入外殼與研習網站是不同發布項目，請分別確認。
+- v0.2.69 的程式、Release、教師包、兩版 84 頁簡報與離線包已公開，678 項本機測試通過。尚未切換 PCPS 正式部署或完成本版真實 Google 登入驗收。
+- GitHub 發布、Apps Script 部署與研習網站是不同項目，請分別確認；不再把外部入口當作新安裝必要條件。
+- 每個瀏覽器設定檔只登入一個 Google 帳號；不同學生可在不同電腦登入。同一瀏覽器多 Google 帳號仍受 Apps Script 限制。
+- 既有入口用受保護的 configureGoogleOnlyEntry_ 轉換，只設 MYPAD_ENTRY_MODE=google。先在原 OAuth 加入 /exec，保留原資料與密鑰；新安裝精靈不可覆寫既有設定。
+- Google OAuth、學校政策與發布／驗證要求仍須遵守；不要保證免網域驗證。
 - 更新既有看板時保留原部署 ID、Script Properties 與 Drive 資料。
 - 雲端版目前沒有桌面版的新北 OpenID 登入，不可混淆。
 - 文字雲採 Apps Script／Drive；使用者暫不要求五秒達標，也未同意改用 Firestore。涉及文字雲時先讀 docs/WORD-CLOUD-RELIABILITY.md。

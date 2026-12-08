@@ -10,18 +10,20 @@
 | --- | --- |
 | 正確本機目錄 | `C:\Users\user\Desktop\Mypad\github-workshop-publish` |
 | 倉庫 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) |
-| 遠端發布分支／版本 | `main`／`0.2.68` |
+| 遠端發布分支／版本 | `main`／`0.2.69` |
 | 此機工作分支 | `fix/word-cloud-capacity`；交接時與遠端 `main` 使用相同發布基準，修改前仍須核對 |
-| 已發布程式提交 | `147924f`，`release: publish v0.2.68 peer-review and section fixes` |
-| Release | [v0.2.68](https://github.com/coollinyoung/mypad/releases/tag/v0.2.68)，已公開、非 prerelease |
-| 既有 PCPS 看板入口 | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
-| 教師部署包 | [MyPad-v0.2.68.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.68/MyPad-v0.2.68.zip) |
+| 已發布程式提交 | `08fd09a`，`feat: release Google-only Apps Script entry and installer v0.2.69` |
+| Release | [v0.2.69](https://github.com/coollinyoung/mypad/releases/tag/v0.2.69)，已公開、非 prerelease |
+| 既有 PCPS 舊入口（本次未轉換） | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
+| 教師部署包 | [MyPad-v0.2.69.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.69/MyPad-v0.2.69.zip) |
 | 研習網站 | [coollinyoung.github.io/mypad](https://coollinyoung.github.io/mypad/) |
 | 資料保存 | Apps Script 操作部署教師的私人 Drive；每板獨立資料夾 |
-| 最新完整本機測試紀錄 | 2026-12-07：672 通過，Google 服務使用模擬環境 |
-| 尚未完成 | 全部真人情境的端到端驗收；完整全自動 Google 安裝器 |
+| 最新完整本機測試紀錄 | 2026-12-08：678 通過，Google 服務使用模擬環境 |
+| 尚未完成 | v0.2.69 真實師生直接入口登入／刷新驗收、原 PCPS 入口轉換；完整全自動 Google 安裝器 |
 
-最後功能修正：互評活動開關與齒輪開關曾使用相同 DOM ID；新增欄位後立即更名曾使用舊欄位版號。兩項均已納入 v0.2.68。發布報告記錄 PCPS 原部署更新為 Google 第 32 版並完成匿名前端比對；**本次沒有重跑完整真實師生寫入**。日後部署前重新確認編輯器及版本，不能把「第 32 版」當成永遠不變的現況。
+**最新決策與完成狀態：** 使用者要求雲端版只用 Apps Script＋Drive。v0.2.69 程式、教師 ZIP、雙配色簡報與離線包均已發布，公開下載已比對；交接手冊是在發布完成後更新。新安裝以老師自己的 `/exec` 同時作網頁與 OAuth 回跳，不要求 GitHub Pages 或 Cloudflare。GitHub 僅供分送教材與程式。原 PCPS Google 專案本次沒有部署或轉換；既有外部入口狀態須到現場核對。
+
+歷史 v0.2.68 功能修正：互評活動開關與齒輪開關曾使用相同 DOM ID；新增欄位後立即更名曾使用舊欄位版號。兩項均已納入 v0.2.68。發布報告記錄 PCPS 原部署更新為 Google 第 32 版並完成匿名前端比對；**本次沒有重跑完整真實師生寫入**。日後部署前重新確認編輯器及版本，不能把「第 32 版」當成永遠不變的現況。
 
 ### 勿從舊工作副本開始
 
@@ -38,7 +40,7 @@ Windows 專案在相鄰的 `mypad-standalone`，已有 SQLite 與新北 OpenID�
 1. [README](../README.md)：目前產品能力、下載與限制。
 2. [程式閱讀指南](READING-GUIDE.md)、[架構](ARCHITECTURE.md)：模組與資料流。
 3. [部署指南](DEPLOYMENT.md)：首次安裝、升級、Google 額外服務。
-4. [v0.2.68 發布驗證](releases/v0.2.68-validation.json)：最新發布事實。
+4. [直接入口與資料保留轉換](GOOGLE-ONLY-ENTRY.md)、[v0.2.69 驗證](releases/v0.2.69-validation.json)、[公開發布核對](releases/v0.2.69-publication.json)：本次完成與未完成範圍。
 5. [功能檢查](FUNCTIONAL-REVIEW-2026-12-07.md)：逐項功能與真人驗收缺口。
 6. [文字雲可靠保存](WORD-CLOUD-RELIABILITY.md)：250 個虛擬學生的實際數據。
 
@@ -66,13 +68,12 @@ Windows 專案在相鄰的 `mypad-standalone`，已有 SQLite 與新北 OpenID�
 
 ```text
 一般瀏覽器
-  → HTTPS app.html 外殼
-    → Apps Script iframe（Index.html）
+  → 老師自己的 Apps Script /exec（Index.html）
       → google.script.run / boardRpc
         → 身分、權限、Script Lock、資料規則
           → 教師 Drive 的 board.json／附件／背景
 
-Google 登入 → HTTPS oauth.html → 原部署驗證與一次性交接
+Google 登入 → 原 /exec OAuth callback → 原部署驗證與一次性交接
 Script Properties → 部署設定、索引、文字雲待保存日誌
 CacheService → 短期身分與快照；不能視為唯一持久資料
 ```
@@ -85,8 +86,8 @@ CacheService → 短期身分與快照；不能視為唯一持久資料
 | `src/attachments.gs`、`src/transfers.gs` | 附件授權、分塊傳輸與匯入 |
 | `src/word-cloud-queue.gs` | 待保存日誌、批次補送、冪等及清空世代 |
 | `src/board-polling.js`、`src/cloud-polling.js` | 整板／文字雲查詢、在途限制與退避 |
-| `src/login-client.js`、`src/hosted-storage.js`、`src/hosted-entry.gs` | verifier、儲存橋接、回跳與新入口整合 |
-| `hosted-entry/` | HTTPS 外殼、OAuth callback 與部署路由 |
+| `src/login-client.js`、`src/hosted-storage.js`、`src/hosted-entry.gs` | verifier、儲存、直接回跳與舊外殼相容 |
+| `hosted-entry/` | 舊版外殼相容與復原原始碼；新安裝不使用，教師 ZIP 不包含 |
 | `src/Index.html`、`src/client.js`、`src/styles.css` | 看板頁面、主控制器與視覺 |
 | `src/*-client.js`、對應 `.js`／`.gs` | 個別功能的 UI、純規則與服務端接線 |
 | `installer/` | 四步快速安裝精靈來源；進度只保存白名單非密鑰資訊 |
@@ -110,26 +111,22 @@ CacheService → 短期身分與快照；不能視為唯一持久資料
 
 保持 operationId、版本衝突檢查與冪等語意。不能為了消除錯誤而略過版號，或在 Drive 尚未確認寫入前顯示「已保存」。
 
-## 6. 登入、分享與外部依賴
+## 6. Google 直接入口與舊入口相容
 
-PCPS 既有入口為 `https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html`。教師包預設的共用入口基底則是：
+新安裝設定 `MYPAD_ENTRY_MODE=google`。`hostedEntry_` 在此模式回傳 null，`boardURL_` 與 OAuth 使用 `MYPAD_WEB_APP_URL` 的原 `/exec`。分享、QR、嵌入、文字雲連結與教師首頁由同一路由產生；子板保留 board，首頁保留 view=home，原板保留 view=board。
 
-```text
-https://coollinyoung.github.io/Google-padlet/mypad-entry/v1/
-app.html?deployment=該老師部署ID
-oauth.html?deployment=該老師部署ID
-```
+- 新精靈設定協定版本為 0.2.69。`entryFor` 只產生原 /exec，不接受舊 entryBase；舊進度保留非密鑰欄位，回到 Google 回跳設定步驟。
+- Google OAuth 的已授權重新導向 URI 必須與原 /exec 完全一致，不含 board、view 或其他參數。
+- 沒有模式屬性的舊部署仍使用既有外殼。不能只刪除相容程式，否則會破壞尚未轉換的看板。
+- `configureGoogleOnlyEntry_` 限部署擁有者在編輯器執行；核對身分與部署後只切換模式，保留舊網址、OAuth 密鑰與 Drive ID。新安裝精靈不會靜默切換舊部署。
+- 復原使用原 app/callback 呼叫 `configureHostedEntry_`，回到 hosted 模式；舊網站與 Google URI 必須仍有效。
+- 舊外部網站的登入儲存不會搬到 Google 網站；轉換後第一次需要重新登入。已印出／下載的 QR 與舊書籤不會自動更新。
 
-不同入口用途不能混淆：
+使用條件：**每個瀏覽器設定檔只登入一個 Google 帳號**。不同學生在不同電腦可使用此架構；同一瀏覽器的 Google 多帳號問題仍屬 Apps Script 平台限制，不可宣稱已解決，也不要求全班共用老師帳號。
 
-- `coollinyoung/mypad` 的 Pages 是研習網站；推送它不等於更新 `Google-padlet` 的正式登入外殼。
-- Apps Script 的 `/exec` 是服務部署；一般分享應使用設定的新入口，避免多 Google 帳號導向錯誤。
-- Google 的授權重新導向 URI 必須與精靈產生的完整 callback 相符，包括部署參數。
-- 子板保留 `board`；首頁／原板使用既有 `view` 路由。登入後不能擅自丟掉原課程目的地。
+Google Cloud OAuth、Drive 選檔及 Classroom 的必要授權與學校政策仍適用。免外部網站不等於免 Google 的正式發布／網域驗證要求；若遇到此限制，應說明實際政策，不能保證所有學校帳號皆可零設定使用。Classroom 匯入仍是快照，不是雙向同步。
 
-若需要改入口，必須核對實際靜態站、服務端設定、OAuth callback、分享及 QR；僅修改本倉庫來源不保證外部站已發布。私有專案 ID 或設定請從目前已登入的管理介面與專用本機紀錄定位，不在聊天輸出密鑰。
-
-Google 登入只有基本身分；Drive 與 Classroom 按需額外授權。Classroom 名單是匯入快照，不能宣稱持續與 Google 自動雙向同步。
+`coollinyoung/mypad` 的 Pages 是教材網站，與 `/exec` 執行服務不同；研習網站停機不應影響新的直接入口。PCPS 舊入口 `https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html` 僅作歷史定位，本次未改動。不要將其填入其他教師的安裝設定。
 
 ## 7. 本機開發與測試
 
@@ -185,9 +182,9 @@ GitHub 發布和 Apps Script 部署是兩件事。更新線上看板時：
 
 1. 定位正確老師、原 Apps Script 專案與部署，備份原程式，核對資料歸屬。
 2. 將本次 `dist/Code.gs`、`dist/Index.html`、`appsscript.json` 更新至原專案，保留 Script Properties、Drive、看板索引與原部署 ID。
-3. 由 v0.2.67 升級 v0.2.68 不增加授權、也不重跑首次 `Setup.gs`。v0.2.66 或更早版本需依部署指南初始化文字雲背景補送。
+3. 先更新原部署，再於原 Google OAuth 用戶端新增同一 /exec 回跳 URI，保留舊 URI。由擁有者使用精靈第一步的轉換程式執行 `runMyPadGoogleOnlyUpgrade`；不重跑新安裝 Setup.gs。v0.2.66 或更早版本另需初始化文字雲背景補送。
 4. 若需要 `initializeMyPad`，由部署老師完成必要 Google 授權；核對每分鐘 `flushWordCloudQueue_` 工作。不要因每分鐘排程而承諾一分鐘完成。
-5. 編輯既有部署，選新版本發布，維持原網址；不是建立一個忘記串回原入口的新部署。
+5. 刪除暫存 Upgrade.gs，更新原部署為新版本。從 /exec 重新登入並重新分享連結與 QR；不要建立另一個部署取代原資料。
 6. 比對正式送出的 JavaScript／CSS 與建置結果；再用獨立測試課程驗證本次變更。
 7. 如涉及寫入，核對重新整理、另一身分及資料完整性。匿名取得 HTML 不能證明師生互動保存正常。
 
@@ -208,13 +205,15 @@ v0.2.67 單次線上測試，250 個獨立虛擬學生：
 | 教師改題後全班最慢更新 | 25.4 秒 |
 | 清空後全班最慢更新 | 21.2 秒 |
 
-這不是 250 個真實 Google 帳號或完整瀏覽器繪圖測試，也不是服務時間保證。v0.2.68 未重跑負載。正式包已排除測試入口；倉庫 `tools/capacity-*` 是保留的測試來源，不代表線上入口啟用。未來若獲准測試，結束後仍需核對正式部署與包內沒有測試入口。
+這不是 250 個真實 Google 帳號或完整瀏覽器繪圖測試，也不是服務時間保證。v0.2.68 與 v0.2.69 未重跑負載。正式包已排除測試入口；倉庫 `tools/capacity-*` 是保留的測試來源，不代表線上入口啟用。未來若獲准測試，結束後仍需核對正式部署與包內沒有測試入口。
 
 整板前景更新基準為 3 秒；文字雲目前採單一在途請求與回應後約 10–15 秒等待、失敗退避。不能把輪詢常數改小就宣稱達成五秒更新。待辦保存於 Script Properties，由重試、讀取與背景工作推進；Drive 寫入確認才顯示成功。
 
 ## 11. 尚待真實情境驗收
 
 以下是缺少證據，不等於已確認故障：
+
+- v0.2.69 Google 直接入口：全新教師安裝、既有 PCPS 轉換、真實師生單一 Google 帳號登入、刷新、附件與 QR。678 項模擬回歸不能替代這一輪真人驗收。
 
 - 真實師生重新驗證 v0.2.68 互評活動與齒輪開關分離，以及新增欄位後立即更名。
 - 教師指派互評、受派學生送出、受評作者與第三人核對回饋可見範圍。
@@ -231,10 +230,10 @@ v0.2.67 單次線上測試，250 個獨立虛擬學生：
 
 禁止把 OAuth JSON、client secret、Picker key、token、session、真實班級資料與瀏覽器 profile 放入 GitHub、部署包、簡報或聊天。`Setup.gs` 是暫存密鑰載體，初始化後應移除；進度檔不得包含密鑰。不要印出整份 Script Properties。
 
-本機 `artifacts/release-v068/` 等資料可協助定位當時發布操作，但不是公開手冊，也不是每支腳本都能無條件重跑。先讀腳本、核對目標，再執行；不要重播帶有正式寫入或一次性授權的舊腳本。
+本機 `artifacts/google-only-*` 保存本版瀏覽器與發行核對，`../artifacts/release-069-publication.json` 保存 Release 上傳紀錄。`artifacts/release-v068/` 等歷史資料可協助定位當時發布操作，但不是公開手冊，也不是每支腳本都能無條件重跑。先讀腳本、核對目標，再執行；不要重播帶有正式寫入或一次性授權的舊腳本。
 
 下一次交接請留下：需求、修改檔案、測試命令與結果、真人驗收身分角色／版本／範圍、已知缺口、部署／Release／Pages 是否完成，以及回復方式。未完成工作明列，不用「全部正常」取代證據。
 
 ## 13. 給下一個 AI 的任務模板
 
-> 本次維護 MyPad 雲端版，目錄為 `C:\Users\user\Desktop\Mypad\github-workshop-publish`。先讀 `docs/AI-HANDOFF.md`、`README.md`、最新發布驗證與 Git 狀態。不要使用外層舊版 src，不要改桌面版或原課程資料。依本次需求修改、驗證及交付；只有使用者要求發布時才同步 Apps Script／GitHub／教材，並分別報告結果。真實帳號與模擬測試分開記錄。此次需求：＿＿＿＿。
+> 本次維護 MyPad 雲端版，目錄為 `C:\Users\user\Desktop\Mypad\github-workshop-publish`。先讀 `docs/AI-HANDOFF.md`、`README.md`、最新發布驗證與 Git 狀態。不要使用外層舊版 src，不要改桌面版或原課程資料。雲端版維持 Apps Script＋Drive 直接入口，不擅自加回外部網站依賴。依本次需求修改、驗證及交付；只有使用者要求發布時才同步 Apps Script／GitHub／教材，並分別報告結果。真實帳號與模擬測試分開記錄。此次需求：＿＿＿＿。

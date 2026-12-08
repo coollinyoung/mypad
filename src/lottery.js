@@ -2,7 +2,7 @@
  * 【繁體中文註解版】教師抽籤的名單與不重複抽取規則
  * 將名單、已抽結果、輪次與操作憑據放入看板。抽籤亂數由呼叫端傳入，方便在測試中重現。
  * 圓盤與方塊只是同一抽籤結果的動畫；不能讓前端動畫停在哪裡決定已保存的結果。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；課程成員只作教師可載入的名單，不自動覆寫抽籤紀錄。
  */
 import { requireActivityTime } from './activity-time.js';
 import { fail, isTeacher, checkBoard, requireInteraction } from './core.js';
@@ -77,6 +77,28 @@ export function lotteryCandidates(state) {
   return state.entries.filter((e) => !state.withoutReplacement || !state.excluded.includes(e.id));
 }
 /**
+ * joinedNames：依本看板的有效加入資格取得學生姓名，不以貼文作者或登入快取推算。
+ * 排除授課／協同教師、已移除成員及重複身分；Classroom 尚未加入的名單不算課程成員。
+ * 同名者附名單識別尾碼，仍各有一次機會；不回傳 Email 或身分識別碼給投影畫面。
+ */
+function joinedNames(board) {
+  const people = new Set(), labels = new Set(), names = [];
+  for (const member of board.members || []) {
+    if (member.status !== 'active' || !member.sub || people.has(member.sub) || isTeacher(board, member)) continue;
+    people.add(member.sub);
+    const raw = typeof member.name === 'string' ? member.name : '';
+    const name = raw.replace(/[\x00-\x1f\x7f]/g, ' ').replace(/\s+/g, ' ').trim() || '未命名學生';
+    let label = name.slice(0, 40), number = 2;
+    while (labels.has(label)) {
+      const suffix = '（名單 ' + number++ + '）';
+      label = name.slice(0, 40 - suffix.length) + suffix;
+    }
+    labels.add(label);
+    names.push(label);
+  }
+  return names;
+}
+/**
  * getLotteryState：回傳教師可見的抽籤名單、設定與歷史。
  */
 export function getLotteryState(board, identity) {
@@ -86,6 +108,7 @@ export function getLotteryState(board, identity) {
     revision: s.revision,
     round: s.round,
     entries: s.entries.map((e) => ({ ...e })),
+    joinedNames: joinedNames(board),
     withoutReplacement: s.withoutReplacement,
     excluded: [...s.excluded],
     drawCount: s.drawCount,

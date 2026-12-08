@@ -5489,3 +5489,6 @@ body.sticky-viewing {
 #coTeacherLink {
   margin-top: 8px;
 }
+
+/* 已加入學生名單僅教師可讀；限制長度避免擠出抽籤操作區。 */
+.lottery-joined{margin:12px 0}.lottery-joined summary{cursor:pointer;font-weight:700}.lottery-joined-list{max-height:160px;overflow:auto;padding-left:24px;overflow-wrap:anywhere}

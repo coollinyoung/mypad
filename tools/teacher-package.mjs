@@ -2,7 +2,7 @@
  * 【繁體中文註解版】教師部署包白名單與完整性檢查
  * 只有 TEACHER_FILES 明列的檔案可以加入 ZIP；封裝後重新解開逐項比對，並提供 SHA-256 清單。
  * 新增文件需明確加入白名單，禁止直接把整個工作資料夾連同憑證或班級內容壓縮。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.68 的應用程式行為。
+ * 閱讀索引：README.md、docs/READING-GUIDE.md；本版新增已加入課程學生的抽籤名單來源。
  */
 import { zipSync, unzipSync, strToU8 } from 'fflate';
 import { createHash } from 'node:crypto';
@@ -15,8 +15,9 @@ export const TEACHER_FILES = {
   'appsscript.json': 'dist/appsscript.json',
   'PREVIEW.html': 'dist/PREVIEW.html',
   'README.txt': 'tools/TEACHER-README.txt',
+  'LOTTERY-ROSTER.md': 'docs/LOTTERY-ROSTER.md',
   'VALIDATION.txt': 'tools/INSTALLER-VALIDATION.txt',
-  'INSTALLER-REPORT.json': 'docs/installer-v0.2.70.json',
+  'INSTALLER-REPORT.json': 'docs/installer-v0.2.71.json',
   'FUNCTIONAL-REVIEW.md': 'docs/FUNCTIONAL-REVIEW-2026-12-07.md',
   'FUNCTIONAL-REVIEW.json': 'docs/functional-review-2026-12-07.json',
   'INSTALL-TROUBLESHOOTING.md': 'docs/INSTALL-TROUBLESHOOTING.md',

@@ -6,6 +6,8 @@
 
 讓老師用自己的 Google 帳號建立共學牆，教材、學生作品、附件與背景保存在老師自己的 Google Drive。學生以 Google 帳號登入，再用六位數班級代碼加入。
 
+新增 [MyPad 雲端安裝與更新工具（Windows 測試版）](cloud-installer/README.md)：首次 Google 設定一次，後續記住原看板並一鍵更新，附程式備份與版本復原。內附雲端 0.2.71；本機測試通過，**此工具的真實 Google 安裝／更新仍待獨立測試專案驗收**。它與 `mypad-standalone` 單機教學版是不同產品。
+
 新增 [v0.2.71 抽籤修正](docs/releases/v0.2.71.md)：自動帶入已加入學生，保留自訂名單與歷史；[操作說明](docs/LOTTERY-ROSTER.md)。
 
 目前發布 **v0.2.71 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。

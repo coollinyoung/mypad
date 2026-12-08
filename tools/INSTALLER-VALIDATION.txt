@@ -1,4 +1,4 @@
-MyPad v0.2.69 驗證範圍 — 2026-12-08
+MyPad v0.2.70 驗證範圍 — 2026-12-08
 
 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
@@ -6,3 +6,5 @@ MyPad v0.2.69 驗證範圍 — 2026-12-08
 
 本機測試總數由 TEST-REPORT.txt 與 INSTALLER-REPORT.json 記錄。新增直接入口、QR 解碼、模擬師生 OAuth 回跳、轉換擁有者檢查、Drive 逐位元組保留與密鑰隔離回歸。
 歷史實測見 FUNCTIONAL-REVIEW.md 與 WORD-CLOUD-TEST.json，不能當成本版重新執行。
+
+v0.2.70 本次異動為安裝排錯文件、精靈提示、研習教材與發行版號。使用者截圖顯示教師已登入；不視為本版重新執行師生完整驗收。

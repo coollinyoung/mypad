@@ -1,21 +1,29 @@
-# MyPad v0.2.69 安裝與升級
+# MyPad v0.2.70 安裝與升級
 
 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
 ## 下載
 
-[教師部署包 MyPad-v0.2.69.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.69/MyPad-v0.2.69.zip) · [版本與校驗檔](https://github.com/coollinyoung/mypad/releases/tag/v0.2.69)
+[教師部署包 MyPad-v0.2.70.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip) · [版本與校驗檔](https://github.com/coollinyoung/mypad/releases/tag/v0.2.70)
 
 完整解壓縮後開啟 START.html，不需 Node.js、Git 或自行建置。這是雲端版部署精靈，不是 Windows 桌面版安裝 EXE。
 
 ## 四步快速安裝
 
-1. **建立 MyPad**：以老師帳號在 Apps Script 新建專案，從精靈複製 Code.gs、Index.html、appsscript.json。部署網頁應用程式，執行身分選「我」，存取選「所有人／任何人」。完成 Google 授權，將編輯器與正式 /exec 網址貼回精靈。
+1. **建立 MyPad**：以老師帳號在 Apps Script 新建專案，從同一份精靈複製 Code.gs、Index.html、appsscript.json。HTML 名稱只輸入 Index（大寫 I），Google 會自動加上 .html。部署網頁應用程式，執行身分選「我」，存取選「所有人／任何人」。完成 Google 授權，將編輯器與正式 /exec 網址貼回精靈。
 2. **Google 登入**：建立 Google Cloud 專案與 OAuth 品牌，依學校政策選內部或外部。基本登入範圍為 openid、userinfo.email、userinfo.profile。網頁應用程式用戶端的「已授權的重新導向 URI」貼入精靈產生的完整 /exec（不含參數）。下載自己的 JSON，匯入精靈，自動帶入其餘設定。
 3. **Drive 選檔**：預設啟用。啟用 Picker API 與 Drive API，API 金鑰限制 Google Picker API，網站來源使用精靈列出的 docs.google.com、script.google.com、*.googleusercontent.com。選檔需 drive.file 授權；也可在進階選項稍後設定，檔案上傳與老師 Drive 保存照常使用。
 4. **套用並開啟**：複製套用程式到暫存 Setup.gs，執行 runMyPadSetup 並授權。系統建立私人 Drive 資料夾及每分鐘文字雲補送工作。成功後刪除 Setup.gs，更新原部署為新版本。開啟 /exec、登入、選擇課程；從課程內取得學生連結與 QR。
 
 Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老師完成。精靈會自動填寫可推導欄位、產生設定並保留非密鑰進度；不用逐項勾選或回貼報告。密鑰不存進度、不上傳 GitHub。Google Cloud 是登入管理介面，並未額外架設伺服器或資料庫。
+
+## 安裝遇到問題
+
+[完整排錯步驟：版本不一致、Index 大小寫、Google 提示列](INSTALL-TROUBLESHOOTING.md)。請先讀對應錯誤，不必重建專案或刪除課程資料。
+
+- 精靈與三個正式檔案使用同一份部署包；產品 v0.2.70 的 Setup 設定格式仍為 0.2.69，屬正常相容設定。
+- HTML 名稱須為 Index；修改後要更新原部署的新版本，只有儲存不會更新 /exec。
+- Google 藍色來源列不是安裝失敗，可按 × 暫時關閉；沒有公開的永久隱藏開關。
 
 ## 學生使用
 
@@ -42,7 +50,7 @@ Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老�
 
 本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
-[本版驗證](releases/v0.2.69-validation.json) · [歷史文字雲等待時間](WORD-CLOUD-RELIABILITY.md) · [教師操作手冊](TEACHER-GUIDE.md)
+[本版驗證](releases/v0.2.70-validation.json) · [歷史文字雲等待時間](WORD-CLOUD-RELIABILITY.md) · [教師操作手冊](TEACHER-GUIDE.md)
 
 ## 官方資料
 

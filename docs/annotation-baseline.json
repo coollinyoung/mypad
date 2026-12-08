@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.69",
+  "sourceVersion": "0.2.70",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed functional changes: Google-only installer default, guarded non-destructive entry migration, direct home URL, version and package whitelist. Legacy hosted entry remains compatible. No claim of semantic equivalence to 0.2.68 or real Google login acceptance.",
+  "note": "Reviewed changes from 0.2.69: product/build version literals and teacher package documentation whitelist/report path only. Authentication, setup-format version and board behavior unchanged. HTML help changes reviewed separately. No real Google acceptance claim.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "a0f5cd9fa572e63c7b84a584b9e1d1de50af3c19f26a810953e38897f47e665e",
+      "semanticSha256": "6ede3103bf37ee0e00f82eca02bf5a9da295518a06b3cb05d34ca4358bd9ebf4",
       "annotatedBytes": 59698
     },
     {
@@ -511,8 +511,8 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "88a67f957c5b342d3e2c1fc009fd6649aad315ccb2b2e936ec8b499c61dde772",
-      "annotatedBytes": 6264,
+      "semanticSha256": "14d0f4717fda531ecac6df59f261a8cc90613dcbeb0b2edc2e5e86a172782054",
+      "annotatedBytes": 6095,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "f5b41680f798fd6a7830f524601158b7f5fb5a81bf6abbf622c16c634dec95f2",
-      "annotatedBytes": 2964,
+      "semanticSha256": "a4b9527ddd7cd9592038fcdc7abca63bbff13c154dc849861bbe162ccd507c55",
+      "annotatedBytes": 2974,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -566,11 +566,7 @@
     "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
-    "src/hosted-entry.gs",
-    "src/installer.gs",
     "src/server.gs",
-    "installer/client.js",
-    "installer/core.js",
     "tools/build.mjs",
     "tools/teacher-package.mjs"
   ]

@@ -1,0 +1,52 @@
+{
+  "version": "0.2.70",
+  "date": "2026-12-08",
+  "releaseScope": "Installation documentation, wizard help, slides and package metadata; no login behavior changes.",
+  "entryMode": "google",
+  "automatedTests": {
+    "passed": 678,
+    "failed": 0,
+    "executedAt": "2026-12-08T09:56:47.255Z",
+    "googleServices": "mocked"
+  },
+  "annotationModules": 110,
+  "annotationBaseline": "Only product/build version literals and teacher package whitelist/report path changed among checked JS/GS modules.",
+  "installerBrowser": {
+    "errors": [],
+    "productVersion": "0.2.70",
+    "setupFormat": "0.2.69",
+    "helpVisible": true,
+    "localLinksValid": true,
+    "progressRetained": true,
+    "secretsNotStored": true,
+    "mobileOverflow": false,
+    "googleServices": "not accessed"
+  },
+  "workshopBrowser": {
+    "slides": 87,
+    "desktopChecks": 174,
+    "mobileChecks": 16,
+    "issues": [],
+    "errors": []
+  },
+  "archives": [
+    {
+      "file": "release/MyPad-v0.2.70.zip",
+      "bytes": 10934357,
+      "sha256": "302e631bcfb2aed6132abb461a7718de91159c3799bad549ca3c96621e7e09a2",
+      "entries": 22
+    },
+    {
+      "file": "docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11727625,
+      "sha256": "685a2346344f0e685b05a306d00abfdfb4b0c57278432bdcd4042283d1c9f136",
+      "entries": 3
+    }
+  ],
+  "realGoogleLoginTested": false,
+  "userProvidedTeacherLoginScreenshot": true,
+  "existingPCPSDeploymentChanged": false,
+  "load250Rerun": false,
+  "fiveSecondGuarantee": false,
+  "notes": "Teacher screenshot confirms visible teacher identity and board only. Existing Google screenshots retain their original provenance; new error cards are explicitly text reproductions. Live version mismatch cause was not confirmed by reading the editor; old/new mismatch was reproduced locally during prior diagnosis."
+}

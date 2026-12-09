@@ -2,9 +2,9 @@
 
 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
-## Windows 自動安裝與更新工具（測試版）
+## Windows 自動安裝與更新工具（正式版）
 
-[下載 0.1.0-beta.1 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0-beta.1/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](../cloud-installer/VALIDATION.md)
+[下載 0.1.0 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0/MyPad-Cloud-Installer-0.1.0-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](../cloud-installer/VALIDATION.md)
 
 1. 安裝 EXE，從桌面開啟「MyPad 雲端安裝與更新」。
 2. 首次啟用個人 Apps Script API 存取及 Cloud 專案的 Apps Script／Drive API；建立電腦版 OAuth 用戶端，匯入 JSON 並完成 Google 授權。工具「首次 Google 設定」列有完整五項範圍，測試模式也須加入教師 Email。
@@ -13,7 +13,7 @@
 
 工具內附固定雲端版本，後續新版需先安裝新版工具。新安裝預設不啟用 Picker／Classroom，一般附件上傳不受影響；更新原部署則保留原設定。Windows 加密程式備份不是完整課程備份，移機需重新登入。安裝檔未簽署 Windows 程式碼簽章。
 
-2026-12-09 獨立專案已完成真實安裝與同一 0.2.71 負載重新發布（Google 版本 3 → 4）：URL、有效教師登入、2 個看板、貼文與 84 bytes 文字附件完整。**未涵蓋跨版本遷移、學生登入或線上版本復原**，請先用測試專案。
+2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。
 
 ## 手動安裝替代方案
 

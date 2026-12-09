@@ -10,6 +10,8 @@
 
 雲端程式 **0.2.72** 新增[貼文連結／文件縮圖、右下角看板縮放與最上方 QR 快捷入口](docs/PREVIEWS-ZOOM-QR.md)。本版由 Windows 雲端工具 **0.1.1** 與手動教師部署包共同提供；更新時沿用原部署網址、登入設定與課程資料。
 
+本次開發與發布已於 2026-12-09 完成交付整理；使用者取消的原正式部署後續驗收已明列於[最終驗收紀錄](docs/releases/v0.2.72-validation.json)，不計為測試通過。後續維護請以交接手冊的範圍與最新指示為準。
+
 **[下載 Windows 雲端安裝與更新工具 0.1.1](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.1/MyPad-Cloud-Installer-0.1.1-x64.exe)** · [Release 與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.1) · [圖文安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
 首次完成 Google 必要設定，日後一鍵更新原看板。工具內附雲端 **0.2.72**，課程仍在 Apps Script＋Drive；完成部署後教師電腦可關閉。這與 mypad-standalone 單機教學版是不同產品。

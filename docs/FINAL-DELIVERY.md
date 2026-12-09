@@ -4,6 +4,8 @@
 
 本次交付為 **Windows 雲端安裝與更新工具 0.1.1 正式版**，內附 **MyPad 雲端 0.2.72**。這份清單集中提供原始碼、安裝工具、教學與研習教材，方便保存及分享給其他老師。
 
+**交付狀態：已完成本次發布與整理。** 使用者於 2026-12-09 取消 ilovecoollin 原正式部署的後續驗收；該部署程式已更新，但登入憑證問題與登入後資料查核未驗收通過，不列為本次後續待辦。其他已完成實測與公開下載結果見下方紀錄。
+
 ## 公開網址與下載
 
 | 項目 | 公開網址 | 用途 |
@@ -70,3 +72,5 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 
 - [工具驗證紀錄](https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md)
 - [正式版公開下載與網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.1-publication.json)
+- [v0.2.72 最終驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.72-validation.json)
+- [AI 工作交接手冊](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) · [可直接複製的 AI 接手提示詞](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md)

@@ -13,6 +13,8 @@ const reads = new Set([
   'getWordCloud',
   'getStickyBoard',
   'getAttachment',
+  'getLinkPreview',
+  'getAttachmentThumbnail',
   'getAttachmentChunk',
   'getBoardBackground',
   'getShareInfo',

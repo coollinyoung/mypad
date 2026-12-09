@@ -789,6 +789,13 @@ window.MYPAD_DEMO = {
           ? { done: true, asset: core.publicAsset(a) }
           : core.publicAsset(a);
       }
+      // 示範頁沒有 Apps Script；公開範例只展示卡片，不宣稱已連接正式 Drive。
+      case 'getLinkPreview': {
+        if (String(args[2]).startsWith('https://arcade.padlet.com/game/BKQWx10EjZ'))
+          return { title: 'The Legend of Zelda: The Lost Family Quest | Arcade', description: '讓學習像玩遊戲一樣有趣。', image: 'https://arcade.padlet.com/open-graph/social-preview-image.png?hashid=BKQWx10EjZ&key=social-preview-image-v4' };
+        return {};
+      }
+      case 'getAttachmentThumbnail': return {};
       case 'getAttachment': {
         const p = board.posts.find((p) => p.id === args[1]);
         if (!p || !core.canReadPost(board, identity, p)) throw { message: '無法讀取附件。' };

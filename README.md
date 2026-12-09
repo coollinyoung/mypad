@@ -12,6 +12,8 @@
 
 2026-12-09 已用獨立 Google 專案完成安裝與同負載更新：部署版本 **3 → 4**，原網址與存取設定相同；重整後保留有效教師登入、2 個看板、測試貼文，84 bytes 附件下載 SHA-256 與更新前相同。29 項工具測試通過。**仍為測試版**；跨版本遷移、學生登入與程式復原尚未完成本工具的線上驗收。詳見 [實測紀錄](cloud-installer/VALIDATION.md)。
 
+[公開發布核對紀錄](docs/releases/cloud-installer-v0.1.0-beta.1-publication.json)：免登入重新下載 Windows EXE、HTML 指引、驗證紀錄及離線 ZIP，SHA-256 均與發布來源一致；GitHub Pages 首頁、安裝說明及兩版簡報內容已核對。
+
 新增 [v0.2.71 抽籤修正](docs/releases/v0.2.71.md)：自動帶入已加入學生，保留自訂名單與歷史；[操作說明](docs/LOTTERY-ROSTER.md)。
 
 目前發布 **v0.2.71 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。

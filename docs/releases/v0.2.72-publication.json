@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-09",
+  "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.72",
+  "sourceCommit": "ee059dfadee5c7909d9a49174627a1a6217c760d",
+  "assets": [
+    {
+      "name": "MyPad-v0.2.72.zip",
+      "bytes": 10957875,
+      "sha256": "ad71a939290d3ec3a034c37744eb1514a62f095320ed240b41b84e18212c6ff6",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.72/MyPad-v0.2.72.zip"
+    },
+    {
+      "name": "MyPad-v0.2.72.zip.sha256",
+      "bytes": 84,
+      "sha256": "6b6efb701519c6700d60e02e31e97110a6f46c315b1e9cd8f8607985067f8089",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.72/MyPad-v0.2.72.zip.sha256"
+    }
+  ],
+  "anonymousDownloadHashesVerified": true
+}

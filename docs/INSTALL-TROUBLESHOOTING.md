@@ -1,12 +1,12 @@
 # MyPad 安裝排錯：版本、Index 檔名與 Google 提示列
 
-適用於 v0.2.70 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。
+適用於 v0.2.72 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。
 
 ## 先用同一份部署包
 
-下載 [MyPad-v0.2.70.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip)，完整解壓縮到新的資料夾。從這個資料夾開啟 **START.html**，並使用它提供的 **Code.gs、Index.html、appsscript.json**。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。
+下載 [MyPad-v0.2.72.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.72/MyPad-v0.2.72.zip)，完整解壓縮到新的資料夾。從這個資料夾開啟 **START.html**，並使用它提供的 **Code.gs、Index.html、appsscript.json**。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。
 
-精靈右上角與主程式 `MP.VERSION` 是產品版本。本包均為 **0.2.70**；暫存 Setup 設定中的 `version` 是設定格式版本，本版仍為 **0.2.69**，這是正常的。不要手動把所有版本字串改成相同數字。
+精靈右上角與主程式 `MP.VERSION` 是產品版本。本包均為 **0.2.72**；暫存 Setup 設定中的 `version` 是設定格式版本，本版仍為 **0.2.69**，這是正常的。不要手動把所有版本字串改成相同數字。
 
 ## 1. 執行 runMyPadSetup：安裝設定不屬於這個專案
 

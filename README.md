@@ -6,6 +6,8 @@
 
 讓老師用自己的 Google 帳號建立共學牆，教材、學生作品、附件與背景保存在老師自己的 Google Drive。學生以 Google 帳號登入，再用六位數班級代碼加入。
 
+**[最終交付清單：GitHub、Windows 工具、安裝說明、雙配色簡報與離線包](docs/FINAL-DELIVERY.md)** — 集中保存本次正式版網址，並附可直接轉分享給其他老師的文字。
+
 **[下載 Windows 雲端安裝與更新工具 0.1.0](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0/MyPad-Cloud-Installer-0.1.0-x64.exe)** · [Release 與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0) · [圖文安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
 首次完成 Google 必要設定，日後一鍵更新原看板。工具內附雲端 **0.2.71**，課程仍在 Apps Script＋Drive；完成部署後教師電腦可關閉。這與 mypad-standalone 單機教學版是不同產品。

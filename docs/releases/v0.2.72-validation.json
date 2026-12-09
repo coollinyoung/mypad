@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-09",
+  "cloudVersion": "0.2.72",
+  "installerVersion": "0.1.1",
+  "automated": {
+    "cloudPassed": 698,
+    "installerPassed": 29,
+    "failed": 0,
+    "googleServices": "mocked"
+  },
+  "live": {
+    "testDeployment": {
+      "from": "0.2.71",
+      "to": "0.2.72",
+      "googleVersionBefore": 7,
+      "googleVersionAfter": 8,
+      "sameDeploymentUrl": true,
+      "sameAccessSettings": true,
+      "existingTeacherAndStudentSessionsRetained": true,
+      "existingPostsRetained": 3,
+      "newTestPosts": 1,
+      "pdfPages": 2,
+      "pdfZoom": "200%",
+      "boardZoomReload": "60%",
+      "menuQrFirst": true,
+      "linkImageTitleDescription": true,
+      "linkOpensNewTab": true,
+      "pdfFirstPageThumbnail": true,
+      "privateTextThumbnail": true,
+      "studentDownloadedOriginalAttachmentSha256": "d6b4a390bbbaefd90091172a2087683c3c2f703100ec3e47d6c1fd7525f9dc17",
+      "originalAttachmentMatchesBaseline": true,
+      "installedToolQuickUpdate": true,
+      "finalGoogleVersion": 9,
+      "installedToolRetainedAccountAndTarget": true,
+      "finalSourceDigest": "43a50e0db5ee1c67c2781fb7dd793de11408fdfe67b772f17dfb848085f8368e"
+    },
+    "originalDeployment": {
+      "status": "pending",
+      "reason": "Google editor reports project in trash; awaiting user direction"
+    }
+  },
+  "scopeLimits": "本次沿用有效師生登入，未重新登出授權；沒有重跑 250 人負載測試，不承諾 5 秒同步。網站若無公開預覽圖片、要求登入或拒絕讀取，仍使用名稱／類型卡；不保證所有網址、Office 格式或外部網站皆有縮圖。",
+  "installerVaultUnchanged": true,
+  "workshop": {
+    "slidesPerTheme": 96,
+    "blueAndGreenSlide94VisuallyChecked": true,
+    "offlineArchiveRoundTripMatched": true
+  }
+}

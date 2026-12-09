@@ -71,6 +71,7 @@ const html = (await readFile(path.join(root, 'src/Index.html'), 'utf8'))
     ).replace(/<\/script/gi, '<\\/script'),
   );
 const server =
+  (await readFile(path.join(root, 'src/link-preview.gs'), 'utf8')) + '\n' +
   (await readFile(path.join(root, 'src/hosted-entry.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/server.gs'), 'utf8'));
@@ -151,7 +152,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.71',
+      version: '0.2.72',
       edition: 'zh-TW-annotated',
       capacity250Verified: false, // 整體效能與 250 個真實帳號尚未驗收。
       wordCloud250VirtualPersistenceVerified: true,

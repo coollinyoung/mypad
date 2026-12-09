@@ -584,6 +584,8 @@ function boardRpc(boardId, name, args) {
         uploadAttachment,
         importDriveAttachment,
         getAttachment,
+        getLinkPreview,
+        getAttachmentThumbnail,
         beginAttachmentUpload,
         uploadAttachmentChunk,
         beginDriveImport,

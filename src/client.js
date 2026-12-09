@@ -36,6 +36,9 @@ import { cleanLink, MAX_FILE_BYTES } from './core.js';
 import { setupWordCloud } from './word-cloud-client.js';
 import { setupLottery } from './lottery-client.js';
 import { setupBoardScroll } from './board-scroll.js';
+import { setupBoardZoom } from './board-zoom.js';
+import { setupPreviews } from './link-preview-client.js';
+import { postPreviewLinks, previewURL } from './link-preview.js';
 import { setupSections } from './section-client.js';
 import { setupPostMovement } from './post-move-client.js';
 import { setupResponses } from './responses-client.js';
@@ -1008,6 +1011,7 @@ function render(force = false) {
   document.querySelectorAll('.cards').forEach((e) => (scroll[e.dataset.section] = e.scrollTop));
   imageObserver.disconnect();
   albumUI.resetCards();
+  previewUI.reset();
   $('board').replaceChildren();
   $('sectionJump').replaceChildren();
   $('postSection').replaceChildren();
@@ -1092,18 +1096,8 @@ function render(force = false) {
           const wrap = el('div', 'card-attachment'),
             button = el('button', '', '↓ ' + a.name);
           wrap.dataset.attachmentId = a.id;
-          if (a.mime === 'application/pdf') {
-            const preview = el('button', 'pdf-card-preview');
-            preview.type = 'button';
-            preview.setAttribute('aria-label', '放大 PDF：' + a.name);
-            preview.append(
-              el('span', 'pdf-card-icon', 'PDF'),
-              el('span', '', a.name),
-              el('small', '', '點擊放大閱讀'),
-            );
-            preview.onclick = () => postViewerUI.open(p, a);
-            wrap.append(preview);
-          }
+          if (!/^image\/(png|jpeg|webp|gif)$/.test(a.mime))
+            wrap.append(previewUI.attachment(p, a));
           button.title = '下載附件';
           button.onclick = () => download(p, a, button);
           wrap.append(button);
@@ -1116,7 +1110,9 @@ function render(force = false) {
       youtubeVideos(p).forEach((video) =>
         card.append(createYouTubePreview(video, (v) => postViewerUI.open(p, v))),
       );
-      (p.links || []).forEach((url) => {
+      previewUI.links(p).forEach(preview => card.append(preview));
+      // 無法提供公開預覽的連結仍保留原本安全的開啟方式，不刪除貼文資料。
+      (p.links || []).filter(url => !postPreviewLinks(p).includes(previewURL(url))).forEach((url) => {
         try {
           cleanLink(url);
           if (parseYouTube(url)) return;
@@ -1128,7 +1124,7 @@ function render(force = false) {
           card.append(a);
         } catch {}
       });
-      if (p.body) card.append(el('p', '', p.body));
+      if (p.body && !postPreviewLinks(p).includes(previewURL(p.body.trim()))) card.append(el('p', '', p.body));
       if (p.poll) card.append(pollBox(p));
       const meta = el('div', 'card-meta');
       meta.append(
@@ -2340,6 +2336,15 @@ const boardScroll = setupBoardScroll({
   spacer: $('boardScrollSpacer'),
   previous: $('boardScrollLeft'),
   next: $('boardScrollRight'),
+});
+const boardZoom = setupBoardZoom({
+  board: $('board'), slider: $('boardZoomSlider'), output: $('boardZoomValue'),
+  minus: $('boardZoomOut'), plus: $('boardZoomIn'), reset: $('boardZoomReset'),
+  store, refresh: () => boardScroll.refresh(),
+});
+const previewUI = setupPreviews({
+  context: () => state, api, fileURL, loadPdf: loadPrivatePdf,
+  openAttachment: (post, asset) => postViewerUI.open(post, asset),
 });
 /**
  * applyBoardChange：接收已保存的看板資料並同步相關功能畫面。

@@ -32,11 +32,11 @@ https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html
 研習網站：
 https://coollinyoung.github.io/mypad/
 
-交接基準為雲端 v0.2.71、Windows 雲端工具 0.1.0；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
+交接基準為雲端 v0.2.72、Windows 雲端工具 0.1.1；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
 
 工具 Release：
-https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0
-工具 0.1.0 為正式版，29 項測試通過。獨立專案已完成學生角色加入／投稿、0.2.70→0.2.71→0.2.70 並回到 0.2.71；原網址、有效師生登入、課程、貼文、文字附件保留，升級後新貼文不因復原消失。學生角色使用成人帳號；其他版本遷移、所有附件類型與250人負載不在本次範圍。教材95頁，86–93頁為工具路線。
+https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.1
+工具 0.1.1 內附 0.2.72，工具 29 項、雲端 698 項測試通過。最新縮圖、縮放、QR 與 Google 同網址更新結果見 docs/releases/v0.2.72-validation.json。以下為 0.1.0 歷史驗收：獨立專案已完成學生角色加入／投稿、0.2.70→0.2.71→0.2.70 並回到 0.2.71；原網址、有效師生登入、課程、貼文、文字附件保留，升級後新貼文不因復原消失。學生角色使用成人帳號；其他版本遷移、所有附件類型與250人負載不在本次範圍。教材96頁，86–93頁為工具路線，第94頁為本次三項功能。
 
 【工作目錄】
 若在原維護電腦，正確目錄是：

@@ -2,7 +2,7 @@
   "edition": "zh-TW-annotated",
   "sourceVersion": "0.2.71",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed v0.2.71 joined student lottery roster, client draft loading and version/package metadata; authentication and storage schema unchanged. HTML/CSS reviewed separately. 685 mocked-service tests passed.",
+  "note": "Reviewed v0.2.71 joined student lottery roster, client draft loading and version/package metadata; authentication and storage schema unchanged. HTML/CSS reviewed separately. 685 mocked-service tests passed. 2026-12-09 reviewed workshop packager: copy public installer guide and include guide/validation in offline ZIP; app runtime unchanged.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "0583d7626540b186c23fb106d765e6b19d8f21dd3d1ad44f13e381ada3741a88",
-      "annotatedBytes": 1673
+      "semanticSha256": "c2c2e28ddb2ed986dd07e69979bb7748ee8e44d06ee0d7c2ac519f5d045289f7",
+      "annotatedBytes": 2211
     },
     {
       "path": "tools/package.mjs",

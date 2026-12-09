@@ -1,23 +1,23 @@
 # MyPad 雲端安裝與更新工具
 
-Windows 11 x64 工具 **0.1.0-beta.1**，內附 MyPad 雲端 **0.2.71**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
+Windows 11 x64 工具 **0.1.0**，內附 MyPad 雲端 **0.2.71**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
 
 首次完成 Google 必要設定後，工具會保存原專案與部署。下次開啟按「一鍵更新原看板」，自動備份程式、上傳、核對、建立版本並更新原部署。學生繼續使用原 `/exec` 網址。
 
-**驗證範圍：** 29 項本機自動測試通過。2026-12-09 已在獨立 Google 專案完成真實安裝、教師登入及一鍵更新：部署版本 3 → 4，原網址與存取設定相同；重新整理後保留教師身分、2 個看板及測試貼文，下載附件 SHA-256 與更新前相同。本次使用同一雲端 0.2.71 負載重新發布，驗證部署切換與資料保留，並非跨版本資料遷移；程式復原與學生帳號尚未完成本工具的線上驗收。工具仍為測試版，先用獨立專案；詳見 [驗證紀錄](VALIDATION.md)。
+**正式版驗證範圍：** 2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。 詳見 [驗證紀錄](VALIDATION.md)。
 
 ## 下載與教學
 
-- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0-beta.1/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe)
-- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1)
+- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0/MyPad-Cloud-Installer-0.1.0-x64.exe)
+- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0)
 - [線上 HTML 安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 - [雙配色研習簡報：第 86 頁起](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)
 
-下載不需 GitHub 帳號；首次 Google 設定與本人授權仍需完成。此 beta 不取代既有穩定版教師 ZIP。
+下載不需 GitHub 帳號；首次 Google 設定與本人授權仍需完成。此為工具正式版；既有教師 ZIP 手動部署路線仍保留。
 
 ## 教師使用
 
-1. 執行 `MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
+1. 執行 `MyPad-Cloud-Installer-0.1.0-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
 2. 開啟桌面「MyPad 雲端安裝與更新」。左側「首次 Google 設定」會逐步引導。
 3. 完成以下一次性設定並匯入 JSON，按「連接 Google 帳號」親自選帳號及允許權限。
 4. 新老師使用「建立新的 MyPad」；已有看板的老師使用「更新原有 MyPad」。後者不需重做看板的登入用戶端。
@@ -99,7 +99,7 @@ npm test
 npm run dist
 ```
 
-安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
+安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.0-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
 
 - `desktop/main.cjs`：Electron 特權層，驗證 IPC 來源、串行工作、檔案匯入及 DPAPI。
 - `lib/auth.mjs`：系統瀏覽器 OAuth PKCE、一次性 state 與 loopback callback。
@@ -113,4 +113,4 @@ npm run dist
 
 Google 不提供程式化建立 OAuth 用戶端的正式方式；本人登入、同意權限、使用對象及組織政策仍需在 Google 完成。官方依據：[OAuth 最佳實務](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)、[啟用 Apps Script API 與帳號存取](https://developers.google.com/apps-script/api/how-tos/enable)、[桌面 OAuth 與 loopback](https://developers.google.com/identity/protocols/oauth2/native-app)。
 
-此工具使用 REST 建立與更新專案／部署，沒有使用需要共用標準 Cloud 專案的 `scripts.run`。私人安裝階段透過 Apps Script 自己的授權頁執行初始化。獨立專案已驗證 Google 實際授權、Drive 回條、同網址發布及測試課程保存；其他帳號政策、學生操作與跨版本遷移仍需分別驗證，不能將一次成功視為所有情境通過。
+此工具使用 REST 建立與更新專案／部署，沒有使用需要共用標準 Cloud 專案的 `scripts.run`。私人安裝階段透過 Apps Script 自己的授權頁執行初始化。獨立專案已驗證 Google 實際授權、Drive 回條、同網址發布及測試課程保存；已補驗學生角色投稿與 0.2.70／0.2.71 升級、復原；其他帳號政策、版本遷移與附件類型仍需分別驗證。

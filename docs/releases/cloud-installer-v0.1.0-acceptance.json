@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Taipei",
+  "scope": "獨立 Google 專案；兩個成人真實 Google 帳號分任教師及學生角色",
+  "stages": [
+    {
+      "at": "2026-12-09T09:35:13.220Z",
+      "cloudVersion": "0.2.71",
+      "googleVersion": 4,
+      "sourceSha256": "436ab94135a4233e31e07fedf15067b59ad5857c62a05641c602a5e11e252e73"
+    },
+    {
+      "at": "2026-12-09T09:46:12.860Z",
+      "cloudVersion": "0.2.70",
+      "googleVersion": 5,
+      "sourceSha256": "458f640ea9f521dd7525842c4186393fc901d5138c2c71d82a16eb2cb6fa0fa6"
+    },
+    {
+      "at": "2026-12-09T09:48:55.104Z",
+      "cloudVersion": "0.2.71",
+      "googleVersion": 6,
+      "sourceSha256": "436ab94135a4233e31e07fedf15067b59ad5857c62a05641c602a5e11e252e73"
+    },
+    {
+      "at": "2026-12-09T09:54:02.516Z",
+      "cloudVersion": "0.2.70",
+      "googleVersion": 5,
+      "sourceSha256": "458f640ea9f521dd7525842c4186393fc901d5138c2c71d82a16eb2cb6fa0fa6"
+    },
+    {
+      "at": "2026-12-09T09:57:40.815Z",
+      "cloudVersion": "0.2.71",
+      "googleVersion": 7,
+      "sourceSha256": "436ab94135a4233e31e07fedf15067b59ad5857c62a05641c602a5e11e252e73"
+    }
+  ],
+  "sameDeployment": true,
+  "sameUrl": true,
+  "sameAccessAndExecutor": true,
+  "dataComparisons": [
+    {
+      "files": [
+        "board-before.json",
+        "board-on-old.json",
+        "board-upgraded.json"
+      ],
+      "sha256": "51fc23370bec50a4d392a25466a2d348390bacadc6d615cd2eabe1e9f15eaec8",
+      "identical": true
+    },
+    {
+      "files": [
+        "board-before-rollback.json",
+        "board-rolled-back.json",
+        "board-final.json"
+      ],
+      "sha256": "7779b839de502505b9aede9cb183c4df9f3c3e1fda4b2a356d75a0eb5346449b",
+      "identical": true
+    },
+    {
+      "files": [
+        "root-before.json",
+        "root-final.json"
+      ],
+      "sha256": "4d6532f2d2f857673fba823f25559edb4b5ec5863dac8be457715145cd5510f5",
+      "identical": true
+    },
+    {
+      "files": [
+        "attachment-before.txt",
+        "student-before.txt",
+        "student-rolled-back.txt"
+      ],
+      "sha256": "d6b4a390bbbaefd90091172a2087683c3c2f703100ec3e47d6c1fd7525f9dc17",
+      "identical": true
+    }
+  ],
+  "uiChecks": {
+    "studentJoined": true,
+    "studentPosted": true,
+    "teacherApproved": true,
+    "teacherAndStudentRefreshedAtEveryStage": true,
+    "postCreatedAfterUpgradePreservedAfterRollback": true,
+    "teacherControlsPresent": true,
+    "studentTeacherControlsAbsent": true,
+    "studentAttachmentDownloadedAfterRollback": true
+  },
+  "limitations": [
+    "學生角色非真實在學學生",
+    "沒有每版本重做 OAuth",
+    "僅 0.2.70 與 0.2.71；不推定其他資料遷移",
+    "附件為單一 84 bytes 文字檔",
+    "250 人與 5 秒未重驗"
+  ]
+}

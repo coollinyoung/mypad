@@ -1,4 +1,4 @@
-> 雲端 0.2.71／工具 0.1.0-beta.1：Google 直接入口；95 頁與第 19–46 頁安裝圖解保留，兩種配色同步。研習網站在 GitHub Pages，只用於教材分享，不是看板執行所需服務。
+> 雲端 0.2.71／工具 0.1.0：Google 直接入口；95 頁與第 19–46 頁安裝圖解保留，兩種配色同步。研習網站在 GitHub Pages，只用於教材分享，不是看板執行所需服務。
 
 # MyPad 教師研習網站
 
@@ -38,7 +38,7 @@
 
 ## 教材版本與來源
 
-教材日期為 2026-12-09，依雲端 MyPad 0.2.71 與工具 0.1.0-beta.1 編寫。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94–95 頁為結語與資源。Google 操作使用實測截圖；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `workshop/使用說明.txt`。
+教材日期為 2026-12-09，依雲端 MyPad 0.2.71 與工具 0.1.0 編寫。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94–95 頁為結語與資源。Google 操作使用實測截圖；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `workshop/使用說明.txt`。
 
 簡報中的互動是單人教學示範，不連線至正式班級看板。只有目前頁碼與研習勾選狀態保存在使用者自己的瀏覽器中。
 
@@ -51,7 +51,7 @@
 
 2026-12-09 Windows 工具教材更新
 第 77 頁改為已提供的工具概覽；第 86–93 頁為下載、首次 API／電腦版 OAuth、匯入授權、新看板 Web OAuth、私人初始化、日後一鍵更新與實測界線。第 94–95 頁為結語與資源。原第 19–46 頁手動安裝實圖仍保留，兩條路線擇一；不把舊 Google 圖片改字冒充新截圖。
-工具仍是測試版：實際通過相同 0.2.71 負載重新發布 3→4 及原網址、有效教師登入、課程／貼文／單一文字附件保留；未完成跨版本、學生登入與線上復原驗收。
-工具下載：https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1
+工具 0.1.0 正式版：已通過 0.2.70↔0.2.71 跨版本更新與復原、師生角色加入／投稿／重整、原網址、課程及文字附件保留。學生角色使用成人帳號；沒有擴大至其他版本或所有附件類型。
+工具下載：https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0
 HTML 安裝說明：https://coollinyoung.github.io/mypad/cloud-installer/
 離線包另含 Cloud-Installer-Guide.html 與 Cloud-Installer-Validation.md，可離線閱讀；EXE 另從 Release 下載。

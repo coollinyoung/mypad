@@ -1,4 +1,4 @@
-MyPad 雲端 0.2.71／工具 0.1.0-beta.1 教師研習｜2026-12-09
+MyPad 雲端 0.2.71／工具 0.1.0 教師研習｜2026-12-09
 
 藍白版與墨綠版各 95 頁，安裝圖解仍為第 19–46 頁。Google 畫面為實際截圖，數字對應操作步驟；精靈截圖更新為 v0.2.69 的虛構示範資料。
 
@@ -15,7 +15,7 @@ MyPad 雲端 0.2.71／工具 0.1.0-beta.1 教師研習｜2026-12-09
 
 2026-12-09 Windows 工具教材更新
 第 77 頁改為已提供的工具概覽；第 86–93 頁為下載、首次 API／電腦版 OAuth、匯入授權、新看板 Web OAuth、私人初始化、日後一鍵更新與實測界線。第 94–95 頁為結語與資源。原第 19–46 頁手動安裝實圖仍保留，兩條路線擇一；不把舊 Google 圖片改字冒充新截圖。
-工具仍是測試版：實際通過相同 0.2.71 負載重新發布 3→4 及原網址、有效教師登入、課程／貼文／單一文字附件保留；未完成跨版本、學生登入與線上復原驗收。
-工具下載：https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1
+工具 0.1.0 為正式版。2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。
+工具下載：https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0
 HTML 安裝說明：https://coollinyoung.github.io/mypad/cloud-installer/
 離線包另含 Cloud-Installer-Guide.html 與 Cloud-Installer-Validation.md，可離線閱讀；EXE 另從 Release 下載。

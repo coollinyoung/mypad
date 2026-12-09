@@ -1,10 +1,12 @@
 # MyPad 共學牆｜繁體中文詳細註解版
 
-接手維護請先讀 ：正確工作目錄、架構、部署發布、驗證證據與待辦。
+接手維護請先讀 [雲端版 AI 操作驗收紀錄](docs/VALIDATION.md)：正確工作目錄、架構、部署發布、驗證證據與待辦。
 
-開啟新對話時，可直接複製 ，填入這次需求後交給 AI。
+開啟新對話時，可直接複製 [雲端版 測試學生操作](docs/TEST-STUDENTS.md)，填入這次需求後交給 AI。
 
 讓老師用自己的 Google 帳號建立共學牆，教材、學生作品、附件與背景保存在老師自己的 Google Drive。學生以 Google 帳號登入，再用六位數班級代碼加入。
+
+**[最終交付清單：GitHub、Windows 工具、安裝說明、雙配色簡報與離線包](docs/FINAL-DELIVERY.md)** — 集中保存本次正式版網址，並附可直接轉分享給其他老師的文字。
 
 **[下載 Windows 雲端安裝與更新工具 0.1.0](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0/MyPad-Cloud-Installer-0.1.0-x64.exe)** · [Release 與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0) · [圖文安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 

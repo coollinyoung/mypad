@@ -35,8 +35,21 @@
       "finalSourceDigest": "43a50e0db5ee1c67c2781fb7dd793de11408fdfe67b772f17dfb848085f8368e"
     },
     "originalDeployment": {
-      "status": "pending",
-      "reason": "Google editor reports project in trash; awaiting user direction"
+      "status": "deployed-awaiting-oauth-restoration",
+      "from": "0.2.71",
+      "to": "0.2.72",
+      "googleVersionBefore": 4,
+      "googleVersionAfter": 5,
+      "sameDeploymentUrl": true,
+      "sameAccessSettings": true,
+      "projectEditableAfterRestore": true,
+      "setupNotRerun": true,
+      "scriptPropertiesNotModified": true,
+      "anonymousBrowserScriptsAndStylesMatch": true,
+      "linkPreviewRpcPresent": true,
+      "teacherLoginVerified": false,
+      "courseAndAttachmentLiveVerificationComplete": false,
+      "blocker": "Google returns 401 deleted_client for the pre-existing OAuth client. Owner must restore the deleted client before authenticated checks can continue."
     }
   },
   "scopeLimits": "本次沿用有效師生登入，未重新登出授權；沒有重跑 250 人負載測試，不承諾 5 秒同步。網站若無公開預覽圖片、要求登入或拒絕讀取，仍使用名稱／類型卡；不保證所有網址、Office 格式或外部網站皆有縮圖。",

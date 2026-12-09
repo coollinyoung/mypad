@@ -4,7 +4,16 @@ Windows 11 x64 工具 **0.1.0-beta.1**，內附 MyPad 雲端 **0.2.71**。用來
 
 首次完成 Google 必要設定後，工具會保存原專案與部署。下次開啟按「一鍵更新原看板」，自動備份程式、上傳、核對、建立版本並更新原部署。學生繼續使用原 `/exec` 網址。
 
-**驗證範圍：** 已完成本機自動測試，涵蓋實際 loopback HTTP 回跳、模擬 Google API 更新／中斷／復原，以及呼叫真正 MyPad 安裝函式的模擬 Drive 整合測試。**尚未完成此工具的真實 Google 雲端安裝／更新驗收，請先用獨立測試專案。** 原正式看板未被這次開發更動。不要將本機測試標示為真實 Google 實測。
+**驗證範圍：** 29 項本機自動測試通過。2026-12-09 已在獨立 Google 專案完成真實安裝、教師登入及一鍵更新：部署版本 3 → 4，原網址與存取設定相同；重新整理後保留教師身分、2 個看板及測試貼文，下載附件 SHA-256 與更新前相同。本次使用同一雲端 0.2.71 負載重新發布，驗證部署切換與資料保留，並非跨版本資料遷移；程式復原與學生帳號尚未完成本工具的線上驗收。工具仍為測試版，先用獨立專案；詳見 [驗證紀錄](VALIDATION.md)。
+
+## 下載與教學
+
+- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0-beta.1/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe)
+- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1)
+- [線上 HTML 安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+- [雙配色研習簡報：第 86 頁起](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)
+
+下載不需 GitHub 帳號；首次 Google 設定與本人授權仍需完成。此 beta 不取代既有穩定版教師 ZIP。
 
 ## 教師使用
 
@@ -22,7 +31,7 @@ Windows 11 x64 工具 **0.1.0-beta.1**，內附 MyPad 雲端 **0.2.71**。用來
 
 1. 在 [Apps Script 使用者設定](https://script.google.com/home/usersettings) 開啟 **Google Apps Script API** 存取。
 2. 在自己可管理的 Google Cloud 專案啟用 **Apps Script API** 與 **Google Drive API**。可沿用原 MyPad Cloud 專案，不必刪除原用戶端。
-3. 在 Google Auth Platform 完成品牌／使用對象；測試模式加入老師 Email。資料存取權加入：
+3. 在 Google Auth Platform 完成品牌／使用對象。若發布狀態是「測試」，到「目標對象」→「測試使用者」→「新增使用者」，輸入要登入工具的老師 Email → 按 Enter → 儲存，確認名單出現信箱；即使是專案擁有者也要加入。資料存取權加入：
 
    ```text
    openid
@@ -36,6 +45,10 @@ Windows 11 x64 工具 **0.1.0-beta.1**，內附 MyPad 雲端 **0.2.71**。用來
 5. 按「連接 Google 帳號」，在系統瀏覽器親自完成 Google 授權，回到工具。
 
 工具只讀取 Drive **檔案中繼資料**，用來列出老師的 Apps Script 專案與核對安裝回條，不讀取課程檔案內容。學校政策可能禁止 API 或 OAuth 範圍；這類限制需管理員處理。Google 撤銷／到期時需重新登入，不能保證永久不再授權。
+
+### 登入顯示 403 access_denied（只允許測試人員）
+
+若 Google 明確顯示應用程式處於測試階段、只允許核准的測試人員，先核對**電腦版 JSON 所屬的 Cloud 專案**，將本次登入的完整 Email 加到該專案測試名單並儲存。重新啟動工具的登入請求；舊的等待若已逾時，按「連接 Google 帳號」重試。完成標準是瀏覽器顯示「已連接 Google」，且 Windows 工具右上方顯示帳號、安裝按鈕已啟用；只在 Cloud 設定頁看到自己的 Email 不代表工具已授權。無須為此刪除 JSON、重建專案或公開發布應用程式。其他 403 錯誤須依 Google 文字另外判斷。
 
 ### B. 建立全新 MyPad 的登入用戶端（每個獨立系統一次）
 
@@ -100,4 +113,4 @@ npm run dist
 
 Google 不提供程式化建立 OAuth 用戶端的正式方式；本人登入、同意權限、使用對象及組織政策仍需在 Google 完成。官方依據：[OAuth 最佳實務](https://developers.google.com/identity/protocols/oauth2/resources/best-practices)、[啟用 Apps Script API 與帳號存取](https://developers.google.com/apps-script/api/how-tos/enable)、[桌面 OAuth 與 loopback](https://developers.google.com/identity/protocols/oauth2/native-app)。
 
-此工具使用 REST 建立與更新專案／部署，沒有使用需要共用標準 Cloud 專案的 `scripts.run`。私人安裝階段透過 Apps Script 自己的授權頁執行初始化。下一步驗收應使用獨立測試專案，確認 Google 實際授權頁、Drive 回條、同網址發布及既有課程保存，再擴大使用。
+此工具使用 REST 建立與更新專案／部署，沒有使用需要共用標準 Cloud 專案的 `scripts.run`。私人安裝階段透過 Apps Script 自己的授權頁執行初始化。獨立專案已驗證 Google 實際授權、Drive 回條、同網址發布及測試課程保存；其他帳號政策、學生操作與跨版本遷移仍需分別驗證，不能將一次成功視為所有情境通過。

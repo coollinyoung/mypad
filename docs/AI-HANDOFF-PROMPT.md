@@ -1,6 +1,6 @@
 # MyPad 雲端版｜AI 接手提示詞
 
-更新日期：2026-12-08。
+更新日期：2026-12-09。
 
 開啟新的 AI 對話，複製下方整段文字，再將最後的「這次要做的工作」換成您的需求。GitHub 程式碼區塊右上角有複製按鈕。
 
@@ -21,6 +21,7 @@ https://github.com/coollinyoung/mypad
 4. docs/DEPLOYMENT.md、docs/INSTALL-TROUBLESHOOTING.md 與 docs/GOOGLE-ONLY-ENTRY.md：新安裝、三項排錯、原部署轉換與復原。
 5. docs/FUNCTIONAL-REVIEW-2026-12-07.md：功能查核與尚待驗收項目。
 6. docs/releases/ 中最新版本的發布驗證紀錄。
+7. cloud-installer/README.md、VALIDATION.md：Windows 雲端管理工具（非 SQLite 單機版）；安裝、更新、安全模型與真人驗收界線。
 
 【專案定位】
 這是 Google Apps Script 雲端版，使用 Google 帳號登入，資料保存在部署教師的 Google Drive，每個看板有獨立資料夾。v0.2.69 起，新安裝只用老師自己的 Apps Script /exec 作入口及 OAuth 回跳；不需 GitHub Pages、Cloudflare 或學校伺服器。GitHub 僅分送程式與教材。
@@ -31,7 +32,11 @@ https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html
 研習網站：
 https://coollinyoung.github.io/mypad/
 
-交接基準為 v0.2.70；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
+交接基準為雲端 v0.2.71、Windows 雲端工具 0.1.0-beta.1；開始前請核對 GitHub 最新版本，不要假設版本一直不變。
+
+工具 Release：
+https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1
+工具29項測試通過；獨立專案已完成同0.2.71負載發布3→4與網址、有效教師登入、課程、貼文、文字附件保留。尚未完成跨版本、學生登入及線上復原，不可寫成正式穩定版。教材95頁，86–93頁為新工具路線。
 
 【工作目錄】
 若在原維護電腦，正確目錄是：
@@ -45,7 +50,7 @@ C:\Users\user\Desktop\Mypad\github-workshop-publish
 - 先查看 Git 狀態，保留未提交工作；不要覆蓋另一個桌面版專案。
 - 維持既有課程、附件、背景、角色與權限。寫入測試使用獨立測試看板。
 - 修改 src 後再建置，不要只修改 dist 或公開簡報的產物。
-- v0.2.70 的程式、Release、教師包、兩版 87 頁簡報與離線包已公開，678 項本機測試通過。尚未切換 PCPS 正式部署或完成本版真實 Google 登入驗收。
+- 歷史 v0.2.70 的程式、Release、教師包、兩版 87 頁簡報與離線包已公開，678 項本機測試通過。尚未切換 PCPS 正式部署或完成本版真實 Google 登入驗收。
 - v0.2.70新增安裝排錯；產品版號與Setup設定格式不同，後者仍為0.2.69。Index大小寫與更新原部署步驟見排錯文件；Google來源列只能暫時關閉。使用者教師登入截圖不能當成完整師生驗收。
 - GitHub 發布、Apps Script 部署與研習網站是不同項目，請分別確認；不再把外部入口當作新安裝必要條件。
 - 每個瀏覽器設定檔只登入一個 Google 帳號；不同學生可在不同電腦登入。同一瀏覽器多 Google 帳號仍受 Apps Script 限制。

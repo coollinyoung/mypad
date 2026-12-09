@@ -1,10 +1,27 @@
-# MyPad v0.2.70 安裝與升級
+# MyPad 雲端 0.2.71 安裝與升級
 
 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
-## 下載
+## Windows 自動安裝與更新工具（測試版）
 
-[教師部署包 MyPad-v0.2.70.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip) · [版本與校驗檔](https://github.com/coollinyoung/mypad/releases/tag/v0.2.70)
+[下載 0.1.0-beta.1 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0-beta.1/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](../cloud-installer/VALIDATION.md)
+
+1. 安裝 EXE，從桌面開啟「MyPad 雲端安裝與更新」。
+2. 首次啟用個人 Apps Script API 存取及 Cloud 專案的 Apps Script／Drive API；建立電腦版 OAuth 用戶端，匯入 JSON 並完成 Google 授權。工具「首次 Google 設定」列有完整五項範圍，測試模式也須加入教師 Email。
+3. 新安裝：工具自動建立私人部署；依它提供的 URI 建立 Web OAuth 用戶端，匯入 Web JSON，再完成私人安裝頁授權。回條核對成功後，同網址自動發布正式看板。
+4. 已有看板：選原專案與正式部署，按「備份並更新原看板」；下次按首頁「一鍵更新原看板」。不重建資料夾、不重設登入設定與班級碼。
+
+工具內附固定雲端版本，後續新版需先安裝新版工具。新安裝預設不啟用 Picker／Classroom，一般附件上傳不受影響；更新原部署則保留原設定。Windows 加密程式備份不是完整課程備份，移機需重新登入。安裝檔未簽署 Windows 程式碼簽章。
+
+2026-12-09 獨立專案已完成真實安裝與同一 0.2.71 負載重新發布（Google 版本 3 → 4）：URL、有效教師登入、2 個看板、貼文與 84 bytes 文字附件完整。**未涵蓋跨版本遷移、學生登入或線上版本復原**，請先用測試專案。
+
+## 手動安裝替代方案
+
+以下保留不安裝 Windows 工具的 HTML 精靈流程；兩條路線擇一即可。
+
+### 下載
+
+[教師部署包 MyPad-v0.2.71.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.71/MyPad-v0.2.71.zip) · [版本與校驗檔](https://github.com/coollinyoung/mypad/releases/tag/v0.2.71)
 
 完整解壓縮後開啟 START.html，不需 Node.js、Git 或自行建置。這是雲端版部署精靈，不是 Windows 桌面版安裝 EXE。
 
@@ -48,7 +65,7 @@ Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老�
 
 每個看板有自己的 Drive 子資料夾，保存 board.json、附件及背景；複製看板會複製附件。Drive 不需設為公開。
 
-本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
+雲端程式自動測試使用模擬 Google 服務；Windows 工具另有上方所列的獨立專案真人驗收。此次工具發行未切換其他既有 PCPS 正式部署。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
 [本版驗證](releases/v0.2.70-validation.json) · [歷史文字雲等待時間](WORD-CLOUD-RELIABILITY.md) · [教師操作手冊](TEACHER-GUIDE.md)
 

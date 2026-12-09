@@ -1,14 +1,14 @@
 # MyPad 雲端版｜AI 工作交接手冊
 
-文件更新：2026-12-08。對象：接手維護、修正、部署與發布本專案的 AI。
+文件更新：2026-12-09。對象：接手維護、修正、部署與發布本專案的 AI。
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 新增 Windows 雲端安裝工具（2026-12-08）
+## Windows 雲端工具發布與獨立專案實測（2026-12-09）
 
-`cloud-installer/` 是雲端版的 Electron 管理工具 0.1.0-beta.1，內附雲端 0.2.71。它使用 Apps Script REST API 更新原 deploymentId，首次安裝則透過私人 bootstrap 與 Drive 中繼資料回條完成初始化。請先讀 [工具說明](../cloud-installer/README.md) 與 [驗證報告](../cloud-installer/VALIDATION.md)。不要誤改 SQLite 單機教學版，也不要將工具版本與雲端版本混用。尚未完成真實 Google API 安裝／更新驗收；目前沒有變更原正式看板或既有登入設定。
+`cloud-installer/` 是雲端版的 Electron 管理工具 0.1.0-beta.1，內附雲端 0.2.71。它使用 Apps Script REST API 更新原 deploymentId，首次安裝則透過私人 bootstrap 與 Drive 中繼資料回條完成初始化。請先讀 [工具說明](../cloud-installer/README.md) 與 [驗證報告](../cloud-installer/VALIDATION.md)。不要誤改 SQLite 單機教學版，也不要將工具版本與雲端版本混用。已完成獨立 Google 專案安裝及相同 0.2.71 負載重新發布（3 → 4）：原 /exec、有效教師登入、2 個看板、貼文與 84 bytes 附件雜湊保留。沒有更新其他正式課程。
 
-新增 Google Desktop OAuth JSON 與本人授權是一次性必要操作，不能沿用 Web OAuth JSON 作安裝器登入。工具內的「一鍵更新」使用隨安裝包封裝的固定程式版本，不會自行下載 GitHub 上的任意程式。下次維護需先完成獨立雲端專案的真實安裝、更新、復原與資料保留測試，再標示正式可用。
+新增 Google Desktop OAuth JSON 與本人授權是一次性必要操作，不能沿用 Web OAuth JSON 作安裝器登入。工具內的「一鍵更新」使用隨安裝包封裝的固定程式版本，不會自行下載 GitHub 上的任意程式。[工具 Release](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1) 為 prerelease，不取代穩定雲端 v0.2.71。尚缺跨版本遷移、真實學生登入與線上復原驗收；完成前不要升為正式版。工具 29 項測試通過。公開教材 95 頁，86–93 頁為工具帶做，19–46 頁保留手動路線；GUIDE.html 為公開 HTML 安裝說明的來源。
 
 ## 本次抽籤名單修正（2026-12-08）
 
@@ -20,18 +20,18 @@
 | --- | --- |
 | 正確本機目錄 | `C:\Users\user\Desktop\Mypad\github-workshop-publish` |
 | 倉庫 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) |
-| 遠端發布分支／版本 | `main`／`0.2.70` |
+| 遠端發布分支／版本 | `main`／雲端 `0.2.71`、工具 `0.1.0-beta.1` |
 | 此機工作分支 | `fix/word-cloud-capacity`；交接時與遠端 `main` 使用相同發布基準，修改前仍須核對 |
-| 已發布程式提交 | `63eb15c`，`docs: release v0.2.70 installation troubleshooting and workshop updates` |
-| Release | [v0.2.70](https://github.com/coollinyoung/mypad/releases/tag/v0.2.70)，已公開、非 prerelease |
+| 已發布程式提交 | 以 `cloud-installer-v0.1.0-beta.1` tag 與目前 `main` 核對；雲端負載仍 0.2.71 |
+| Release | 雲端 [v0.2.71](https://github.com/coollinyoung/mypad/releases/tag/v0.2.71)；工具 [0.1.0-beta.1](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1) 為 prerelease |
 | 既有 PCPS 舊入口（本次未轉換） | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
-| 教師部署包 | [MyPad-v0.2.70.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.70/MyPad-v0.2.70.zip) |
+| 教師部署包 | [MyPad-v0.2.71.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.71/MyPad-v0.2.71.zip)，手動替代方案 |
 | 研習網站 | [coollinyoung.github.io/mypad](https://coollinyoung.github.io/mypad/) |
 | 資料保存 | Apps Script 操作部署教師的私人 Drive；每板獨立資料夾 |
-| 最新完整本機測試紀錄 | 2026-12-08：678 通過，Google 服務使用模擬環境 |
-| 尚未完成 | v0.2.70 真實師生直接入口登入／刷新驗收、原 PCPS 入口轉換；完整全自動 Google 安裝器 |
+| 最新完整本機測試紀錄 | 2026-12-09：雲端 685 通過、工具 29 通過；Google API 測試替身與真人驗收分開記錄 |
+| 尚未完成 | 工具跨版本遷移、學生登入及線上版本復原；原 PCPS 外部入口轉換須另行核對 |
 
-**最新決策與完成狀態：** 使用者要求雲端版只用 Apps Script＋Drive。v0.2.70 程式、教師 ZIP、雙配色簡報與離線包均已發布，公開下載已比對；交接手冊是在發布完成後更新。新安裝以老師自己的 `/exec` 同時作網頁與 OAuth 回跳，不要求 GitHub Pages 或 Cloudflare。GitHub 僅供分送教材與程式。原 PCPS Google 專案本次沒有部署或轉換；既有外部入口狀態須到現場核對。
+**雲端直接入口決策與 v0.2.70 歷史發布：** 使用者要求雲端版只用 Apps Script＋Drive。v0.2.70 程式、教師 ZIP、雙配色簡報與離線包均已發布，公開下載已比對；交接手冊是在發布完成後更新。新安裝以老師自己的 `/exec` 同時作網頁與 OAuth 回跳，不要求 GitHub Pages 或 Cloudflare。GitHub 僅供分送教材與程式。原 PCPS Google 專案本次沒有部署或轉換；既有外部入口狀態須到現場核對。
 
 歷史 v0.2.68 功能修正：互評活動開關與齒輪開關曾使用相同 DOM ID；新增欄位後立即更名曾使用舊欄位版號。兩項均已納入 v0.2.68。發布報告記錄 PCPS 原部署更新為 Google 第 32 版並完成匿名前端比對；**本次沒有重跑完整真實師生寫入**。日後部署前重新確認編輯器及版本，不能把「第 32 版」當成永遠不變的現況。
 

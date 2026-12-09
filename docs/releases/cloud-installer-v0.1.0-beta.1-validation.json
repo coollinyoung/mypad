@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Asia/Taipei",
+  "toolVersion": "0.1.0-beta.1",
+  "cloudVersion": "0.2.71",
+  "channel": "prerelease",
+  "automated": {
+    "tool": {
+      "passed": 29,
+      "failed": 0
+    },
+    "cloud": {
+      "passed": 685,
+      "failed": 0
+    },
+    "annotations": {
+      "matched": 110,
+      "note": "Reviewed workshop packager change; runtime source baseline unchanged."
+    }
+  },
+  "live": {
+    "environment": "independent Google test project",
+    "deploymentVersionBefore": 3,
+    "deploymentVersionAfter": 4,
+    "sameCloudPayload": true,
+    "preserved": [
+      "deploymentId",
+      "exec URL",
+      "executeAs",
+      "access",
+      "valid teacher session",
+      "two boards",
+      "test post",
+      "84-byte text attachment"
+    ],
+    "attachmentSha256": "d6b4a390bbbaefd90091172a2087683c3c2f703100ec3e47d6c1fd7525f9dc17",
+    "notVerified": [
+      "cross-version data migration",
+      "fresh login after update",
+      "real student flow",
+      "live rollback",
+      "all attachment types"
+    ]
+  },
+  "packaging": {
+    "windowsSigned": false,
+    "packagedSourceFilesMatched": 7,
+    "readmeAndGuideMatched": true,
+    "workshopSlidesPerEdition": 95,
+    "offlineZipEntries": 5
+  },
+  "assets": [
+    {
+      "name": "MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe",
+      "size": 125109889,
+      "sha256": "4acfaba247eaea9b50d0a20bec9b8cfd3ed4f6cbf5619b61cc4f409329bbb06f"
+    },
+    {
+      "name": "Cloud-Installer-Guide.html",
+      "size": 7134,
+      "sha256": "6420dc87ea4250b96363eb1e78da78e9fb7494dcfda0c76069d835a9f8cf2572"
+    },
+    {
+      "name": "Cloud-Installer-Validation.md",
+      "size": 9203,
+      "sha256": "3b3960f6180854fbd0f8879b9e41d1ec16c9b9a1519abfc5daf7748c0224be04"
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "size": 11744352,
+      "sha256": "f1bb7b71f1484bf78a7c215a495ef16da3685411b93b20e8d1bcd89afcaf8ec6"
+    }
+  ]
+}

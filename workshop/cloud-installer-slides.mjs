@@ -1,0 +1,62 @@
+// Windows 雲端工具的教學附錄；沿用兩版簡報樣式，與手動安裝路線分開。
+export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1';
+export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.0-beta.1/MyPad-Cloud-Installer-0.1.0-beta.1-x64.exe';
+export const toolGuideURL = 'https://coollinyoung.github.io/mypad/cloud-installer/';
+const validation = 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md';
+const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
+const panel = (title, text, link, label) => `<div><h3>${title}</h3><p class="body-large">${text}</p>${link ? `<a class="text-button" href="${link}" target="_blank" rel="noopener noreferrer">${label}</a>` : ''}</div>`;
+const slide = (number, title, lead, items, aside, notes) => ({
+  chapter: 4, type: 'split cloud-tool-lesson', kicker: `WINDOWS 雲端工具 / ${number} OF 8`, title, lead,
+  body: `<div>${steps(items)}</div>${aside}`, notes,
+  sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
+});
+export const cloudInstallerSlides = [
+  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.0-beta.1 · 內附雲端 MyPad 0.2.71', [
+    ['下載命名的 EXE', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
+    ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
+    ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']
+  ], panel('課程繼續在 Google 運作', '這是管理雲端的 Windows 工具。完成後可以關閉電腦；學生仍由老師的 Apps Script 網址進入。', toolDownloadURL, '下載 Windows 安裝程式'),
+  '安裝檔尚未簽署 Windows 程式碼簽章，請從本專案 Release 取得並核對 SHA-256。這不是 mypad-standalone 單機教學版。Google 必要設定不會因安裝 EXE 自動免除。'),
+  slide('02', '先開通兩個 API 與個人存取。', '第一次連接工具時完成；不同 Google Cloud 專案須各自設定。', [
+    ['Apps Script 個人設定', '開啟 Google Apps Script API 存取；這是帳號層級的開關。'],
+    ['Google Cloud 啟用 API', '在自己可管理的專案啟用 Apps Script API 與 Google Drive API。'],
+    ['確認使用同一位教師帳號', '接下來建立用戶端、工具登入及安裝都核對完整 Email。']
+  ], panel('不要只開其中一個開關', '個人 API 存取與 Cloud 專案 API 是兩處設定。學校若禁止相關服務，需由管理員處理。', 'https://script.google.com/home/usersettings', '開啟 Apps Script 個人設定'),
+  '本次實測曾因新 Cloud 專案沒有啟用 Apps Script API 收到 403。啟用後接續原工作成功，不必重建課程。Google 操作參考第 28–31、37 頁的實際畫面；本頁為步驟說明，不是假造的 Google 截圖。'),
+  slide('03', '建立電腦版用戶端，供工具登入。', 'Google Auth Platform → 品牌／目標對象／資料存取權 → 用戶端。', [
+    ['設定品牌與測試使用者', '測試模式先加入老師自己的完整 Email，按 Enter 後儲存，確認名單出現帳號。'],
+    ['加入工具需要的五項範圍', 'openid、userinfo.email、script.projects、script.deployments、drive.metadata.readonly。'],
+    ['類型選「電腦版應用程式」', '建立後下載 JSON；不必填「網頁重新導向 URI」。']
+  ], panel('兩種 JSON，用途不同', '電腦版 JSON 讓工具管理雲端程式。之後新看板的 Google 登入，才使用「網頁應用程式」JSON。', toolGuideURL, '開啟可複製的完整範圍清單'),
+  '測試中的專案即使擁有者本人也須加入測試使用者。第 35 頁保留實際 Google 測試名單操作圖。五項完整範圍在工具首次設定頁與 HTML 安裝說明，不要只把簡報的縮寫貼到 Google。Google 可能要求驗證或管理員核准。'),
+  slide('04', '匯入 JSON，親自完成 Google 授權。', '在 Windows 工具左側開啟「首次 Google 設定」。', [
+    ['匯入電腦版 OAuth JSON', '直接選剛才下載的檔案，不必把密鑰貼到聊天、簡報或共用文件。'],
+    ['按「連接 Google 帳號」', '在系統瀏覽器選老師帳號，親自審閱並允許所需權限。'],
+    ['回到工具核對 Email', '瀏覽器顯示「已連接 Google」，工具顯示帳號並啟用安裝按鈕，才算完成。']
+  ], panel('若顯示 403 access_denied', '先讀錯誤文字。若只允許測試人員，將正確 Email 加入該 JSON 所屬專案的測試名單，再從工具重新登入。', toolGuideURL, '查看登入排錯'),
+  '工具使用系統瀏覽器與臨時 127.0.0.1 callback，含 PKCE 與一次性 state。Windows 以 DPAPI 加密登入及工作記錄；搬到另一台電腦須重新授權。不要公開 JSON 或私人安裝連結。'),
+  slide('05', '新老師：建立自己的私人安裝專案。', '已有課程的老師直接跳到第 92 頁「更新原看板」。', [
+    ['選「建立新的 MyPad」', '輸入名稱、開始安裝。工具自動建專案、上傳程式並取得私人部署網址。'],
+    ['複製工具顯示的重新導向 URI', '在 Google 建立「網頁應用程式」用戶端，貼到「已授權的重新導向 URI」。'],
+    ['下載 Web JSON 並匯入', '保留網址原樣；不要填到 JavaScript 來源，也不要自行替換其他專案網址。']
+  ], panel('只設定這個看板的登入', '基本登入範圍為 openid、userinfo.email、userinfo.profile。測試模式也需加入實測帳號。', toolGuideURL, '閱讀新看板設定步驟'),
+  '工具先建立只有老師可開啟的安裝部署，不會在初始化完成前直接公開。第 32–35 頁保留網頁 OAuth 欄位與測試名單的實際畫面。新安裝預設關閉 Picker 與 Classroom，一般附件上傳仍可用；之後可選配。'),
+  slide('06', '授權私人安裝頁，工具接手完成。', '設定保存成功後，以同一部署網址開啟正式看板。', [
+    ['開啟工具提供的私人安裝頁', '使用同一教師帳號，親自完成 Apps Script 要求的授權。'],
+    ['等待「Google 設定已完成」', '程式建立私人 Drive 保存空間與安裝回條；工具核對成功後移除暫存入口。'],
+    ['登入正式 MyPad，選擇課程', '用自己的 /exec 分享連結與 QR；不需要另架 GitHub Pages 或伺服器。']
+  ], panel('卡住時接續原工作', 'Google 部署有時稍後才讀到新版本。工具會有限次重讀；未完成時從「工作與版本復原」接續，避免重複建立。', toolGuideURL, '查看安裝與接續說明'),
+  'Google 藍色來源提示列仍由 Google 控制。每個 Chrome 設定檔只登入一個 Google 帳號；不同學生可用各自電腦登入。新安裝不變更原有其他課程。'),
+  slide('07', '日後更新，保留原看板入口。', '同一位部署擁有者登入，第一次選定原專案與正式部署。', [
+    ['首次選「更新原有 MyPad」', '載入專案，核對原正式部署，按「備份並更新原看板」。'],
+    ['下次按「一鍵更新原看板」', '工具先加密備份程式，再上傳核對、建立版本、切換原部署。'],
+    ['完成後重新整理看板', '網址與原登入設定沿用；課程、附件及背景保留。更新期間不要另開編輯器修改。']
+  ], panel('工具內附固定雲端版本', '要取得新雲端版本，先下載新版工具。程式備份及版本復原不等於完整課程資料備份。', toolReleaseURL, '取得版本、安裝檔與 SHA-256'),
+  '更新引擎不讀寫既有 Script Properties 或課程 Drive 檔案。遇到未發布草稿、暫存密鑰程式、他人修改或新增範圍會停止；Google 撤銷或到期仍須重登。原外部入口轉換依專用指南另做，不能把一般更新說成自動轉換入口。'),
+  slide('08', '實測保留了什麼，清楚列出。', '2026-12-09 · 獨立 Google 專案 · 一般 Chrome · 真實教師帳號', [
+    ['網址與登入狀態保留', 'Google 部署版本 3 → 4；同一 /exec、同一存取設定，重整仍是原教師。'],
+    ['兩個看板及測試貼文保留', '原始牆與測試課程仍在，貼文本文、作者及時間完整。'],
+    ['附件下載完整', '84 bytes 文字附件更新前後 SHA-256 相同；另有 29 項工具自動測試通過。']
+  ], panel('仍以測試版發布', '本次是相同 0.2.71 負載重新發布。跨版本遷移、學生登入及程式復原，尚未完成本工具的線上驗收。', validation, '閱讀完整實測紀錄'),
+  '有效登入在更新及重整後保留，不代表更新後重新登出登入也已驗收。附件為單一文字檔，不代表所有附件類型。先用獨立專案，勿把 beta 或模擬測試寫成正式全功能保證。')
+];

@@ -5,7 +5,7 @@
 import {id,clone,cleanFiles,digest,entry,identify,mergeUpdate,withWeb,seal,publicJob} from './model.mjs';
 import {bootstrapFiles} from './bootstrap.mjs';
 export class Engine {
-  constructor({api,store,bundle,open,onChange=()=>{}}) { Object.assign(this,{api,store,bundle,open,onChange});this.busy=false; }
+  constructor({api,store,bundle,open,onChange=()=>{},wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}) { Object.assign(this,{api,store,bundle,open,onChange,wait});this.busy=false; }
   async save(job) { await this.store.put(job.id,job);this.onChange(publicJob(job)); }
   async owned(scriptId,account) {
     const meta=await this.api.owner(scriptId);
@@ -36,6 +36,20 @@ export class Engine {
     if(w.url!==job.webUrl||(![job.oldVersion,...(allowNew?[job.newVersion]:[])].filter(Boolean).includes(d.deploymentConfig.versionNumber))) throw Error('雲端部署已被其他操作變更，工具已停止，避免覆蓋他人的更新。');
     if(job.mode==='update'&&['access','executeAs'].some(k=>w.entryPointConfig[k]!==job.webConfig[k])) throw Error('原部署的存取設定已變更，停止更新。');
     return d;
+  }
+  async confirmedDeployment(job,version,access) {
+    // Google PUT 成功後，GET 可能暫時仍讀到本工作的舊版本。
+    // 僅重讀已知版本，不重送更新；遇到別人的版本或網址／權限改動仍立即停止。
+    const known=[job.oldVersion,job.configuredVersion,job.newVersion].filter(Number.isInteger);
+    for(let attempt=0;attempt<16;attempt++){
+      const d=await this.api.deployment(job.scriptId,job.deploymentId),w=entry(d),current=d.deploymentConfig.versionNumber;
+      if(w.url!==job.webUrl||!known.includes(current))throw Error('雲端部署已被其他操作變更，工具已停止，避免覆蓋他人的更新。');
+      const allowedAccess=job.mode==='update'?[job.webConfig.access]:['MYSELF',access];
+      if(!allowedAccess.includes(w.entryPointConfig.access))throw Error('部署存取設定已變更，停止更新。');
+      if(current===version&&w.entryPointConfig.access===access)return d;
+      if(attempt<15)await this.wait(4000);
+    }
+    throw Error('Google 仍在同步部署狀態。工作進度已保存，請稍後按「繼續／重新核對」；工具不會重建專案或網址。');
   }
   async upload(job,files,allowedDigests) {
     const current=cleanFiles((await this.api.content(job.scriptId)).files),target=digest(files);
@@ -83,8 +97,7 @@ export class Engine {
     if(job.phase==='publish'){
       const d=await this.sameDeployment(job);
       if(d.deploymentConfig.versionNumber!==job.newVersion)await this.api.updateDeployment(job.scriptId,job.deploymentId,{...job.oldConfig,versionNumber:job.newVersion,description:'MyPad '+job.bundleVersion});
-      const checked=await this.sameDeployment(job);
-      if(checked.deploymentConfig.versionNumber!==job.newVersion)throw Error('正式版本尚未確認，請繼續核對。');
+      await this.confirmedDeployment(job,job.newVersion,job.webConfig.access);
       job.phase='complete';job.completedAt=new Date().toISOString();await this.save(job);
     }
   }
@@ -146,6 +159,7 @@ export class Engine {
       const d=await this.api.deployment(job.scriptId,job.deploymentId);
       if(![job.oldVersion,job.configuredVersion].includes(d.deploymentConfig.versionNumber)||entry(d).entryPointConfig.access!=='MYSELF')throw Error('安裝部署已變更，請先核對。');
       if(d.deploymentConfig.versionNumber!==job.configuredVersion)await this.api.updateDeployment(job.scriptId,job.deploymentId,{scriptId:job.scriptId,versionNumber:job.configuredVersion,manifestFileName:'appsscript',description:'MyPad private install '+job.id});
+      await this.confirmedDeployment(job,job.configuredVersion,'MYSELF');
       job.phase='awaiting-google';await this.save(job);
       await this.open(job.webUrl+'#'+job.bootstrapKey);return;
     }
@@ -157,8 +171,7 @@ export class Engine {
     }
     if(job.phase==='finalize'){
       if(!job.receiptVerified)throw Error('尚未收到 Google 完成回條，不能公開看板。');
-      const d=await this.api.deployment(job.scriptId,job.deploymentId);
-      if(![job.configuredVersion,job.newVersion].filter(Boolean).includes(d.deploymentConfig.versionNumber))throw Error('部署版本已被修改，停止發布。');
+      await this.confirmedDeployment(job,job.configuredVersion,'MYSELF');
       const final=withWeb(this.bundle.files,'ANYONE_ANONYMOUS');
       await this.upload(job,final,[digest(job.configuredBootstrap)]);
       job.newVersion=await this.version(job,'public',final);job.phase='publish-install';await this.save(job);
@@ -167,8 +180,7 @@ export class Engine {
       const d=await this.api.deployment(job.scriptId,job.deploymentId);
       if(![job.configuredVersion,job.newVersion].includes(d.deploymentConfig.versionNumber)||entry(d).url!==job.webUrl)throw Error('正式入口已被修改，停止發布。');
       if(d.deploymentConfig.versionNumber!==job.newVersion)await this.api.updateDeployment(job.scriptId,job.deploymentId,{scriptId:job.scriptId,versionNumber:job.newVersion,manifestFileName:'appsscript',description:'MyPad '+job.bundleVersion});
-      const checked=await this.api.deployment(job.scriptId,job.deploymentId);
-      if(entry(checked).url!==job.webUrl||entry(checked).entryPointConfig.access!=='ANYONE_ANONYMOUS'||checked.deploymentConfig.versionNumber!==job.newVersion)throw Error('尚未確認正式部署完成，請繼續核對。');
+      await this.confirmedDeployment(job,job.newVersion,'ANYONE_ANONYMOUS');
       // 完成後清除本機安裝金鑰及密文來源；保留非機密稽核資料。
       delete job.bootstrapKey;delete job.envelope;delete job.configuredBootstrap;delete job.initialBootstrap;
       job.phase='complete';job.completedAt=new Date().toISOString();await this.save(job);
@@ -186,8 +198,7 @@ export class Engine {
       // 先讓學生回到原版本，再恢復編輯器；途中斷線仍可重試。
       await this.api.updateDeployment(job.scriptId,job.deploymentId,job.oldConfig);
       await this.upload(job,job.original,[job.desiredDigest]);
-      const checked=await this.api.deployment(job.scriptId,job.deploymentId);
-      if(checked.deploymentConfig.versionNumber!==job.oldVersion||entry(checked).url!==job.webUrl)throw Error('復原結果尚未確認。');
+      await this.confirmedDeployment(job,job.oldVersion,job.webConfig.access);
       job.phase='rolled-back';job.error='';await this.save(job);return publicJob(job);
     }finally{this.busy=false;}
   }

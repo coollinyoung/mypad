@@ -1,4 +1,4 @@
-// 維護教材：協同教師使用本機實際畫面；自動安裝明確標示為研究方案。
+// 維護教材：協同教師使用本機實際畫面；自動安裝明確標示版本與驗收範圍。
 const source = 'https://github.com/coollinyoung/mypad/blob/main/docs/';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
 export const coTeacherSlides = [{
@@ -14,18 +14,18 @@ export const coTeacherSlides = [{
   sources: [['協同教師操作與實測', source + 'CO-TEACHER-DIRECTORY.md']]
 }];
 export const installationRoadmapSlides = [{
-  chapter: 3, type: 'split installation-roadmap', kicker: '安裝簡化 / 後續規劃',
-  title: '授權後自動部署，還需要哪些準備？',
-  lead: '本版仍使用四步快速精靈。以下是官方 API 可支援的下一階段方案。',
-  body: `<div><h3>目前就能使用</h3>${steps([
-    ['匯入 JSON，自動帶入設定', '精靈讀取登入用戶端及專案資訊，不必逐欄重填。'],
-    ['自動產生入口與 QR 設定', '直接使用老師自己的 /exec；同一瀏覽器設定檔只登入一個 Google 帳號。'],
-    ['保存進度，接續安裝', '非密鑰進度自動保存。Google 授權由老師完成。']
-  ])}</div><div><h3>規劃中的 API 安裝器</h3>${steps([
-    ['老師授權管理自己的程式', '安裝器另需 Apps Script 管理權限，基本登入不足以部署。'],
-    ['程式自動上傳、建版與部署', '減少貼碼與複製長網址。中斷後應能接續同一工作。'],
-    ['Google 必要設定仍由本人完成', '本人驗證、適用的 OAuth 設定與學校政策不能跳過。']
-  ])}<a class="text-button" href="${source}INSTALLATION-AUTOMATION.md" target="_blank" rel="noopener noreferrer">閱讀安裝自動化研究</a></div>`,
-  notes: '這頁是講師選用附錄，不增加兩小時帶做的必要步驟。不要把可行性研究說成已交付功能。Apps Script API 可建立專案、上傳內容與部署，但 scripts.run 需共用標準 Cloud 專案。公開安裝器的 OAuth 驗證、帳號隔離與中斷重試仍要另行實作與驗收。',
-  sources: [['安裝自動化研究', source + 'INSTALLATION-AUTOMATION.md'], ['Apps Script API', 'https://developers.google.com/apps-script/api/concepts'], ['API 授權前提', 'https://developers.google.com/apps-script/api/how-tos/enable']]
+  chapter: 3, type: 'split installation-roadmap', kicker: '安裝簡化 / Windows 工具已提供',
+  title: '首次設定一次，日後一鍵更新。',
+  lead: '0.1.0-beta.1 測試版已提供下載；內附 MyPad 雲端 0.2.71。',
+  body: `<div><h3>教師親自完成</h3>${steps([
+    ['首次 Google 必要設定', '啟用 API，建立電腦版用戶端，匯入 JSON 並授權。'],
+    ['新看板登入設定', '依工具給的 URI 建立網頁用戶端，完成私人安裝頁授權。'],
+    ['確認帳號與原部署', '選自己的專案；更新既有看板不重跑初始化。']
+  ])}</div><div><h3>其餘由工具接手</h3>${steps([
+    ['首次建立與發布', '上傳程式、核對 Drive 回條、移除暫存入口，同網址發布。'],
+    ['日後一鍵更新', '先加密備份，再核對來源、建立版本與更新原部署。'],
+    ['原資料與設定沿用', '保留網址、登入設定與課程；程式備份不是課程備份。']
+  ])}<button class="text-button" data-go="85">前往第 86 頁：工具安裝帶做 →</button></div>`,
+  notes: '原手動安裝圖解19–46頁保留。Windows工具逐步教學在86–93頁，兩條安裝路線擇一。獨立專案已驗證同負載發布3→4及資料保留；跨版本遷移、學生登入、線上復原仍未驗收，不宣稱全自動免設定或正式穩定版。',
+  sources: [['Windows 工具下載', 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1'], ['實測紀錄', 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md']]
 }];

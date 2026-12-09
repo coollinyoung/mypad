@@ -1,5 +1,7 @@
 > **v0.2.69 更新：** 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。 [最新安裝與轉換指引](GOOGLE-ONLY-ENTRY.md)。下方較早的實測與研究保留其歷史範圍；外部入口描述僅適用舊部署。
 
+> **2026-12-09 交付更新：** 已提供 [Windows 雲端安裝與更新工具](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0-beta.1)，內附雲端 0.2.71。首次必要 Google 設定後自動安裝，日後更新同一部署；[獨立專案實測](../cloud-installer/VALIDATION.md)已完成同負載發布及資料保留。工具仍為 beta，Google 授權、安全設定與政策限制不能省略。以下為 2026-12-07 的歷史可行性研究；「尚未提供」描述當時版本，不是目前狀態。
+
 # 安裝流程簡化與授權後自動化研究
 
 研究日期：2026-12-07。這份文件區分目前已提供的功能與下一階段方案，**v0.2.66 尚未提供全自動雲端部署器**。

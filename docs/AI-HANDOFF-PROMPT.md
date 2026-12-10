@@ -1,22 +1,22 @@
 # MyPad 雲端版｜AI 接手提示詞
 
-更新：2026-12-10。整段複製下方文字，並填寫末尾需求。
+更新：2026-12-11。整段複製下方文字，並填寫末尾需求。
 
 ```text
 請接手維護 MyPad 雲端版，先閱讀文件與 Git 狀態，再依本次需求工作。
 
 【GitHub 與版本】
 https://github.com/coollinyoung/mypad
-目前雲端 v0.2.73，Windows 雲端安裝與更新工具 0.1.2。
-https://github.com/coollinyoung/mypad/releases/tag/v0.2.73
-https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2
+目前雲端 v0.2.74，Windows 雲端安裝與更新工具 0.1.3。
+https://github.com/coollinyoung/mypad/releases/tag/v0.2.74
+https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 版本是交接快照，開始前核對 main、tag 及未提交工作。
 
 【必讀文件】
 1. https://github.com/coollinyoung/mypad/blob/main/README.md
 2. https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md
 3. https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-HEADER-BACKGROUND.md
-4. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-validation.json
+4. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.74-validation.json
 5. https://github.com/coollinyoung/mypad/blob/main/docs/ARCHITECTURE.md
 6. https://github.com/coollinyoung/mypad/blob/main/docs/DEPLOYMENT.md
 7. https://github.com/coollinyoung/mypad/blob/main/docs/INSTALL-TROUBLESHOOTING.md
@@ -24,7 +24,7 @@ https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2
 9. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/README.md
 10. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md
 11. https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
-12. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-publication.json
+12. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.74-publication.json
 
 【工作目錄與架構】
 原機正確目錄：C:\Users\user\Desktop\Mypad\github-workshop-publish
@@ -36,7 +36,15 @@ https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2
 Windows 雲端管理工具與 SQLite 單機教學版是不同產品，不可跨倉庫覆蓋。
 
 【本次修正與驗收】
-雲端 v0.2.73／Windows 雲端工具 0.1.2：標題區透明背景，與純色、紋理、漸層及照片連動。更新保留原資料格式；本次驗證為本機預覽、模擬 Google 服務及封裝核對，未更新正式 Google 看板或重跑真人登入。
+先讀 https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md
+線上更新在 Windows 雲端工具內：檢查新版 → 下載並驗證 → 由原擁有者備份並更新。
+下載不會自動切換正式部署，也沒有增加 Google 權限。舊工作固定原版本接續。
+加密備份限程式與部署設定，不等於完整課程 ZIP 備份；復原程式不回溯作品。
+版權固定兩行：MyPad由板橋國小 楊凱文製作／Email:coollinyoung@gmail.com。Email 必須連結 mailto:coollinyoung@gmail.com。
+看板、雲端工具、指引、雙配色簡報、離線包與 GitHub 都保留；不改第三方授權。
+37 項工具測試通過；最新雲端測試及公開下載核對數據見本版 validation/publication。
+
+雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。
 標題區 .hero 必須維持透明，不恢復固定米白底。深色背景調整文字配色，照片加文字陰影；切板、重置與重新整理須同步。
 程式在 src/appearance-client.js、src/backgrounds.js、src/styles.css。
 雙配色簡報各 97 頁；第 95 頁為標題背景操作教學，第 19–46 頁為手動安裝，第 86–93 頁為工具，第 94 頁為縮圖／縮放／QR。
@@ -54,7 +62,7 @@ Windows 雲端管理工具與 SQLite 單機教學版是不同產品，不可跨�
 - 250 人壓測不重跑，不承諾 5 秒同步。歷史虛擬學生最慢約 9 分 48 秒，詳見 docs/WORD-CLOUD-RELIABILITY.md。
 - 不索取密碼，不公開 token、session、OAuth JSON、私人 Setup、真實班級資料或瀏覽器 profile。
 - 修改來源再建置，教師 ZIP 用白名單封裝。發布新版本，不覆蓋固定舊版附件。
-- 本機版前一輪透明背景修正尚未提交／發布；此次雲端工作不代替本機版發布。
+- 原本機版與 PCPS 學校版不在此次修改範圍，不跨倉庫覆蓋。
 
 【完成後】
 提供修改內容、測試證據、版本、GitHub／Pages／Google 各自狀態與已知限制。

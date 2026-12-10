@@ -1,4 +1,4 @@
-MyPad v0.2.73 — 標題區透明背景與配色連動
+MyPad v0.2.74 — 標題區透明背景與配色連動
 
 本次背景操作與更新步驟見 BOARD-HEADER-BACKGROUND.md。
 

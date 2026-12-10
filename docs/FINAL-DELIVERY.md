@@ -1,27 +1,34 @@
 # MyPad 雲端版｜最終交付清單
 
-整理日期：2026-12-10（Asia/Taipei）。
+整理日期：2026-12-11（Asia/Taipei）。
 
-本次交付為 **Windows 雲端安裝與更新工具 0.1.2 正式版**，內附 **MyPad 雲端 0.2.73**。這份清單集中提供原始碼、安裝工具、教學與研習教材，方便保存及分享給其他老師。
+本次交付為 **Windows 雲端安裝與更新工具 0.1.3 正式版**，內附 **MyPad 雲端 0.2.74**。這份清單集中提供原始碼、安裝工具、教學與研習教材，方便保存及分享給其他老師。
 
-雲端 v0.2.73／Windows 雲端工具 0.1.2：標題區透明背景，與純色、紋理、漸層及照片連動。更新保留原資料格式；本次驗證為本機預覽、模擬 Google 服務及封裝核對，未更新正式 Google 看板或重跑真人登入。 ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
+雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。 ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
 
 ## 公開網址與下載
 
 | 項目 | 公開網址 | 用途 |
 | --- | --- | --- |
 | GitHub 專案 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) | 原始碼、README、維護文件與歷史版本。 |
-| 正式版 Release | [工具 0.1.2 正式版](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2) | 發布說明、實測範圍、安裝檔與 SHA-256 校驗檔。 |
-| Windows 雲端安裝工具 | [下載 MyPad-Cloud-Installer-0.1.2-x64.exe](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Cloud-Installer-0.1.2-x64.exe) | Windows 11 x64 安裝程式，免自行建置。 |
-| 手動教師部署包 | [下載 MyPad-v0.2.73.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-v0.2.73.zip) | 解壓縮後開啟 START.html，供手動部署使用。 |
+| 正式版 Release | [工具 0.1.3 正式版](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3) | 發布說明、實測範圍、安裝檔與 SHA-256 校驗檔。 |
+| Windows 雲端安裝工具 | [下載 MyPad-Cloud-Installer-0.1.3-x64.exe](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe) | Windows 11 x64 安裝程式，免自行建置。 |
+| 手動教師部署包 | [下載 MyPad-v0.2.74.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.74/MyPad-v0.2.74.zip) | 解壓縮後開啟 START.html，供手動部署使用。 |
 | 逐步安裝說明 | [開啟圖文安裝教學](https://coollinyoung.github.io/mypad/cloud-installer/) | 首次 Google 設定、匯入 JSON、授權、新安裝與日後更新。 |
 | 研習首頁 | [觀看簡報與下載教材](https://coollinyoung.github.io/mypad/) | 建議分享給參加研習老師的統一入口。 |
 | 藍白配色研習簡報 | [開啟藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) | 97 頁教材，適合部署與基本課堂操作研習。 |
 | 墨綠配色研習簡報 | [開啟墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) | 與藍白版內容相同，提供另一種投影配色。 |
-| 本次正式版離線教材包 | [下載雙配色簡報與工具說明 ZIP](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Teacher-Workshop-RealScreenshots.zip) | 解壓縮後可離線觀看簡報及閱讀安裝說明；Windows EXE 另行下載。 |
-| 下載檔案校驗 | [下載 SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/SHA256SUMS.txt) | 比對本次 Release 的安裝檔、HTML 指引、驗證紀錄及離線包。 |
+| 本次正式版離線教材包 | [下載雙配色簡報與工具說明 ZIP](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Teacher-Workshop-RealScreenshots.zip) | 解壓縮後可離線觀看簡報及閱讀安裝說明；Windows EXE 另行下載。 |
+| 下載檔案校驗 | [下載 SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/SHA256SUMS.txt) | 比對本次 Release 的安裝檔、HTML 指引、驗證紀錄及離線包。 |
 
-上述 EXE、Release 與離線 ZIP 連結固定指向本次 **0.1.2 正式版**，方便日後查找相同交付版本；研習網站及線上說明會隨後續維護更新。
+上述 EXE、Release 與離線 ZIP 連結固定指向本次 **0.1.3 正式版**，方便日後查找相同交付版本；研習網站及線上說明會隨後續維護更新。
+
+## 製作與聯絡
+
+MyPad由板橋國小 楊凱文製作<br>
+[Email:coollinyoung@gmail.com](mailto:coollinyoung@gmail.com)
+
+[線上更新操作與備份範圍](https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md)：Windows 工具內檢查新版、下載並驗證，再由老師按更新。
 
 ## 老師開始使用
 
@@ -51,8 +58,8 @@ https://coollinyoung.github.io/mypad/
 最終交付清單（安裝工具、雙配色簡報與離線包）：
 https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 
-Windows 雲端安裝與更新工具 0.1.2 正式版：
-https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2
+Windows 雲端安裝與更新工具 0.1.3 正式版：
+https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 
 逐步安裝說明：
 https://coollinyoung.github.io/mypad/cloud-installer/
@@ -60,9 +67,9 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 先閱讀教學，再下載 Windows 安裝工具；首次 Google 設定與本人授權仍需完成。
 ```
 
-## 本次 v0.2.73 驗證
+## 本次 v0.2.74 驗證
 
-雲端 v0.2.73／Windows 雲端工具 0.1.2：標題區透明背景，與純色、紋理、漸層及照片連動。更新保留原資料格式；本次驗證為本機預覽、模擬 Google 服務及封裝核對，未更新正式 Google 看板或重跑真人登入。 詳見 [本版驗證](releases/v0.2.73-validation.json)。
+雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。 詳見 [本版驗證](releases/v0.2.74-validation.json)。
 
 ## 歷史 v0.2.72 與工具 0.1.0／0.1.1 驗證紀錄
 
@@ -75,7 +82,7 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 上述歷史驗收以兩個成人 Google 帳號分任師生角色，附件驗證為一個文字檔；其他版本遷移、所有附件類型與 250 人負載不在本次驗收範圍。詳細證據請參閱：
 
 - [工具驗證紀錄](https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md)
-- [本版本機驗證與發布檔案雜湊](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-validation.json)
-- [公開下載與研習網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-publication.json)
+- [本版本機驗證與發布檔案雜湊](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.74-validation.json)
+- [公開下載與研習網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.74-publication.json)
 - [v0.2.72 最終驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.72-validation.json)
 - [AI 工作交接手冊](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) · [可直接複製的 AI 接手提示詞](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md)

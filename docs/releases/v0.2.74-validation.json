@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "cloudVersion": "0.2.74",
+  "toolVersion": "0.1.3",
+  "cloudMockTests": {
+    "passed": 698,
+    "failed": 0
+  },
+  "toolTests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "annotationModules": 114,
+  "ui": {
+    "boardHomeCredit": true,
+    "functionMenuCredit": true,
+    "blueAndGreenSlides": true,
+    "slideCount": 97,
+    "packagedWindowsLaunch": true,
+    "isolatedProfile": true,
+    "mailtoOpenedOutlookCompose": true,
+    "emailSent": false
+  },
+  "packaging": {
+    "sourceToAsarMatched": true,
+    "teacherZipEntries": 26
+  },
+  "google": {
+    "liveDeploymentUpdated": false,
+    "newLiveAuthentication": false,
+    "ilovecoollinTesting": "stopped"
+  },
+  "dataBoundary": "未修改原正式 Google 看板、原本機版或 PCPS 學校本機版。更新保留資料由 Google API 替身測試驗證；歷史真人結果不是本版重測。",
+  "online": "簽章、來源、長度、雜湊、快取、斷線與防降版測試通過；公開通道檢查另記 publication。"
+}

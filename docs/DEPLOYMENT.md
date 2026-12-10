@@ -82,3 +82,8 @@ Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老�
 - [多 Google 帳號限制](https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts)
 - [OAuth 精確回跳規則](https://developers.google.com/identity/protocols/oauth2/web-server)
 - [正式發布與驗證規則](https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance)
+
+## 製作與聯絡
+
+MyPad由板橋國小 楊凱文製作<br>
+[Email:coollinyoung@gmail.com](mailto:coollinyoung@gmail.com)

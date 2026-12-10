@@ -5533,3 +5533,7 @@ body.sticky-viewing {
 
 /* 已加入學生名單僅教師可讀；限制長度避免擠出抽籤操作區。 */
 .lottery-joined{margin:12px 0}.lottery-joined summary{cursor:pointer;font-weight:700}.lottery-joined-list{max-height:160px;overflow:auto;padding-left:24px;overflow-wrap:anywhere}
+
+/* 製作者資訊保持一般排版流，避免遮住功能按鈕；信箱只開啟使用者的郵件程式。 */
+.maker-credit{font-size:12px;line-height:1.7;letter-spacing:0;font-weight:400;overflow-wrap:anywhere}.maker-credit>span,.maker-credit>a{display:block}.maker-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.maker-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.settings-nav .maker-credit{margin-top:20px;padding:0 8px 12px}.home-sidebar>.maker-credit{margin-top:22px}

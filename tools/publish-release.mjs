@@ -26,7 +26,7 @@ if((await request(api+'/git/ref/heads/main')).object.sha!==commit)throw Error('R
 let release=(await request(api+'/releases?per_page=30')).find(r=>r.tag_name===tag);
 if(release&&!release.draft)throw Error('Published version must not be overwritten');
 if(release&&release.target_commitish!==commit)throw Error('Draft commit mismatch');
-if(!release)release=await request(api+'/releases','POST',{tag_name:tag,target_commitish:commit,name:kind==='cloud'?'MyPad 雲端 '+tag+'｜標題透明背景':'MyPad 雲端安裝與更新工具 '+version,draft:true,prerelease:false,body:fs.readFileSync(path.join(root,'docs/releases',tag+'.md'),'utf8')});
+if(!release)release=await request(api+'/releases','POST',{tag_name:tag,target_commitish:commit,name:kind==='cloud'?'MyPad 雲端 '+tag+'｜線上更新與製作者聲明':'MyPad 雲端安裝與更新工具 '+version,draft:true,prerelease:false,body:fs.readFileSync(path.join(root,'docs/releases',tag+'.md'),'utf8')});
 async function downloadHash(asset,size){
  const digest=createHash('sha256'),block=4*1024*1024;
  for(let start=0;start<size;start+=block){

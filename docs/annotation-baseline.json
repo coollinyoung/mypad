@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.73",
+  "sourceVersion": "0.2.74",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed transparent title styling and theme-dependent heading colors, reset flow, version and package whitelist. Intentional UI change; 698 mock-service tests passed. Formal Google deployment not updated in this release.",
+  "note": "Reviewed version bump, copyright and offline package whitelist. 698 mocked-service tests passed. Cloud installer online downloads are separately tested; no formal Google deployment updated.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "21b4201b836f794ef8009247bb11a691f622284e645d72b167ba6a243a81fa1d",
+      "semanticSha256": "7110ea0a023a7bdd345c6b996e84733103ede5b673cf5d70aeffcd6e052a0452",
       "annotatedBytes": 59698
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "5c246c5b531673b01dbe0351300341f439a1e5370daf215d65f1cb3805ef8a2e",
+      "semanticSha256": "1366c532acc2f9e87112063a5fc766290c7627262c004ce2e5d11bcb454c6ef8",
       "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "c2c2e28ddb2ed986dd07e69979bb7748ee8e44d06ee0d7c2ac519f5d045289f7",
-      "annotatedBytes": 2211
+      "semanticSha256": "826fea2ca018e31aca39aae37afb0cd8bfae43f81189439d2bb799b40047efb7",
+      "annotatedBytes": 2477
     },
     {
       "path": "tools/package.mjs",
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "eebcfbe507ff2c88c5dc53b952d656308ada1417fcbaa9e3ae2a98bbf0b4dd4c",
-      "annotatedBytes": 3155,
+      "semanticSha256": "a309c363bcc2fa28e885c3ea1b9167e6fefc848335f840de8512f31addd64e6a",
+      "annotatedBytes": 3189,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {

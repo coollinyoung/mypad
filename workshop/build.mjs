@@ -1,4 +1,5 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {copyrightHTML,copyrightCSS} from '../tools/copyright.mjs';
 import {createRequire} from 'node:module';
 import {slides,chapters,releaseURL} from './deck.mjs';
 import {workshopURL,workshopShare} from './workshop-share.mjs';
@@ -17,12 +18,14 @@ const [css,js,qr,installCSS]=await Promise.all([readFile(new URL('./design.css',
 for(const slide of slides){if(!slide.body.includes('data-tutorial-asset='))continue;const filenames=[...slide.body.matchAll(/data-tutorial-asset="([^"]+)"/g)].map(m=>m[1]);for(const file of filenames){const bytes=await readFile(new URL('./tutorial-assets/'+file,import.meta.url));slide.body=slide.body.replace(`data-tutorial-asset="${file}"`,`src="data:image/png;base64,${bytes.toString('base64')}"`);}}
 // Google 實際畫面使用 SVG 裁切與標號；影像仍為原始截圖，沒有重繪表單。
 for(const slide of slides){const filenames=[...slide.body.matchAll(/data-tutorial-svg-asset="([^"]+)"/g)].map(m=>m[1]);for(const file of filenames){const bytes=await readFile(new URL('./tutorial-assets/'+file,import.meta.url));const mime=bytes[0]===255&&bytes[1]===216?'image/jpeg':'image/png';slide.body=slide.body.replace(`data-tutorial-svg-asset="${file}"`,`href="data:${mime};base64,${bytes.toString('base64')}"`);}}
-const render=(s,i)=>s.type==='cover'||s.type==='closing'?`<section class="slide ${s.type}" data-slide="${i}" aria-label="${i+1}. ${escape(plain(s.title))}" ${i?'hidden':''}><div class="cover-content"><div class="cover-label">${s.type==='cover'?'MYPAD / TEACHER WORKSHOP':'MYPAD / START YOUR CLASSROOM'}</div><${i?'h2':'h1'}>${s.title}</${i?'h2':'h1'}>${i?`<p class="lead">${s.lead}</p>`:`<div class="sr-only">${s.lead}</div>`}${s.body}</div><div class="cover-visual">${s.visual}</div></section>`:`<section class="slide ${s.type}" data-slide="${i}" aria-label="${i+1}. ${escape(plain(s.title))}" hidden><header class="slide-head"><div class="kicker">${s.kicker}</div><h2>${s.title}</h2><p class="lead">${s.lead}</p></header><div class="slide-body">${s.body}</div><footer class="slide-footer"><span>MyPad / TEACHER WORKSHOP</span><span class="footer-right"><span>${chapters[s.chapter]}</span><span>${String(i+1).padStart(2,'0')}</span></span></footer></section>`;
+const render=(s,i)=>s.type==='cover'||s.type==='closing'?`<section class="slide ${s.type}" data-slide="${i}" aria-label="${i+1}. ${escape(plain(s.title))}" ${i?'hidden':''}><div class="cover-content"><div class="cover-label">${s.type==='cover'?'MYPAD / TEACHER WORKSHOP':'MYPAD / START YOUR CLASSROOM'}</div><${i?'h2':'h1'}>${s.title}</${i?'h2':'h1'}>${i?`<p class="lead">${s.lead}</p>`:`<div class="sr-only">${s.lead}</div>`}${s.body}${copyrightHTML}</div><div class="cover-visual">${s.visual}</div></section>`:`<section class="slide ${s.type}" data-slide="${i}" aria-label="${i+1}. ${escape(plain(s.title))}" hidden><header class="slide-head"><div class="kicker">${s.kicker}</div><h2>${s.title}</h2><p class="lead">${s.lead}</p></header><div class="slide-body">${s.body}</div><footer class="slide-footer">${copyrightHTML}<span class="footer-right"><span>${chapters[s.chapter]}</span><span>${String(i+1).padStart(2,'0')}</span></span></footer></section>`;
 const icon={overview:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',notes:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',fullscreen:'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5M12 17v1"/>'};
 const tool=(id,label,type)=>`<button id="${id}" class="icon-button" aria-label="${label}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[type]}</svg></button>`;
 const close=id=>`<button class="close-dialog" data-close="${id}" aria-label="關閉">×</button>`;
 const html=`<!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MyPad 教師實作研習：用 2 小時從部署精靈走到第一堂共學課。繁體中文 HTML 簡報，含逐步部署、功能互動、講師提示與課堂練習。"><meta name="theme-color" content="#173d35"><title>MyPad 教師研習｜從第一面牆開始</title><style>${css}</style></head><body>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MyPad 教師實作研習：用 2 小時從部署精靈走到第一堂共學課。繁體中文 HTML 簡報，含逐步部署、功能互動、講師提示與課堂練習。"><meta name="theme-color" content="#173d35"><title>MyPad 教師研習｜從第一面牆開始</title><style>${css}
+${copyrightCSS}
+.cover-content>.maker-credit{margin-top:20px}.slide-footer .maker-credit{font-size:11px}</style></head><body>
 <header class="site-header"><a href="#slide-1" class="wordmark" aria-label="MyPad 研習首頁"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>MyPad</a><span class="header-caption">教師實作研習</span><nav class="chapter-nav" aria-label="研習章節">${chapters.map((c,i)=>`<button data-chapter="${i}">${c}</button>`).join('')}</nav><div class="header-tools">${tool('overviewButton','全部投影片（O）','overview')}${tool('notesButton','講師提示（N）','notes')}${tool('fullscreenButton','全螢幕播放（F）','fullscreen')}${tool('helpButton','操作說明與下載','help')}</div></header>
 <main class="stage-area" id="main"><div class="stage-shell">${slides.map(render).join('\n')}</div></main>
 <footer class="site-footer"><span class="current-label" id="currentLabel"></span><nav class="page-progress" aria-label="投影片頁碼">${slides.map((s,i)=>`<button data-progress="${i}" aria-label="第 ${i+1} 頁：${escape(plain(s.title))}" title="${i+1} · ${escape(plain(s.title))}"></button>`).join('')}</nav><span class="page-count" id="pageCount"></span><div class="nav-actions"><button id="previousSlide">上一頁</button><button id="nextSlide">下一頁</button></div></footer>
@@ -51,7 +54,7 @@ function coolPalette(color){
 const blueOverrides=await readFile(new URL('./blue.css',import.meta.url),'utf8');
 const blueQR=await QRCode.toString(releaseURL,{type:'svg',margin:2,errorCorrectionLevel:'M',color:{dark:'#193f79',light:'#ffffff'}});
 const blueCSS=css.replace(/#[\da-f]{6}(?:[\da-f]{2})?\b/gi,coolPalette)+'\n'+blueOverrides+'\n'+installCSS+'\n'+workshopCSS;
-const blue=html.replace(`<style>${css}</style>`,`<style>${blueCSS}</style>`)
+const blue=html.replace(`<style>${css}`,`<style>${blueCSS}`)
   .replace('<body>','<body data-edition="blue">')
   .replace('content="#173d35"','content="#255fc7"')
   .replace('<h1>讓每個想法，','<h1>讓每個<em>想法</em>，')
@@ -60,5 +63,5 @@ const blue=html.replace(`<style>${css}</style>`,`<style>${blueCSS}</style>`)
   .replace('<button id="resetProgress">','<a href="MyPad-workshop-green.html">切換墨綠版</a><button id="resetProgress">')
   .replaceAll('<div class="qr-slot" data-qr></div>',`<div class="qr-slot" data-qr>${blueQR}</div>`);
 await mkdir(new URL('./dist/',import.meta.url),{recursive:true});
-await Promise.all([['index.html',blue],['MyPad-workshop-blue.html',blue],['MyPad-workshop-green.html',green],['MyPad-workshop.html',green]].map(([f,content])=>writeFile(new URL('./dist/'+f,import.meta.url),content)));
+await Promise.all([['index.html',blue],['MyPad-workshop-blue.html',blue],['MyPad-workshop-green.html',green],['MyPad-workshop.html',green]].map(([f,content])=>writeFile(new URL('./dist/'+f,import.meta.url),content.replace(/\r\n/g,'\n'))));
 console.log(JSON.stringify({slides:slides.length,blueBytes:Buffer.byteLength(blue),greenBytes:Buffer.byteLength(green),output:'dist/index.html',editions:['MyPad-workshop-blue.html','MyPad-workshop-green.html']}));

@@ -1,4 +1,4 @@
-MyPad v0.2.73 — 標題區透明背景與配色連動
+MyPad v0.2.74 — 標題區透明背景與配色連動
 
 新功能與操作見 PREVIEWS-ZOOM-QR.md。已使用 Google 直接入口的看板，只需替換正式程式並更新原部署，不需再次執行 Setup 或修改 OAuth 設定。
 

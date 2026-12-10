@@ -154,5 +154,22 @@
   "liveGoogleAuthorizationPerformed": false,
   "ilovecoollinTesting": "Stopped; not resumed.",
   "otherProductsModified": false,
-  "channelStatus": "Signed channel activated; live channel confirmation pending."
+  "channelStatus": "Published and verified through the public URL.",
+  "liveChannel": {
+    "date": "2026-12-11",
+    "channel": "https://coollinyoung.github.io/mypad/updates/stable.json",
+    "signatureVerified": true,
+    "manifestVersion": "0.2.74",
+    "currentVersionReportsNoUpdate": true,
+    "olderVersionReportsNewerVersion": true,
+    "packagedWindowsUI": {
+      "toolVersion": "0.1.3",
+      "cloudVersion": "0.2.74",
+      "isolatedProfile": true,
+      "googleLoggedIn": false,
+      "checkButtonResult": "目前已是最新版。",
+      "copyrightVisible": true,
+      "emailLink": "mailto:coollinyoung@gmail.com"
+    }
+  }
 }

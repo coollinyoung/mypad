@@ -24,6 +24,7 @@ https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2
 9. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/README.md
 10. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md
 11. https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
+12. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-publication.json
 
 【工作目錄與架構】
 原機正確目錄：C:\Users\user\Desktop\Mypad\github-workshop-publish

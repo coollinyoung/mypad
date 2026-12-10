@@ -76,5 +76,6 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 
 - [工具驗證紀錄](https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md)
 - [本版本機驗證與發布檔案雜湊](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-validation.json)
+- [公開下載與研習網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.73-publication.json)
 - [v0.2.72 最終驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.72-validation.json)
 - [AI 工作交接手冊](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) · [可直接複製的 AI 接手提示詞](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md)

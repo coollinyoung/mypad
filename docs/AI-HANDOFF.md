@@ -12,6 +12,7 @@
 
 - [修正與更新操作](BOARD-HEADER-BACKGROUND.md)
 - [本版驗證紀錄](releases/v0.2.73-validation.json)
+- [公開 Release 與研習網站核對紀錄](releases/v0.2.73-publication.json)
 - [雲端 v0.2.73 Release](https://github.com/coollinyoung/mypad/releases/tag/v0.2.73)
 - [工具 0.1.2 Release](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2)
 - 兩套 HTML 簡報及離線包均為 97 頁，第 95 頁新增背景教學；第 19–46 頁安裝圖解與第 86–94 頁既有內容位置不變。

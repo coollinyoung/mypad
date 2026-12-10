@@ -13,6 +13,9 @@ function jobHTML(j){
  return `<article class="card job" data-job="${escape(j.id)}"><span class="job-tag">${j.mode==='install'?'NEW INSTALLATION':'UPDATE & RECOVERY'} · ${escape(j.version)}</span><h3>${escape(j.title)}</h3><span class="phase">${escape(phases[j.phase]||j.phase)}</span>${j.error?`<p class="error">${escape(j.error)}</p>`:''}${j.webUrl?`<p class="url">${escape(j.webUrl)}</p>`:''}${j.phase==='google-settings'?`<p>已自動建立私人專案與部署網址。請在 Google 建立此看板的 <strong>網頁應用程式 OAuth 用戶端</strong>，將上方完整網址加入「已授權的重新導向 URI」，下載 JSON 並匯入。</p><p class="muted">這個步驟每個新看板系統只做一次。Google 品牌、使用對象與基本登入範圍 openid、userinfo.email、userinfo.profile 需依 Google 指示完成。Drive 選檔與 Classroom 可於安裝完成後選配。</p><div class="actions"><button data-job-action="copyUrl" class="secondary">複製重新導向 URI</button><button data-link="cloud" class="secondary">開啟 Google 用戶端 ↗</button><button data-job-action="importWeb" class="primary">匯入網頁 OAuth JSON</button></div>`:''}${j.phase==='awaiting-google'?'<p>請在 Google 開啟的私人安裝頁完成本人授權。工具每隔數秒自動核對回條，成功後接續發布，無須回貼執行紀錄。</p>':''}${done?`<p>${j.mode==='update'?'新版程式已核對，原部署網址與設定沿用。':'已收到資料保存回條，並核對正式部署完成。'}<br>可開啟看板登入，開始教學。</p>`:''}<div class="actions">${canResume?'<button data-job-action="resume" class="primary">繼續／重新核對</button>':''}${j.phase==='awaiting-google'?'<button data-job-action="authorizeAgain" class="secondary">重新開啟 Google 授權頁 ↗</button>':''}${j.scriptId?'<button data-job-action="editor" class="text-button">開啟原專案 ↗</button>':''}${done?'<button data-job-action="openJob" class="primary">開啟 MyPad ↗</button><button data-job-action="copyUrl" class="secondary">複製看板網址</button>':''}${j.mode==='update'&&j.phase!=='rolled-back'?'<button data-job-action="rollback" class="secondary">復原更新前版本</button>':''}</div></article>`;
 }
 function render(){
+ $('onlineStatus').textContent=state.updateNotice||'目前使用雲端 '+state.cloudVersion+'。';
+ $('downloadOnline').hidden=!state.available?.newer;
+ $('downloadOnline').textContent='下載並驗證 '+(state.available?.version||'新版');
  $('versions').textContent=`工具 ${state.version} · 雲端 ${state.cloudVersion}`;
  $('account').innerHTML=state.account?`<strong>${escape(state.account.name)}</strong><br>${escape(state.account.email)}<br><button id="logout" class="text-button">中斷本機登入</button>`:'尚未連接 Google';
  $('login').textContent=state.account?'重新連接／切換帳號 ↗':'連接 Google 帳號 ↗';
@@ -32,6 +35,10 @@ document.addEventListener('click',event=>{
  if(b.dataset.jobAction){const id=b.closest('[data-job]').dataset.job;void act(async()=>{await call(b.dataset.jobAction,id);if(b.dataset.jobAction==='copyUrl')notice('網址已複製。',true);});return;}
  if(b.id==='logout')void act(async()=>{await call('logout');$('project').innerHTML='<option value="">請先載入專案</option>';$('deployment').innerHTML='<option value="">選擇專案後自動載入</option>';selectedProject='';});
 });
+// 電子郵件交給系統預設程式，不透過主程式讀取或寄送信件。
+$('contactMaker').onclick=event=>{event.preventDefault();void act(()=>call('contactMaker'));};
+$('checkOnline').onclick=()=>act(()=>call('checkOnline'));
+$('downloadOnline').onclick=()=>act(()=>call('downloadOnline'));
 $('setupShortcut').onclick=()=>tab('setup');
 $('importClient').onclick=()=>act(()=>call('importClient'));
 $('login').onclick=()=>{if(!state.clientConfigured){tab('setup');notice('請先完成一次性 Google 設定，匯入電腦版 OAuth JSON。');}else void act(async()=>{await call('login');selectedProject='';$('project').innerHTML='<option value="">請先載入專案</option>';$('deployment').innerHTML='<option value="">選擇專案後自動載入</option>';});};

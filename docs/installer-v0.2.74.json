@@ -1,0 +1,21 @@
+{
+  "appVersion": "0.2.74",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "製作者聲明及 Windows 雲端工具簽章線上下載",
+  "notes": "本次不更動正式 Google 部署；ilovecoollin 測試仍停止。Google 實際更新與資料保存沿用歷史證據，不宣稱本次真人驗收。",
+  "cloudInstallerVersion": "0.1.3",
+  "validationReport": "releases/v0.2.74-validation.json",
+  "automatedTests": {
+    "passed": 698,
+    "failed": 0,
+    "executedAt": "2026-12-10T22:08:25.225Z",
+    "googleServices": "mocked"
+  }
+}

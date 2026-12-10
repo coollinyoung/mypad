@@ -2,7 +2,10 @@
 const {app,BrowserWindow,ipcMain,dialog,shell,safeStorage,clipboard}=require('electron');
 const fs=require('node:fs/promises'),path=require('node:path'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
 const {Vault}=require('./vault.cjs');
-let win,vault,bundle,session=null,client=null,engine,authBusy=false,actionBusy=false,model,google,auth;
+// 驗收可指定獨立本機資料目錄；省略時完全沿用既有教師的加密設定。
+const testProfile=app.commandLine.getSwitchValue('mypad-profile');
+if(testProfile){if(!path.isAbsolute(testProfile))throw Error('驗收目錄必須是絕對路徑。');require('node:fs').mkdirSync(testProfile,{recursive:true});app.setPath('userData',testProfile);}
+let win,vault,bundle,session=null,client=null,engine,authBusy=false,actionBusy=false,model,google,auth,online,packagedBundle,available=null,updateNotice='';
 const page=path.join(__dirname,'../ui/index.html'),pageUrl=pathToFileURL(page).href;
 const links={api:'https://script.google.com/home/usersettings',cloud:'https://console.cloud.google.com/auth/clients',enable:'https://console.cloud.google.com/apis/library/script.googleapis.com',drive:'https://console.cloud.google.com/apis/library/drive.googleapis.com',brand:'https://console.cloud.google.com/auth/overview'};
 async function open(url){
@@ -26,7 +29,10 @@ async function token(){
 }
 function requireAccount(){if(!session?.account)throw Error('請先登入 Google。');return session.account;}
 const targetKey=()=> 'target-'+createHash('sha256').update(requireAccount().sub).digest('hex');
+// 接續舊工作時使用該工作原先核對的版本，避免新下載改變進行中的安裝。
+async function selectJobBundle(job){try{engine.bundle=job.bundleVersion===packagedBundle.version?packagedBundle:await online.load(job.bundleVersion);}catch{throw Error('此工作需要雲端 '+job.bundleVersion+' 的原版本。快取缺少或驗證失敗，請用原工具接續；原看板未變更。');}}
 async function runJob(job){
+  await selectJobBundle(job);
   const result=await engine.run(job,requireAccount());
   if(job.phase==='complete')await vault.put(targetKey(),{scriptId:job.scriptId,deploymentId:job.deploymentId,title:job.title,webUrl:job.webUrl,version:job.bundleVersion});
   return result;
@@ -35,10 +41,14 @@ async function getJob(id){const job=await vault.get(id);if(!job||job.account.sub
 function notify(job){if(win&&!win.isDestroyed())win.webContents.send('cloud:progress',job);}
 async function state(){
   const jobs=[];for(const key of await vault.list()){const j=await vault.get(key);if(j?.account.sub===session?.account.sub)jobs.push(model.publicJob(j));}
-  return {version:app.getVersion(),cloudVersion:bundle.version,clientConfigured:!!client,clientProject:client?.project_id || '',account:session?.account || null,target:session?.account?await vault.get(targetKey()):null,jobs:jobs.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)),busy:engine?.busy || authBusy};
+  return {version:app.getVersion(),cloudVersion:bundle.version,available:available?{version:available.manifest.version,newer:available.newer}:null,updateNotice,clientConfigured:!!client,clientProject:client?.project_id || '',account:session?.account || null,target:session?.account?await vault.get(targetKey()):null,jobs:jobs.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)),busy:engine?.busy || authBusy};
 }
 const actions={
+  // 僅允許固定聯絡信箱，不讓 renderer 傳入任意外部網址。
+  async contactMaker(){await shell.openExternal('mailto:coollinyoung@gmail.com');},
   state,
+  async checkOnline(){if(engine.busy||authBusy)throw Error('請等待目前工作完成。');available=await online.check(bundle.version);updateNotice=available.newer?'已找到新版，下載只更新此工具的程式來源；正式看板需另按更新。':'目前已是最新版。';return state();},
+  async downloadOnline(){if(engine.busy||authBusy||!available?.newer)throw Error('請先檢查新版，並等待目前工作完成。');const next=await online.receive(available.envelope,bundle.version);await vault.put('online-version',next.version);bundle=next;available=null;updateNotice='新版已驗證並下載。請選原部署，按「備份並更新原看板」套用。';return state();},
   async importClient(){if(engine.busy||authBusy)throw Error('請等待目前工作完成。');const next=await readJsonFile('installed');if(!next)return state();client=next;session=null;await vault.put('client',client);await vault.put('session',null);return state();},
   async login(){
     if(!client)throw Error('請先完成一次性設定，匯入電腦版 OAuth JSON。');if(authBusy||engine.busy)throw Error('已有工作進行中。');authBusy=true;
@@ -47,11 +57,11 @@ const actions={
   async logout(){if(engine.busy||authBusy)throw Error('請等待目前工作完成。');session=null;await vault.put('session',null);return state();},
   async projects(){requireAccount();return(await google.projects()).map(p=>({id:p.id,name:p.name}));},
   async deployments(value){const sid=model.scriptId(value);await engine.owned(sid,requireAccount());return(await google.deployments(sid)).filter(d=>d.deploymentConfig.versionNumber&&d.entryPoints?.some(p=>p.entryPointType==='WEB_APP')).map(d=>({id:d.deploymentId,version:d.deploymentConfig.versionNumber,url:model.entry(d).url,description:d.deploymentConfig.description || ''}));},
-  async create(title){const job=await engine.newInstall(requireAccount(),title);return runJob(job);},
-  async update(value){const job=await engine.newUpdate(requireAccount(),model.scriptId(value.scriptId),String(value.deploymentId));return runJob(job);},
+  async create(title){engine.bundle=bundle;const job=await engine.newInstall(requireAccount(),title);return runJob(job);},
+  async update(value){engine.bundle=bundle;const job=await engine.newUpdate(requireAccount(),model.scriptId(value.scriptId),String(value.deploymentId));return runJob(job);},
   async quickUpdate(){const target=await vault.get(targetKey());if(!target)throw Error('請先選擇一次原看板。');return actions.update(target);},
   async resume(id){return runJob(await getJob(id));},
-  async importWeb(id){const job=await getJob(id);if(engine.busy)throw Error('請等待目前操作完成。');const web=await readJsonFile('web');if(!web)return model.publicJob(job);await engine.configure(job,web);return runJob(job);},
+  async importWeb(id){const job=await getJob(id);await selectJobBundle(job);if(engine.busy)throw Error('請等待目前操作完成。');const web=await readJsonFile('web');if(!web)return model.publicJob(job);await engine.configure(job,web);return runJob(job);},
   async authorizeAgain(id){const job=await getJob(id);if(job.phase!=='awaiting-google'||!job.bootstrapKey)throw Error('目前不需開啟 Google 安裝授權。');await open(job.webUrl+'#'+job.bootstrapKey);return model.publicJob(job);},
   async rollback(id){const job=await getJob(id);const answer=await dialog.showMessageBox(win,{type:'question',buttons:['取消','復原原版本'],defaultId:0,cancelId:0,title:'復原 MyPad 程式版本',message:'將此工作還原到更新前的程式版本。',detail:'原看板網址、登入設定與課程資料保持不變。若雲端有其他修改，工具會停止以避免覆寫。'});if(answer.response===1)await engine.rollback(job,requireAccount());return state();},
   async openJob(id){const job=await getJob(id);if(job.webUrl)await open(job.webUrl);},
@@ -77,7 +87,12 @@ else{
    const bytes=await fs.readFile(path.join(__dirname,'../payload/bundle.json'));
    const integrity=JSON.parse(await fs.readFile(path.join(__dirname,'../payload/integrity.json'),'utf8'));
    if(createHash('sha256').update(bytes).digest('hex')!==integrity.sha256)throw Error('安裝包完整性不符，請重新下載。');
-   bundle=JSON.parse(bytes);client=await vault.get('client');session=await vault.get('session');
+   packagedBundle=bundle=JSON.parse(bytes);
+   const {OnlineBundles,compare}=await import('../lib/online-bundles.mjs'),{UPDATE_KEY}=await import('../lib/update-key.mjs');
+   online=new OnlineBundles({directory:path.join(app.getPath('userData'),'cloud-bundles'),key:UPDATE_KEY,toolVersion:app.getVersion()});
+   const cached=await vault.get('online-version');
+   if(cached)try{if(compare(cached,bundle.version)>0)bundle=await online.load(cached);}catch{updateNotice='先前下載無法驗證，目前使用內附版本。請重新檢查新版。';}
+   client=await vault.get('client');session=await vault.get('session');
    google=new Google(token);engine=new Engine({api:google,store:vault,bundle,open,onChange:notify});
    ipcMain.handle('cloud:action',async(event,{action,value}={})=>{
     if(event.sender!==win?.webContents||event.senderFrame!==win.webContents.mainFrame||event.senderFrame.url!==pageUrl)throw Error('不允許的操作來源。');

@@ -8,23 +8,23 @@
 
 **[最終交付清單：GitHub、Windows 工具、安裝說明、雙配色簡報與離線包](docs/FINAL-DELIVERY.md)** — 集中保存本次正式版網址，並附可直接轉分享給其他老師的文字。
 
-雲端程式 **0.2.73** 修正[標題區透明背景與文字配色](docs/BOARD-HEADER-BACKGROUND.md)。配套 Windows 雲端工具 **0.1.2** 與教師部署包同步更新，兩版簡報各 97 頁，第 95 頁說明本次操作。
+雲端程式 **0.2.74** 加入製作者聲明。配套 Windows 雲端工具 **0.1.3** 新增[線上下載與更新](docs/ONLINE-UPDATES.md)，教師部署包、雙配色簡報及離線文件同步。
 
-**[下載 Windows 雲端工具 0.1.2](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Cloud-Installer-0.1.2-x64.exe)** · [工具 Release](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+**[下載 Windows 雲端工具 0.1.3](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe)** · [工具 Release](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
-雲端 v0.2.73／Windows 雲端工具 0.1.2：標題區透明背景，與純色、紋理、漸層及照片連動。更新保留原資料格式；本次驗證為本機預覽、模擬 Google 服務及封裝核對，未更新正式 Google 看板或重跑真人登入。 GitHub 發布後，既有看板仍需選原部署執行更新；不重跑 Setup、不重建課程。ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
+雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。 GitHub 發布後，既有看板仍需選原部署執行更新；不重跑 Setup、不重建課程。ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
 
 歷史驗收（工具 0.1.0）：2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。 詳見 [實測紀錄](cloud-installer/VALIDATION.md)。
 
-[本次正式版發布說明](docs/releases/cloud-installer-v0.1.2.md) · [本次驗證紀錄](docs/releases/v0.2.73-validation.json)：Release 提供 EXE、HTML 指引、驗證紀錄、離線 ZIP 與 SHA-256。
+[本次正式版發布說明](docs/releases/cloud-installer-v0.1.3.md) · [本次驗證紀錄](docs/releases/v0.2.74-validation.json)：Release 提供 EXE、HTML 指引、驗證紀錄、離線 ZIP 與 SHA-256。
 
-[公開下載與研習網站核對紀錄](docs/releases/v0.2.73-publication.json)記錄 Release 附件及 Pages 內容的完整性比對；Google 正式看板部署另行記錄。
+[公開下載與研習網站核對紀錄](docs/releases/v0.2.74-publication.json)記錄 Release 附件及 Pages 內容的完整性比對；Google 正式看板部署另行記錄。
 
 歷史 v0.2.72：2026-12-09 已在獨立 Google 看板實際更新 0.2.71 → 0.2.72（Google 版本 7 → 8），沿用原部署網址與存取設定。有效師生登入在重新整理後保留，原 3 篇貼文與文字附件仍可查看；另新增一篇公開連結與兩頁 PDF 測試貼文。Padlet 網站封面／標題／說明、另開分頁、PDF 第一頁縮圖、第二頁與 200% 放大、Esc 返回、60% 看板縮放及重新整理保留、主功能表第一項 QR 均已實測。沒有重跑 Setup 或變更 OAuth 設定。 詳見 [本版實測與限制](docs/releases/v0.2.72.md)。
 
 先前 [v0.2.71 抽籤修正](docs/releases/v0.2.71.md)：自動帶入已加入學生，保留自訂名單與歷史；[操作說明](docs/LOTTERY-ROSTER.md)。
 
-目前發布 **v0.2.73 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
+目前發布 **v0.2.74 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
 [直接入口與資料保留轉換指引](docs/GOOGLE-ONLY-ENTRY.md)。本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
@@ -68,7 +68,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-教材更新日期：2026-12-10，雲端基準 0.2.73、Windows 工具 0.1.2。第 86–93 頁新增工具安裝與實測說明。離線 ZIP 另含 HTML 工具說明與驗證紀錄；EXE 需另從 Release 下載，也可採用下方手動教師部署包。
+教材更新日期：2026-12-11，雲端基準 0.2.74、Windows 工具 0.1.3。第 86–93 頁新增工具安裝與實測說明。離線 ZIP 另含 HTML 工具說明與驗證紀錄；EXE 需另從 Release 下載，也可採用下方手動教師部署包。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 
@@ -88,12 +88,12 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 ## 手動安裝替代方案：教師部署包（不需建置）
 
-**[下載 MyPad v0.2.73 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-v0.2.73.zip)**
+**[下載 MyPad v0.2.74 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.74/MyPad-v0.2.74.zip)**
 
-[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.73) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-v0.2.73.zip.sha256)
+[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.74) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.74/MyPad-v0.2.74.zip.sha256)
 
-1. 下載上方的 **MyPad-v0.2.73.zip**，完整解壓縮到電腦上的資料夾。
-2. 進入解壓縮後的 **MyPad-v0.2.73** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
+1. 下載上方的 **MyPad-v0.2.74.zip**，完整解壓縮到電腦上的資料夾。
+2. 進入解壓縮後的 **MyPad-v0.2.74** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
 3. 依安裝精靈完成四步：「建立 MyPad → Google 登入 → Drive 選檔 → 套用並開啟」。每位老師使用自己的 Google 帳號與部署設定。
 4. 在最後一步執行暫存設定程式、完成 Google 授權，刪除暫存 **Setup.gs** 後發布新版本，再按「開啟我的 MyPad」。
 5. 教師登入後先到「我的看板」，點選課程卡片，或按「建立空白看板」準備新課程。進入課程後才開啟齒輪，設定背景與功能、取得學生分享連結與六位數班級代碼。
@@ -102,7 +102,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 想先看介面可開啟包內 **PREVIEW.html**；它是示範資料，不會保存至 Google Drive。既有看板升級請看 **INSTALL.html** 的升級指引。既有看板改用直接入口前須新增 /exec 回跳 URI；更早版本另須依指引初始化背景補送。
 
-GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.73.zip**。
+GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.74.zip**。
 
 ## 可以做什麼
 
@@ -152,7 +152,7 @@ npm run preview
 npm run package
 ```
 
-此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.73.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
+此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.74.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
 
 ## 從哪些檔案開始
 
@@ -222,3 +222,8 @@ GitHub 只提供程式與教材下載；教師無須擁有 GitHub 帳號。看�
 本儲存庫目前未另外指定 MyPad 自有程式碼的開源授權條款；公開可閱讀不等同已授予所有再散布或商業使用權利，相關使用請與作者確認。
 
 依賴版本鎖定於 `package-lock.json`。PDF.js、node-forge、qrcode、fflate 的授權文件會隨教師部署包附上；內建照片出處見 [照片來源](src/assets/backgrounds/CREDITS.txt)。請保留這些第三方聲明。
+
+## 製作與聯絡
+
+MyPad由板橋國小 楊凱文製作<br>
+[Email:coollinyoung@gmail.com](mailto:coollinyoung@gmail.com)

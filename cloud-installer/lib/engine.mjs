@@ -3,6 +3,7 @@
  * 更新不執行初始化、不讀寫 Script Properties 或課程 Drive 檔案。
  */
 import {id,clone,cleanFiles,digest,entry,identify,mergeUpdate,withWeb,seal,publicJob} from './model.mjs';
+import {compare,validVersion} from './online-bundles.mjs';
 import {bootstrapFiles} from './bootstrap.mjs';
 export class Engine {
   constructor({api,store,bundle,open,onChange=()=>{},wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))}) { Object.assign(this,{api,store,bundle,open,onChange,wait});this.busy=false; }
@@ -20,7 +21,8 @@ export class Engine {
   }
   async newUpdate(account,scriptId,deploymentId) {
     const meta=await this.owned(scriptId,account), original=cleanFiles((await this.api.content(scriptId)).files);
-    identify(original);
+    const current=identify(original).code.source.match(/VERSION:\s*'([^']+)'/)?.[1];
+    if(validVersion(current)&&compare(current,this.bundle.version)>0)throw Error('正式看板版本較新，請先檢查並下載新版；版本復原請使用原工作紀錄。');
     const deployed=await this.api.deployment(scriptId,deploymentId), web=entry(deployed);
     if(!deployed.deploymentConfig.versionNumber) throw Error('不能更新測試部署，請選擇正式 /exec 部署。');
     // 若有未發布的程式修改，先停止，避免替老師把尚未完成的草稿發布出去。

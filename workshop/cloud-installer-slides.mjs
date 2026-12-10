@@ -1,6 +1,6 @@
 // Windows 雲端工具的教學附錄；沿用兩版簡報樣式，與手動安裝路線分開。
-export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2';
-export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Cloud-Installer-0.1.2-x64.exe';
+export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3';
+export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe';
 export const toolGuideURL = 'https://coollinyoung.github.io/mypad/cloud-installer/';
 const validation = 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
@@ -11,7 +11,7 @@ const slide = (number, title, lead, items, aside, notes) => ({
   sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
 });
 export const cloudInstallerSlides = [
-  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.2 · 內附雲端 MyPad 0.2.73', [
+  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.3 · 內附雲端 MyPad 0.2.74', [
     ['下載命名的 EXE', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
     ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
     ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']
@@ -48,15 +48,15 @@ export const cloudInstallerSlides = [
   ], panel('卡住時接續原工作', 'Google 部署有時稍後才讀到新版本。工具會有限次重讀；未完成時從「工作與版本復原」接續，避免重複建立。', toolGuideURL, '查看安裝與接續說明'),
   'Google 藍色來源提示列仍由 Google 控制。每個 Chrome 設定檔只登入一個 Google 帳號；不同學生可用各自電腦登入。新安裝不變更原有其他課程。'),
   slide('07', '日後更新，保留原看板入口。', '同一位部署擁有者登入，第一次選定原專案與正式部署。', [
-    ['首次選「更新原有 MyPad」', '載入專案，核對原正式部署，按「備份並更新原看板」。'],
+    ['先按「檢查新版」', '有新版時下載並驗證，再選原專案與正式部署，按「備份並更新原看板」。'],
     ['下次按「一鍵更新原看板」', '工具先加密備份程式，再上傳核對、建立版本、切換原部署。'],
     ['完成後重新整理看板', '網址與原登入設定沿用；課程、附件及背景保留。更新期間不要另開編輯器修改。']
-  ], panel('工具內附固定雲端版本', '要取得新雲端版本，先下載新版工具。程式備份及版本復原不等於完整課程資料備份。', toolReleaseURL, '取得版本、安裝檔與 SHA-256'),
+  ], panel('線上取得新版，自己決定更新時間', '按「檢查新版」下載並驗證，再按原看板更新。程式備份及版本復原不等於完整課程資料備份。', toolReleaseURL, '取得版本、安裝檔與 SHA-256'),
   '更新引擎不讀寫既有 Script Properties 或課程 Drive 檔案。遇到未發布草稿、暫存密鑰程式、他人修改或新增範圍會停止；Google 撤銷或到期仍須重登。原外部入口轉換依專用指南另做，不能把一般更新說成自動轉換入口。'),
   slide('08', '升級、復原，課程都留在原地。', '2026-12-09 · 獨立 Google 專案 · 兩個真實帳號分任師生角色', [
     ['學生加入與投稿通過', '以班級碼加入課程，學生投稿、教師審核，重新整理後身分與作品保留。'],
     ['跨版本升級與復原通過', '0.2.70 → 0.2.71 → 0.2.70；原 /exec 不變，復原後連升級後才新增的貼文也保留。'],
     ['檔案完整性比對一致', '課程 JSON 與 84 bytes 文字附件 SHA-256 一致；29 項工具自動測試通過。']
-  ], panel('歷史工具 0.1.0 真人驗收', '本次 0.1.2 未重跑線上更新。復原只切回程式，不回溯學生作品；本機程式備份仍不等於完整課程備份。', validation, '閱讀完整實測紀錄'),
+  ], panel('歷史工具 0.1.0 真人驗收', '本次 0.1.3 未重跑線上更新。復原只切回程式，不回溯學生作品；本機程式備份仍不等於完整課程備份。', validation, '閱讀完整實測紀錄'),
   '學生角色使用成人教師帳號，非真實在學學生。驗證既有有效登入跨更新及重整保留，沒有每一版本都登出重授權。附件為一個文字檔；其他版本資料遷移與所有檔案類型不在此次範圍。250 人負載與五秒同步沒有重驗或新承諾。')
 ];

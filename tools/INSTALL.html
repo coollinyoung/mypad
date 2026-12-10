@@ -1,7 +1,9 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyPad Google 直接入口安裝</title><style>body{background:#f4f7fa;color:#203e4d;font:18px/1.85 system-ui,"Microsoft JhengHei",sans-serif;margin:0}main{max-width:940px;margin:40px auto;padding:45px;background:#fff;border-radius:24px}h1{color:#16483f;font-size:38px}h2{margin-top:42px;border-top:1px solid #dbe5e8;padding-top:24px}a{color:#225ba0;overflow-wrap:anywhere}p{overflow-wrap:anywhere}@media(max-width:650px){main{padding:24px;margin:12px}}</style><main><a href="START.html">← 開啟安裝精靈</a><h1>MyPad v0.2.73 安裝與升級</h1>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyPad Google 直接入口安裝</title><style>body{background:#f4f7fa;color:#203e4d;font:18px/1.85 system-ui,"Microsoft JhengHei",sans-serif;margin:0}main{max-width:940px;margin:40px auto;padding:45px;background:#fff;border-radius:24px}h1{color:#16483f;font-size:38px}h2{margin-top:42px;border-top:1px solid #dbe5e8;padding-top:24px}a{color:#225ba0;overflow-wrap:anywhere}p{overflow-wrap:anywhere}@media(max-width:650px){main{padding:24px;margin:12px}}.maker-credit{font-size:12px;line-height:1.7;letter-spacing:0;font-weight:400;overflow-wrap:anywhere}.maker-credit>span,.maker-credit>a{display:block}.maker-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.maker-credit a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.maker-credit{margin:28px 0 12px}
+</style><main><a href="START.html">← 開啟安裝精靈</a><h1>MyPad v0.2.74 安裝與升級</h1>
 <p>本版沿用 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。</p>
 <h2>下載</h2>
-<p>此份為 0.2.73 教師部署包。新功能見 <a href="PREVIEWS-ZOOM-QR.md">貼文縮圖、縮放與 QR 操作說明</a>；<a href="https://github.com/coollinyoung/mypad/releases/tag/v0.2.73">版本發布說明</a>列出本次驗證範圍。</p>
+<p>此份為 0.2.74 教師部署包。新功能見 <a href="PREVIEWS-ZOOM-QR.md">貼文縮圖、縮放與 QR 操作說明</a>；<a href="https://github.com/coollinyoung/mypad/releases/tag/v0.2.74">版本發布說明</a>列出本次驗證範圍。</p>
 <p>完整解壓縮後開啟 START.html，不需 Node.js、Git 或自行建置。這是雲端版部署精靈，不是 Windows 桌面版安裝 EXE。</p>
 <h2>四步快速安裝</h2>
 <p>1. <strong>建立 MyPad</strong>：以老師帳號在 Apps Script 新建專案，從同一份精靈複製 Code.gs、Index.html、appsscript.json。HTML 名稱只輸入 Index（大寫 I），Google 會自動加上 .html。部署網頁應用程式，執行身分選「我」，存取選「所有人／任何人」。完成 Google 授權，將編輯器與正式 /exec 網址貼回精靈。</p>
@@ -11,7 +13,7 @@
 <p>Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老師完成。精靈會自動填寫可推導欄位、產生設定並保留非密鑰進度；不用逐項勾選或回貼報告。密鑰不存進度、不上傳 GitHub。Google Cloud 是登入管理介面，並未額外架設伺服器或資料庫。</p>
 <h2>安裝遇到問題</h2>
 <p><a href="#troubleshooting">完整排錯步驟：版本不一致、Index 大小寫、Google 提示列</a>。請先讀對應錯誤，不必重建專案或刪除課程資料。</p>
-<p>- 精靈與三個正式檔案使用同一份部署包；產品 v0.2.73 的 Setup 設定格式仍為 0.2.69，屬正常相容設定。</p>
+<p>- 精靈與三個正式檔案使用同一份部署包；產品 v0.2.74 的 Setup 設定格式仍為 0.2.69，屬正常相容設定。</p>
 <p>- HTML 名稱須為 Index；修改後要更新原部署的新版本，只有儲存不會更新 /exec。</p>
 <p>- Google 藍色來源列不是安裝失敗，可按 × 暫時關閉；沒有公開的永久隱藏開關。</p>
 <h2>學生使用</h2>
@@ -33,10 +35,10 @@
 <p>- <a href="https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts">多 Google 帳號限制</a></p>
 <p>- <a href="https://developers.google.com/identity/protocols/oauth2/web-server">OAuth 精確回跳規則</a></p>
 <p>- <a href="https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance">正式發布與驗證規則</a></p><h2 id="troubleshooting">MyPad 安裝排錯：版本、Index 檔名與 Google 提示列</h2>
-<p>適用於 v0.2.73 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。</p>
+<p>適用於 v0.2.74 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。</p>
 <h3>先用同一份部署包</h3>
-<p>取得 MyPad-v0.2.73.zip，完整解壓縮到新的資料夾。從這個資料夾開啟 <strong>START.html</strong>，並使用它提供的 <strong>Code.gs、Index.html、appsscript.json</strong>。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。</p>
-<p>精靈右上角與主程式 <code>MP.VERSION</code> 是產品版本。本包均為 <strong>0.2.73</strong>；暫存 Setup 設定中的 <code>version</code> 是設定格式版本，本版仍為 <strong>0.2.69</strong>，這是正常的。不要手動把所有版本字串改成相同數字。</p>
+<p>取得 MyPad-v0.2.74.zip，完整解壓縮到新的資料夾。從這個資料夾開啟 <strong>START.html</strong>，並使用它提供的 <strong>Code.gs、Index.html、appsscript.json</strong>。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。</p>
+<p>精靈右上角與主程式 <code>MP.VERSION</code> 是產品版本。本包均為 <strong>0.2.74</strong>；暫存 Setup 設定中的 <code>version</code> 是設定格式版本，本版仍為 <strong>0.2.69</strong>，這是正常的。不要手動把所有版本字串改成相同數字。</p>
 <h3>1. 執行 runMyPadSetup：安裝設定不屬於這個專案</h3>
 <p><strong>畫面訊息：</strong>「安裝設定不屬於這個專案，請重新複製正確的編輯器網址。」</p>
 <p>這個訊息不一定代表網址填錯。程式會一起檢查設定格式、版本、識別碼與專案 ID；舊主程式搭配新精靈，也可能出現相同訊息。這次已在本機重現舊主程式拒絕新版設定的情況，不能只看錯誤行號就判定線上版本。</p>
@@ -74,4 +76,4 @@
 <p>- <a href="https://developers.google.com/apps-script/concepts/deployments">Google：建立與更新部署</a></p>
 <p>- <a href="https://developers.google.com/apps-script/guides/html">Google：HTML 檔案與 Index 範例</a></p>
 <p>- <a href="https://developers.google.com/apps-script/guides/html/restrictions">Google：HTML Service 隔離限制</a></p>
-<p>- <a href="https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts">Google：多帳號限制</a></p><section><h2>v0.2.73：標題與背景連動</h2><p>看板名稱與說明區改為透明，背景色與照片直接透出。齒輪 → 看板外觀 → 儲存；重新整理後依原設定顯示。更新原部署即可，不重跑 Setup、不重建課程。</p><p>本次未更新正式 Google 部署，詳細驗證範圍見包內 VALIDATION.txt。</p></section></main></html>
+<p>- <a href="https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts">Google：多帳號限制</a></p><section><h2>v0.2.74：標題與背景連動</h2><p>看板名稱與說明區改為透明，背景色與照片直接透出。齒輪 → 看板外觀 → 儲存；重新整理後依原設定顯示。更新原部署即可，不重跑 Setup、不重建課程。</p><p>本次未更新正式 Google 部署，詳細驗證範圍見包內 VALIDATION.txt。</p></section><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></main></html>

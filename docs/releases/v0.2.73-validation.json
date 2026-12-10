@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "cloudVersion": "0.2.73",
+  "toolVersion": "0.1.2",
+  "automatedTests": {
+    "cloudPassed": 698,
+    "toolPassed": 29,
+    "failed": 0,
+    "googleServices": "mocked"
+  },
+  "browser": {
+    "environment": "local PREVIEW.html, synthetic teacher and course data; sessionStorage persistence, not Drive",
+    "darkSolid": true,
+    "duskGradient": true,
+    "photoAfterReload": true,
+    "defaultResetAfterReload": true,
+    "existingDemoPostsAfterReload": 9,
+    "heroBackground": "transparent",
+    "slides": {
+      "bothEditions": 97,
+      "newSlide": 95,
+      "desktopChecked": true,
+      "mobileGreen390x844NoHorizontalOverflow": true
+    }
+  },
+  "package": {
+    "teacherEntries": 25,
+    "asarPayloadFilesMatchDist": 3,
+    "nsisBuild": true,
+    "installationExecuted": false,
+    "offlineContentsMatch": true
+  },
+  "formalGoogleDeploymentUpdated": false,
+  "realGoogleLoginRepeated": false,
+  "originalCourseDataModified": false,
+  "ilovecoollin": "Testing remains stopped by user instruction; do not resume",
+  "standalone": "No change in this cloud release; previous local source fix remains unpublished",
+  "assets": [
+    {
+      "name": "MyPad-v0.2.73.zip",
+      "bytes": 10958955,
+      "sha256": "3926fdf0745f4a541dd6edb88dabde4f487204c45382a4334c21a29b9d331b10",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-v0.2.73.zip"
+    },
+    {
+      "name": "MyPad-Cloud-Installer-0.1.2-x64.exe",
+      "bytes": 125114302,
+      "sha256": "ead42fd7a05505c89629eda26b00e0ff9243c8ee76ac130e0404a971cec8ccee",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Cloud-Installer-0.1.2-x64.exe"
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11750685,
+      "sha256": "76a4e29a02871b51722de38eeb28d198f9da789514bfdabd9f6e98e3856dc797",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-Teacher-Workshop-RealScreenshots.zip"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.72",
+  "sourceVersion": "0.2.73",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed link/document preview authorization, safe metadata rendering and bounded queue, board-only zoom, QR routing. Runtime changes are intentional; not equivalence to 0.2.71. 698 mocked-service tests and local browser checks passed; Live same-deployment update and feature evidence are recorded in docs/releases/v0.2.72-validation.json.",
+  "note": "Reviewed transparent title styling and theme-dependent heading colors, reset flow, version and package whitelist. Intentional UI change; 698 mock-service tests passed. Formal Google deployment not updated in this release.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -41,8 +41,8 @@
     },
     {
       "path": "src/appearance-client.js",
-      "semanticSha256": "c933e1a4e5c14685f76d17b6f0d5072bf78febf3a875332379dd8b04bec9241f",
-      "annotatedBytes": 12831
+      "semanticSha256": "eec4a1ec7ed9864e12b89027a261345d84cb3554476c6d244e7cf9d200081839",
+      "annotatedBytes": 13195
     },
     {
       "path": "src/attachments.gs",
@@ -61,8 +61,8 @@
     },
     {
       "path": "src/backgrounds.js",
-      "semanticSha256": "3720cb8f2d44029a81e62bbfa1ebd24db3f7c6677123006e37f8f4bff09bb864",
-      "annotatedBytes": 6694
+      "semanticSha256": "bdc8a922705ea2906cc18b015ae3684ee17f104b6d9d53d85a7de33d2a2f68ba",
+      "annotatedBytes": 7767
     },
     {
       "path": "src/board-copy-client.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "48205400ff2811ec28539b73741ce8766fd6b5a800a55eae2089cc3e42b853a8",
-      "annotatedBytes": 61232
+      "semanticSha256": "21b4201b836f794ef8009247bb11a691f622284e645d72b167ba6a243a81fa1d",
+      "annotatedBytes": 59698
     },
     {
       "path": "src/share-client.js",
@@ -511,8 +511,8 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "82134316e9f1fcf5c42b0af2c4a8d58008394dc559a3c50e604ee94b3aca449f",
-      "annotatedBytes": 6341,
+      "semanticSha256": "5c246c5b531673b01dbe0351300341f439a1e5370daf215d65f1cb3805ef8a2e",
+      "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "cf95cb90e2aa0b70862bf913e8020074928e74fc2860aafa9d2855e7fa1a9109",
-      "annotatedBytes": 3148,
+      "semanticSha256": "eebcfbe507ff2c88c5dc53b952d656308ada1417fcbaa9e3ae2a98bbf0b4dd4c",
+      "annotatedBytes": 3155,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -578,16 +578,15 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/client.js",
-    "src/peer-review-client.js",
+    "src/appearance-client.js",
+    "src/backgrounds.js",
     "src/server.gs",
-    "preview/demo.js",
     "tools/build.mjs",
     "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
-    "src/lottery-client.js",
-    "src/lottery.js",
+    "src/appearance-client.js",
+    "src/backgrounds.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/teacher-package.mjs"

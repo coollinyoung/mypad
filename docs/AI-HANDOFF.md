@@ -1,10 +1,26 @@
 # MyPad 雲端版｜AI 工作交接手冊
 
-文件更新：2026-12-09。對象：接手維護、修正、部署與發布本專案的 AI。
+文件更新：2026-12-10。對象：接手維護、修正、部署與發布本專案的 AI。
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 本次 0.2.72 與工具 0.1.1
+## 目前版本：雲端 0.2.73／工具 0.1.2（2026-12-10）
+
+雲端 v0.2.73／Windows 雲端工具 0.1.2：標題區透明背景，與純色、紋理、漸層及照片連動。更新保留原資料格式；本次驗證為本機預覽、模擬 Google 服務及封裝核對，未更新正式 Google 看板或重跑真人登入。
+
+修正檔案為 `src/styles.css`、`src/backgrounds.js`、`src/appearance-client.js`。標題區 `.hero` 必須維持透明；不能再加入固定米白底或在標題區重繪照片。切換看板及恢復預設時必須重設標題文字配色。沒有更改登入、服務端資料格式、Script Properties 或 Drive 權限。
+
+- [修正與更新操作](BOARD-HEADER-BACKGROUND.md)
+- [本版驗證紀錄](releases/v0.2.73-validation.json)
+- [雲端 v0.2.73 Release](https://github.com/coollinyoung/mypad/releases/tag/v0.2.73)
+- [工具 0.1.2 Release](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2)
+- 兩套 HTML 簡報及離線包均為 97 頁，第 95 頁新增背景教學；第 19–46 頁安裝圖解與第 86–94 頁既有內容位置不變。
+- GitHub／Pages 發布與 Apps Script 更新分開記錄；本次沒有授權範圍擴大或正式看板部署結果。不能把 v0.2.72 真人證據移稱本版驗收。
+- ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
+- 本機版前一輪透明標題修正仍在 `mypad-standalone` 的未提交工作；此次不替它發布新安裝包。兩個倉庫不可整批互相覆蓋。
+
+## 歷史：0.2.72 與工具 0.1.1
+
 
 2026-12-09 已在獨立 Google 看板實際更新 0.2.71 → 0.2.72（Google 版本 7 → 8），沿用原部署網址與存取設定。有效師生登入在重新整理後保留，原 3 篇貼文與文字附件仍可查看；另新增一篇公開連結與兩頁 PDF 測試貼文。Padlet 網站封面／標題／說明、另開分頁、PDF 第一頁縮圖、第二頁與 200% 放大、Esc 返回、60% 看板縮放及重新整理保留、主功能表第一項 QR 均已實測。沒有重跑 Setup 或變更 OAuth 設定。
 
@@ -34,15 +50,15 @@
 | --- | --- |
 | 正確本機目錄 | `C:\Users\user\Desktop\Mypad\github-workshop-publish` |
 | 倉庫 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) |
-| 遠端發布分支／版本 | `main`／雲端 `0.2.72`、工具 `0.1.1` |
+| 遠端發布分支／版本 | `main`／雲端 `0.2.73`、工具 `0.1.2` |
 | 此機工作分支 | `fix/word-cloud-capacity`；交接時與遠端 `main` 使用相同發布基準，修改前仍須核對 |
-| 已發布程式提交 | 以 `cloud-installer-v0.1.1`、`v0.2.72` tag 與目前 `main` 核對 |
-| Release | 雲端 [v0.2.72](https://github.com/coollinyoung/mypad/releases/tag/v0.2.72)；工具 [0.1.1](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.1) |
+| 已發布程式提交 | 以 `cloud-installer-v0.1.2`、`v0.2.73` tag 與目前 `main` 核對 |
+| Release | 雲端 [v0.2.73](https://github.com/coollinyoung/mypad/releases/tag/v0.2.73)；工具 [0.1.2](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2) |
 | 既有 PCPS 舊入口（本次未轉換） | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
-| 教師部署包 | [MyPad-v0.2.72.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.72/MyPad-v0.2.72.zip)，手動替代方案 |
+| 教師部署包 | [MyPad-v0.2.73.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-v0.2.73.zip)，手動替代方案 |
 | 研習網站 | [coollinyoung.github.io/mypad](https://coollinyoung.github.io/mypad/) |
 | 資料保存 | Apps Script 操作部署教師的私人 Drive；每板獨立資料夾 |
-| 最新完整本機測試紀錄 | 2026-12-09：雲端 698 通過、工具 29 通過；Google API 測試替身與真人驗收分開記錄 |
+| 最新完整本機測試紀錄 | 2026-12-10：雲端 698 通過、工具 29 通過；Google API 測試替身與歷史真人驗收分開記錄 |
 | 尚未完成 | 其他版本資料遷移／所有附件類型；原 PCPS 外部入口轉換須另行核對 |
 
 **雲端直接入口決策與 v0.2.70 歷史發布：** 使用者要求雲端版只用 Apps Script＋Drive。v0.2.70 程式、教師 ZIP、雙配色簡報與離線包均已發布，公開下載已比對；交接手冊是在發布完成後更新。新安裝以老師自己的 `/exec` 同時作網頁與 OAuth 回跳，不要求 GitHub Pages 或 Cloudflare。GitHub 僅供分送教材與程式。原 PCPS Google 專案本次沒有部署或轉換；既有外部入口狀態須到現場核對。
@@ -209,7 +225,7 @@ npm run workshop
 8. 等待 Pages 部署完成，再以未登入的瀏覽器檢查公開網址；下載 Release 附件重新計算 SHA-256。
 9. 記錄提交、Release、Pages、實際雜湊與驗證範圍；不要覆蓋已發布固定版本的附件來偷換內容。
 
-GitHub Pages 來源是 `main` 的 `/docs`。研習共 87 頁／配色，安裝逐步帶做在第 19–46 頁；新增頁面時同步調整頁碼與測試。詳見 [研習網站維護](WORKSHOP-PUBLISHING.md)。
+GitHub Pages 來源是 `main` 的 `/docs`。研習共 97 頁／配色，安裝逐步帶做在第 19–46 頁；新增頁面時同步調整頁碼與測試。詳見 [研習網站維護](WORKSHOP-PUBLISHING.md)。
 
 ## 9. 更新既有 PCPS 看板
 

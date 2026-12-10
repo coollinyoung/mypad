@@ -4,7 +4,7 @@
  * 保存使用外觀專用版號，遇到其他教師同時修改會保留草稿並要求重新核對。更名後伺服器會同步 Drive 資料夾名稱。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
-import { appearanceTheme, backgroundStyle, backgroundName } from './backgrounds.js';
+import { appearanceTheme, backgroundStyle, backgroundName, backgroundHeadingStyle } from './backgrounds.js';
 import { setupBackgroundPicker } from './background-picker.js';
 /**
  * setupAppearance — 將純色、紋理、漸層、內建照片及自訂上傳組成外觀草稿；背景檔完成上傳後才提交引用。
@@ -96,6 +96,7 @@ export function setupAppearance({ context, api, id, store, apply, refresh, handl
     if (backgroundURL) URL.revokeObjectURL(backgroundURL);
     backgroundURL = null;
     Object.assign(document.body.style, backgroundStyle({ type: 'default' }));
+    paintHeading({ type: 'default' });
     document.body.classList.remove('custom-background');
     $('backgroundLoadStatus').textContent = '';
   }
@@ -103,6 +104,12 @@ export function setupAppearance({ context, api, id, store, apply, refresh, handl
     const theme = appearanceTheme(context().board?.appearance);
     Object.assign(document.body.style, backgroundStyle(theme, photos, backgroundURL));
     document.body.classList.toggle('custom-background', theme.type !== 'default');
+    paintHeading(theme);
+  }
+  function paintHeading(theme) {
+    // 只調整標題文字；切換課程或重置時更新配色，不改背景資料與 Drive 檔案。
+    for (const [name, value] of Object.entries(backgroundHeadingStyle(theme)))
+      document.body.style.setProperty(name, value);
   }
   async function loadBackground() {
     const { board, token } = context(),

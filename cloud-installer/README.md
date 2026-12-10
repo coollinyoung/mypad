@@ -1,19 +1,19 @@
 # MyPad 雲端安裝與更新工具
 
-Windows 11 x64 工具 **0.1.1**，內附 MyPad 雲端 **0.2.72**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
+Windows 11 x64 工具 **0.1.2**，內附 MyPad 雲端 **0.2.73**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
 
 首次完成 Google 必要設定後，工具會保存原專案與部署。下次開啟按「一鍵更新原看板」，自動備份程式、上傳、核對、建立版本並更新原部署。學生繼續使用原 `/exec` 網址。
 
-**正式版驗證範圍：** 2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。 詳見 [驗證紀錄](VALIDATION.md)。
+**歷史 0.1.0 驗證範圍（未在本版重做）：** 2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。 詳見 [驗證紀錄](VALIDATION.md)。
 
-## 0.1.1 更新內容
+## 0.1.2 更新內容
 
-內附雲端 0.2.72：一般網址／文件縮圖、50%～150% 看板縮放、最上方班級 QR。既有工具登入與加密工作紀錄保留；完成新工具安裝後，再對原看板執行一鍵更新。舊版未完成工作仍須用其原版工具接續或復原。
+內附雲端 0.2.73：看板名稱與說明區改為透明，背景直接透出，深色背景及照片調整文字配色。更新引擎、登入與加密保存格式未變；不需要重新初始化課程。此次完成本機預覽與自動測試、封裝核對，未進行正式 Google 更新／真人登入。ilovecoollin 測試仍停止。
 
 ## 下載與教學
 
-- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.1/MyPad-Cloud-Installer-0.1.1-x64.exe)
-- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.1)
+- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Cloud-Installer-0.1.2-x64.exe)
+- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2)
 - [線上 HTML 安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 - [雙配色研習簡報：第 86 頁起](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)
 
@@ -21,7 +21,7 @@ Windows 11 x64 工具 **0.1.1**，內附 MyPad 雲端 **0.2.72**。用來部署�
 
 ## 教師使用
 
-1. 執行 `MyPad-Cloud-Installer-0.1.1-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
+1. 執行 `MyPad-Cloud-Installer-0.1.2-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
 2. 開啟桌面「MyPad 雲端安裝與更新」。左側「首次 Google 設定」會逐步引導。
 3. 完成以下一次性設定並匯入 JSON，按「連接 Google 帳號」親自選帳號及允許權限。
 4. 新老師使用「建立新的 MyPad」；已有看板的老師使用「更新原有 MyPad」。後者不需重做看板的登入用戶端。
@@ -103,7 +103,7 @@ npm test
 npm run dist
 ```
 
-安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.1-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
+安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.2-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
 
 - `desktop/main.cjs`：Electron 特權層，驗證 IPC 來源、串行工作、檔案匯入及 DPAPI。
 - `lib/auth.mjs`：系統瀏覽器 OAuth PKCE、一次性 state 與 loopback callback。

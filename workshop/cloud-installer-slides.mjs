@@ -1,6 +1,6 @@
 // Windows 雲端工具的教學附錄；沿用兩版簡報樣式，與手動安裝路線分開。
-export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.1';
-export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.1/MyPad-Cloud-Installer-0.1.1-x64.exe';
+export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2';
+export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.2/MyPad-Cloud-Installer-0.1.2-x64.exe';
 export const toolGuideURL = 'https://coollinyoung.github.io/mypad/cloud-installer/';
 const validation = 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
@@ -11,7 +11,7 @@ const slide = (number, title, lead, items, aside, notes) => ({
   sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
 });
 export const cloudInstallerSlides = [
-  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.1 · 內附雲端 MyPad 0.2.72', [
+  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.2 · 內附雲端 MyPad 0.2.73', [
     ['下載命名的 EXE', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
     ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
     ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']
@@ -57,6 +57,6 @@ export const cloudInstallerSlides = [
     ['學生加入與投稿通過', '以班級碼加入課程，學生投稿、教師審核，重新整理後身分與作品保留。'],
     ['跨版本升級與復原通過', '0.2.70 → 0.2.71 → 0.2.70；原 /exec 不變，復原後連升級後才新增的貼文也保留。'],
     ['檔案完整性比對一致', '課程 JSON 與 84 bytes 文字附件 SHA-256 一致；29 項工具自動測試通過。']
-  ], panel('工具 0.1.1 正式版', '復原只切回程式，不回溯學生作品。驗收後已回到 0.2.71；本機加密程式備份仍不等於完整課程備份。', validation, '閱讀完整實測紀錄'),
+  ], panel('歷史工具 0.1.0 真人驗收', '本次 0.1.2 未重跑線上更新。復原只切回程式，不回溯學生作品；本機程式備份仍不等於完整課程備份。', validation, '閱讀完整實測紀錄'),
   '學生角色使用成人教師帳號，非真實在學學生。驗證既有有效登入跨更新及重整保留，沒有每一版本都登出重授權。附件為一個文字檔；其他版本資料遷移與所有檔案類型不在此次範圍。250 人負載與五秒同步沒有重驗或新承諾。')
 ];

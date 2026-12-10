@@ -2750,7 +2750,20 @@ body.custom-background {
   background-position: center;
   background-attachment: fixed;
 }
-.custom-background .hero,
+/* 標題區與整張看板共用背景，不另鋪底色或重繪圖片，避免照片／紋理接縫。 */
+.hero {
+  background: transparent;
+}
+.hero h1 {
+  color: var(--board-heading-color, #26352f);
+}
+.hero .eyebrow,
+.hero #description {
+  color: var(--board-heading-muted, #675d42);
+}
+.hero-copy {
+  text-shadow: var(--board-heading-shadow, none);
+}
 .custom-background .board-status {
   background: #fffdf3ed;
 }

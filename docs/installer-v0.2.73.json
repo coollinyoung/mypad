@@ -1,0 +1,21 @@
+{
+  "appVersion": "0.2.73",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "Transparent board title background and adaptive heading colors",
+  "notes": "本機預覽與 Google 服務替身驗證；本次未部署正式 Google 看板，ilovecoollin 測試維持停止。",
+  "cloudInstallerVersion": "0.1.2",
+  "validationReport": "releases/v0.2.73-validation.json",
+  "automatedTests": {
+    "passed": 698,
+    "failed": 0,
+    "executedAt": "2026-12-10T02:23:35.610Z",
+    "googleServices": "mocked"
+  }
+}

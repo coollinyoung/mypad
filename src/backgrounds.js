@@ -191,3 +191,24 @@ export function backgroundStyle(value, photos = {}, uploadURL = '') {
   }
   return style;
 }
+
+/** 透明標題區的文字對比：純色依亮度選字色，圖片只加文字陰影，不遮住整片底圖。 */
+export function backgroundHeadingStyle(value) {
+  const theme = normalizeBackgroundTheme(value) || { type: 'default' };
+  const picture = theme.type === 'photo' || theme.type === 'upload';
+  // 內建漸層只有「暮色」的標題位置為深色；其餘紋理／漸層均採淺底。
+  let lightText = picture || (theme.type === 'gradient' && theme.preset === 'dusk');
+  if (theme.type === 'solid') {
+    const channels = theme.color.slice(1).match(/.{2}/g).map((hex) => {
+      const n = parseInt(hex, 16) / 255;
+      return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    lightText = luminance < 0.25;
+  }
+  return {
+    '--board-heading-color': lightText ? '#ffffff' : '#26352f',
+    '--board-heading-muted': lightText ? '#fff4db' : '#675d42',
+    '--board-heading-shadow': picture ? '0 1px 3px #000d, 0 0 6px #0009' : 'none',
+  };
+}

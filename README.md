@@ -8,23 +8,23 @@
 
 **[最終交付清單：GitHub、Windows 工具、安裝說明、雙配色簡報與離線包](docs/FINAL-DELIVERY.md)** — 集中保存本次正式版網址，並附可直接轉分享給其他老師的文字。
 
-雲端程式 **0.2.74** 加入製作者聲明。配套 Windows 雲端工具 **0.1.3** 新增[線上下載與更新](docs/ONLINE-UPDATES.md)，教師部署包、雙配色簡報及離線文件同步。
+雲端 **v0.2.75** 已加入學生「我的看板」：登入一般入口後選擇已加入課程，課程上方也能返回選課。教師管理權限保持逐板驗證。[操作說明](docs/TEACHER-HOME.md) · [發布說明](docs/releases/v0.2.75.md) · [本版驗證](docs/releases/v0.2.75-validation.json)。
 
-**[下載 Windows 雲端工具 0.1.3](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe)** · [工具 Release](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+**[下載 Windows 雲端工具 0.1.3](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe)** · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
-雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。 GitHub 發布後，既有看板仍需選原部署執行更新；不重跑 Setup、不重建課程。ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
+工具 0.1.3 的已發布 EXE 內附 0.2.74；請先「檢查新版 → 下載並驗證」取得 0.2.75，再更新原部署。更新保留原網址、登入設定與課程資料，不重跑 Setup。[線上更新說明](docs/ONLINE-UPDATES.md)。ilovecoollin 測試維持停止；本機版不變動。
 
 歷史驗收（工具 0.1.0）：2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。 詳見 [實測紀錄](cloud-installer/VALIDATION.md)。
 
-[本次正式版發布說明](docs/releases/cloud-installer-v0.1.3.md) · [本次驗證紀錄](docs/releases/v0.2.74-validation.json)：Release 提供 EXE、HTML 指引、驗證紀錄、離線 ZIP 與 SHA-256。
+[本次正式版發布說明](docs/releases/cloud-installer-v0.1.3.md) · [本次驗證紀錄](docs/releases/v0.2.75-validation.json)：Release 提供 EXE、HTML 指引、驗證紀錄、離線 ZIP 與 SHA-256。
 
-[公開下載與研習網站核對紀錄](docs/releases/v0.2.74-publication.json)記錄 Release 附件及 Pages 內容的完整性比對；Google 正式看板部署另行記錄。
+[公開下載與研習網站核對紀錄](docs/releases/v0.2.75-publication.json)記錄 Release 附件及 Pages 內容的完整性比對；Google 正式看板部署另行記錄。
 
 歷史 v0.2.72：2026-12-09 已在獨立 Google 看板實際更新 0.2.71 → 0.2.72（Google 版本 7 → 8），沿用原部署網址與存取設定。有效師生登入在重新整理後保留，原 3 篇貼文與文字附件仍可查看；另新增一篇公開連結與兩頁 PDF 測試貼文。Padlet 網站封面／標題／說明、另開分頁、PDF 第一頁縮圖、第二頁與 200% 放大、Esc 返回、60% 看板縮放及重新整理保留、主功能表第一項 QR 均已實測。沒有重跑 Setup 或變更 OAuth 設定。 詳見 [本版實測與限制](docs/releases/v0.2.72.md)。
 
 先前 [v0.2.71 抽籤修正](docs/releases/v0.2.71.md)：自動帶入已加入學生，保留自訂名單與歷史；[操作說明](docs/LOTTERY-ROSTER.md)。
 
-目前發布 **v0.2.74 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
+目前發布 **v0.2.75 教師部署包**。本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
 [直接入口與資料保留轉換指引](docs/GOOGLE-ONLY-ENTRY.md)。本版自動測試使用模擬 Google 服務，並以本機 Chrome 檢查精靈與簡報；未重新完成真實師生 Google 登入或切換既有 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
@@ -47,7 +47,7 @@ v0.2.70 補齊同包版本、Index 大小寫與 Google 來源提示列的處理�
 3. 新老師選「建立新的 MyPad」；工具取得私人部署網址後，依畫面建立「網頁應用程式」用戶端並匯入 JSON，再完成私人安裝頁授權。工具核對 Drive 回條後，自動完成同網址正式發布。
 4. 已有看板選「更新原有 MyPad」，核對原專案與正式部署。之後使用首頁「一鍵更新原看板」。原登入設定與課程資料沿用，不重跑初始化。
 
-工具使用安裝檔內附的固定雲端版本；要更新到下一版，先安裝新版工具。Google 授權到期仍需重新登入。程式加密備份不等於課程資料備份。新安裝先關閉 Picker／Classroom，之後可選配；更新則保留原設定。Windows 安裝檔目前未簽署程式碼簽章，Release 提供 SHA-256。
+工具 0.1.3 支援簽章下載後續雲端版本；先下載並驗證，再選原部署更新。Google 授權到期仍需重新登入。程式加密備份不等於課程資料備份。新安裝先關閉 Picker／Classroom，之後可選配；更新則保留原設定。Windows 安裝檔目前未簽署程式碼簽章，Release 提供 SHA-256。
 
 [完整首次設定與排錯](cloud-installer/README.md) · [第 86 頁起的工具安裝簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)
 

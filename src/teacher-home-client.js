@@ -1,5 +1,5 @@
 /**
- * 【繁體中文註解版】教師多課程看板首頁
+ * 【繁體中文註解版】師生多課程看板首頁
  * 呈現看板總數、課程卡片、搜尋、分類、新增及刪除還原入口。帳號資訊與課程名稱以文字節點輸出。
  * 身分切換會遞增操作代次，拒絕舊請求回寫；私人背景只在卡片接近可見區時經教師授權讀取，不公開 Drive 檔案。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
@@ -9,7 +9,7 @@ import { backgroundStyle } from './backgrounds.js';
 import { setupBoardDeletion } from './board-delete-client.js';
 
 /**
- * 教師首頁與課程卡片。每次開啟重新向伺服器取得權限過濾後的清單。
+ * 師生首頁與課程卡片。每次開啟重新向伺服器取得權限過濾後的清單。
  * 離開、登出或切換帳號會增加 generation，舊回應不能重新顯示私人資料。
  * 自訂背景延後載入，最多同時兩張；只傳看板及公開附件識別碼。
  */
@@ -32,6 +32,7 @@ export function setupTeacherHome({
     panel = $('teacherHome');
   let active = false,
     authorized = false,
+    canCreate = false,
     generation = 0,
     boards = [],
     filter = 'all',
@@ -40,7 +41,8 @@ export function setupTeacherHome({
     queued = [],
     loading = 0;
   const current = (run, token) => active && run === generation && token === context().token;
-  const allowed = () => active && authorized && !context().board?.studentView;
+  // 能查看首頁不等於能建立或管理看板；教師能力只能來自服務端的逐板驗證。
+  const allowed = () => active && authorized && canCreate && !context().board?.studentView;
   const deletion =
     sharedDeletion ||
     setupBoardDeletion({ api, context, id, canManage: allowed, handle, onDone: () => open() });
@@ -66,7 +68,7 @@ export function setupTeacherHome({
       const { cover, b, run, token } = queued.shift();
       if (!current(run, token) || !cover.isConnected) continue;
       loading++;
-      api('getBoardCardBackground', token, b.id, b.appearance.background.id)
+      api('getMyBoardBackground', token, b.id, b.appearance.background.id)
         .then((r) => {
           if (
             !current(run, token) ||
@@ -119,27 +121,31 @@ export function setupTeacherHome({
       sort: $('homeSort').value,
     });
     const live = boards.filter((b) => !b.deleted),
-      owned = live.filter((b) => b.isOwner);
+      owned = live.filter((b) => b.isOwner),
+      managed = live.filter((b) => b.canManage);
     $('homeTotal').textContent = String(live.length);
     for (const [key, count] of Object.entries({
       all: live.length,
       owned: owned.length,
-      shared: live.length - owned.length,
+      shared: managed.length - owned.length,
+      joined: live.length - managed.length,
       trash: boards.length - live.length,
     })) {
       const button = panel.querySelector('[data-home-filter="' + key + '"]');
       button.querySelector('span').textContent = count;
       button.setAttribute('aria-pressed', String(filter === key));
+      button.hidden = ['owned', 'shared', 'trash'].includes(key) && !canCreate;
     }
     $('homeHeading').textContent = {
       all: '我的看板',
       owned: '我的課程',
       shared: '協同教學',
+      joined: '我參加的',
       trash: '已刪除看板',
     }[filter];
     $('homeResults').textContent = items.length + ' 個看板';
     $('homeGrid').replaceChildren();
-    if (filter !== 'trash' && !$('homeSearch').value.trim()) {
+    if (allowed() && filter !== 'trash' && !$('homeSearch').value.trim()) {
       const add = node('button', 'home-create-card');
       add.type = 'button';
       add.append(
@@ -162,7 +168,7 @@ export function setupTeacherHome({
       }
       const cover = node('div', 'home-card-cover');
       decorateCover(cover, b);
-      cover.append(node('span', 'home-card-role', b.isOwner ? '我的課程' : '協同教學'));
+      cover.append(node('span', 'home-card-role', b.isOwner ? '我的課程' : b.canManage ? '協同教學' : '我參加的'));
       const mini = node('div', 'home-card-mini');
       for (let i = 0; i < 3; i++) {
         const col = node('div');
@@ -196,7 +202,7 @@ export function setupTeacherHome({
             : '',
         ),
       );
-      deletion.decorate(actions, b);
+      if (b.canManage) deletion.decorate(actions, b);
       card.append(actions);
       $('homeGrid').append(card);
     }
@@ -207,7 +213,9 @@ export function setupTeacherHome({
         ? '沒有已刪除的看板。'
         : filter === 'shared'
           ? '目前沒有協同教學的看板。'
-          : '從「建立空白看板」開始準備下一堂課。';
+          : !canCreate || filter === 'joined'
+            ? '尚未加入看板。請開啟老師提供的課程連結或掃描班級 QR 碼，登入後輸入班級代碼；加入後就會出現在這裡。'
+            : '從「建立空白看板」開始準備下一堂課。';
   }
   async function open({ automatic = false } = {}) {
     if (!context().token || context().board?.studentView || document.body.dataset.embed)
@@ -215,6 +223,7 @@ export function setupTeacherHome({
     const token = context().token,
       run = ++generation;
     authorized = false;
+    canCreate = false;
     boards = [];
     clearImages();
     deletion.reset();
@@ -222,21 +231,28 @@ export function setupTeacherHome({
     $('homeGrid').replaceChildren();
     $('homeEmpty').hidden = true;
     $('homeCreate').disabled = true;
+    $('homeCreate').hidden = true;
+    panel.querySelectorAll('[data-home-filter]').forEach((b) => {
+      b.hidden = !['all', 'joined'].includes(b.dataset.homeFilter);
+    });
     $('homeRetry').hidden = true;
     $('homeTotal').textContent = '—';
     $('homeStatus').textContent = '正在讀取您的課程看板…';
     $('homeRefresh').disabled = true;
     try {
-      const r = await api('listBoards', token);
+      const r = await api('listMyBoards', token);
       if (!current(run, token)) return false;
       boards = [...r.boards, ...(r.deletedBoards || [])];
       authorized = true;
-      sourceBoardId = (r.boards[0] || r.deletedBoards?.[0])?.id ?? '';
+      canCreate = r.canCreate === true;
+      if (!canCreate && !['all', 'joined'].includes(filter)) filter = 'all';
+      sourceBoardId = boards.find((b) => b.canManage)?.id ?? '';
       if (r.identity) onIdentity(r.identity);
-      $('homeGreeting').textContent = '您好，' + (context().identity?.name || '老師');
+      $('homeGreeting').textContent = '您好，' + (context().identity?.name || '同學');
       $('homeEmail').textContent = context().identity?.email || '';
-      $('homeCreate').disabled = false;
-      $('homeStatus').textContent = '選擇課程看板，開始今天的教學。';
+      $('homeCreate').disabled = !canCreate;
+      $('homeCreate').hidden = !canCreate;
+      $('homeStatus').textContent = canCreate ? '選擇課程看板，開始今天的教學與學習。' : '選擇已加入的課程看板，開始今天的學習。';
       render();
       return true;
     } catch (e) {
@@ -260,6 +276,8 @@ export function setupTeacherHome({
   function reset() {
     generation++;
     authorized = false;
+    canCreate = false;
+    sourceBoardId = '';
     boards = [];
     clearImages();
     deletion.reset();

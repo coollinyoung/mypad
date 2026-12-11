@@ -256,7 +256,7 @@ window.MYPAD_DEMO = {
     await new Promise((r) => setTimeout(r, 120));
     if (
       demoBoards.get(demoBoardId)?.deleted &&
-      !['getBoard', 'listBoards', 'deleteBoard', 'restoreBoard', 'logout'].includes(name)
+      !['getBoard', 'listBoards', 'listMyBoards', 'deleteBoard', 'restoreBoard', 'logout'].includes(name)
     )
       core.fail('BOARD_DELETED', '老師已刪除此看板，目前無法開啟。');
     switch (name) {
@@ -492,22 +492,29 @@ window.MYPAD_DEMO = {
           url: demoBoardURL(input.operationId),
         };
       }
-      case 'listBoards': {
-        core.requireTeacher(board, identity);
-        const all = [...demoBoards].map(([id, v]) => ({
+      case 'listBoards':
+      case 'listMyBoards': {
+        if (name === 'listBoards') core.requireTeacher(board, identity);
+        const all = [...demoBoards].filter(([, v]) => core.isTeacher(v.board, identity) ||
+          (name === 'listMyBoards' && !v.deleted && core.memberOf(v.board, identity)?.status === 'active'))
+          .map(([id, v]) => ({
           id,
           title: v.board.title,
           description: v.board.description,
           isOwner: core.isOwner(v.board, identity),
+          canManage: core.isTeacher(v.board, identity),
+          role: core.isTeacher(v.board, identity) ? 'teacher' : 'student',
           createdAt: v.board.createdAt,
           sectionCount: v.board.sections.length,
-          postCount: v.board.posts.filter((p) => !p.deletedAt).length,
+          postCount: v.board.posts.filter((p) => !p.deletedAt &&
+            (core.isTeacher(v.board, identity) || p.status === 'published' || p.authorSub === identity.sub)).length,
           appearance: core.publicAppearance(v.board),
           url: demoBoardURL(id),
           revision: v.managementRevision || 1,
           deleted: !!v.deleted,
         }));
         return {
+          canCreate: all.some((v) => v.canManage),
           identity,
           currentId: demoBoardId,
           boards: all.filter((v) => !v.deleted),
@@ -575,10 +582,13 @@ window.MYPAD_DEMO = {
           version: board.version,
         };
       }
-      case 'getBoardCardBackground': {
+      case 'getBoardCardBackground':
+      case 'getMyBoardBackground': {
         const b = demoBoards.get(args[1])?.board;
         if (!b) core.fail('NOT_FOUND', '找不到看板');
-        core.requireTeacher(b, identity);
+        if (name === 'getMyBoardBackground') core.requireMember(b, identity);
+        else core.requireTeacher(b, identity);
+        if (demoBoards.get(args[1]).deleted) core.fail('NOT_FOUND', '看板已刪除');
         const a = core.backgroundAsset(b);
         if (!a || a.id !== args[2]) core.fail('NOT_FOUND', '找不到背景');
         return { mime: a.mime, base64: attachmentBytes.get(a.id) };

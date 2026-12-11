@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "cloudVersion": "0.2.75",
+  "toolVersion": "0.1.3",
+  "cloudMockTests": {
+    "passed": 705,
+    "failed": 0
+  },
+  "annotationModules": 114,
+  "studentHome": {
+    "twoJoinedBoards": true,
+    "rootMembershipNotRequired": true,
+    "removedMembersExcluded": true,
+    "deletedBoardsExcluded": true,
+    "perBoardManagement": true,
+    "privateBackgroundAuthorization": true,
+    "logoutDiscardsPendingResults": true
+  },
+  "live": {
+    "deploymentUpdated": true,
+    "from": "0.2.74",
+    "to": "0.2.75",
+    "googleVersionBefore": 10,
+    "googleVersionAfter": 11,
+    "originalUrlPreserved": true,
+    "accessAndScopesPreserved": true,
+    "courseFilesCompared": 3,
+    "courseFilesUnchanged": true,
+    "realGoogleAccountInStudentRole": true,
+    "joinedBoardsShown": 2,
+    "openCourse": true,
+    "returnToHome": true,
+    "reloadRetainsIdentityAndCards": true,
+    "teacherControlsAbsent": true,
+    "existingPostsVisible": 4,
+    "newGoogleAuthorization": false,
+    "testDataWritten": false
+  },
+  "limitations": [
+    "範圍為同一 Apps Script 部署；不跨獨立部署合併。",
+    "使用既有真實成人 Google 帳號擔任學生角色，未冒稱真實在學學生。",
+    "多課程權限拒絕情境含模擬 Google 測試；線上既有兩課程另行核對。",
+    "未重跑 250 人負載或手機登入。",
+    "ilovecoollin 測試停止；原本機版與 PCPS 本機版未變動。"
+  ],
+  "packaging": {
+    "windowsExeRebuilt": false,
+    "existingExeBundledCloud": "0.2.74",
+    "onlineBundle": "0.2.75",
+    "slides": 97
+  }
+}

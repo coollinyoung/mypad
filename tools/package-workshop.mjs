@@ -10,7 +10,7 @@ await copyFile(path.join(root, 'cloud-installer/GUIDE.html'), path.join(root, 'd
 execFileSync(process.execPath, ['workshop/build.mjs'], { cwd: root, stdio: 'inherit' });
 const content = {};
 // 離線教材保留相同的製作者聲明與交接文件。
-for(const file of ['COPYRIGHT.md','docs/ONLINE-UPDATES.md','docs/AI-HANDOFF.md','docs/AI-HANDOFF-PROMPT.md','docs/FINAL-DELIVERY.md'])content[file]=new Uint8Array(await readFile(path.join(root,file)));
+for(const file of ['COPYRIGHT.md','docs/TEACHER-HOME.md','docs/ONLINE-UPDATES.md','docs/AI-HANDOFF.md','docs/AI-HANDOFF-PROMPT.md','docs/FINAL-DELIVERY.md'])content[file]=new Uint8Array(await readFile(path.join(root,file)));
 for (const name of ['MyPad-workshop-blue.html', 'MyPad-workshop-green.html']) {
   await copyFile(path.join(root, 'workshop/dist', name), path.join(root, 'docs/workshop', name));
   content[name] = new Uint8Array(await readFile(path.join(root, 'docs/workshop', name)));

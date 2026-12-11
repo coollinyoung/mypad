@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.74",
+  "sourceVersion": "0.2.75",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed version bump, copyright and offline package whitelist. 698 mocked-service tests passed. Cloud installer online downloads are separately tested; no formal Google deployment updated.",
+  "note": "Reviewed student home membership filtering, per-board management and preview compatibility. 705 automated tests passed; live checks recorded separately.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -96,8 +96,8 @@
     },
     {
       "path": "src/boards.gs",
-      "semanticSha256": "31f2f53f21421f7e86457eab174ea72c94c51157a035dcc8543da0651a6db471",
-      "annotatedBytes": 27560
+      "semanticSha256": "cfd6bb187a31f3afd2a84a651039e8cdc0efffd92ec791b3b0a4334492c03fff",
+      "annotatedBytes": 29289
     },
     {
       "path": "src/bundle.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "6577bf17c872b5532d62719d29ff78a21d1c7e4499fdfae0a0b775b7a4724b28",
-      "annotatedBytes": 88467
+      "semanticSha256": "31fe0e0b3944b83440af5e0cf811bb765a589d48c323fa1bcb00936b54493349",
+      "annotatedBytes": 88466
     },
     {
       "path": "src/cloud-polling.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "7110ea0a023a7bdd345c6b996e84733103ede5b673cf5d70aeffcd6e052a0452",
-      "annotatedBytes": 59698
+      "semanticSha256": "a70109bddd39e20e205ef64f41731c7239e4ef4a71ff2f456eec3f1aad134d6e",
+      "annotatedBytes": 61232
     },
     {
       "path": "src/share-client.js",
@@ -416,13 +416,13 @@
     },
     {
       "path": "src/teacher-home-client.js",
-      "semanticSha256": "2afd903affe0f51ee2423200955cf05cb03a215d211683213c1749c000f8bd01",
-      "annotatedBytes": 10309
+      "semanticSha256": "c0ab4065c51f75164bbb8325bde7c901eb533d66e8cb68e2eec42c5eae096b99",
+      "annotatedBytes": 11419
     },
     {
       "path": "src/teacher-home.js",
-      "semanticSha256": "ae4a9f6467b3129b30409aecdbca513dee1feba6f248ce32097a1c22fe9beb8d",
-      "annotatedBytes": 1751
+      "semanticSha256": "f41f990dde48a01d5bc3e3e960509830d27b623b8749a9cb47117e148555636e",
+      "annotatedBytes": 1838
     },
     {
       "path": "src/transfer-client.js",
@@ -496,8 +496,8 @@
     },
     {
       "path": "preview/demo.js",
-      "semanticSha256": "bea140a4529b4a78e8c326996b607ec5027cd3c01f49371aab3c4c0c0c8aa97d",
-      "annotatedBytes": 32483
+      "semanticSha256": "bd4ea833257bebbee429f303b2a063c3c972ea3ada413cda5508340475dfca36",
+      "annotatedBytes": 33226
     },
     {
       "path": "tools/build-capacity-test.mjs",
@@ -511,8 +511,8 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "1366c532acc2f9e87112063a5fc766290c7627262c004ce2e5d11bcb454c6ef8",
-      "annotatedBytes": 6171,
+      "semanticSha256": "463ce3db2ce7a7f525571611180af00420aa6ce31813463e161e1d41e89abe95",
+      "annotatedBytes": 6341,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "826fea2ca018e31aca39aae37afb0cd8bfae43f81189439d2bb799b40047efb7",
-      "annotatedBytes": 2477
+      "semanticSha256": "ff548d6c2b09593d1439f413e0467f9fd293fa3a533b79e024e0d38d06c6d44d",
+      "annotatedBytes": 2544
     },
     {
       "path": "tools/package.mjs",
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "a309c363bcc2fa28e885c3ea1b9167e6fefc848335f840de8512f31addd64e6a",
-      "annotatedBytes": 3189,
+      "semanticSha256": "db7afec35baf4a1f2cc50bc3bfdce340d54348c009d5effe5a0d369f08a7c836",
+      "annotatedBytes": 3297,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {

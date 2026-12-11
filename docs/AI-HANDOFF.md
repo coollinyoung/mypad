@@ -4,7 +4,19 @@
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 目前版本：雲端 0.2.74／工具 0.1.3（2026-12-11）
+## 目前版本：雲端 0.2.75／工具 0.1.3（2026-12-11）
+
+學生登入一般入口後也先到「我的看板」，可選已加入的課程；課程上方「我的看板」可返回。明確課程、QR、文字雲及嵌入連結保留原目的地。清單只涵蓋同一部署，不跨教師獨立部署合併。
+
+- 必讀 [師生首頁](TEACHER-HOME.md)、[發布說明](releases/v0.2.75.md)、[驗證紀錄](releases/v0.2.75-validation.json)、[交付清單](FINAL-DELIVERY.md)。
+- `listMyBoards` 逐板驗證教師或 active 成員；`listBoards` 仍僅供教師管理，不能放寬。學生卡片不傳班級碼、成員名單、Drive 位置、管理版號或未發布他人貼文數。
+- `getMyBoardBackground` 每次驗證成員、刪除狀態及目前資產。教師與學生混合身分也必須逐板判斷；不可用首頁可見性授予管理權。
+- 修改來源為 `src/boards.gs`、`src/teacher-home*.js`、`src/client.js`、`src/Index.html`，另同步示範與測試。
+- 705 項自動測試通過；多課程案例採模擬 Google 服務。線上既有學生角色及原部署保留核對另記本版報告，不能冒充重新 Google 授權或真實在學學生測試。
+- Windows 工具仍為 0.1.3，既有 EXE 內附 0.2.74；從簽章更新通道下載 0.2.75 後更新。不為本次網頁功能重發同版 EXE。
+- ilovecoollin 測試維持停止；原本機版與 PCPS 本機版皆不變動。Setup 協定仍為 0.2.69。
+
+## 歷史版本：雲端 0.2.74／工具 0.1.3（2026-12-11）
 
 雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。
 
@@ -63,15 +75,15 @@
 | --- | --- |
 | 正確本機目錄 | `C:\Users\user\Desktop\Mypad\github-workshop-publish` |
 | 倉庫 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) |
-| 遠端發布分支／版本 | `main`／雲端 `0.2.73`、工具 `0.1.2` |
+| 遠端發布分支／版本 | `main`／雲端 `0.2.75`、工具 `0.1.3` |
 | 此機工作分支 | `fix/word-cloud-capacity`；交接時與遠端 `main` 使用相同發布基準，修改前仍須核對 |
-| 已發布程式提交 | 以 `cloud-installer-v0.1.2`、`v0.2.73` tag 與目前 `main` 核對 |
-| Release | 雲端 [v0.2.73](https://github.com/coollinyoung/mypad/releases/tag/v0.2.73)；工具 [0.1.2](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.2) |
+| 已發布程式提交 | 以 `cloud-installer-v0.1.3`、`v0.2.75` tag 與目前 `main` 核對 |
+| Release | 雲端 [v0.2.75](https://github.com/coollinyoung/mypad/releases/tag/v0.2.75)；工具 [0.1.3](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3) |
 | 既有 PCPS 舊入口（本次未轉換） | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
-| 教師部署包 | [MyPad-v0.2.73.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.73/MyPad-v0.2.73.zip)，手動替代方案 |
+| 教師部署包 | [MyPad-v0.2.75.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-v0.2.75.zip)，手動替代方案 |
 | 研習網站 | [coollinyoung.github.io/mypad](https://coollinyoung.github.io/mypad/) |
 | 資料保存 | Apps Script 操作部署教師的私人 Drive；每板獨立資料夾 |
-| 最新完整本機測試紀錄 | 2026-12-10：雲端 698 通過、工具 29 通過；Google API 測試替身與歷史真人驗收分開記錄 |
+| 最新完整本機測試紀錄 | 2026-12-11：雲端 705 通過；工具 0.1.3 的 37 項為前次紀錄；Google API 測試替身與歷史真人驗收分開記錄 |
 | 尚未完成 | 其他版本資料遷移／所有附件類型；原 PCPS 外部入口轉換須另行核對 |
 
 **雲端直接入口決策與 v0.2.70 歷史發布：** 使用者要求雲端版只用 Apps Script＋Drive。v0.2.70 程式、教師 ZIP、雙配色簡報與離線包均已發布，公開下載已比對；交接手冊是在發布完成後更新。新安裝以老師自己的 `/exec` 同時作網頁與 OAuth 回跳，不要求 GitHub Pages 或 Cloudflare。GitHub 僅供分送教材與程式。原 PCPS Google 專案本次沒有部署或轉換；既有外部入口狀態須到現場核對。

@@ -2,7 +2,7 @@
 
 整理日期：2026-12-11（Asia/Taipei）。
 
-目前雲端 **v0.2.75**，新增學生「我的看板」。Windows 雲端工具維持 **0.1.3**；已發布 EXE 內附 0.2.74，先「檢查新版／下載並驗證」取得 0.2.75，再更新原看板。學生清單只涵蓋同一部署的已加入課程。[操作說明](TEACHER-HOME.md) · [驗證紀錄](releases/v0.2.75-validation.json)。
+目前雲端 **v0.2.76**，新增「我的看板」班級代碼加入課程欄位。Windows 雲端工具維持 **0.1.3**；已發布 EXE 內附 0.2.74，先「檢查新版／下載並驗證」取得 0.2.76，再更新原看板。學生清單只涵蓋同一部署的已加入課程。[操作說明](TEACHER-HOME.md) · [驗證紀錄](releases/v0.2.76-validation.json)。
 
 ilovecoollin 測試維持停止；原本機版與 PCPS 本機版不變動。
 
@@ -13,15 +13,15 @@ ilovecoollin 測試維持停止；原本機版與 PCPS 本機版不變動。
 | GitHub 專案 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) | 原始碼、README、維護文件與歷史版本。 |
 | 正式版 Release | [工具 0.1.3 正式版](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3) | 發布說明、實測範圍、安裝檔與 SHA-256 校驗檔。 |
 | Windows 雲端安裝工具 | [下載 MyPad-Cloud-Installer-0.1.3-x64.exe](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe) | Windows 11 x64 安裝程式，免自行建置。 |
-| 手動教師部署包 | [下載 MyPad-v0.2.75.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-v0.2.75.zip) | 解壓縮後開啟 START.html，供手動部署使用。 |
+| 手動教師部署包 | [下載 MyPad-v0.2.76.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-v0.2.76.zip) | 解壓縮後開啟 START.html，供手動部署使用。 |
 | 逐步安裝說明 | [開啟圖文安裝教學](https://coollinyoung.github.io/mypad/cloud-installer/) | 首次 Google 設定、匯入 JSON、授權、新安裝與日後更新。 |
 | 研習首頁 | [觀看簡報與下載教材](https://coollinyoung.github.io/mypad/) | 建議分享給參加研習老師的統一入口。 |
 | 藍白配色研習簡報 | [開啟藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) | 97 頁教材，適合部署與基本課堂操作研習。 |
 | 墨綠配色研習簡報 | [開啟墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) | 與藍白版內容相同，提供另一種投影配色。 |
-| 本次正式版離線教材包 | [下載雙配色簡報與工具說明 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-Teacher-Workshop-RealScreenshots.zip) | 解壓縮後可離線觀看簡報及閱讀安裝說明；Windows EXE 另行下載。 |
-| 下載檔案校驗 | [下載 SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/v0.2.75/SHA256SUMS.txt) | 比對本次雲端 Release 的教師包、簽章負載、驗證紀錄及離線包；EXE 校驗見工具 Release。 |
+| 本次正式版離線教材包 | [下載雙配色簡報與工具說明 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Teacher-Workshop-RealScreenshots.zip) | 解壓縮後可離線觀看簡報及閱讀安裝說明；Windows EXE 另行下載。 |
+| 下載檔案校驗 | [下載 SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/SHA256SUMS.txt) | 比對本次雲端 Release 的教師包、簽章負載、驗證紀錄及離線包；EXE 校驗見工具 Release。 |
 
-上述 EXE 固定指向工具 **0.1.3**，教師包與離線 ZIP 指向雲端 **v0.2.75**，方便日後查找相同交付版本；研習網站及線上說明會隨後續維護更新。
+上述 EXE 固定指向工具 **0.1.3**，教師包與離線 ZIP 指向雲端 **v0.2.76**，方便日後查找相同交付版本；研習網站及線上說明會隨後續維護更新。
 
 ## 製作與聯絡
 
@@ -67,9 +67,9 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 先閱讀教學，再下載 Windows 安裝工具；首次 Google 設定與本人授權仍需完成。
 ```
 
-## 本次 v0.2.75 驗證
+## 本次 v0.2.76 驗證
 
-雲端 v0.2.75／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。 詳見 [本版驗證](releases/v0.2.75-validation.json)。
+雲端 v0.2.76／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；本次 Google 服務使用替身，未重做正式部署或真人授權。 詳見 [本版驗證](releases/v0.2.76-validation.json)。
 
 ## 歷史 v0.2.72 與工具 0.1.0／0.1.1 驗證紀錄
 
@@ -82,7 +82,7 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 上述歷史驗收以兩個成人 Google 帳號分任師生角色，附件驗證為一個文字檔；其他版本遷移、所有附件類型與 250 人負載不在本次驗收範圍。詳細證據請參閱：
 
 - [工具驗證紀錄](https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md)
-- [本版本機驗證與發布檔案雜湊](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.75-validation.json)
-- [公開下載與研習網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.75-publication.json)
+- [本版本機驗證與發布檔案雜湊](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-validation.json)
+- [公開下載與研習網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-publication.json)
 - [v0.2.72 最終驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.72-validation.json)
 - [AI 工作交接手冊](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) · [可直接複製的 AI 接手提示詞](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md)

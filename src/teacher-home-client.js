@@ -33,6 +33,7 @@ export function setupTeacherHome({
   let active = false,
     authorized = false,
     canCreate = false,
+    joining = false,
     generation = 0,
     boards = [],
     filter = 'all',
@@ -214,7 +215,7 @@ export function setupTeacherHome({
         : filter === 'shared'
           ? '目前沒有協同教學的看板。'
           : !canCreate || filter === 'joined'
-            ? '尚未加入看板。請開啟老師提供的課程連結或掃描班級 QR 碼，登入後輸入班級代碼；加入後就會出現在這裡。'
+            ? '尚未加入看板。請在上方「加入課程」輸入老師提供的班級代碼；也可以開啟課程連結或掃描班級 QR 碼。'
             : '從「建立空白看板」開始準備下一堂課。';
   }
   async function open({ automatic = false } = {}) {
@@ -224,6 +225,10 @@ export function setupTeacherHome({
       run = ++generation;
     authorized = false;
     canCreate = false;
+    joining = false;
+    $('homeJoinCode').disabled = true;
+    $('homeJoinSubmit').disabled = true;
+    $('homeJoinStatus').textContent = '';
     boards = [];
     clearImages();
     deletion.reset();
@@ -244,6 +249,8 @@ export function setupTeacherHome({
       if (!current(run, token)) return false;
       boards = [...r.boards, ...(r.deletedBoards || [])];
       authorized = true;
+      $('homeJoinCode').disabled = false;
+      $('homeJoinSubmit').disabled = false;
       canCreate = r.canCreate === true;
       if (!canCreate && !['all', 'joined'].includes(filter)) filter = 'all';
       sourceBoardId = boards.find((b) => b.canManage)?.id ?? '';
@@ -277,6 +284,11 @@ export function setupTeacherHome({
     generation++;
     authorized = false;
     canCreate = false;
+    joining = false;
+    $('homeJoinCode').value = '';
+    $('homeJoinCode').disabled = true;
+    $('homeJoinSubmit').disabled = true;
+    $('homeJoinStatus').textContent = '';
     sourceBoardId = '';
     boards = [];
     clearImages();
@@ -304,6 +316,43 @@ export function setupTeacherHome({
   };
   $('homeCreate').onclick = () => {
     if (allowed()) onCreate();
+  };
+  // 不沿用目前課程的 joinClass；首頁代碼由伺服器定位課程，再重新讀取已保存的名單。
+  $('homeJoinForm').onsubmit = async (event) => {
+    event.preventDefault();
+    if (!active || !authorized || joining || !context().token) return;
+    const code = $('homeJoinCode').value.trim(), token = context().token, run = generation;
+    if (!/^\d{6}$/.test(code)) {
+      $('homeJoinStatus').textContent = '請輸入老師提供的 6 位數字班級代碼。';
+      return;
+    }
+    joining = true;
+    $('homeJoinSubmit').disabled = true;
+    $('homeJoinCode').disabled = true;
+    $('homeJoinStatus').textContent = '正在加入課程…';
+    try {
+      const result = await api('joinMyBoardByCode', token, code);
+      if (!current(run, token)) return;
+      if (result.saved !== true) throw Error('尚未確認加入成功，請重試。');
+      $('homeJoinCode').value = '';
+      $('homeSearch').value = '';
+      filter = 'all';
+      const nextRun = generation + 1;
+      await open();
+      if (current(nextRun, token))
+        $('homeJoinStatus').textContent = (result.alreadyJoined ? '您已加入「' : '已加入「') +
+          result.title + '」。' + (authorized ? '請點下方課程卡片進入。' : '請按重新讀取取得課程名單。');
+    } catch (error) {
+      if (!current(run, token)) return;
+      if (error.code === 'LOGIN_REQUIRED') { reset(); handle(error); return; }
+      $('homeJoinStatus').textContent = error.message || '暫時無法加入課程，請稍後重試。';
+    } finally {
+      if (current(run, token)) {
+        joining = false;
+        $('homeJoinSubmit').disabled = false;
+        $('homeJoinCode').disabled = false;
+      }
+    }
   };
   $('homeRefresh').onclick = () => open();
   $('homeRetry').onclick = () => open();

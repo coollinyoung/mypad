@@ -295,6 +295,37 @@ function listMyBoards(token) {
   return listBoardCards_(token, true);
 }
 /**
+ * joinMyBoardByCode：首頁以六位代碼加入同一部署的課程，不必預先知道看板網址。
+ * 全程鎖定並讀取目前有效代碼，排除刪除／建立中的看板；不用可能過期的登錄摘要碼。
+ * 沿用錯誤次數限制、移除資格及人數上限。重送不重複加入，成功後才回傳課程名稱。
+ */
+function joinMyBoardByCode(token, input) {
+  return rpc_(() => {
+    const identity = session_(token), previous = MP_BOARD_CONTEXT;
+    try {
+      return locked_(() => {
+        const code = typeof input === 'string' ? input.trim() : '', matches = [];
+        const entries = [boardState_(''), ...boardEntries_()].filter(e => e.status === 'ready');
+        for (const entry of entries) {
+          MP_BOARD_CONTEXT = entry.id ? entry : null;
+          if (/^\d{6}$/.test(code) && equal_(joinCodeState_().code, code)) matches.push(entry);
+        }
+        // 重複舊碼也視為無效，不能任意把學生加入第一個相符的課程。
+        checkJoinCode_(identity, matches.length === 1 ? code : '', input);
+        const entry = matches[0];
+        MP_BOARD_CONTEXT = entry.id ? entry : null;
+        assertBoardActive_();
+        const board = readBoard_();
+        const joined = MyPadCore.joinBoard(board, identity, new Date().toISOString());
+        if (joined) writeBoard_(board);
+        return { saved: true, alreadyJoined: !joined, boardId: entry.id || '', title: board.title };
+      });
+    } finally {
+      MP_BOARD_CONTEXT = previous;
+    }
+  });
+}
+/**
  * listBoardCards_：管理清單與首頁共用授權投影。學生不取得刪除狀態、班級碼、
  * Drive 位置或管理版號；貼文數只計算學生有權看到的內容，不透露教師未發布教材。
  */
@@ -534,6 +565,7 @@ function boardRpc(boardId, name, args) {
           'logout',
           'listBoards',
           'listMyBoards',
+          'joinMyBoardByCode',
           'getMyBoardBackground',
           'deleteBoard',
           'restoreBoard',
@@ -544,6 +576,7 @@ function boardRpc(boardId, name, args) {
         getBoardCardBackground,
         getMyBoardBackground,
         listMyBoards,
+        joinMyBoardByCode,
         getActivitySchedules,
         setActivitySchedule,
         getPeerReviews,

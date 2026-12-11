@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.75",
+  "sourceVersion": "0.2.76",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed student home membership filtering, per-board management and preview compatibility. 705 automated tests passed; live checks recorded separately.",
+  "note": "Reviewed homepage code lookup, lock and membership boundaries, stale-response handling and demo. 715 mocked tests passed; live deployment checks separate.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -96,8 +96,8 @@
     },
     {
       "path": "src/boards.gs",
-      "semanticSha256": "cfd6bb187a31f3afd2a84a651039e8cdc0efffd92ec791b3b0a4334492c03fff",
-      "annotatedBytes": 29289
+      "semanticSha256": "53f3d1f53230527e24c92cc4057f8defcfeec7fa12f22f5c53d4fb2d3b96e89f",
+      "annotatedBytes": 30877
     },
     {
       "path": "src/bundle.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "a70109bddd39e20e205ef64f41731c7239e4ef4a71ff2f456eec3f1aad134d6e",
+      "semanticSha256": "b577ada7182b7cc0ee45d4a2750de3fc1f530fa328c6003a30c6f83b6ac40819",
       "annotatedBytes": 61232
     },
     {
@@ -416,8 +416,8 @@
     },
     {
       "path": "src/teacher-home-client.js",
-      "semanticSha256": "c0ab4065c51f75164bbb8325bde7c901eb533d66e8cb68e2eec42c5eae096b99",
-      "annotatedBytes": 11419
+      "semanticSha256": "349a6645aa78671e57ebbc8a7ff3fa08e4822d864a8d71557f0e8aadb018d7e2",
+      "annotatedBytes": 13566
     },
     {
       "path": "src/teacher-home.js",
@@ -496,8 +496,8 @@
     },
     {
       "path": "preview/demo.js",
-      "semanticSha256": "bd4ea833257bebbee429f303b2a063c3c972ea3ada413cda5508340475dfca36",
-      "annotatedBytes": 33226
+      "semanticSha256": "ec99638110d22ed1da2fd95a40bedf99e254d75309572274fcfe538087443251",
+      "annotatedBytes": 34682
     },
     {
       "path": "tools/build-capacity-test.mjs",
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "463ce3db2ce7a7f525571611180af00420aa6ce31813463e161e1d41e89abe95",
+      "semanticSha256": "ab89db1ffe4d2c9f197f663f550d9f2615d6e2e47f258df6f4b8baa99ed8e5c2",
       "annotatedBytes": 6341,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "db7afec35baf4a1f2cc50bc3bfdce340d54348c009d5effe5a0d369f08a7c836",
+      "semanticSha256": "5ba6e73caec45c345666e8a9e5eb8337bce27aa5a633c48479b20d34d10a0cbb",
       "annotatedBytes": 3297,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },

@@ -7,8 +7,8 @@
 
 【GitHub 與版本】
 https://github.com/coollinyoung/mypad
-目前雲端 v0.2.75，Windows 雲端安裝與更新工具 0.1.3。
-https://github.com/coollinyoung/mypad/releases/tag/v0.2.75
+目前雲端 v0.2.76，Windows 雲端安裝與更新工具 0.1.3。
+https://github.com/coollinyoung/mypad/releases/tag/v0.2.76
 https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 版本是交接快照，開始前核對 main、tag 及未提交工作。
 
@@ -16,7 +16,7 @@ https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 1. https://github.com/coollinyoung/mypad/blob/main/README.md
 2. https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md
 3. https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-HEADER-BACKGROUND.md
-4. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.75-validation.json
+4. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-validation.json
 5. https://github.com/coollinyoung/mypad/blob/main/docs/ARCHITECTURE.md
 6. https://github.com/coollinyoung/mypad/blob/main/docs/DEPLOYMENT.md
 7. https://github.com/coollinyoung/mypad/blob/main/docs/INSTALL-TROUBLESHOOTING.md
@@ -24,7 +24,7 @@ https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 9. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/README.md
 10. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md
 11. https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
-12. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.75-publication.json
+12. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-publication.json
 
 【工作目錄與架構】
 原機正確目錄：C:\Users\user\Desktop\Mypad\github-workshop-publish
@@ -44,11 +44,11 @@ Windows 雲端管理工具與 SQLite 單機教學版是不同產品，不可跨�
 看板、雲端工具、指引、雙配色簡報、離線包與 GitHub 都保留；不改第三方授權。
 37 項工具測試通過；最新雲端測試及公開下載核對數據見本版 validation/publication。
 
-雲端 v0.2.75：師生共用「我的看板」，學生只列已加入且有效的課程，可從課程上方返回；一般入口登入先到首頁，特定課程／QR／活動連結保留原目標。
+雲端 v0.2.76：首頁新增「加入課程」欄位，輸入六位班級代碼後更新清單。joinMyBoardByCode 鎖定並核對目前代碼，拒絕刪除課程、被移除成員及超額班級，保留錯誤次數限制及重送不重複加入。師生共用「我的看板」，學生只列已加入且有效的課程，可從課程上方返回；一般入口登入先到首頁，特定課程／QR／活動連結保留原目標。
 必讀 https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md
 listMyBoards 與 getMyBoardBackground 逐板驗證；listBoards 仍限教師管理。學生不能建立／刪除／還原看板，已移除者或已刪除課程不能出現在學生清單。
-只列同一部署，不合併其他教師的獨立部署。705 項測試通過，多課程案例是模擬 Google 服務；既有學生角色線上操作及部署保留結果見本版 validation。
-工具 0.1.3 的已發布 EXE 內附 0.2.74，先檢查新版、下載並驗證 0.2.75，再更新原部署；本次不重發 Windows EXE。
+只列同一部署，不合併其他教師的獨立部署。715 項測試通過，多課程案例是模擬 Google 服務；本次瀏覽器已登出，沒有重新真人加入；部署保留結果見本版 validation。
+工具 0.1.3 的已發布 EXE 內附 0.2.74，先檢查新版、下載並驗證 0.2.76，再更新原部署；本次不重發 Windows EXE。
 標題區 .hero 必須維持透明，不恢復固定米白底。深色背景調整文字配色，照片加文字陰影；切板、重置與重新整理須同步。
 程式在 src/appearance-client.js、src/backgrounds.js、src/styles.css。
 雙配色簡報各 97 頁；第 95 頁為標題背景操作教學，第 19–46 頁為手動安裝，第 86–93 頁為工具，第 94 頁為縮圖／縮放／QR。

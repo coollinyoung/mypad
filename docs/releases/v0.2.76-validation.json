@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "cloudVersion": "0.2.76",
+  "toolVersion": "0.1.3",
+  "cloudMockTests": {
+    "passed": 715,
+    "failed": 0
+  },
+  "annotationModules": 114,
+  "homeJoin": {
+    "firstEnrollment": true,
+    "sameDeploymentOnly": true,
+    "duplicateEnrollmentIdempotent": true,
+    "rootAndLeadingZeroCode": true,
+    "rotatedCodeAuthoritative": true,
+    "deletedAndIncompleteExcluded": true,
+    "ambiguousCodeRejected": true,
+    "removedAndCapacityRejected": true,
+    "attemptLimitShared": true,
+    "lostResponseRetry": true,
+    "lateResponseDiscarded": true,
+    "reloadListsEnrollment": true
+  },
+  "browserPreview": {
+    "studentFieldVisible": true,
+    "invalidCodeFeedback": true,
+    "alreadyJoinedFeedback": true,
+    "newCourseEnrollment": true,
+    "cardsBefore": 1,
+    "cardsAfter": 2,
+    "reloadRetainsMembership": true,
+    "demoReloadRequiresRoleToggle": true
+  },
+  "live": {
+    "deploymentUpdated": true,
+    "newHumanEnrollmentTest": false,
+    "reason": "Existing Chrome MyPad session was logged out; no authentication automated.",
+    "from": "0.2.75",
+    "to": "0.2.76",
+    "googleVersionBefore": 11,
+    "googleVersionAfter": 12,
+    "originalUrlPreserved": true,
+    "accessAndScopesPreserved": true,
+    "courseFilesCompared": 3,
+    "courseFilesUnchanged": true,
+    "publicJoinUiAvailable": true,
+    "postUpdateConsistencyRechecked": true
+  },
+  "limitations": [
+    "首次加入與資料保存為模擬 Google 服務測試；不宣稱本版真人加入已通過。",
+    "只加入同一 Apps Script 部署；另一個老師的獨立部署須使用該入口。",
+    "未重跑學生真人手機登入或 250 人負載。",
+    "ilovecoollin 測試維持停止；兩個本機版不變。"
+  ],
+  "packaging": {
+    "windowsExeRebuilt": false,
+    "existingExeBundledCloud": "0.2.74",
+    "onlineBundle": "0.2.76",
+    "slides": 97
+  }
+}

@@ -1,6 +1,6 @@
 # MyPad 雲端版｜AI 接手提示詞
 
-更新：2026-12-11，雲端 v0.2.76、文件修訂 2。已補齊對話中「文件修訂 1」完整提示詞；以下保留全部交接事項，並更新本次文件修訂及離線包網址。整段複製下方文字，填寫末尾需求即可。
+更新：2026-12-12，雲端 v0.2.77、文件修訂 1。完整原文如下，請整段複製後填入末尾需求。
 
 ```text
 請接手維護 MyPad 雲端版，先閱讀文件與 Git 狀態，再依本次需求工作。
@@ -8,22 +8,33 @@
 【GitHub 與版本】
 https://github.com/coollinyoung/mypad
 
-目前雲端 v0.2.76（文件修訂 2；補齊文件修訂 1 的完整接手提示詞）。
+目前雲端 v0.2.77（文件修訂 1，底列透明正式版）。
 Windows 雲端安裝與更新工具：0.1.3。
 
 雲端 Release：
-https://github.com/coollinyoung/mypad/releases/tag/v0.2.76
+https://github.com/coollinyoung/mypad/releases/tag/v0.2.77
 
 Windows 雲端工具 Release：
 https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 
-完整離線說明包（文件修訂 2）：
-https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip
+完整離線說明包（v0.2.77 文件修訂 1）：
+https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Workshop-v0.2.77-docs-r1.zip
 
 離線包 SHA-256 校驗檔：
-https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip.sha256
+https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Workshop-v0.2.77-docs-r1.zip.sha256
 
 上述版本是交接快照，開始前請核對 main、tag 及未提交工作。
+
+【v0.2.77 底列透明修正與驗收】
+雲端 v0.2.77（文件修訂 1）：看板底列改為透明，與標題區一同透出原背景；深色及照片背景沿用對比文字與陰影，保留底部操作留白。Windows 雲端工具維持 0.1.3，從簽章通道取得 0.2.77 後更新原部署。
+
+本次雲端自動測試 715 項、Windows 雲端工具測試 37 項全部通過；註解基準 114 模組核對通過。隔離瀏覽器以 1920／390 寬度檢查預設、海洋、暮色、紋理、深色、照片及上傳圖片背景，共 14 個情境通過；雙配色簡報各 97 頁，第 95 頁同步透明底列教學。模擬與隔離測試不等同真人 Google 驗收。
+
+2026-12-12 已由原教師本人完成 Google 登入驗收：原正式部署從實際讀回的 v0.2.72／Google 第 13 版更新至 v0.2.77／第 14 版，沿用原 /exec。部署更新後，原存取設定、OAuth 範圍及 9 個 Drive 項目（3 個資料夾、6 個檔案，含 3 份 board.json）的中繼資料與檔案雜湊比對一致；部署工具未寫入 Script Properties 或課程檔案、未重跑 Setup。登入後「我的看板」仍有 3 個課程，原驗收課程 4 篇貼文及文字／PDF 附件入口仍在；整頁重新整理後教師身分、內容與透明底列保留。正式頁面 footer 背景讀值為 rgba(0, 0, 0, 0)，已目視確認黃底連續透出。不同背景的 14 項檢查屬隔離測試；瀏覽器另完成黃底及既存綠底的唯讀檢查。
+
+部署完成、尚未進行瀏覽器驗收時，9 個 Drive 項目完全一致。後續唯讀核對發現獨立學生驗收課程於 00:09 儲存了綠色背景 #d6e5d6；以 Google Drive 檢視器內容及更新前後 SHA-256 交叉比對，確認唯一差異為背景欄位、外觀操作紀錄與版本數，課程內容和學生名單不變，其餘 8 項完全一致。沒有覆蓋或復原這個背景設定。正式頁面另以已儲存的綠底重新整理驗收，背景與透明底列均保留。
+
+ilovecoollin 測試維持刪除／停止；兩個單機版未改動。學生真人手機跨裝置與 250 人負載沒有重測，不得冒稱通過。
 
 【必讀文件】
 1. README
@@ -38,8 +49,8 @@ https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md
 4. 師生首頁與加入課程操作
 https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md
 
-5. v0.2.76 驗證紀錄
-https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-validation.json
+5. v0.2.77 驗證紀錄
+https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.77-validation.json
 
 6. 學生首頁加入課程真人驗收
 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-student-live.md
@@ -68,17 +79,17 @@ https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md
 14. 線上更新操作與備份範圍
 https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md
 
-15. 標題透明背景規則
+15. 標題與底列透明背景規則
 https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-HEADER-BACKGROUND.md
 
 16. 最終交付清單
 https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 
-17. v0.2.76 初次發布核對紀錄
-https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-publication.json
+17. v0.2.77 發布說明
+https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.77.md
 
-18. 文件修訂 2 公開下載與逐檔核對紀錄
-https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-docs-r2-publication.json
+18. v0.2.77 公開下載與逐檔核對紀錄
+https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.77-docs-r1-publication.json
 
 【工作目錄與架構】
 原機正確工作目錄：
@@ -108,7 +119,7 @@ listMyBoards 與 getMyBoardBackground 逐板驗證資格；listBoards 仍限教�
 學生不能建立、刪除或還原看板。
 已移除的成員或已刪除的課程，不得出現在學生清單。
 
-【學生首頁加入課程的真人實測結果】
+【歷史 v0.2.76 學生首頁加入課程的真人實測結果】
 驗收日期：2026-12-11。
 雲端程式：v0.2.76，Google 部署第 12 版。
 
@@ -130,43 +141,16 @@ listMyBoards 與 getMyBoardBackground 逐板驗證資格；listBoards 仍限教�
 
 這是成人 Google 帳號擔任學生角色的真人瀏覽器驗收，不得寫成實際在學學生或手機跨裝置測試已通過。
 沒有以模擬身分、直接修改資料或偽造登入取代此流程。
-715 項雲端自動測試為本版發布時結果，不能寫成文件修訂時重新執行。
-37 項工具測試也是既有驗收結果，請依文件辨識版本與日期。
+歷史驗收不代表本次重新執行真人學生登入。
 
-【文件修訂 1 與公開同步結果（歷史快照）】
-安裝說明、雙配色 HTML 簡報、README、最終交付清單、真人驗收報告、AI 工作交接手冊與接手提示詞已同步。
-
-雙配色簡報各 97 頁：
-- 第 19–46 頁：手動安裝。
-- 第 47–49 頁：師生首頁。
-- 第 49 頁：學生從首頁加入課程與本次真人驗收。
-- 第 83–85 頁：版本不一致、Index 大小寫及 Google 提示列排錯。
-- 第 86–93 頁：Windows 雲端工具。
-- 第 94 頁：貼文縮圖、版面縮放與班級 QR。
-- 第 95 頁：透明標題背景。
-- 第 96–97 頁：結語與資源。
-
-文件修訂 1 的完整離線包共有 90 個檔案。
-該版公開下載 ZIP 與 SHA-256 已核對，88 個來源檔案與當次 GitHub 提交內容一致。
-公開研習首頁、兩份簡報、安裝指引及下載檔均已回讀核對。
-逐檔校驗記錄在 ZIP 的 OFFLINE-MANIFEST.json。
-發布後回讀紀錄另存於 v0.2.76-docs-r1-publication.json，未納入 r1 自身 ZIP，避免雜湊循環。
-
-【文件修訂 2：補齊完整提示詞並同步離線交接】
-本次發現：先前對話貼出的完整提示詞比 GitHub／r1 離線包內的版本更詳細。
-已補齊完整必讀文件、12 項真人驗收結果、更新與資料保留規則、版權及工作範圍；同步工作交接手冊。
-最新下載使用本提示詞上方的 docs-r2.zip；r1 附件與其公開驗證紀錄保留歷史原樣。
-r2 離線包收錄完整提示詞、交接手冊、README、安裝說明、兩份 97 頁簡報與 r1 公開驗證紀錄，共 91 個檔案；89 個來源檔案須與同次 GitHub 提交逐檔一致。
-逐檔 SHA-256 見 OFFLINE-MANIFEST.json；r2 發布後公開下載結果見必讀文件第 18 項，該回讀紀錄不納入自身 ZIP。
-簡報第 49 頁的操作與真人驗收不變；本次只更新教材文件修訂標示，不宣稱重新進行真人測試。
-
-文件修訂沒有修改雲端應用程式、重新部署 Google 看板或重發 Windows EXE。
-新離線包使用修訂檔名；既有固定 Release 附件與簽章負載不覆蓋。
-不要把初次發布或文件修訂 1 的舊離線包誤當成文件修訂 2。
+【教材與公開發布核對】
+兩版 HTML 簡報各 97 頁：第 19–46 頁手動安裝、第 47–49 頁師生首頁、第 83–85 頁安裝排錯、第 86–93 頁雲端工具、第 94 頁縮圖／縮放／QR、第 95 頁標題與底列透明、第 96–97 頁結語與資源。
+完整離線包以本提示詞上方 v0.2.77 docs-r1.zip 為準；OFFLINE-MANIFEST.json 記錄逐檔 SHA-256。
+發布後回讀結果另存必讀文件第 18 項，不放入自身 ZIP，避免雜湊循環。既有 v0.2.76 及舊修訂附件保留原樣，不得冒稱包含底列修正。
 
 【線上更新與資料保留】
 Windows 雲端工具 0.1.3 已發布 EXE 內附雲端 0.2.74。
-先「檢查新版」，再「下載並驗證」取得 0.2.76，由原擁有者選擇原專案與原部署更新。
+先「檢查新版」，再「下載並驗證」取得 0.2.77，由原擁有者選擇原專案與原部署更新。
 下載不會自動切換正式部署，由老師決定更新時間。
 舊工作固定原版本接續。
 
@@ -180,6 +164,7 @@ GitHub Release、GitHub Pages 與 Apps Script 正式部署是不同狀態，必�
 
 【必須保留的功能與版權】
 標題區 .hero 必須維持透明，不恢復固定米白底。
+底列 .footer 同樣必須保持透明，不可加回米白背景；文字與標題共用配色及照片陰影，底部操作留白保持原樣。本修正由 v0.2.77 正式提供。
 深色背景須調整文字配色，照片背景使用文字陰影；切板、重置與重新整理須同步。
 相關來源：src/appearance-client.js、src/backgrounds.js、src/styles.css。
 

@@ -1,6 +1,6 @@
-MyPad v0.2.75 — 師生共用我的看板
+MyPad v0.2.77 — 標題與底列透明背景
 
-本次學生首頁操作見 TEACHER-HOME.md；教師可更新原部署啟用，不需重建課程。
+本次底列修正見 BOARD-HEADER-BACKGROUND.md；學生首頁操作見 TEACHER-HOME.md；教師可更新原部署啟用，不需重建課程。
 
 新功能與操作見 PREVIEWS-ZOOM-QR.md。已使用 Google 直接入口的看板，只需替換正式程式並更新原部署，不需再次執行 Setup 或修改 OAuth 設定。
 

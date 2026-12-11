@@ -1,43 +1,69 @@
 /** 從同一教材來源建立兩版 HTML 與離線 ZIP；不讀取教師資料或登入憑證。 */
 import { execFileSync } from 'node:child_process';
-import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, copyFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { zipSync, unzipSync } from 'fflate';
 import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
+const documentation = JSON.parse(await readFile(path.join(root, 'workshop/documentation-release.json'), 'utf8'));
+const version = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
+if (documentation.cloudVersion !== version || !Number.isInteger(documentation.revision) || documentation.revision < 1 ||
+    documentation.archive !== `MyPad-Workshop-v${version}-docs-r${documentation.revision}.zip`)
+  throw Error('Update workshop/documentation-release.json for this release');
 await mkdir(path.join(root, 'docs/cloud-installer'), { recursive: true });
 await copyFile(path.join(root, 'cloud-installer/GUIDE.html'), path.join(root, 'docs/cloud-installer/index.html'));
 execFileSync(process.execPath, ['workshop/build.mjs'], { cwd: root, stdio: 'inherit' });
 const content = {};
-// 離線教材保留相同的製作者聲明與交接文件。
-for(const file of ['COPYRIGHT.md','docs/TEACHER-HOME.md','docs/ONLINE-UPDATES.md','docs/AI-HANDOFF.md','docs/AI-HANDOFF-PROMPT.md','docs/FINAL-DELIVERY.md'])content[file]=new Uint8Array(await readFile(path.join(root,file)));
+// 只封裝公開文件；不遞迴打包原始碼、下載目錄、憑證或班級資料。
+// 統一 LF，與 .gitattributes 的 GitHub 原文相同。
+const textBytes = async file => new TextEncoder().encode((await readFile(path.join(root,file),'utf8')).replace(/\r\n/g,'\n'));
+async function addMarkdown(directory) {
+  for (const item of (await readdir(path.join(root,directory),{withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name))) {
+    const file=directory+'/'+item.name;
+    if(item.isDirectory() && !['downloads','install','updates','workshop','cloud-installer'].includes(item.name)) await addMarkdown(file);
+    else if(item.isFile() && item.name.endsWith('.md')) content[file]=await textBytes(file);
+  }
+}
+await addMarkdown('docs');
+for(const file of ['README.md','COPYRIGHT.md','cloud-installer/README.md','cloud-installer/VALIDATION.md',
+  'cloud-installer/GUIDE.html','docs/cloud-installer/index.html','docs/workshop/使用說明.txt',
+  'workshop/documentation-release.json']) content[file]=await textBytes(file);
+// 驗收及初次發布快照納入離線參考；發布後本包回讀校驗另存，不納入自身以避免雜湊循環。
+for(const item of await readdir(path.join(root,'docs/releases')))
+  if(item.endsWith('.json') && !item.includes('-docs-r')) content['docs/releases/'+item]=await textBytes('docs/releases/'+item);
 for (const name of ['MyPad-workshop-blue.html', 'MyPad-workshop-green.html']) {
   await copyFile(path.join(root, 'workshop/dist', name), path.join(root, 'docs/workshop', name));
   content[name] = new Uint8Array(await readFile(path.join(root, 'docs/workshop', name)));
 }
-content['使用說明.txt'] = new Uint8Array(
-  await readFile(path.join(root, 'docs/workshop/使用說明.txt')),
-);
+content['使用說明.txt'] = await textBytes('docs/workshop/使用說明.txt');
 // 工具說明與公開網站共用來源；離線閱讀不需要登入或下載 Windows 執行檔。
 for (const [source, target] of [
   ['cloud-installer/GUIDE.html', 'Cloud-Installer-Guide.html'],
   ['cloud-installer/VALIDATION.md', 'Cloud-Installer-Validation.md'],
-]) content[target] = new Uint8Array(await readFile(path.join(root, source)));
+]) content[target] = await textBytes(source);
+content['START.html']=new TextEncoder().encode(`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyPad 完整離線說明包</title><style>body{margin:0;background:#f3f6fa;color:#193f60;font:18px/1.8 "Microsoft JhengHei",sans-serif}main{max-width:900px;margin:55px auto;padding:32px;background:white;border-radius:20px}h1{font-size:32px}a{color:#285fad}li{margin:8px 0}.note{padding:16px;background:#edf3fa;border-left:4px solid #285fad}footer{margin-top:32px;font-size:14px}@media(max-width:650px){main{margin:0;padding:24px}}</style><main><p>雲端 v${version} ／ 文件修訂 ${documentation.revision} ／ ${documentation.date}</p><h1>MyPad 完整離線說明包</h1><p>完整解壓縮後，從下方開啟教學。HTML 可直接閱讀，Markdown 文件可用文字編輯器開啟。</p><ul><li><a href="MyPad-workshop-blue.html#slide-49">藍白版簡報：學生從首頁加入課程</a></li><li><a href="MyPad-workshop-green.html#slide-49">墨綠版簡報：相同教學內容</a></li><li><a href="Cloud-Installer-Guide.html#student-home">安裝與學生加入圖文說明</a></li><li><a href="docs/DEPLOYMENT.md">安裝與升級原文</a></li><li><a href="docs/TEACHER-HOME.md">師生首頁操作</a></li><li><a href="docs/releases/v0.2.76-student-live.md">2026-12-11 真人帳號驗收</a></li><li><a href="docs/FINAL-DELIVERY.md">最終交付清單</a></li><li><a href="docs/AI-HANDOFF.md">AI 工作交接手冊</a></li><li><a href="docs/AI-HANDOFF-PROMPT.md">AI 接手提示詞</a></li><li><a href="README.md">GitHub README 原文</a></li><li><a href="使用說明.txt">使用說明與截圖來源</a></li><li><a href="OFFLINE-MANIFEST.json">逐檔 SHA-256 清單</a></li></ul><p class="note">學生首頁加入已完成成人 Google 帳號的師生角色驗收；實際在學學生、手機跨裝置與 250 人負載未在本次驗收。ilovecoollin 測試維持刪除／停止，兩個本機版未改動。</p><p>本包包含公開文件，沒有安裝 EXE、OAuth JSON 或課程資料。Google 操作、外部連結及程式下載需要網路。</p><footer>MyPad由板橋國小 楊凱文製作<br><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></footer></main></html>`);
+const manifest={schema:1,...documentation,files:Object.entries(content).sort(([a],[b])=>a.localeCompare(b)).map(([name,bytes])=>({name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')}))};
+content['OFFLINE-MANIFEST.json']=new TextEncoder().encode(JSON.stringify(manifest,null,2)+'\n');
 const zip = zipSync(content, { level: 9, mtime: new Date('2000-01-01T00:00:00Z') }),
   unpacked = unzipSync(zip);
 for (const [name, bytes] of Object.entries(content))
   if (!Buffer.from(bytes).equals(Buffer.from(unpacked[name])))
     throw Error('Workshop archive mismatch: ' + name);
-const name = 'MyPad-Teacher-Workshop-RealScreenshots.zip';
+const name = documentation.archive;
 await mkdir(path.join(root, 'docs/downloads'), { recursive: true });
 await writeFile(path.join(root, 'docs/downloads', name), zip);
 await writeFile(
   path.join(root, 'docs/downloads', name + '.sha256'),
   createHash('sha256').update(zip).digest('hex') + '  ' + name + '\n',
 );
+// 保留 Pages 舊書籤的可更新別名；Release 同名舊附件不覆蓋。
+const alias='MyPad-Teacher-Workshop-RealScreenshots.zip';
+await writeFile(path.join(root,'docs/downloads',alias),zip);
+await writeFile(path.join(root,'docs/downloads',alias+'.sha256'),createHash('sha256').update(zip).digest('hex')+'  '+alias+'\n');
 console.log(
   JSON.stringify({
-    files: Object.keys(content),
+    archive: name,
+    fileCount: Object.keys(content).length,
     bytes: zip.length,
     sha256: createHash('sha256').update(zip).digest('hex'),
   }),

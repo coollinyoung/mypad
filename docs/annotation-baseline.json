@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.76",
+  "sourceVersion": "0.2.77",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Reviewed homepage code lookup, lock and membership boundaries, stale-response handling and demo. 715 mocked tests passed; live deployment checks separate.",
+  "note": "Reviewed footer CSS transparency with inherited heading colors and shadow. AST changes are version/build/report metadata and offline START page text only. 715 mocked cloud tests passed; live checks recorded separately.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "b577ada7182b7cc0ee45d4a2750de3fc1f530fa328c6003a30c6f83b6ac40819",
+      "semanticSha256": "1c72a48faf8d9c3a46f27ac0b270a4be2bd7c0619797094f02886c28145f30db",
       "annotatedBytes": 61232
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "ab89db1ffe4d2c9f197f663f550d9f2615d6e2e47f258df6f4b8baa99ed8e5c2",
+      "semanticSha256": "117ed80eeac93670a8445e2645f3ad3a6d821acc8e56fdfa15533e0979556f5a",
       "annotatedBytes": 6341,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "ff548d6c2b09593d1439f413e0467f9fd293fa3a533b79e024e0d38d06c6d44d",
-      "annotatedBytes": 2544
+      "semanticSha256": "75d5c553d86dbfd505fa1daa5157b2922fe0b67e9bcf5865aa2c5205fab2d084",
+      "annotatedBytes": 7229
     },
     {
       "path": "tools/package.mjs",
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "5ba6e73caec45c345666e8a9e5eb8337bce27aa5a633c48479b20d34d10a0cbb",
+      "semanticSha256": "fcd4251e5442f7753c3bdef6030255213a1cd7e0e63f241a26d86d0046132ca2",
       "annotatedBytes": 3297,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -578,17 +578,15 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/appearance-client.js",
-    "src/backgrounds.js",
     "src/server.gs",
     "tools/build.mjs",
-    "tools/teacher-package.mjs"
+    "tools/teacher-package.mjs",
+    "tools/package-workshop.mjs"
   ],
   "reviewedFunctionalChanges": [
-    "src/appearance-client.js",
-    "src/backgrounds.js",
     "src/server.gs",
     "tools/build.mjs",
-    "tools/teacher-package.mjs"
+    "tools/teacher-package.mjs",
+    "tools/package-workshop.mjs"
   ]
 }

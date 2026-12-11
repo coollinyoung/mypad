@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "cloudVersion": "0.2.77",
+  "toolVersion": "0.1.3",
+  "documentationRevision": 1,
+  "cloudMockTests": {
+    "passed": 715,
+    "failed": 0
+  },
+  "cloudToolTests": {
+    "passed": 37,
+    "failed": 0
+  },
+  "annotationModules": 114,
+  "isolatedFooterRendering": {
+    "scope": "Built cloud CSS and actual footer markup; isolated rendering, no Google deployment or live account testing",
+    "passed": 14,
+    "results": [
+      {
+        "theme": "default",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(103, 93, 66)",
+        "shadow": "none",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": false
+      },
+      {
+        "theme": "ocean",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(103, 93, 66)",
+        "shadow": "none",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "dusk",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "none",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "texture",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(103, 93, 66)",
+        "shadow": "none",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "dark",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "none",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": false
+      },
+      {
+        "theme": "photo",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "rgba(0, 0, 0, 0.867) 0px 1px 3px, rgba(0, 0, 0, 0.6) 0px 0px 6px",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "upload",
+        "viewport": 1920,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "rgba(0, 0, 0, 0.867) 0px 1px 3px, rgba(0, 0, 0, 0.6) 0px 0px 6px",
+        "width": 1920,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "default",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(103, 93, 66)",
+        "shadow": "none",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": false
+      },
+      {
+        "theme": "ocean",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(103, 93, 66)",
+        "shadow": "none",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "dusk",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "none",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "texture",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(103, 93, 66)",
+        "shadow": "none",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "dark",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "none",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": false
+      },
+      {
+        "theme": "photo",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "rgba(0, 0, 0, 0.867) 0px 1px 3px, rgba(0, 0, 0, 0.6) 0px 0px 6px",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      },
+      {
+        "theme": "upload",
+        "viewport": 390,
+        "background": "rgba(0, 0, 0, 0)",
+        "image": "none",
+        "color": "rgb(255, 244, 219)",
+        "shadow": "rgba(0, 0, 0, 0.867) 0px 1px 3px, rgba(0, 0, 0, 0.6) 0px 0px 6px",
+        "width": 390,
+        "bottomSpace": "152px",
+        "bodyImage": true
+      }
+    ]
+  },
+  "live": {
+    "deploymentUpdated": true,
+    "from": "0.2.72",
+    "to": "0.2.77",
+    "googleVersionBefore": 13,
+    "googleVersionAfter": 14,
+    "baseline": "Actual deployed version was read back before update; historical v0.2.76 acceptance is not the current baseline.",
+    "encryptedCodeAndDeploymentBackupVerified": true,
+    "originalUrlPreserved": true,
+    "accessAndScopesPreserved": true,
+    "scriptPropertiesWritten": false,
+    "setupRerun": false,
+    "drive": {
+      "itemsCompared": 9,
+      "folders": 3,
+      "files": 6,
+      "boardJsonFiles": 3,
+      "metadataAndFileHashesUnchanged": true,
+      "driveWrites": 0,
+      "snapshotScope": "Immediately after deployment, before browser acceptance"
+    },
+    "publicAppScriptsAndStylesMatchBuild": true,
+    "teacherBrowserAcceptance": {
+      "date": "2026-12-12",
+      "userPerformedGoogleSignIn": true,
+      "boardsListed": 3,
+      "existingCoursePosts": 4,
+      "textAndPdfAttachmentEntriesVisible": true,
+      "fullPageReloadKeepsTeacherAndCourse": true,
+      "footerComputedBackgroundBeforeReload": "rgba(0, 0, 0, 0)",
+      "footerComputedBackgroundAfterReload": "rgba(0, 0, 0, 0)",
+      "continuousYellowBackgroundVisuallyConfirmed": true,
+      "existingCourseBackgroundUnchanged": true,
+      "greenBackgroundBeforeAndAfterReload": "rgb(214, 229, 214)",
+      "greenFooterBeforeAndAfterReload": "rgba(0, 0, 0, 0)"
+    },
+    "postBrowserDataSnapshot": {
+      "verified": true,
+      "currentUiContentMatchesDriveHash": true,
+      "priorContentReconstructedMatchesBaselineHash": true,
+      "changedFields": [
+        "version",
+        "backgroundId",
+        "appearanceRevision",
+        "backgroundTheme",
+        "appearanceOperations"
+      ],
+      "courseDataAndMembershipPreserved": true,
+      "appearanceColor": "#d6e5d6",
+      "removedItems": 0,
+      "remainingItemsUnchanged": 8,
+      "notes": "At 00:09 Taipei, an isolated validation course saved a green background. Update itself left all nine Drive items unchanged. Current UI JSON and baseline SHA-256 prove this later difference is confined to appearance fields and version; no attribution to a person is inferred.",
+      "verifiedBy": "Current Google Drive viewer JSON matches current SHA-256; removing only appearance fields and reverting version to 2 exactly reproduces pre-update SHA-256.",
+      "inspection": "Read only; no version pin, restore, overwrite, or course edits performed."
+    },
+    "postBrowserDataSnapshotVerified": true
+  },
+  "packaging": {
+    "windowsExeRebuilt": false,
+    "existingExeBundledCloud": "0.2.74",
+    "onlineBundle": "0.2.77",
+    "slidesPerPalette": 97,
+    "footerLessonSlide": 95,
+    "offlineDocumentation": "MyPad-Workshop-v0.2.77-docs-r1.zip"
+  },
+  "limitations": [
+    "正式課程目視驗收包含原黃底、既存綠底及重整；另外 14 項多背景／尺寸檢查在隔離環境完成。",
+    "學生真人手機跨裝置、新安裝與 250 人負載未在本次重測；既有 v0.2.76 學生角色驗收保留歷史日期。",
+    "ilovecoollin 測試維持刪除／停止；兩個單機版未改動。",
+    "工具程式／部署加密備份不是完整課程 ZIP 備份；更新不寫入課程檔案。"
+  ],
+  "slideRendering": [
+    {
+      "edition": "blue",
+      "slides": 97,
+      "overflow": false
+    },
+    {
+      "edition": "green",
+      "slides": 97,
+      "overflow": false
+    }
+  ]
+}

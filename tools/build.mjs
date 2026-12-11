@@ -152,7 +152,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.75',
+      version: '0.2.76',
       edition: 'zh-TW-annotated',
       capacity250Verified: false, // 整體效能與 250 個真實帳號尚未驗收。
       wordCloud250VirtualPersistenceVerified: true,

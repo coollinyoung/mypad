@@ -1,0 +1,21 @@
+{
+  "appVersion": "0.2.76",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "我的看板以班級代碼加入課程",
+  "notes": "逐板核對已加入資格，保留教師管理限制；實際部署與驗證結果見本版報告。",
+  "cloudInstallerVersion": "0.1.3",
+  "validationReport": "releases/v0.2.76-validation.json",
+  "automatedTests": {
+    "passed": 715,
+    "failed": 0,
+    "executedAt": "2026-12-11T02:16:18.734Z",
+    "googleServices": "mocked"
+  }
+}

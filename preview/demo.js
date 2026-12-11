@@ -256,7 +256,7 @@ window.MYPAD_DEMO = {
     await new Promise((r) => setTimeout(r, 120));
     if (
       demoBoards.get(demoBoardId)?.deleted &&
-      !['getBoard', 'listBoards', 'listMyBoards', 'deleteBoard', 'restoreBoard', 'logout'].includes(name)
+      !['getBoard', 'listBoards', 'listMyBoards', 'joinMyBoardByCode', 'deleteBoard', 'restoreBoard', 'logout'].includes(name)
     )
       core.fail('BOARD_DELETED', '老師已刪除此看板，目前無法開啟。');
     switch (name) {
@@ -546,6 +546,15 @@ window.MYPAD_DEMO = {
           deleted: !!v.deleted,
           revision: v.managementRevision,
         };
+      }
+      case 'joinMyBoardByCode': {
+        const code = String(args[1] || '').trim();
+        const matches = [...demoBoards].filter(([, v]) => !v.deleted && v.joinCode === code);
+        if (!/^\d{6}$/.test(code) || matches.length !== 1)
+          core.fail('JOIN_CODE', '請輸入老師提供的 6 位數字班級代碼。');
+        const [id, target] = matches[0];
+        const joined = core.joinBoard(target.board, identity, new Date().toISOString());
+        return {saved:true, alreadyJoined:!joined, boardId:id, title:target.board.title};
       }
       case 'joinClass':
         if (identity !== teacher && String(args[1]).trim() !== demoJoinCode)

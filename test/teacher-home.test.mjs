@@ -79,3 +79,30 @@ test('teacher with joined courses can manage only teaching cards',async()=>{
  document.querySelector('[data-home-filter="joined"]').click();assert.equal(s.$('homeGrid').querySelectorAll('article').length,1);
  assert.equal(s.$('homeGrid').querySelector('.board-delete-button'),null);
 });
+
+
+test('homepage joins by code, suppresses duplicate submit and refreshes saved course list',async()=>{
+ const s=ui(),p=s.home.open();s.jobs.shift().resolve({boards:[],canCreate:false});await p;
+ assert.equal(s.$('homeJoinSubmit').disabled,false);s.$('homeJoinCode').value='001234';s.$('homeSearch').value='old search';
+ const e={preventDefault(){}},pending=s.$('homeJoinForm').onsubmit(e);
+ assert.deepEqual(s.calls.at(-1),['joinMyBoardByCode','token','001234']);assert.equal(s.$('homeJoinSubmit').disabled,true);
+ await s.$('homeJoinForm').onsubmit(e);assert.equal(s.jobs.length,1);
+ s.jobs.shift().resolve({saved:true,title:'新課程',alreadyJoined:false});await new Promise(r=>setTimeout(r,0));
+ assert.equal(s.calls.at(-1)[0],'listMyBoards');s.jobs.shift().resolve({boards:[{id:hex(8),title:'新課程',canManage:false,url:'https://example.test/'}],canCreate:false});await pending;
+ assert.equal(s.$('homeGrid').querySelectorAll('article').length,1);assert.equal(s.$('homeSearch').value,'');assert.equal(s.$('homeJoinCode').value,'');assert.match(s.$('homeJoinStatus').textContent,/已加入「新課程」/);
+ assert.equal(s.$('homeCreate').hidden,true);assert.equal(s.$('homeJoinSubmit').disabled,false);
+});
+test('homepage wrong code stays editable and logout discards late join response',async()=>{
+ const s=ui(),p=s.home.open();s.jobs.shift().resolve({boards:[],canCreate:false});await p;
+ s.$('homeJoinCode').value='12';await s.$('homeJoinForm').onsubmit({preventDefault(){}});assert.equal(s.jobs.length,0);
+ s.$('homeJoinCode').value='123456';const q=s.$('homeJoinForm').onsubmit({preventDefault(){}});s.jobs.shift().reject({code:'JOIN_CODE',message:'代碼不正確'});await q;
+ assert.equal(s.$('homeJoinCode').value,'123456');assert.equal(s.$('homeJoinSubmit').disabled,false);assert.equal(s.$('homeJoinStatus').textContent,'代碼不正確');
+ const pending=s.$('homeJoinForm').onsubmit({preventDefault(){}});s.home.reset();s.state.token='new-token';s.jobs.shift().resolve({saved:true,title:'私密課程'});await pending;
+ assert.equal(s.jobs.length,0);assert.equal(s.$('homeJoinStatus').textContent,'');assert.equal(s.$('homeJoinCode').value,'');assert.equal(s.$('teacherHome').hidden,true);
+});
+test('join success with list failure offers reload without claiming a visible card',async()=>{
+ const s=ui(),p=s.home.open();s.jobs.shift().resolve({boards:[],canCreate:false});await p;
+ s.$('homeJoinCode').value='123456';const pending=s.$('homeJoinForm').onsubmit({preventDefault(){}});
+ s.jobs.shift().resolve({saved:true,title:'新課程'});await new Promise(r=>setTimeout(r,0));s.jobs.shift().reject({message:'讀取失敗'});await pending;
+ assert.match(s.$('homeJoinStatus').textContent,/重新讀取/);assert.equal(s.$('homeRetry').hidden,false);
+});

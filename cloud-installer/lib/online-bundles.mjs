@@ -37,19 +37,26 @@ export function verifyBundle(bytes,m){
 }
 
 /** 串流限制實際大小，逾時或失敗不留下可被採用的半份更新。 */
-async function download(url,max,fetcher){
-  const r=await fetcher(url,{headers:{Accept:'application/json','Cache-Control':'no-cache'},credentials:'omit',signal:AbortSignal.timeout(60000)});
+async function download(url,max,fetcher,timeoutMs,onBytes=()=>{}){
+ try{
+  const r=await fetcher(url,{headers:{Accept:'application/json','Cache-Control':'no-cache'},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(timeoutMs)});
   if(!r.ok){await r.body?.cancel();throw Error('更新服務暫時無法讀取（'+r.status+'），原看板未變更。');}
   if(Number(r.headers.get('content-length'))>max){await r.body?.cancel();throw Error('更新檔案超過大小限制。');}
   const blocks=[];let count=0;
-  for await(const block of r.body){count+=block.length;if(count>max)throw Error('更新檔案超過大小限制。');blocks.push(block);}
+  if(!r.body)throw Error('更新檔案不完整。');
+  for await(const block of r.body){count+=block.length;if(count>max)throw Error('更新檔案超過大小限制。');blocks.push(block);onBytes(count);}
   return Buffer.concat(blocks);
+ }catch(error){
+  if(['TimeoutError','AbortError'].includes(error.name))throw Error('下載逾時，尚未套用更新。請檢查網路後重新下載，原看板保持不變。');
+  if(error instanceof TypeError)throw Error('下載連線中斷，尚未套用更新。請重新下載，原看板保持不變。');
+  throw error;
+ }
 }
 
 export class OnlineBundles {
-  constructor({directory,key,toolVersion,fetcher=fetch}){Object.assign(this,{directory,key,toolVersion,fetcher});}
+  constructor({directory,key,toolVersion,fetcher=fetch,timeoutMs=60000,onProgress=()=>{}}){Object.assign(this,{directory,key,toolVersion,fetcher,timeoutMs,onProgress});}
   async check(current){
-    const envelope=JSON.parse((await download(CHANNEL,12000,this.fetcher)).toString('utf8'));
+    const envelope=JSON.parse((await download(CHANNEL,12000,this.fetcher,this.timeoutMs)).toString('utf8'));
     const manifest=verifyManifest(envelope,this.key,this.toolVersion);
     if(compare(manifest.version,current)<0)throw Error('更新來源版本較舊，已保留目前版本。');
     return {envelope,manifest,newer:compare(manifest.version,current)>0};
@@ -57,7 +64,10 @@ export class OnlineBundles {
   async receive(envelope,current){
     const manifest=verifyManifest(envelope,this.key,this.toolVersion);
     if(compare(manifest.version,current)<=0)throw Error('目前已使用相同或更新的雲端程式。');
-    const bytes=await download(manifest.url,manifest.bytes,this.fetcher);
+    const report=(phase,received=0)=>this.onProgress({phase,version:manifest.version,received,total:manifest.bytes,percent:phase==='ready'?100:Math.min(99,Math.floor(received/manifest.bytes*100))});
+    report('download');
+    const bytes=await download(manifest.url,manifest.bytes,this.fetcher,this.timeoutMs,n=>report('download',n));
+    report('verify',bytes.length);
     const bundle=verifyBundle(bytes,manifest);
     const folder=path.join(this.directory,manifest.version);
     await mkdir(folder,{recursive:true});
@@ -66,7 +76,7 @@ export class OnlineBundles {
     // 清單最後原子更名。突然斷電的快取缺少清單，load 就會拒絕採用。
     await writeFile(path.join(folder,'manifest.tmp'),JSON.stringify(envelope));
     await rename(path.join(folder,'manifest.tmp'),path.join(folder,'manifest.json'));
-    return bundle;
+    report('ready',bytes.length);return bundle;
   }
   async load(version){
     if(!validVersion(version))throw Error('快取版本不正確。');

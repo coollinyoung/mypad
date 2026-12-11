@@ -58,7 +58,13 @@ export class Engine {
     if(digest(current)===target)return;
     if(!allowedDigests.includes(digest(current))) throw Error('雲端程式已被其他視窗修改，停止覆蓋；原備份仍保留。');
     await this.api.putContent(job.scriptId,files);
-    if(digest((await this.api.content(job.scriptId)).files)!==target) throw Error('上傳後內容比對不符，尚未切換正式部署。');
+    for(let attempt=0;attempt<16;attempt++){
+      const actual=digest((await this.api.content(job.scriptId)).files);
+      if(actual===target)return;
+      if(!allowedDigests.includes(actual))throw Error('上傳後發現其他程式修改，尚未切換正式部署。');
+      if(attempt<15)await this.wait(4000);
+    }
+    throw Error('Google 仍在同步程式內容。原部署尚未切換，請稍後按「繼續／重新核對」。');
   }
   async version(job,key,files) {
     const description='MyPad '+this.bundle.version+' / '+job.id+' / '+key;
@@ -77,12 +83,22 @@ export class Engine {
     if(this.busy)throw Error('正在處理另一項操作，請稍候。');
     if(job.account.sub!==account.sub)throw Error('請使用建立這項工作的原教師帳號。');
     if(job.bundleVersion!==this.bundle.version)throw Error('此工作使用不同的雲端版本，請以原安裝工具完成或復原。');
+    const wasComplete=job.phase==='complete';
     this.busy=true;job.error='';
     try {
       if(job.mode==='update') await this.update(job);
       else await this.install(job);
-      return publicJob(job);
     }catch(e){job.error=e.message;await this.save(job);throw e;}finally{this.busy=false;}
+    if(job.phase==='complete'&&!wasComplete)await this.openCompleted(job);
+    return publicJob(job);
+  }
+  async openCompleted(job){
+    if(job.phase!=='complete')throw Error('部署尚未完成，請先繼續核對。');
+    // 啟動瀏覽器失敗不代表已核對完成的 Google 部署失敗。
+    job.warning='';job.error='';
+    try{await this.open(job.webUrl);}catch{job.warning='雲端部署已完成，但 Windows 無法開啟瀏覽器。請按「開啟 MyPad」重試，或複製看板網址至瀏覽器。';}
+    try{await this.save(job);}catch{job.warning+=' 雲端部署已完成，但本機狀態暫時無法保存。請保留看板網址並檢查磁碟空間。';this.onChange(publicJob(job));}
+    return publicJob(job);
   }
   async update(job) {
     await this.owned(job.scriptId,job.account);
@@ -186,7 +202,6 @@ export class Engine {
       // 完成後清除本機安裝金鑰及密文來源；保留非機密稽核資料。
       delete job.bootstrapKey;delete job.envelope;delete job.configuredBootstrap;delete job.initialBootstrap;
       job.phase='complete';job.completedAt=new Date().toISOString();await this.save(job);
-      await this.open(job.webUrl);
     }
   }
   async rollback(job,account) {

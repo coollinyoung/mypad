@@ -1,6 +1,18 @@
+# 0.1.4 更新可靠性修正
+
+雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
+
+工具 0.1.4 的 57 項測試通過：含實際 HTTP 串流在 99% 停滯／斷線、下載完成但本機保存失敗、Google 寫入後回應遺失與重開接續，以及瀏覽器啟動失敗。Google 故障情境使用替身，不等於本次重做真人跨版本或新安裝驗收。
+
+首次請覆蓋安裝 0.1.4，保留原 Windows 使用者的加密設定。下載的雲端程式存於 `%APPDATA%\mypad-cloud-installer\cloud-bundles`；它不是 Windows 安裝 EXE。
+
+2026-12-12 使用工具 0.1.4 的實際更新引擎與既有教師授權，再次核對並套用原部署的 0.2.77。程式相同，因此沿用 Google 第 14 版；實際執行原專案內容 PUT 與原部署 PUT，沒有重複建立版本。原網址、存取設定、OAuth 範圍及 9 個 Drive 項目比對一致，沒有重跑 Setup 或寫入課程。原教師視窗整頁重新整理後，登入、課程與 105% 縮放保留。這是同版本實際接續驗收，不是新的跨版本或首次登入測試。
+
+實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。工具不能判定外部瀏覽器的登入狀態。若遇此情況，請複製原網址，貼到只登入原教師帳號的視窗，不要重建部署或課程。
+
 ## 0.1.3 線上更新與版權
 
-> 雲端 v0.2.77（文件修訂 1）：看板底列改為透明，與標題區一同透出原背景；深色及照片背景沿用對比文字與陰影，保留底部操作留白。Windows 雲端工具維持 0.1.3，從簽章通道取得 0.2.77 後更新原部署。 [交付清單](../docs/FINAL-DELIVERY.md) · [本版驗收](../docs/releases/v0.2.77-validation.json)。
+> 雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。 [交付清單](../docs/FINAL-DELIVERY.md) · [本版驗收](../docs/releases/v0.2.77-validation.json)。
 
 歷史雲端 v0.2.74／Windows 雲端工具 0.1.3：加入製作者聲明及可點擊 Email，工具新增簽章驗證的線上雲端程式下載。下載不會套用正式部署，老師須另按更新。原網址、登入設定與課程資料保留；該次 Google 服務使用替身，未重做正式部署或真人授權。v0.2.77 的正式部署與教師驗收另見上方本版報告。
 
@@ -8,7 +20,7 @@
 
 # MyPad 雲端安裝與更新工具
 
-Windows 11 x64 工具 **0.1.3**，內附 MyPad 雲端 **0.2.74**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
+Windows 11 x64 工具 **0.1.4**，內附 MyPad 雲端 **0.2.77**。用來部署及更新 Google Apps Script＋Drive 雲端版；不是需要教師電腦保持開機的單機教學版。
 
 首次完成 Google 必要設定後，工具會保存原專案與部署。下次開啟按「一鍵更新原看板」，自動備份程式、上傳、核對、建立版本並更新原部署。學生繼續使用原 `/exec` 網址。
 
@@ -20,8 +32,8 @@ Windows 11 x64 工具 **0.1.3**，內附 MyPad 雲端 **0.2.74**。用來部署�
 
 ## 下載與教學
 
-- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe)
-- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3)
+- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Cloud-Installer-0.1.4-x64.exe)
+- [Release、驗證紀錄與 SHA-256](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.4)
 - [線上 HTML 安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 - [雙配色研習簡報：第 86 頁起](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)
 
@@ -29,7 +41,7 @@ Windows 11 x64 工具 **0.1.3**，內附 MyPad 雲端 **0.2.74**。用來部署�
 
 ## 教師使用
 
-1. 執行 `MyPad-Cloud-Installer-0.1.3-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
+1. 執行 `MyPad-Cloud-Installer-0.1.4-x64.exe`，安裝至個人電腦。可選目錄並建立桌面捷徑。
 2. 開啟桌面「MyPad 雲端安裝與更新」。左側「首次 Google 設定」會逐步引導。
 3. 完成以下一次性設定並匯入 JSON，按「連接 Google 帳號」親自選帳號及允許權限。
 4. 新老師使用「建立新的 MyPad」；已有看板的老師使用「更新原有 MyPad」。後者不需重做看板的登入用戶端。
@@ -111,7 +123,7 @@ npm test
 npm run dist
 ```
 
-安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.3-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
+安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.4-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
 
 - `desktop/main.cjs`：Electron 特權層，驗證 IPC 來源、串行工作、檔案匯入及 DPAPI。
 - `lib/auth.mjs`：系統瀏覽器 OAuth PKCE、一次性 state 與 loopback callback。

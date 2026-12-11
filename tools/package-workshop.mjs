@@ -30,7 +30,7 @@ for(const file of ['README.md','COPYRIGHT.md','cloud-installer/README.md','cloud
   'workshop/documentation-release.json']) content[file]=await textBytes(file);
 // 驗收及初次發布快照納入離線參考；發布後本包回讀校驗另存，不納入自身以避免雜湊循環。
 for(const item of await readdir(path.join(root,'docs/releases')))
-  if(item.endsWith('.json') && (!item.includes('-docs-r') || (item.startsWith('v'+version+'-docs-r') && Number(item.match(/-docs-r(\d+)-/)?.[1]) < documentation.revision))) content['docs/releases/'+item]=await textBytes('docs/releases/'+item);
+  if(item.endsWith('.json') && item !== `cloud-installer-v${documentation.toolVersion}-publication.json` && (!item.includes('-docs-r') || (item.startsWith('v'+version+'-docs-r') && Number(item.match(/-docs-r(\d+)-/)?.[1]) < documentation.revision))) content['docs/releases/'+item]=await textBytes('docs/releases/'+item);
 for (const name of ['MyPad-workshop-blue.html', 'MyPad-workshop-green.html']) {
   await copyFile(path.join(root, 'workshop/dist', name), path.join(root, 'docs/workshop', name));
   content[name] = new Uint8Array(await readFile(path.join(root, 'docs/workshop', name)));

@@ -1,10 +1,12 @@
 # MyPad 雲端 0.2.77 安裝與升級
 
-雲端 v0.2.77（文件修訂 1）：看板底列改為透明，與標題區一同透出原背景；深色及照片背景沿用對比文字與陰影，保留底部操作留白。Windows 雲端工具維持 0.1.3，從簽章通道取得 0.2.77 後更新原部署。
+雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
 
 [學生首頁加入操作](TEACHER-HOME.md) · [2026-12-11 真人驗收](releases/v0.2.76-student-live.md) · [最新完整交付清單](FINAL-DELIVERY.md)
 
 ilovecoollin 測試維持刪除／停止，不恢復。原本機版及 PCPS 本機版不改動。
+
+更新後若預設瀏覽器顯示 Google「無法開啟檔案」，請複製原網址，在只登入原教師帳號的視窗開啟。下載與套用狀態、失敗接續見 [線上更新排錯](ONLINE-UPDATES.md)。
 
 ## 歷史 2026-12-10 更新：雲端 0.2.73／工具 0.1.2
 
@@ -17,7 +19,7 @@ ilovecoollin 測試維持刪除／停止，不恢復。原本機版及 PCPS 本�
 
 ## Windows 自動安裝與更新工具（正式版）
 
-[下載 0.1.3 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](../cloud-installer/VALIDATION.md)
+[下載 0.1.3 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Cloud-Installer-0.1.4-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](../cloud-installer/VALIDATION.md)
 
 1. 安裝 EXE，從桌面開啟「MyPad 雲端安裝與更新」。
 2. 首次啟用個人 Apps Script API 存取及 Cloud 專案的 Apps Script／Drive API；建立電腦版 OAuth 用戶端，匯入 JSON 並完成 Google 授權。工具「首次 Google 設定」列有完整五項範圍，測試模式也須加入教師 Email。
@@ -106,7 +108,7 @@ MyPad由板橋國小 楊凱文製作<br>
 
 ## v0.2.77 底列透明
 
-雲端 v0.2.77（文件修訂 1）：看板底列改為透明，與標題區一同透出原背景；深色及照片背景沿用對比文字與陰影，保留底部操作留白。Windows 雲端工具維持 0.1.3，從簽章通道取得 0.2.77 後更新原部署。
+雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
 
 本次雲端自動測試 715 項、Windows 雲端工具測試 37 項全部通過；註解基準 114 模組核對通過。隔離瀏覽器以 1920／390 寬度檢查預設、海洋、暮色、紋理、深色、照片及上傳圖片背景，共 14 個情境通過；雙配色簡報各 97 頁，第 95 頁同步透明底列教學。模擬與隔離測試不等同真人 Google 驗收。
 

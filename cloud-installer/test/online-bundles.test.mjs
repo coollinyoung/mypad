@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign,createHash} from 'node:crypto';
-import {mkdtemp,writeFile,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,writeFile,readFile,rm,mkdir,rmdir} from 'node:fs/promises';
+import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {OnlineBundles,CHANNEL,verifyManifest,verifyBundle} from '../lib/online-bundles.mjs';
@@ -18,3 +19,24 @@ test('下載只呼叫固定公開來源、沒有 Google 授權標頭，重開後
 test('舊清單不會降版，相同版本不再下載',async t=>{const o=await fixture(t,async()=>new Response(JSON.stringify(envelope())));assert.equal((await o.check('0.2.75')).newer,false);await assert.rejects(o.check('0.2.76'),/版本較舊/);await assert.rejects(o.receive(envelope(),'0.2.76'),/更新的雲端/);});
 test('下載中斷不會產生可使用的快取',async t=>{const o=await fixture(t,async()=>new Response(bytes.subarray(1)));await assert.rejects(o.receive(envelope(),'0.2.74'),/不完整/);await assert.rejects(o.load('0.2.75'),/ENOENT/);});
 test('服務離線或實際資料超量保留原本下載',async t=>{const o=await fixture(t,async()=>new Response(bytes));await o.receive(envelope(),'0.2.74');const before=await readFile(path.join(o.directory,'0.2.75/bundle.json'));o.fetcher=async()=>new Response('no',{status:503});await assert.rejects(o.check('0.2.75'),/503/);o.fetcher=async()=>new Response('x'.repeat(12001));await assert.rejects(o.check('0.2.75'),/大小限制/);assert.deepEqual(await readFile(path.join(o.directory,'0.2.75/bundle.json')),before);});
+
+for(const fault of ['stall','disconnect'])test('真正 HTTP 串流下載至 99% 後 '+fault+'，有限時間結束且可重試',async t=>{
+ let broken=true;const server=createServer((_req,res)=>{
+  res.writeHead(200,{'Content-Length':bytes.length});if(!broken){res.end(bytes);return;}
+  res.write(bytes.subarray(0,Math.ceil(bytes.length*.99)));
+  if(fault==='disconnect')setTimeout(()=>res.destroy(),15);
+ });await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ t.after(()=>{server.closeAllConnections();return new Promise(resolve=>server.close(resolve));});
+ const address='http://127.0.0.1:'+server.address().port;
+ const o=await fixture(t,(_url,options)=>fetch(address,options)),progress=[];o.timeoutMs=150;o.onProgress=p=>progress.push(p);
+ await assert.rejects(o.receive(envelope(),'0.2.74'),fault==='stall'?/下載逾時/:/連線中斷/);
+ assert.ok(progress.some(p=>p.percent===99));assert.ok(!progress.some(p=>p.phase==='ready'));await assert.rejects(o.load('0.2.75'),/ENOENT/);
+ broken=false;o.timeoutMs=2000;await o.receive(envelope(),'0.2.74');assert.equal(progress.at(-1).phase,'ready');assert.equal(progress.at(-1).percent,100);
+ const reopened=new OnlineBundles({directory:o.directory,key:publicKey,toolVersion:'0.1.3'});assert.deepEqual(await reopened.load('0.2.75'),bundle);
+});
+test('下載完全但保存失敗不回報就緒，修復後可重試',async t=>{
+ const o=await fixture(t,async()=>new Response(bytes)),progress=[];o.onProgress=p=>progress.push(p);
+ const blocked=path.join(o.directory,'0.2.75','manifest.tmp');await mkdir(blocked,{recursive:true});
+ await assert.rejects(o.receive(envelope(),'0.2.74'));assert.ok(progress.some(p=>p.phase==='verify'));assert.ok(!progress.some(p=>p.phase==='ready'));
+ await assert.rejects(o.load('0.2.75'),/ENOENT/);await rmdir(blocked);await o.receive(envelope(),'0.2.74');assert.equal(progress.at(-1).phase,'ready');
+});

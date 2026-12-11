@@ -74,15 +74,16 @@
     "只加入同一 Apps Script 部署；另一個老師的獨立部署須使用該入口。",
     "未重跑學生真人手機登入或 250 人負載。",
     "ilovecoollin 測試維持刪除／停止；兩個本機版不變。",
-    "文件修訂 1 同步真人驗收至教學與新離線附件；程式、Windows EXE、簽章負載及原 Release 附件不變。"
+    "文件修訂 1 同步真人驗收至教學與新離線附件；程式、Windows EXE、簽章負載及原 Release 附件不變。",
+    "文件修訂 2 補齊對話完整接手提示詞並核對交接手冊及離線包；沒有重跑應用程式測試、真人登入或重新部署。"
   ],
   "packaging": {
     "windowsExeRebuilt": false,
     "existingExeBundledCloud": "0.2.74",
     "onlineBundle": "0.2.76",
     "slides": 97,
-    "offlineDocumentation": "MyPad-Workshop-v0.2.76-docs-r1.zip"
+    "offlineDocumentation": "MyPad-Workshop-v0.2.76-docs-r2.zip"
   },
-  "documentationRevision": 1,
+  "documentationRevision": 2,
   "documentationDate": "2026-12-11"
 }

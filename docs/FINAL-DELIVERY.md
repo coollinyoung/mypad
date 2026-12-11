@@ -1,6 +1,6 @@
 # MyPad 雲端版｜最終交付清單
 
-整理日期：2026-12-11（Asia/Taipei），文件修訂 1。
+整理日期：2026-12-11（Asia/Taipei），文件修訂 2。
 
 目前雲端 **v0.2.76**，新增「我的看板」班級代碼加入課程欄位。Windows 雲端工具維持 **0.1.3**；已發布 EXE 內附 0.2.74，先「檢查新版／下載並驗證」取得 0.2.76，再更新原看板。學生清單只涵蓋同一部署的已加入課程。[操作說明](TEACHER-HOME.md) · [驗證紀錄](releases/v0.2.76-validation.json)。
 
@@ -18,11 +18,11 @@ ilovecoollin 測試維持刪除／停止，不恢復；原本機版與 PCPS 本�
 | 研習首頁 | [觀看簡報與下載教材](https://coollinyoung.github.io/mypad/) | 建議分享給參加研習老師的統一入口。 |
 | 藍白配色研習簡報 | [開啟藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) | 97 頁教材，適合部署與基本課堂操作研習。 |
 | 墨綠配色研習簡報 | [開啟墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) | 與藍白版內容相同，提供另一種投影配色。 |
-| 完整離線說明包（文件修訂 1） | [下載雙配色簡報、安裝與 AI 交接 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r1.zip) | 已包含學生首頁加入操作與真人驗收，解壓縮後開啟 START.html；Windows EXE 另行下載。 |
-| 文件修訂 1 校驗 | [下載離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r1.zip.sha256) | 核對新版離線說明包；下列原 SHA256SUMS 保留初次發行附件的校驗。 |
+| 完整離線說明包（文件修訂 2） | [下載雙配色簡報、安裝與 AI 交接 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip) | 已包含學生首頁加入操作與真人驗收，解壓縮後開啟 START.html；Windows EXE 另行下載。 |
+| 文件修訂 2 校驗 | [下載離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip.sha256) | 核對新版離線說明包；下列原 SHA256SUMS 保留初次發行附件的校驗。 |
 | 下載檔案校驗 | [下載 SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/SHA256SUMS.txt) | 比對本次雲端 Release 的教師包、簽章負載、驗證紀錄及離線包；EXE 校驗見工具 Release。 |
 
-上述 EXE 固定指向工具 **0.1.3**，教師包指向雲端 **v0.2.76**，最新離線 ZIP 使用 **v0.2.76 文件修訂 1**，方便日後查找相同交付版本；研習網站及線上說明會隨後續維護更新。
+上述 EXE 固定指向工具 **0.1.3**，教師包指向雲端 **v0.2.76**，最新離線 ZIP 使用 **v0.2.76 文件修訂 2**，方便日後查找相同交付版本；研習網站及線上說明會隨後續維護更新。
 
 ## 製作與聯絡
 
@@ -72,7 +72,7 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 
 2026-12-11，以兩個真實成人 Google 帳號分任教師與學生角色：學生從首頁輸入六位班級代碼，課程數由 1 增為 2，能進入新課程；課程與首頁重新整理後保留。教師重新整理後仍看到 1 名學生。原兩個課程與附件的 7 個 Drive 項目（5 檔案、2 資料夾）比對一致，原網址與程式內容不變。此結果不代表實際在學學生、手機跨裝置或 250 人負載已驗收。 詳見[真人驗收報告](releases/v0.2.76-student-live.md)及[本版驗證](releases/v0.2.76-validation.json)。
 
-文件修訂 1（2026-12-11）：學生首頁加入操作與發布後真人驗收已同步至安裝指引、雙配色簡報及完整離線說明包。程式仍為 v0.2.76，Windows 工具仍為 0.1.3。 第 49 頁包含操作與結果。原發行附件不覆蓋，請以上方文件修訂 1 ZIP 為最新離線版本。
+文件修訂 2（2026-12-11）：補齊對話中完整 AI 接手提示詞，核對工作交接手冊，並同步最新離線包與下載連結。文件修訂 1 的學生首頁加入教學與真人驗收完整保留；程式仍為 v0.2.76，Windows 工具仍為 0.1.3。 第 49 頁包含操作與結果。原發行附件不覆蓋，請以上方文件修訂 2 ZIP 為最新離線版本。
 
 ## 歷史 v0.2.72 與工具 0.1.0／0.1.1 驗證紀錄
 
@@ -89,3 +89,5 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 - [公開下載與研習網站核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-publication.json)
 - [v0.2.72 最終驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.72-validation.json)
 - [AI 工作交接手冊](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) · [可直接複製的 AI 接手提示詞](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md)
+
+文件修訂 2 的公開下載、逐檔與網站同步核對見 [發布回讀紀錄](releases/v0.2.76-docs-r2-publication.json)。r1 與原版附件保留歷史內容，請分享上方 r2 網址。

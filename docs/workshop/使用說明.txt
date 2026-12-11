@@ -1,5 +1,5 @@
 MyPad 雲端 v0.2.76／Windows 雲端工具 0.1.3
-文件修訂 1｜2026-12-11
+文件修訂 2｜2026-12-11
 
 完整解壓縮後開啟 START.html，可選藍白版、墨綠版、HTML 安裝指引及本機文件。Markdown 為與 GitHub 相同的原文，可用文字編輯器閱讀。簡報圖片、樣式及互動已嵌入 HTML；Google 操作、外部連結及下載 EXE 仍須網路。
 
@@ -10,7 +10,7 @@ MyPad 雲端 v0.2.76／Windows 雲端工具 0.1.3
 2026-12-11，以兩個真實成人 Google 帳號分任教師與學生角色：學生從首頁輸入六位班級代碼，課程數由 1 增為 2，能進入新課程；課程與首頁重新整理後保留。教師重新整理後仍看到 1 名學生。原兩個課程與附件的 7 個 Drive 項目（5 檔案、2 資料夾）比對一致，原網址與程式內容不變。此結果不代表實際在學學生、手機跨裝置或 250 人負載已驗收。
 詳細證據在 docs/releases/v0.2.76-student-live.md 與 v0.2.76-validation.json。715 項自動測試為本版發布時紀錄，本次只更新文件，未重跑程式測試或 Google 部署。
 
-公開文件與 AI 交接原文均收錄；OFFLINE-MANIFEST.json 記錄逐檔 SHA-256。原安裝程式、教師包、簽章負載及 Release 舊離線包不覆蓋，新檔名為 MyPad-Workshop-v0.2.76-docs-r1.zip。
+公開文件與 AI 交接原文均收錄；OFFLINE-MANIFEST.json 記錄逐檔 SHA-256。原安裝程式、教師包、簽章負載及 Release 舊離線包不覆蓋，新檔名為 MyPad-Workshop-v0.2.76-docs-r2.zip。
 
 ilovecoollin 測試維持刪除／停止，不恢復專案、憑證或測試。本機版與 PCPS 本機版未改動。250 人負載未重跑，不保證 5 秒同步。
 

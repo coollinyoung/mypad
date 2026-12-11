@@ -55,7 +55,7 @@ v0.2.70 補齊同包版本、Index 大小寫與 Google 來源提示列的處理�
 
 ## 教師研習簡報與離線教材（免登入）
 
-文件修訂 1（2026-12-11）：學生首頁加入操作與發布後真人驗收已同步至安裝指引、雙配色簡報及完整離線說明包。程式仍為 v0.2.76，Windows 工具仍為 0.1.3。 [下載完整離線包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r1.zip)。
+文件修訂 2（2026-12-11）：補齊對話中完整 AI 接手提示詞，核對工作交接手冊，並同步最新離線包與下載連結。文件修訂 1 的學生首頁加入教學與真人驗收完整保留；程式仍為 v0.2.76，Windows 工具仍為 0.1.3。 [下載完整離線包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip)。
 
 **[公開研習網站：觀看簡報與下載教材](https://coollinyoung.github.io/mypad/)**
 
@@ -65,14 +65,16 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
-- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r1.zip)
-- [SHA-256 校驗檔](https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256)
+- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip)
+- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip.sha256)
 
 適合 **2 小時的教師研習**，兩版皆有 97 頁；第 83–85 頁新增三項安裝排錯。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-教材更新日期：2026-12-11，雲端基準 0.2.76、文件修訂 1、Windows 工具 0.1.3。第 49 頁說明學生首頁加入操作及真人驗收，第 86–93 頁為工具安裝與歷史實測。離線 ZIP 包含雙配色 HTML、安裝說明、真人驗收、完整公開 Markdown 文件及 AI 交接文件；EXE 另行下載。
+本次完整提示詞與離線文件核對見 [AI 接手提示詞](docs/AI-HANDOFF-PROMPT.md)、[工作交接手冊](docs/AI-HANDOFF.md)及[文件修訂 2 公開核對紀錄](docs/releases/v0.2.76-docs-r2-publication.json)。
+
+教材更新日期：2026-12-11，雲端基準 0.2.76、文件修訂 2、Windows 工具 0.1.3。第 49 頁說明學生首頁加入操作及真人驗收，第 86–93 頁為工具安裝與歷史實測。離線 ZIP 包含雙配色 HTML、安裝說明、真人驗收、完整公開 Markdown 文件及 AI 交接文件；EXE 另行下載。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 

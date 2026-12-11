@@ -4,7 +4,7 @@ let state,selectedProject='',localBusy=false,polling=false,currentJob=null;
 const phases={'create-project':'建立專案','prepare-bootstrap':'準備安裝程式','private-deploy':'建立私人安裝入口','google-settings':'需要首次 Google 設定','upload-settings':'上傳加密安裝設定',authorize:'開啟 Google 授權','awaiting-google':'等待 Google 授權及保存回條',finalize:'準備正式版本','publish-install':'發布正式看板',upload:'上傳並核對程式',version:'建立版本',publish:'更新原部署',complete:'已完成','rolled-back':'已復原'};
 async function call(action,value){const r=await window.myPadCloud.invoke(action,value);if(!r.ok)throw Error(r.error);return r.value;}
 function notice(text,success=false){$('notice').textContent=text;$('notice').hidden=!text;$('notice').className=success?'success':'';}
-function tab(name){for(const p of document.querySelectorAll('.page'))p.hidden=p.id!==name;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.tab===name);}
+function tab(name){for(const p of document.querySelectorAll('.page'))p.hidden=p.id!==name;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.tab===name);$('pageTitle').textContent=name==='updates'?'更新，照您的步調。':'把時間，留給教學。';$('pageEyebrow').textContent=name==='updates'?'READY WHEN YOU ARE':'READY FOR YOUR CLASS';$('pageDescription').textContent=name==='updates'?'原網址、登入設定、課程與附件繼續保留。':'您的課程與作品，保存在自己的 Google 帳號。';}
 function setBusy(value){localBusy=value;for(const b of document.querySelectorAll('button'))b.disabled=value;}
 async function act(fn){if(localBusy)return;setBusy(true);notice('');try{await fn();}catch(e){notice(e.message);}finally{setBusy(false);await refresh();}}
 async function refresh(){try{state=await call('state');render();}catch(e){notice(e.message);}}
@@ -14,22 +14,40 @@ function jobHTML(j){
 }
 function render(){
  const download=state.downloadProgress;
+ const verified=state.inspection&&state.target&&state.inspection.scriptId===state.target.scriptId&&state.inspection.deploymentId===state.target.deploymentId;
+ const compare=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};
+ const toolNew=!!state.toolUpdate?.newer,hasNew=toolNew?!state.toolUpdate.ready:!!state.available?.newer,ready=toolNew?!!state.toolUpdate.ready:verified&&!hasNew&&(state.targetPending||compare(state.inspection.version,state.cloudVersion)<0),current=!toolNew&&verified&&!ready&&!hasNew;
+ $('updateSummary').textContent=download?'正在準備新版，您可以繼續授課。':toolNew?ready?'新版 Windows 工具已備妥。按「結束授課並更新」，安裝後接續檢查看板。':'有新版 Windows 工具。先下載工具，更新後會接續檢查原雲端看板。':!state.account?'可先檢查工具更新；管理看板請連接原教師 Google 帳號。':!state.target?'先選擇一次原看板，之後會自動記住。':!verified?'按「檢查更新」，確認原看板目前版本。':hasNew?'有新版可下載。下載不會立即更新看板。':state.targetPending?'上次更新尚未完成。授課結束後可接續原工作。':ready?'新版已備妥。上課結束後再按「結束授課並更新」。':'原看板已是目前可用的最新版本，可以繼續使用。';
+ $('toolVersionStatus').textContent=`Windows 工具：目前 ${state.version}`+(state.toolUpdate?` · 最新 ${state.toolUpdate.version}`:'');
+ $('toolNotice').hidden=!state.toolNotice;$('toolNotice').textContent=state.toolNotice||'';
  $('onlineStatus').textContent=download?download.phase==='download'?`正在下載 ${download.version}：${download.percent}%`:
  download.phase==='verify'?'下載完成，正在驗證簽章、內容與保存快取…':'下載與驗證完成，尚未套用至原看板。':state.updateNotice||'工具已備妥雲端 '+state.cloudVersion+'；更新原看板後才會套用。';
- $('downloadOnline').hidden=!state.available?.newer;
- $('downloadOnline').textContent='下載並驗證 '+(state.available?.version||'新版');
- $('versions').textContent=`工具 ${state.version} · 雲端 ${state.cloudVersion}`;
+ $('downloadOnline').hidden=!hasNew;
+ $('downloadOnline').textContent=toolNew?'下載工具 '+state.toolUpdate.version:'下載更新 '+(state.available?.version||'');
+ $('versions').textContent=`Windows 工具 ${state.version}`;
  $('account').innerHTML=state.account?`<strong>${escape(state.account.name)}</strong><br>${escape(state.account.email)}<br><button id="logout" class="text-button">中斷本機登入</button>`:'尚未連接 Google';
  $('login').textContent=state.account?'重新連接／切換帳號 ↗':'連接 Google 帳號 ↗';
  $('clientStatus').textContent=state.clientConfigured?'已匯入電腦版用戶端：'+state.clientProject:'尚未匯入電腦版 OAuth JSON。';
  $('quickTarget').hidden=!state.target;$('targetTitle').textContent=state.target?.title||'';$('targetUrl').textContent=state.target?.webUrl||'';
- $('quickUpdate').textContent='一鍵更新原看板至 '+state.cloudVersion;
+ $('homeTarget').hidden=!state.target;$('homeTargetTitle').textContent=state.target?.title||'';$('homeTargetUrl').textContent=state.target?.webUrl||'';
+ $('chooseTarget').hidden=!!state.target;$('targetDetails').hidden=!state.target;
+ $('deployedVersion').textContent=verified?'v'+state.inspection.version:state.target?.version?'上次記錄 v'+state.target.version+'（待核對）':'尚未核對';
+ $('preparedVersion').textContent='v'+state.cloudVersion;
+ $('latestVersion').textContent=state.available?'v'+state.available.version:verified?'v'+state.cloudVersion:'請先檢查更新';
+ $('quickUpdate').textContent=!toolNew&&state.targetPending?'結束授課並接續更新':'結束授課並更新';
+ $('quickUpdate').hidden=!ready;$('openTarget').hidden=!state.target;$('openTarget').className=current?'primary':'secondary';
+ $('updateSetup').hidden=!!state.target;$('updateSetup').dataset.tab=state.account?'manage':'home';$('updateSetup').textContent=state.account?'先選擇原看板':'先連接 Google';
+ $('checkOnline').className=verified?'secondary':'primary';
+ const activeStep=download||hasNew?1:ready?2:current?3:0;
+ ['stepCheck','stepDownload','stepApply','stepOpen'].forEach((id,i)=>{$(id).classList.toggle('active',i===activeStep);if(i===activeStep)$(id).setAttribute('aria-current','step');else $(id).removeAttribute('aria-current');});
  $('jobs').innerHTML=state.jobs.length?state.jobs.map(jobHTML).join(''):'<article class="card"><p>尚無此帳號的安裝或更新工作。</p></article>';
- currentJob=state.jobs.find(j=>!['complete','rolled-back'].includes(j.phase)) || state.jobs[0];
- $('currentJob').innerHTML=currentJob?jobHTML(currentJob):'';
+ currentJob=state.targetPending||state.jobs.find(j=>!state.target||j.scriptId===state.target.scriptId);
+ $('currentJob').innerHTML=currentJob?currentJob.phase==='complete'?'<details><summary>最近一次更新紀錄</summary>'+jobHTML(currentJob)+'</details>':jobHTML(currentJob):'';
+ const setupJob=state.jobs.find(j=>j.mode==='install'&&!['complete','rolled-back'].includes(j.phase));$('setupJob').innerHTML=setupJob?jobHTML(setupJob):'';
  const busy=localBusy||state.busy||polling;
  for(const b of document.querySelectorAll('button'))b.disabled=busy;
  $('create').disabled=busy||!state.account;$('loadProjects').disabled=busy||!state.account;$('update').disabled=busy||!state.account||!$('deployment').value;
+ $('quickUpdate').disabled=busy||!ready;$('checkOnline').disabled=busy;
 }
 document.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
@@ -45,17 +63,20 @@ $('downloadOnline').onclick=()=>act(()=>call('downloadOnline'));
 $('setupShortcut').onclick=()=>tab('setup');
 $('importClient').onclick=()=>act(()=>call('importClient'));
 $('login').onclick=()=>{if(!state.clientConfigured){tab('setup');notice('請先完成一次性 Google 設定，匯入電腦版 OAuth JSON。');}else void act(async()=>{await call('login');selectedProject='';$('project').innerHTML='<option value="">請先載入專案</option>';$('deployment').innerHTML='<option value="">選擇專案後自動載入</option>';});};
-function updateResult(result){notice(result.warning||'原部署已更新，已送出開啟原看板的請求。課程資料與登入設定沿用。',!result.warning);}
+function updateResult(result){if(result.canceled){notice('已取消更新，原看板可繼續授課。',true);return;}if(result.installingTool){notice('安裝程序已啟動，工具即將重新開啟。Google 看板仍可使用。',true);return;}if(result.alreadyCurrent){notice('原看板已是目前版本，無須重複更新。',true);return;}notice(result.warning||'原看板更新完成，原網址、課程資料與登入設定保留。已請 Windows 開啟原網址。',!result.warning);}
 $('quickUpdate').onclick=()=>act(async()=>{updateResult(await call('quickUpdate'));});
+for(const id of ['openTarget','openHomeTarget'])$(id).onclick=()=>act(()=>call('openTarget'));
+for(const id of ['copyTarget','copyHomeTarget'])$(id).onclick=()=>act(async()=>{await call('copyTarget');notice('原看板網址已複製。',true);});
+$('updateFolder').onclick=()=>act(()=>call('updateFolder'));
 $('create').onclick=()=>act(async()=>{await call('create',$('title').value);});
 $('loadProjects').onclick=()=>act(async()=>{const projects=await call('projects');$('project').innerHTML='<option value="">選擇要更新的 MyPad 專案</option>'+projects.map(p=>`<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');notice('已載入 '+projects.length+' 個 Apps Script 專案。選擇後會先確認是否為 MyPad。',true);});
 async function loadDeployments(value){selectedProject=value;const list=await call('deployments',value);$('deployment').innerHTML='<option value="">選擇原本使用的 /exec 部署</option>'+list.map(d=>`<option value="${escape(d.id)}">版本 ${d.version} · ${escape(d.description||d.id.slice(-12))}</option>`).join('');if(list.length===1)$('deployment').value=list[0].id;}
 $('project').onchange=()=>act(()=>loadDeployments($('project').value));
 $('lookup').onclick=()=>act(()=>loadDeployments($('projectUrl').value));
 $('deployment').onchange=()=>render();
-$('update').onclick=()=>act(async()=>{updateResult(await call('update',{scriptId:selectedProject,deploymentId:$('deployment').value}));});
+$('update').onclick=()=>act(async()=>{await call('selectTarget',{scriptId:selectedProject,deploymentId:$('deployment').value});tab('updates');notice('已記住原看板。請按「檢查更新」。',true);});
 window.myPadCloud.onProgress(j=>{const i=state?.jobs.findIndex(x=>x.id===j.id);if(i>=0)state.jobs[i]=j;else if(state)state.jobs.unshift(j);if(state)render();});
 window.myPadCloud.onDownload?.(progress=>{if(state){state.downloadProgress=progress;render();}});
 // 僅在等待 Google 的私人授權階段讀取回條，不輪詢或修改使用中的課程資料。
 setInterval(async()=>{if(localBusy||polling||!state?.account)return;const job=state.jobs.find(j=>j.phase==='awaiting-google'&&!j.error);if(!job)return;polling=true;render();try{await call('resume',job.id);}catch(e){notice(e.message);}finally{polling=false;await refresh();}},5000);
-void refresh();
+void refresh().then(()=>{if(state?.afterToolUpdate){tab('updates');void act(()=>call('checkOnline'));}});

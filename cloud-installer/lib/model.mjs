@@ -1,5 +1,8 @@
 /** 純資料規則：專案識別、部署內容合併與版本指紋。此模組不呼叫 Google。 */
 import { createHash, randomBytes, createCipheriv } from 'node:crypto';
+import {validVersion} from './online-bundles.mjs';
+export {compare as compareVersions} from './online-bundles.mjs';
+export function cloudVersion(files){const version=identify(files).code.source.match(/VERSION:\s*'([^']+)'/)?.[1];if(!validVersion(version))throw Error('無法確認原看板版本；尚未變更任何程式或資料。');return version;}
 export const clone = value => structuredClone(value);
 export const id = () => randomBytes(16).toString('hex');
 export function cleanFiles(files) {

@@ -4,7 +4,19 @@
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 目前版本：雲端 v0.2.77／工具 0.1.4（文件修訂 3）
+## 目前版本：雲端 v0.2.77／工具 0.1.5（文件修訂 4）
+
+雲端 v0.2.77（文件修訂 4），Windows 雲端工具 0.1.5：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
+
+先覆蓋安裝工具 0.1.5 一次，沿用原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
+
+67 項自動測試通過。閱讀 [本版驗收與限制](releases/cloud-installer-v0.1.5.md)與[線上更新](ONLINE-UPDATES.md)。學生真人跨裝置仍未重做，ilovecoollin 停止，兩個單機版不得改動。
+
+新更新模組透過隔離 HTTP 驗收程式，實際安裝 Windows 工具 0.1.4 → 0.1.5 並重新開啟，25 個加密設定／工作檔案 SHA-256 全部相同，原教師帳號與看板捷徑保留。舊 0.1.4 介面沒有自我更新，首次仍須覆蓋安裝 0.1.5。Windows PowerShell 5.1 的繁中腳本編碼已修正為 UTF-8 BOM，沒有變更安全設定。
+
+[本版驗收資料](releases/cloud-installer-v0.1.5-validation.json) · [發布後完整公開下載回執](releases/cloud-installer-v0.1.5-publication.json)。回執在離線包封裝後產生，ZIP 不包含自己的發布回執；交接文件、指引及簡報與 GitHub 封裝版本逐檔核對。
+
+## 歷史工具 0.1.4（文件修訂 3）
 
 文件修訂 3 校正：工具 0.1.4 已完成 Google 第 14 → 15 版的同程式內容更新。先前文件修訂 2 及 EXE 內附 README 誤把暫時讀回的第 14 版當作最終版號，且誤記寫入方法；正確為 POST 建立版本、PUT 更新原部署，沒有內容 PUT。Windows EXE 程式未變，原附件保留供稽核；以本修訂及修正後驗收 JSON 為準。
 
@@ -30,9 +42,9 @@ Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設�
 
 ilovecoollin 測試維持刪除／停止；兩個單機版未改動。學生真人手機跨裝置與 250 人負載沒有重測，不得冒稱通過。
 
-[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r3.zip)
+[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.5/MyPad-Workshop-v0.2.77-docs-r4.zip)
 
-GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另存 `releases/cloud-installer-v0.1.4-publication.json`，不放入自身 ZIP，避免雜湊循環。最新完整提示詞只以 `AI-HANDOFF-PROMPT.md` 為原文，回覆時不要另寫不同版本。
+GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另存 `releases/cloud-installer-v0.1.5-publication.json`，不放入自身 ZIP，避免雜湊循環。最新完整提示詞只以 `AI-HANDOFF-PROMPT.md` 為原文，回覆時不要另寫不同版本。
 
 底列透明修正在 `src/styles.css`，保留 `.hero` 透明與原本 Google Drive 文案。不可把雲端檔案整批覆蓋兩個單機版。
 

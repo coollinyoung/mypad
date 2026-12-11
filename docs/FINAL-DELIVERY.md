@@ -1,6 +1,6 @@
 # MyPad 雲端 v0.2.77 最終交付清單
 
-雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
+雲端 v0.2.77（文件修訂 3），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
 
 | 資源 | 下載與說明 |
 | --- | --- |
@@ -12,8 +12,8 @@
 | 研習首頁 | [觀看及下載](https://coollinyoung.github.io/mypad/) |
 | 藍白簡報 | [觀看 97 頁簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) |
 | 墨綠簡報 | [觀看 97 頁簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) |
-| 完整離線包（文件修訂 2） | [下載 MyPad-Workshop-v0.2.77-docs-r2.zip](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r2.zip) |
-| 離線包校驗 | [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r2.zip.sha256) |
+| 完整離線包（文件修訂 3） | [下載 MyPad-Workshop-v0.2.77-docs-r3.zip](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r3.zip) |
+| 離線包校驗 | [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r3.zip.sha256) |
 | 雲端程式發布檔校驗 | [SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/SHA256SUMS.txt) |
 | AI 接手提示詞 | [可整段複製](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md) |
 | AI 工作交接手冊 | [維護與驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) |
@@ -24,11 +24,13 @@
 
 離線包解壓縮後開啟 START.html；它含說明與簡報，Windows EXE 及教師部署包另行下載。
 
+修訂 3 校正 Google 最終部署版號為第 15 版；工具 EXE 與資料保留規則不變。
+
 ## 工具 0.1.4 驗收
 
 Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設定與工作檔案 SHA-256 全部相同。已安裝程式實際啟動，顯示原教師帳號、原部署網址、工具 0.1.4／雲端 0.2.77，「檢查新版」完成後按鈕恢復可用。這是目前這台 Windows 的結果，沒有冒稱第二台電腦或全新帳號已驗收。
 
-2026-12-12 使用工具 0.1.4 的實際更新引擎與既有教師授權，再次核對並套用原部署的 0.2.77。程式相同，因此沿用 Google 第 14 版；實際執行原專案內容 PUT 與原部署 PUT，沒有重複建立版本。原網址、存取設定、OAuth 範圍及 9 個 Drive 項目比對一致，沒有重跑 Setup 或寫入課程。原教師視窗整頁重新整理後，登入、課程與 105% 縮放保留。這是同版本實際接續驗收，不是新的跨版本或首次登入測試。
+2026-12-12 使用工具 0.1.4 的實際更新引擎與既有教師授權，再次核對並套用原部署的 0.2.77。程式內容相同，工具省略內容上傳，實際建立 Google 第 15 版並更新原部署（第 14 → 15 版）。工作記錄與指定欄位的 API 查詢均確認第 15 版；剛完成時另一個讀回曾暫時回傳第 14 版，已另行核對。原網址、存取設定、OAuth 範圍及 9 個 Drive 項目比對一致，沒有重跑 Setup 或寫入課程。原教師視窗整頁重新整理後，登入、課程與 105% 縮放保留。這是同版本實際接續驗收，不是新的跨版本或首次登入測試。
 
 實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。工具不能判定外部瀏覽器的登入狀態。若遇此情況，請複製原網址，貼到只登入原教師帳號的視窗，不要重建部署或課程。
 

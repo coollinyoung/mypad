@@ -1,6 +1,6 @@
 # 工具 0.1.6 專用瀏覽器驗收（2026-12-12）
 
-## 目前版本：雲端 v0.2.77／工具 0.1.6（文件修訂 5）
+## 目前版本：雲端 v0.2.77／工具 0.1.6（文件修訂 6）
 
 按「開啟看板」自動使用 MyPad 專用 Chrome／Edge 視窗，與日常多帳號 Cookie 分開。首頁、更新完成與工作紀錄、私人安裝授權入口共用此流程。每位教師採獨立且持續保存的資料夾；首次登入原 Google 教師帳號，之後依有效期沿用。不能宣稱免 Google 登入或永久不過期。專用視窗只使用該教師帳號；學校強制共用瀏覽器目錄的政策仍須資訊組處理。
 
@@ -8,9 +8,17 @@
 
 73 項自動測試通過。隔離設定副本已由工具按鈕開啟原 Google 看板登入頁，重新整理與關閉重開正常；沒有手動貼網址。教師本人已完成 Google 驗證，原 3 個看板及既有貼文數保留，整頁重新整理仍保持教師身分。關閉分頁後仍可能需按「使用 Google 登入」；接續登入後確認原 3 個看板仍在。
 
-[發布與驗收](../docs/releases/cloud-installer-v0.1.6.md) · [驗收資料](../docs/releases/cloud-installer-v0.1.6-validation.json) · [公開下載回執](../docs/releases/cloud-installer-v0.1.6-publication.json) · [操作說明](../docs/ONLINE-UPDATES.md)。公開回執在封裝後產生，不納入自己的 ZIP；文件與簡報則逐檔核對。最新完整提示詞只以 AI-HANDOFF-PROMPT.md 為原文。
+[發布與驗收](../docs/releases/cloud-installer-v0.1.6.md) · [驗收資料](../docs/releases/cloud-installer-v0.1.6-validation.json) · [公開下載回執](../docs/releases/cloud-installer-v0.1.6-publication.json) · [操作說明](../docs/ONLINE-UPDATES.md)。工具回執已納入 r6；r6 自己的發布回執不納入自身 ZIP，文件與簡報逐檔核對。最新完整提示詞只以 AI-HANDOFF-PROMPT.md 為原文。
 
 ilovecoollin 維持刪除／停止，兩個單機版不改動。學生真人跨裝置與 250 人測試本次未重跑。
+
+## 發布後正式線上更新驗收補記
+
+2026-12-12 已從正式安裝的工具 0.1.5 介面完成檢查、下載、確認安裝及自動重開為 0.1.6（EXE 0.1.6.0）；25 份加密授權、設定與工作紀錄及更新前備份逐檔一致，原網址、教師帳號及看板 v0.2.77 保留。更新後按鈕正常開啟專用 Chrome 的原 MyPad 登入頁，沒有人工啟動安裝程式或手動貼網址。
+
+教師本人 Google 登入、原 3 個看板（貼文數 0／4／1）及重新整理保留教師身分，已在隔離設定副本完成；正式安裝工具的新專用瀏覽器資料夾僅驗收到登入頁，本次沒有在該資料夾再次完成真人登入。MyPad 關閉分頁後可能仍需按「使用 Google 登入」，不承諾永久免登入。
+
+證據見 [工具公開回執](../docs/releases/cloud-installer-v0.1.6-publication.json)；本次為文件修訂 6 同步，沒有重新執行這些測試。最新完整離線包納入此回執；修訂 6 自己的公開下載核對另記 [文件回執](../docs/releases/v0.2.77-docs-r6-publication.json)。
 
 ## 歷史工具 0.1.5 統一更新流程驗收（2026-12-12）
 

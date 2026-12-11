@@ -1,6 +1,6 @@
 # MyPad 雲端 v0.2.77 最終交付清單
 
-雲端 v0.2.77（文件修訂 5），Windows 雲端工具 0.1.6：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
+雲端 v0.2.77（文件修訂 6），Windows 雲端工具 0.1.6：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
 
 | 資源 | 下載與說明 |
 | --- | --- |
@@ -12,13 +12,19 @@
 | 研習首頁 | [觀看及下載](https://coollinyoung.github.io/mypad/) |
 | 藍白簡報 | [觀看 97 頁簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) |
 | 墨綠簡報 | [觀看 97 頁簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) |
-| 完整離線包（文件修訂 5） | [下載 MyPad-Workshop-v0.2.77-docs-r5.zip](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r5.zip) |
-| 離線包校驗 | [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r5.zip.sha256) |
+| 完整離線包（文件修訂 6） | [下載 MyPad-Workshop-v0.2.77-docs-r6.zip](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r6.zip) |
+| 離線包校驗 | [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r6.zip.sha256) |
 | 雲端程式發布檔校驗 | [SHA256SUMS.txt](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/SHA256SUMS.txt) |
 | AI 接手提示詞 | [可整段複製](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md) |
 | AI 工作交接手冊 | [維護與驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF.md) |
 
 工具 0.1.5 可直接從「軟體更新」升級至 0.1.6；0.1.4 或更舊工具首次須覆蓋安裝 0.1.6，保留原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
+
+文件修訂 6 完整收錄上次提示詞與工具 0.1.6 正式升級驗收，修正交接手冊過期敘述。修訂 5 固定附件保留，程式與 EXE 不重發。[本次文件說明](releases/v0.2.77-docs-r6.md) · [離線包公開核對](releases/v0.2.77-docs-r6-publication.json)。
+
+2026-12-12 已從正式安裝的工具 0.1.5 介面完成檢查、下載、確認安裝及自動重開為 0.1.6（EXE 0.1.6.0）；25 份加密授權、設定與工作紀錄及更新前備份逐檔一致，原網址、教師帳號及看板 v0.2.77 保留。更新後按鈕正常開啟專用 Chrome 的原 MyPad 登入頁，沒有人工啟動安裝程式或手動貼網址。
+
+教師本人 Google 登入、原 3 個看板（貼文數 0／4／1）及重新整理保留教師身分，已在隔離設定副本完成；正式安裝工具的新專用瀏覽器資料夾僅驗收到登入頁，本次沒有在該資料夾再次完成真人登入。MyPad 關閉分頁後可能仍需按「使用 Google 登入」，不承諾永久免登入。
 
 ## 更新原看板
 

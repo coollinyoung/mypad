@@ -18,3 +18,5 @@
 [完整操作](../ONLINE-UPDATES.md) · [驗收資料](cloud-installer-v0.1.6-validation.json) · [發布後公開回執](cloud-installer-v0.1.6-publication.json) · [交付清單](../FINAL-DELIVERY.md)
 
 完整離線包為雲端 v0.2.77「文件修訂 5」。公開回執於封裝後產生，不納入自己的 ZIP；其餘交接、指引與簡報逐檔比對。
+
+後續 [文件修訂 6](v0.2.77-docs-r6.md) 已將正式 0.1.5 → 0.1.6 升級結果補入完整提示詞與交接手冊，並提供新的離線 ZIP；原 r5 附件及 EXE 保留原樣。

@@ -4,17 +4,29 @@
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 目前版本：雲端 v0.2.77／工具 0.1.6（文件修訂 5）
+## 目前版本：雲端 v0.2.77／工具 0.1.6（文件修訂 6）
 
 按「開啟看板」自動使用 MyPad 專用 Chrome／Edge 視窗，與日常多帳號 Cookie 分開。首頁、更新完成與工作紀錄、私人安裝授權入口共用此流程。每位教師採獨立且持續保存的資料夾；首次登入原 Google 教師帳號，之後依有效期沿用。不能宣稱免 Google 登入或永久不過期。專用視窗只使用該教師帳號；學校強制共用瀏覽器目錄的政策仍須資訊組處理。
 
 工具 0.1.5 可直接線上升級至 0.1.6；0.1.4 或更舊工具首次須覆蓋安裝。更新保留加密設定、原部署網址與資料，授課中不強制重啟。本次不重新部署 Google 程式，仍為雲端 0.2.77／Google 第 15 版，不重跑 Setup。
 
-73 項自動測試通過。隔離設定副本已由工具按鈕開啟原 Google 看板登入頁，重新整理與關閉重開正常；沒有手動貼網址。新專用視窗的教師 Google 登入及登入後保存尚待本人完成，不可用舊真人結果冒充。
+73 項自動測試通過。隔離設定副本已由工具按鈕開啟原 Google 看板登入頁，重新整理與關閉重開正常；沒有手動貼網址。教師本人 Google 登入、原 3 個看板（貼文數 0／4／1）及重新整理保留教師身分，已在隔離設定副本完成；正式安裝工具的新專用瀏覽器資料夾僅驗收到登入頁，本次沒有在該資料夾再次完成真人登入。MyPad 關閉分頁後可能仍需按「使用 Google 登入」，不承諾永久免登入。
 
-[發布與驗收](releases/cloud-installer-v0.1.6.md) · [驗收資料](releases/cloud-installer-v0.1.6-validation.json) · [公開下載回執](releases/cloud-installer-v0.1.6-publication.json) · [操作說明](ONLINE-UPDATES.md)。公開回執在封裝後產生，不納入自己的 ZIP；文件與簡報則逐檔核對。最新完整提示詞只以 AI-HANDOFF-PROMPT.md 為原文。
+[發布與驗收](releases/cloud-installer-v0.1.6.md) · [驗收資料](releases/cloud-installer-v0.1.6-validation.json) · [公開下載回執](releases/cloud-installer-v0.1.6-publication.json) · [操作說明](ONLINE-UPDATES.md)。工具回執已納入 r6；r6 自己的發布回執不納入自身 ZIP，文件與簡報逐檔核對。最新完整提示詞只以 AI-HANDOFF-PROMPT.md 為原文。
 
 ilovecoollin 維持刪除／停止，兩個單機版不改動。學生真人跨裝置與 250 人測試本次未重跑。
+
+## 文件修訂 6：完整提示詞與正式升級證據同步
+
+2026-12-12 已從正式安裝的工具 0.1.5 介面完成檢查、下載、確認安裝及自動重開為 0.1.6（EXE 0.1.6.0）；25 份加密授權、設定與工作紀錄及更新前備份逐檔一致，原網址、教師帳號及看板 v0.2.77 保留。更新後按鈕正常開啟專用 Chrome 的原 MyPad 登入頁，沒有人工啟動安裝程式或手動貼網址。
+
+教師本人 Google 登入、原 3 個看板（貼文數 0／4／1）及重新整理保留教師身分，已在隔離設定副本完成；正式安裝工具的新專用瀏覽器資料夾僅驗收到登入頁，本次沒有在該資料夾再次完成真人登入。MyPad 關閉分頁後可能仍需按「使用 Google 登入」，不承諾永久免登入。
+
+上述結果引用 [0.1.6 正式發布回執](releases/cloud-installer-v0.1.6-publication.json)。原機 `artifacts/browser-016-lab` 是隔離設定副本；正式工具在 `%LOCALAPPDATA%\Programs\MyPad Cloud Installer`，正式資料在 `%APPDATA%\mypad-cloud-installer`。不要誤開測試 profile，也不要複製測試瀏覽器的 Cookie 至正式資料夾。
+
+本修訂完整補入對話中的 12 項升級驗收及環境限制，修正上方過期的等待登入敘述。雲端程式 0.2.77、工具 0.1.6 及 Google 第 15 版均不變；沒有重跑升級、真人測試或 Google 部署。
+
+修訂 5 的 101 個 ZIP 項目／99 份來源比對是歷史結果；其固定附件保留。新版 r6 納入上述工具公開回執，自己的發布後回執另存 [文件修訂 6 核對紀錄](releases/v0.2.77-docs-r6-publication.json)，不納入自身 ZIP。[文件修訂 6 說明](releases/v0.2.77-docs-r6.md)。
 
 ## 歷史工具 0.1.5（文件修訂 4）
 
@@ -54,7 +66,7 @@ Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設�
 
 ilovecoollin 測試維持刪除／停止；兩個單機版未改動。學生真人手機跨裝置與 250 人負載沒有重測，不得冒稱通過。
 
-[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r5.zip)
+[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r6.zip)
 
 GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另存 `releases/cloud-installer-v0.1.5-publication.json`，不放入自身 ZIP，避免雜湊循環。最新完整提示詞只以 `AI-HANDOFF-PROMPT.md` 為原文，回覆時不要另寫不同版本。
 

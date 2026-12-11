@@ -67,7 +67,7 @@
     "toolVersion": "0.1.4",
     "cloudVersion": "0.2.77",
     "beforeGoogleVersion": 14,
-    "afterGoogleVersion": 14,
+    "afterGoogleVersion": 15,
     "sameUrl": true,
     "sameAccess": true,
     "sameScopes": true,
@@ -79,14 +79,20 @@
     "writeRequests": [
       {
         "method": "POST",
-        "operation": "original deployment"
+        "operation": "create script version 15"
       },
       {
         "method": "PUT",
-        "operation": "original deployment"
+        "operation": "update original deployment to version 15"
       }
     ],
-    "mode": "same-version live redeploy with existing teacher authorization; not fresh login or cross-version migration"
+    "mode": "same-version live redeploy with existing teacher authorization; not fresh login or cross-version migration",
+    "initialPostCompletionRead": 14,
+    "confirmedBy": [
+      "encrypted job newVersion=15",
+      "deployment GET with explicit fields=15",
+      "version 15 description matches this job"
+    ]
   },
   "browser": {
     "defaultProfile": "Google multi-account /u/2 redirect displayed cannot-open-file",
@@ -104,5 +110,12 @@
     "Same-version real Google deployment, not a new cross-version migration",
     "Google fault scenarios used mocks; 99% download failures used actual local HTTP streams",
     "Installer source is unsigned; SHA-256 supplied"
-  ]
+  ],
+  "documentationRevision": 3,
+  "correction": {
+    "previousDocumentationRevision": 2,
+    "incorrectRecord": "final version 14; original content PUT",
+    "correctRecord": "final version 15; POST version then PUT deployment; content upload skipped because identical",
+    "installerBinaryUnchanged": true
+  }
 }

@@ -1,6 +1,6 @@
 # MyPad 雲端版｜AI 接手提示詞
 
-更新：2026-12-12，雲端 v0.2.77、文件修訂 4。完整原文如下，請整段複製後填入末尾需求。
+更新：2026-12-12，雲端 v0.2.77、文件修訂 5。完整原文如下，請整段複製後填入末尾需求。
 
 ```text
 請接手維護 MyPad 雲端版，先閱讀文件與 Git 狀態，再依本次需求工作。
@@ -8,24 +8,39 @@
 【GitHub 與版本】
 https://github.com/coollinyoung/mypad
 
-目前雲端 v0.2.77（文件修訂 4，底列透明正式版）。
-Windows 雲端安裝與更新工具：0.1.5。
+目前雲端 v0.2.77（文件修訂 5，底列透明正式版）。
+Windows 雲端安裝與更新工具：0.1.6。
 
 雲端 Release：
 https://github.com/coollinyoung/mypad/releases/tag/v0.2.77
 
 Windows 雲端工具 Release：
-https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.5
+https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.6
 
-完整離線說明包（v0.2.77 文件修訂 4）：
-https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.5/MyPad-Workshop-v0.2.77-docs-r4.zip
+完整離線說明包（v0.2.77 文件修訂 5）：
+https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r5.zip
 
 離線包 SHA-256 校驗檔：
-https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.5/MyPad-Workshop-v0.2.77-docs-r4.zip.sha256
+https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r5.zip.sha256
 
 上述版本是交接快照，開始前請核對 main、tag 及未提交工作。
 
-【目前工具 0.1.5：與單機版一致的更新流程】
+【目前工具 0.1.6：直接開啟專用瀏覽器】
+老師按「開啟看板」，工具會直接啟動 MyPad 專用 Chrome／Edge 視窗，避免沿用日常 Chrome 多 Google 帳號的 Cookie。原 /exec、課程參數與安裝授權片段保留；移除舊視窗 /u/2 等帳號索引。首頁、更新完成後、工作紀錄及私人安裝授權入口都共用此流程。
+每位工具登入教師使用獨立持續保存的資料夾。首次必須登入原 Google 教師帳號；之後依 Google 登入有效期沿用，不能宣稱永久免登入。MyPad 本身目前以分頁保存工作階段，關閉後可能仍須按「使用 Google 登入」；專用瀏覽器保留的是 Google 登入環境，不擴張 MyPad 工作階段期限。專用視窗只使用該教師帳號，不複製平常 Chrome 的 Cookie，不把 API token 放入啟動參數，不改學校政策。缺少瀏覽器或啟動失敗會提示，不退回有多帳號衝突的日常視窗。
+工具 0.1.5 可從原更新頁直接升級至 0.1.6；0.1.4 或更舊工具首次須覆蓋安裝 0.1.6。
+統一流程保持「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。更新前備份加密設定，不強制上課中重啟；保留原網址、授權、課程及附件。
+73 項自動測試通過，含教師隔離與重開、Chrome／Edge 選擇、啟動錯誤、網址限制、既有更新重試及資料保留。
+隔離設定副本已由工具按鈕直接開啟原 Google 看板登入頁，重新整理正常，沒有手動貼網址。使用者本人已完成教師 Google 驗證，確認原 3 個看板與既有貼文數仍在，整頁重新整理保留教師身分。關閉重開能正常載入 MyPad，接續登入後仍是原 3 個看板；沒有重建部署或課程。
+本次不部署 Google 程式：雲端仍 v0.2.77、Google 第 15 版，不重跑 Setup。
+發布與驗收：https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.6.md
+驗收資料：https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.6-validation.json
+公開下載回執：https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.6-publication.json
+公開回執在封裝後產生，不納入自身 ZIP；完整提示詞、交接手冊、說明及雙配色簡報與封裝 Git 版本逐檔核對。發布後工具升級結果另記公開回執。
+專用瀏覽器資料夾：%APPDATA%\mypad-cloud-installer\board-browser\教師識別雜湊\chrome或edge。由瀏覽器管理登入資料，不公開、不放入離線包或 GitHub；工具登出不等於瀏覽器登出。共用電腦離席時需從 MyPad 與 Google 登出。
+學校若以政策強制共用 UserDataDir，須資訊組處理；本次沒有測所有學校政策、第二台 Windows 或 Edge 真人登入。
+
+【歷史工具 0.1.5：統一更新流程驗收】
 雲端 v0.2.77（文件修訂 4），Windows 雲端工具 0.1.5：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
 先覆蓋安裝工具 0.1.5 一次，沿用原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
 67 項自動測試通過，含實際 HTTP 分段重試、逾時、竄改拒絕、加密授權備份與畫面流程。Google 模擬不等於真人重測。
@@ -45,12 +60,12 @@ Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設�
 
 2026-12-12 使用工具 0.1.4 的實際更新引擎與既有教師授權，再次核對並套用原部署的 0.2.77。程式內容相同，工具省略內容上傳，實際建立 Google 第 15 版並更新原部署（第 14 → 15 版）。工作記錄與指定欄位的 API 查詢均確認第 15 版；剛完成時另一個讀回曾暫時回傳第 14 版，已另行核對。原網址、存取設定、OAuth 範圍及 9 個 Drive 項目比對一致，沒有重跑 Setup 或寫入課程。原教師視窗整頁重新整理後，登入、課程與 105% 縮放保留。這是同版本實際接續驗收，不是新的跨版本或首次登入測試。
 
-實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。工具不能判定外部瀏覽器的登入狀態。若遇此情況，請複製原網址，貼到只登入原教師帳號的視窗，不要重建部署或課程。
+實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。當時須手動複製到單帳號視窗。此為歷史限制；目前工具 0.1.6 已改為專用瀏覽器直接開啟。
 
 必讀：https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.4.md
 驗收：https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.4-validation.json
 
-當時需覆蓋安裝工具 0.1.4；目前請使用上方 0.1.5。單獨下載雲端負載不會修正舊 EXE 的更新引擎。
+當時需覆蓋安裝工具 0.1.4；目前請使用上方 0.1.6。單獨下載雲端負載不會修正舊 EXE 的更新引擎。
 
 【v0.2.77 底列透明修正與驗收】
 雲端 v0.2.77（文件修訂 3），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
@@ -115,8 +130,8 @@ https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 17. v0.2.77 發布說明
 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.77.md
 
-18. 工具 0.1.5／雲端 v0.2.77 文件修訂 4 公開下載與逐檔核對紀錄
-https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.5-publication.json
+18. 工具 0.1.6／雲端 v0.2.77 文件修訂 5 公開下載與逐檔核對紀錄
+https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.6-publication.json
 
 【工作目錄與架構】
 原機正確工作目錄：
@@ -172,12 +187,12 @@ listMyBoards 與 getMyBoardBackground 逐板驗證資格；listBoards 仍限教�
 
 【教材與公開發布核對】
 兩版 HTML 簡報各 97 頁：第 19–46 頁手動安裝、第 47–49 頁師生首頁、第 83–85 頁安裝排錯、第 86–93 頁雲端工具、第 94 頁縮圖／縮放／QR、第 95 頁標題與底列透明、第 96–97 頁結語與資源。
-完整離線包以本提示詞上方 v0.2.77 docs-r3.zip 為準；OFFLINE-MANIFEST.json 記錄逐檔 SHA-256。
+完整離線包以本提示詞上方 v0.2.77 docs-r5.zip 為準；OFFLINE-MANIFEST.json 記錄逐檔 SHA-256。
 發布後回讀結果另存必讀文件第 18 項，不放入自身 ZIP，避免雜湊循環。既有 v0.2.76 及舊修訂附件保留原樣，不得冒稱包含底列修正。
 
 【線上更新與資料保留】
-Windows 雲端工具 0.1.5 內附雲端 0.2.77。
-首次覆蓋安裝 0.1.5；日後「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。工具先升級並重開，再接續檢查看板，雲端套用仍由教師確認。
+Windows 雲端工具 0.1.6 內附雲端 0.2.77。
+0.1.5 可直接升級至 0.1.6，0.1.4 或更舊版首次覆蓋安裝；日後「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。工具先升級並重開，再接續檢查看板，雲端套用仍由教師確認。
 下載不會自動切換正式部署，由老師決定更新時間。
 舊工作固定原版本接續。
 

@@ -2,6 +2,7 @@
 const {app,BrowserWindow,ipcMain,dialog,shell,safeStorage,clipboard}=require('electron');
 const fs=require('node:fs/promises'),path=require('node:path'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
 const {Vault}=require('./vault.cjs');
+const {openBoard}=require('./board-browser.cjs');
 // 驗收可指定獨立本機資料目錄；省略時完全沿用既有教師的加密設定。
 const testProfile=app.commandLine.getSwitchValue('mypad-profile');
 if(testProfile){if(!path.isAbsolute(testProfile))throw Error('驗收目錄必須是絕對路徑。');require('node:fs').mkdirSync(testProfile,{recursive:true});app.setPath('userData',testProfile);}
@@ -11,7 +12,9 @@ const page=path.join(__dirname,'../ui/index.html'),pageUrl=pathToFileURL(page).h
 const links={api:'https://script.google.com/home/usersettings',cloud:'https://console.cloud.google.com/auth/clients',enable:'https://console.cloud.google.com/apis/library/script.googleapis.com',drive:'https://console.cloud.google.com/apis/library/drive.googleapis.com',brand:'https://console.cloud.google.com/auth/overview'};
 async function open(url){
   const u=new URL(url);if(u.protocol!=='https:'||!['accounts.google.com','script.google.com','console.cloud.google.com','github.com'].includes(u.hostname))throw Error('不允許開啟這個網址。');
-  await shell.openExternal(u.href);
+  if(u.hostname==='script.google.com'&&u.pathname.startsWith('/macros/')){
+    await openBoard({url:u.href,accountId:requireAccount().sub,userData:app.getPath('userData')});
+  }else await shell.openExternal(u.href);
 }
 async function readJsonFile(kind){
   const chosen=await dialog.showOpenDialog(win,{title:kind==='installed'?'匯入安裝工具的電腦版 OAuth JSON':'匯入看板的網頁 OAuth JSON',properties:['openFile'],filters:[{name:'Google OAuth JSON',extensions:['json']}]});

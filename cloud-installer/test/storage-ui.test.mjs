@@ -70,7 +70,7 @@ test('實際畫面部署成功但瀏覽器失敗仍有開啟與複製網址按�
  win.myPadCloud={invoke:async action=>({ok:true,value:action==='quickUpdate'?job:state}),onProgress:()=>{},onDownload:()=>{}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});const tick=()=>new Promise(resolve=>setImmediate(resolve));await tick();
  const card=win.document.getElementById('currentJob');assert.match(card.textContent,/部署已完成.*瀏覽器/);assert.ok(card.querySelector('[data-job-action="openJob"]'));assert.ok(card.querySelector('[data-job-action="copyUrl"]'));
- assert.match(card.textContent,/無法開啟檔案/);assert.equal(win.document.getElementById('quickUpdate').disabled,true);
+ assert.match(card.textContent,/MyPad 專用瀏覽器/);assert.equal(win.document.getElementById('quickUpdate').disabled,true);
 });
 
 test('更新流程依實際部署版本推進，檢查與下載不套用，重新開啟需重新核對',async t=>{

@@ -4,7 +4,19 @@
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 目前版本：雲端 v0.2.77／工具 0.1.5（文件修訂 4）
+## 目前版本：雲端 v0.2.77／工具 0.1.6（文件修訂 5）
+
+按「開啟看板」自動使用 MyPad 專用 Chrome／Edge 視窗，與日常多帳號 Cookie 分開。首頁、更新完成與工作紀錄、私人安裝授權入口共用此流程。每位教師採獨立且持續保存的資料夾；首次登入原 Google 教師帳號，之後依有效期沿用。不能宣稱免 Google 登入或永久不過期。專用視窗只使用該教師帳號；學校強制共用瀏覽器目錄的政策仍須資訊組處理。
+
+工具 0.1.5 可直接線上升級至 0.1.6；0.1.4 或更舊工具首次須覆蓋安裝。更新保留加密設定、原部署網址與資料，授課中不強制重啟。本次不重新部署 Google 程式，仍為雲端 0.2.77／Google 第 15 版，不重跑 Setup。
+
+73 項自動測試通過。隔離設定副本已由工具按鈕開啟原 Google 看板登入頁，重新整理與關閉重開正常；沒有手動貼網址。新專用視窗的教師 Google 登入及登入後保存尚待本人完成，不可用舊真人結果冒充。
+
+[發布與驗收](releases/cloud-installer-v0.1.6.md) · [驗收資料](releases/cloud-installer-v0.1.6-validation.json) · [公開下載回執](releases/cloud-installer-v0.1.6-publication.json) · [操作說明](ONLINE-UPDATES.md)。公開回執在封裝後產生，不納入自己的 ZIP；文件與簡報則逐檔核對。最新完整提示詞只以 AI-HANDOFF-PROMPT.md 為原文。
+
+ilovecoollin 維持刪除／停止，兩個單機版不改動。學生真人跨裝置與 250 人測試本次未重跑。
+
+## 歷史工具 0.1.5（文件修訂 4）
 
 雲端 v0.2.77（文件修訂 4），Windows 雲端工具 0.1.5：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
 
@@ -26,7 +38,7 @@ Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設�
 
 2026-12-12 使用工具 0.1.4 的實際更新引擎與既有教師授權，再次核對並套用原部署的 0.2.77。程式內容相同，工具省略內容上傳，實際建立 Google 第 15 版並更新原部署（第 14 → 15 版）。工作記錄與指定欄位的 API 查詢均確認第 15 版；剛完成時另一個讀回曾暫時回傳第 14 版，已另行核對。原網址、存取設定、OAuth 範圍及 9 個 Drive 項目比對一致，沒有重跑 Setup 或寫入課程。原教師視窗整頁重新整理後，登入、課程與 105% 縮放保留。這是同版本實際接續驗收，不是新的跨版本或首次登入測試。
 
-實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。工具不能判定外部瀏覽器的登入狀態。若遇此情況，請複製原網址，貼到只登入原教師帳號的視窗，不要重建部署或課程。
+實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。當時須手動複製到單帳號視窗。此為歷史限制；工具 0.1.6 已改為按鈕直接開啟專用瀏覽器，不再要求手動複製。
 
 [工具驗收紀錄](releases/cloud-installer-v0.1.4-validation.json) · [發布後公開下載核對](releases/cloud-installer-v0.1.4-publication.json)
 
@@ -42,7 +54,7 @@ Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設�
 
 ilovecoollin 測試維持刪除／停止；兩個單機版未改動。學生真人手機跨裝置與 250 人負載沒有重測，不得冒稱通過。
 
-[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.5/MyPad-Workshop-v0.2.77-docs-r4.zip)
+[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Workshop-v0.2.77-docs-r5.zip)
 
 GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另存 `releases/cloud-installer-v0.1.5-publication.json`，不放入自身 ZIP，避免雜湊循環。最新完整提示詞只以 `AI-HANDOFF-PROMPT.md` 為原文，回覆時不要另寫不同版本。
 

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "cloudVersion": "0.2.77",
+  "toolVersion": "0.1.6",
+  "documentationRevision": 5,
+  "automatedTests": {
+    "passed": 73,
+    "failed": 0
+  },
+  "browserOpening": {
+    "environment": "isolated encrypted settings copy on original Windows user",
+    "entry": "actual desktop home button",
+    "originalCanonicalUrlPreserved": true,
+    "manualUrlPaste": false,
+    "normalMultiAccountProfileReused": false,
+    "observed": "original MyPad login page; refresh renders MyPad",
+    "teacherLoginAndPersistence": "user completed Google sign-in; teacher and 3 original boards retained after refresh",
+    "edgeLiveLogin": "not tested",
+    "closeReopen": "tool opened original MyPad successfully; per-tab MyPad session required sign-in again; after user completed flow, same 3 boards visible",
+    "observedBoardPostCounts": [
+      0,
+      4,
+      1
+    ],
+    "myPadSessionPolicy": "unchanged: tab session; browser Google cookies persist, not a promise of automatic MyPad login"
+  },
+  "cloudDeployment": "unchanged; previous Google version 15",
+  "scope": {
+    "ilovecoollin": "stopped",
+    "standaloneUnchanged": true,
+    "pcpsUnchanged": true,
+    "studentHumanCrossDevice": "not rerun"
+  },
+  "publicationReceipt": "cloud-installer-v0.1.6-publication.json"
+}

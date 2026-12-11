@@ -10,9 +10,10 @@ import * as model from '../lib/model.mjs';
 // 執行真正桌面動作，替換 OS 視窗及 Google 邊界；不使用真帳號或教師資料。
 function desktop(){
  const require=createRequire(new URL('../desktop/main.cjs',import.meta.url)),saved=new Map(),opened=[];
- const app={commandLine:{getSwitchValue:()=>''},requestSingleInstanceLock:()=>false,quit(){},getVersion:()=> '0.1.4'};
+ const app={commandLine:{getSwitchValue:()=>''},requestSingleInstanceLock:()=>false,quit(){},getVersion:()=> '0.1.6',getPath:()=> 'C:\\test-profile'};
  const dialog={response:1,showMessageBox:async()=>({response:dialog.response})};
- const ctx=vm.createContext({require:name=>name==='electron'?{app,dialog,shell:{openExternal:async url=>opened.push(url)}}:require(name),__dirname:fileURLToPath(new URL('../desktop',import.meta.url)),URL});
+ const dedicated=[],normal=[];
+ const ctx=vm.createContext({require:name=>name==='electron'?{app,dialog,shell:{openExternal:async url=>{normal.push(url);opened.push(url);}}}:name==='./board-browser.cjs'?{openBoard:async value=>{dedicated.push(value);opened.push(value.url);}}:require(name),__dirname:fileURLToPath(new URL('../desktop',import.meta.url)),URL});
  vm.runInContext(readFileSync(new URL('../desktop/main.cjs',import.meta.url),'utf8')+'\nglobalThis.actionsForTest=actions;globalThis.inject=o=>{model=o.model;vault=o.vault;engine=o.engine;online=o.online;session=o.session;bundle=packagedBundle=o.bundle;available=o.available;google=o.google;};',ctx);
  const account={sub:'test',email:'teacher@example.test'},bundle={version:'0.2.76'},vault={list:async()=>[...saved.keys()],get:async k=>saved.get(k)||null,put:async(k,v)=>saved.set(k,structuredClone(v))};
  const engine={busy:false,save:async j=>vault.put(j.id,j),run:async j=>{j.phase='complete';return model.publicJob(j);}};
@@ -22,8 +23,16 @@ function desktop(){
  engine.owned=async()=>({name:target.title});
  ctx.inject({model,vault,engine,online,session:{account},bundle,google,available:{newer:true,manifest:{version:'0.2.77'},envelope:{}}});
  const targetKey='target-'+createHash('sha256').update(account.sub).digest('hex');
- return{actions:ctx.actionsForTest,saved,opened,vault,account,engine,google,online,target,targetKey,dialog};
+ return{actions:ctx.actionsForTest,saved,opened,dedicated,normal,vault,account,engine,google,online,target,targetKey,dialog};
 }
+
+test('首頁開啟及安裝授權走同一教師專用瀏覽器，原專案編輯器維持正常開啟',async()=>{
+ const h=desktop();h.saved.set(h.targetKey,h.target);await h.actions.openTarget();
+ const job={id:'a'.repeat(32),mode:'install',phase:'awaiting-google',account:h.account,webUrl:h.target.webUrl,scriptId:h.target.scriptId,bootstrapKey:'PRIVATE-TEST'};h.saved.set(job.id,job);
+ await h.actions.authorizeAgain(job.id);await h.actions.editor(job.id);
+ assert.equal(h.dedicated.length,2);assert.equal(h.dedicated[0].accountId,'test');assert.equal(h.dedicated[0].url,h.target.webUrl);assert.equal(h.dedicated[1].url,h.target.webUrl+'#PRIVATE-TEST');
+ assert.equal(h.normal.length,1);assert.match(h.normal[0],/\/home\/projects\//);
+});
 test('下載快取後本機版本保存失敗，不切換來源且可重試',async()=>{
  const h=desktop(),put=h.vault.put;h.vault.put=async()=>{throw Error('disk full');};await assert.rejects(h.actions.downloadOnline(),/disk full/);
  let state=await h.actions.state();assert.equal(state.cloudVersion,'0.2.76');assert.equal(state.downloadProgress,null);assert.match(state.updateNotice,/未完成/);

@@ -96,7 +96,7 @@ export class Engine {
     if(job.phase!=='complete')throw Error('部署尚未完成，請先繼續核對。');
     // 啟動瀏覽器失敗不代表已核對完成的 Google 部署失敗。
     job.warning='';job.error='';
-    try{await this.open(job.webUrl);}catch{job.warning='雲端部署已完成，但 Windows 無法開啟瀏覽器。請按「開啟 MyPad」重試，或複製看板網址至瀏覽器。';}
+    try{await this.open(job.webUrl);}catch{job.warning='雲端部署已完成，但 Windows 無法開啟瀏覽器。請確認 Chrome／Edge 可正常啟動，再按「開啟 MyPad」重試。';}
     try{await this.save(job);}catch{job.warning+=' 雲端部署已完成，但本機狀態暫時無法保存。請保留看板網址並檢查磁碟空間。';this.onChange(publicJob(job));}
     return publicJob(job);
   }

@@ -1,19 +1,19 @@
-# MyPad 雲端工具 0.1.5：統一更新流程
+# MyPad 雲端工具 0.1.6：統一更新流程
 
-雲端 v0.2.77（文件修訂 4），Windows 雲端工具 0.1.5：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
+雲端 v0.2.77（文件修訂 5），Windows 雲端工具 0.1.6：改為「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
 
-先覆蓋安裝工具 0.1.5 一次，沿用原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
+工具 0.1.5 可直接從「軟體更新」升級至 0.1.6；0.1.4 或更舊工具首次須覆蓋安裝 0.1.6，保留原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
 
 ## 下載與使用
 
-- [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.5/MyPad-Cloud-Installer-0.1.5-x64.exe)
+- [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Cloud-Installer-0.1.6-x64.exe)
 - [HTML 操作說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 - [線上更新與備份範圍](../docs/ONLINE-UPDATES.md)
-- [本版驗收與限制](../docs/releases/cloud-installer-v0.1.5.md)
+- [本版驗收與限制](../docs/releases/cloud-installer-v0.1.6.md)
 
-更新頁會分開顯示 Windows 工具版本、原看板實際版本與已備妥版本。只下載不會更新正式看板。Google 顯示「無法開啟檔案」時，請複製原網址至只登入原教師帳號的視窗；不要重新建立部署。
+更新頁會分開顯示 Windows 工具版本、原看板實際版本與已備妥版本。只下載不會更新正式看板。按「開啟看板」會自動開啟 MyPad 專用 Chrome／Edge 視窗，與平常的多帳號視窗分開。首次登入原教師 Google 帳號後，依 Google 登入有效期沿用，不必手動複製到無痕視窗。請在專用視窗只使用該教師帳號。
 
-本次 67 項自動測試通過；Google 故障情境使用替身。原 v0.2.77 教師登入、資料保存與 0.1.4 實際部署結果見歷史驗收，不當成新版本重測。學生真人跨裝置及 250 人測試未重做；ilovecoollin 停止，兩個單機版不改動。
+本次 73 項自動測試通過；Google 故障情境使用替身。原 v0.2.77 教師登入、資料保存與 0.1.4 實際部署結果見歷史驗收，不當成新版本重測。學生真人跨裝置及 250 人測試未重做；ilovecoollin 停止，兩個單機版不改動。
 
 ## 首次必要 Google 設定
 
@@ -54,7 +54,7 @@
 
 ## 已有看板如何更新
 
-先覆蓋安裝工具 0.1.5 一次，沿用原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
+工具 0.1.5 可直接從「軟體更新」升級至 0.1.6；0.1.4 或更舊工具首次須覆蓋安裝 0.1.6，保留原 Windows 使用者與加密設定。之後在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
 
 
 ## 機密與本機檔案
@@ -78,7 +78,7 @@ npm test
 npm run dist
 ```
 
-安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.5-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
+安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.6-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
 
 - `desktop/main.cjs`：Electron 特權層，驗證 IPC 來源、串行工作、檔案匯入及 DPAPI。
 - `lib/auth.mjs`：系統瀏覽器 OAuth PKCE、一次性 state 與 loopback callback。
@@ -98,3 +98,5 @@ Google 不提供程式化建立 OAuth 用戶端的正式方式；本人登入、
 
 MyPad由板橋國小 楊凱文製作<br>
 [Email:coollinyoung@gmail.com](mailto:coollinyoung@gmail.com)
+
+MyPad 目前以分頁保存工作階段：關閉後重開可能仍需按「使用 Google 登入」。專用瀏覽器保留 Google 登入環境，避免多帳號錯誤；不擴張網站工作階段期限，也不承諾永久免登入。2026-12-12 教師本人登入後，原 3 個看板與貼文數保留，整頁重整仍保持教師身分；關閉重開後接續登入也正常。

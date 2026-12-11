@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "date": "2026-12-11",
+  "cloudVersion": "0.2.76",
+  "toolVersion": "0.1.3",
+  "documentationRevision": 2,
+  "documentationCommit": "3b76a1000fa7e4f8dc8c108dbefa23c1e35a8630",
+  "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.76",
+  "assets": [
+    {
+      "name": "MyPad-Workshop-v0.2.76-docs-r2.zip",
+      "bytes": 11952446,
+      "sha256": "d7f479b825d63a67567d1275e34d1a00455b308d8d42e41449274ec0068540b4",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip",
+      "anonymousDownloadVerified": true
+    },
+    {
+      "name": "MyPad-Workshop-v0.2.76-docs-r2.zip.sha256",
+      "bytes": 101,
+      "sha256": "47157946f01d1370316568f95de1f764819d571f18246adad7b4e6342b5ef7b1",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.76/MyPad-Workshop-v0.2.76-docs-r2.zip.sha256",
+      "anonymousDownloadVerified": true
+    }
+  ],
+  "oldReleaseAssetsPreserved": 11,
+  "offlineArchive": {
+    "files": 91,
+    "gitBlobComparisons": 89,
+    "allMatching": true,
+    "manifest": "OFFLINE-MANIFEST.json",
+    "publicationReceiptExcludedToAvoidSelfReference": true
+  },
+  "pages": [
+    {
+      "url": "https://coollinyoung.github.io/mypad/index.html",
+      "bytes": 36762,
+      "sha256": "ec1c119a105c19dfaa18d39625f8638f67bf0c038cfa90cf1bc3090efcee240a",
+      "matchesRepository": true
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/cloud-installer/index.html",
+      "bytes": 10820,
+      "sha256": "6d5468db01e851e21feffa69d562e390a1d6164f8db66384dac34deaeb7e59f4",
+      "matchesRepository": true
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html",
+      "bytes": 8957511,
+      "sha256": "1ea8a0a02340633506bb1cf30a0e89db189126357a1913153fd886759d42b84a",
+      "matchesRepository": true
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html",
+      "bytes": 8940138,
+      "sha256": "80cd4aeab84532571fb4b8471a370c05f2654a3263a6a381140084ec5c5246c1",
+      "matchesRepository": true
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Workshop-v0.2.76-docs-r2.zip",
+      "bytes": 11952446,
+      "sha256": "d7f479b825d63a67567d1275e34d1a00455b308d8d42e41449274ec0068540b4",
+      "matchesRepository": true
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Workshop-v0.2.76-docs-r2.zip.sha256",
+      "bytes": 101,
+      "sha256": "47157946f01d1370316568f95de1f764819d571f18246adad7b4e6342b5ef7b1",
+      "matchesRepository": true
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11952446,
+      "sha256": "d7f479b825d63a67567d1275e34d1a00455b308d8d42e41449274ec0068540b4",
+      "matchesRepository": true
+    }
+  ],
+  "githubFilesVerified": [
+    "README.md",
+    "docs/DEPLOYMENT.md",
+    "docs/AI-HANDOFF.md",
+    "docs/AI-HANDOFF-PROMPT.md",
+    "docs/TEACHER-HOME.md",
+    "docs/FINAL-DELIVERY.md",
+    "docs/releases/v0.2.76-student-live.md"
+  ],
+  "documentationChecks": {
+    "paletteVariants": [
+      "blue",
+      "green"
+    ],
+    "slidesPerPalette": 97,
+    "unchangedSlidesPerPalette": 96,
+    "changedSlide": 96,
+    "change": "documentation revision label only; no new visual review claimed",
+    "guideChange": "revision and download link only"
+  },
+  "scope": {
+    "applicationSourceUnchanged": true,
+    "noNewGoogleDeployment": true,
+    "ilovecoollinTesting": "deleted/stopped; do not restore",
+    "standaloneUnchanged": true,
+    "pcpsStandaloneUnchanged": true
+  },
+  "acceptanceReport": "v0.2.76-student-live.md"
+}

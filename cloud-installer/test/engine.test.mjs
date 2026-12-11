@@ -27,6 +27,58 @@ class Fake {
  async receipt(){return structuredClone(this.receipts);}
 }
 function harness(){const api=new Fake(),saved=new Map(),opened=[],changed=[];const engine=new Engine({api,store:{put:async(k,v)=>saved.set(k,structuredClone(v))},bundle,open:async u=>opened.push(u),onChange:j=>changed.push(j)});return{api,engine,saved,opened,changed};}
+test('部署完成後自動開啟原網址，重讀完成工作不重開或重新部署',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await h.engine.run(job,owner);
+ assert.deepEqual(h.opened,[url]);const calls=structuredClone(h.api.calls);
+ await h.engine.run(structuredClone(h.saved.get(job.id)),owner);assert.deepEqual(h.opened,[url]);assert.deepEqual(h.api.calls,calls);
+});
+test('瀏覽器無法開啟仍正確回報更新成功，保留原網址供手動開啟',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did);h.engine.open=async()=>{throw Error('PRIVATE_OS_ERROR');};
+ const result=await h.engine.run(job,owner);assert.equal(result.phase,'complete');assert.equal(result.error,'');assert.match(result.warning,/瀏覽器/);assert.equal(result.webUrl,url);assert.ok(!JSON.stringify(result).includes('PRIVATE_OS_ERROR'));
+});
+test('首次安裝完成時瀏覽器失敗不誤報部署失敗',async()=>{
+ const h=harness(),job=await h.engine.newInstall(owner);await h.engine.run(job,owner);
+ await h.engine.configure(job,{client_id:'x.apps.googleusercontent.com',client_secret:'TEST',redirect_uris:[url]});await h.engine.run(job,owner);
+ h.api.receipts=[{owners:[{me:true}],description:JSON.stringify({jobId:job.id,nonce:job.receiptNonce,scriptId:sid,webAppUrl:url,configSaved:true,driveReadBack:true,independentFolder:true})}];
+ h.engine.open=async()=>{throw Error('browser unavailable');};const result=await h.engine.run(job,owner);
+ assert.equal(result.phase,'complete');assert.equal(result.error,'');assert.match(result.warning,/瀏覽器/);assert.equal(job.bootstrapKey,undefined);
+});
+test('上傳後短暫讀回舊程式會重讀，且只寫入一次',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did),read=h.api.content.bind(h.api);let waits=0,stale=0;
+ h.engine.wait=async()=>{waits++;};h.api.content=async(id,v)=>!v&&h.api.calls.some(c=>c[0]==='put')&&stale++<3?{files:structuredClone(original)}:read(id,v);
+ await h.engine.run(job,owner);assert.equal(job.phase,'complete');assert.equal(waits,3);assert.equal(h.api.calls.filter(c=>c[0]==='put').length,1);
+});
+test('確認部署時也核對執行身分，不把身分變更誤報成功',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did);job.newVersion=1;h.api.dep.entryPoints[0].webApp.entryPointConfig.executeAs='USER_ACCESSING';
+ await assert.rejects(h.engine.confirmedDeployment(job,1,'ANYONE_ANONYMOUS'),/執行身分/);
+});
+test('Google 讀回要求最新內容，保留 Drive 欄位限制及版本查詢',async()=>{
+ const calls=[],api=new Google(async()=> 'TEST',async(url,options)=>{calls.push({url:new URL(url),options});return new Response('{}');});
+ await api.content(sid);await api.content(sid,2);await api.deployment(sid,did);await api.owner(sid);await api.putContent(sid,original);
+ for(const c of calls.slice(0,4)){assert.equal(c.options.cache,'no-store');assert.equal(c.options.headers['Cache-Control'],'no-cache');}
+ for(const c of calls.slice(0,3))assert.equal(c.url.searchParams.get('fields'),'*');assert.equal(calls[1].url.searchParams.get('versionNumber'),'2');assert.match(calls[3].url.searchParams.get('fields'),/owners/);assert.equal(calls[4].options.method,'PUT');
+});
+for(const operation of ['putContent','createVersion','updateDeployment'])test('重開程式後接續 '+operation+' 回應遺失，原資料及部署不重建',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did),originalCall=h.api[operation].bind(h.api);let once=true;
+ h.api[operation]=async(...args)=>{const value=await originalCall(...args);if(once){once=false;throw Error('simulated connection loss');}return value;};
+ await assert.rejects(h.engine.run(job,owner),/connection loss/);
+ const resumed=structuredClone(h.saved.get(job.id)),engine=new Engine({api:h.api,store:h.engine.store,bundle,open:h.engine.open});
+ await engine.run(resumed,owner);assert.equal(resumed.phase,'complete');assert.equal(entry(h.api.dep).url,url);
+ for(const verb of ['put','version','update-deployment'])assert.equal(h.api.calls.filter(c=>c[0]===verb).length,1);
+ assert.deepEqual(h.api.driveData,{posts:[{text:'原課程'}],files:['original.pdf']});assert.equal(h.api.properties.secret,'ORIGINAL_LOGIN_SECRET');
+});
+test('程式同步逾時不切換部署，恢復讀取後可接續；陌生草稿立即停止',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did),read=h.api.content.bind(h.api);let waits=0;h.engine.wait=async()=>{waits++;};
+ h.api.content=async()=>({files:structuredClone(original)});await assert.rejects(h.engine.run(job,owner),/同步程式/);
+ assert.equal(waits,15);assert.equal(h.api.dep.deploymentConfig.versionNumber,1);
+ h.api.content=read;await h.engine.run(structuredClone(h.saved.get(job.id)),owner);assert.equal(h.api.calls.filter(c=>c[0]==='put').length,1);
+ const h2=harness(),j2=await h2.engine.newUpdate(owner,sid,did),put=h2.api.putContent.bind(h2.api);
+ h2.api.putContent=async(...args)=>{await put(...args);h2.api.files[0].source+='someone else';};await assert.rejects(h2.engine.run(j2,owner),/其他程式/);assert.equal(h2.api.dep.deploymentConfig.versionNumber,1);
+});
+test('瀏覽器重試成功會清除提示，且不再發送部署寫入',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did);h.engine.open=async()=>{throw Error('OS');};await h.engine.run(job,owner);const calls=structuredClone(h.api.calls);
+ h.engine.open=async u=>h.opened.push(u);await h.engine.openCompleted(job);assert.equal(h.saved.get(job.id).warning,'');assert.deepEqual(h.api.calls,calls);assert.deepEqual(h.opened,[url]);
+});
 test('更新沿用部署 ID、網址及存取設定，完整保存其他檔案且不操作登入屬性或課程',async()=>{
  const h=harness();h.api.files.push({name:'TeacherCustom',type:'SERVER_JS',source:'function teacherCustom_(){return 1;}'});h.api.versionsMap.set(1,structuredClone(h.api.files));
  const properties=structuredClone(h.api.properties),data=structuredClone(h.api.driveData);const job=await h.engine.newUpdate(owner,sid,did);

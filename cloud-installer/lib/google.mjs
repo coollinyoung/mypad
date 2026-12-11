@@ -10,10 +10,13 @@ export class Google {
   constructor(token, fetcher=fetch) { this.token=token; this.fetcher=fetcher; }
   async request(base,route,{method='GET',body}={}) {
     if (!['script','drive'].includes(base)) throw Error('不允許的 API。');
-    const url = (base==='script' ? 'https://script.googleapis.com/v1/' : 'https://www.googleapis.com/drive/v3/') + route;
+    const address = new URL((base==='script' ? 'https://script.googleapis.com/v1/' : 'https://www.googleapis.com/drive/v3/') + route);
+    // 來源／部署核對不能沿用舊 GET 回應。Drive 繼續保留原本的最小欄位清單。
+    if(method==='GET'&&base==='script'&&!address.searchParams.has('fields'))address.searchParams.set('fields','*');
+    const url=address.href;
     const token = await this.token();
     let response;
-    try { response = await this.fetcher(url,{method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},...(body ? {body:JSON.stringify(body)} : {}),signal:AbortSignal.timeout(45000)}); }
+    try { response = await this.fetcher(url,{method,cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','Cache-Control':'no-cache'},...(body ? {body:JSON.stringify(body)} : {}),signal:AbortSignal.timeout(45000)}); }
     catch { throw Error('連線中斷，操作結果尚未確認。請按「繼續」，工具會先核對雲端狀態，不會直接重建專案。'); }
     let data; try { data=await response.json(); } catch { if(!response.ok)throw new GoogleError(response.status);throw Error('Google 回應格式不完整，請稍後繼續。'); }
     if (!response.ok) throw new GoogleError(response.status,data.error?.status);

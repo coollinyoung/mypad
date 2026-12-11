@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "toolVersion": "0.1.4",
+  "cloudVersion": "0.2.77",
+  "automatedTests": {
+    "total": 57,
+    "passed": 57,
+    "failed": 0,
+    "googleFaults": "test doubles",
+    "downloadFaults": "real loopback HTTP streams; 99% stall/disconnect"
+  },
+  "packagedSourceFilesMatched": [
+    "desktop/main.cjs",
+    "desktop/preload.cjs",
+    "desktop/vault.cjs",
+    "lib/engine.mjs",
+    "lib/model.mjs",
+    "lib/google.mjs",
+    "lib/online-bundles.mjs",
+    "lib/auth.mjs",
+    "lib/update-key.mjs",
+    "ui/app.js",
+    "ui/index.html"
+  ],
+  "packagedPayloadHash": "dbedaa7e12820271b1f41e0d7ac641e99cea7afa44d774a668411139141a9184",
+  "publicDownload": {
+    "channel": "https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Cloud-Bundle-0.2.77.json",
+    "bytes": 5710819,
+    "sha256": "dbedaa7e12820271b1f41e0d7ac641e99cea7afa44d774a668411139141a9184",
+    "signatureVerified": true,
+    "cacheReload": true,
+    "packagedPayloadMatches": true,
+    "progressStages": [
+      "download",
+      "verify",
+      "ready"
+    ],
+    "finalPercent": 100
+  },
+  "scope": {
+    "standaloneUnchanged": true,
+    "pcpsUnchanged": true,
+    "ilovecoollin": "stopped",
+    "studentHumanCrossDevice": "not rerun"
+  },
+  "windowsInstaller": {
+    "date": "2026-12-12",
+    "fromVersion": "0.1.1",
+    "toVersion": "0.1.4.0",
+    "exitCode": 0,
+    "encryptedFiles": 24,
+    "encryptedFilesUnchanged": true,
+    "installedUiObserved": true,
+    "retainedTeacherAccount": true,
+    "retainedTargetUrl": true,
+    "checkUpdatesUiPassed": true,
+    "exe": {
+      "name": "MyPad-Cloud-Installer-0.1.4-x64.exe",
+      "bytes": 125122523,
+      "sha256": "9b04af991accf92d775160b99134ee6119f50f2adbfde15bf8e8530a83ec56f9"
+    },
+    "scope": "This Windows computer; no second-PC or fresh-account test"
+  },
+  "liveDeployment": {
+    "date": "2026-12-12",
+    "toolVersion": "0.1.4",
+    "cloudVersion": "0.2.77",
+    "beforeGoogleVersion": 14,
+    "afterGoogleVersion": 14,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameCourseFiles": true,
+    "courseItems": 9,
+    "programContentUnchanged": true,
+    "openedOriginalUrl": "Windows accepted openExternal; external browser content verified separately",
+    "browserWarning": "",
+    "writeRequests": [
+      {
+        "method": "POST",
+        "operation": "original deployment"
+      },
+      {
+        "method": "PUT",
+        "operation": "original deployment"
+      }
+    ],
+    "mode": "same-version live redeploy with existing teacher authorization; not fresh login or cross-version migration"
+  },
+  "browser": {
+    "defaultProfile": "Google multi-account /u/2 redirect displayed cannot-open-file",
+    "existingTeacherPrivateWindow": {
+      "reload": true,
+      "teacherSessionPreserved": true,
+      "coursePreserved": true,
+      "zoomPercent": 105
+    },
+    "help": "Copy original URL into a browser window signed in only to the original teacher account",
+    "reference": "https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts"
+  },
+  "limits": [
+    "No new student human cross-device login",
+    "Same-version real Google deployment, not a new cross-version migration",
+    "Google fault scenarios used mocks; 99% download failures used actual local HTTP streams",
+    "Installer source is unsigned; SHA-256 supplied"
+  ]
+}

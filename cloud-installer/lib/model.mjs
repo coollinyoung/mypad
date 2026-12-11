@@ -75,4 +75,4 @@ export function seal(payload) {
   const bytes = Buffer.concat([cipher.update(JSON.stringify(payload),'utf8'),cipher.final(),cipher.getAuthTag()]);
   return {key:key.toString('base64url'), envelope:{iv:iv.toString('base64'),data:bytes.toString('base64')}};
 }
-export const publicJob = job => job ? ({id:job.id,mode:job.mode,phase:job.phase,title:job.title,scriptId:job.scriptId,webUrl:job.webUrl,version:job.bundleVersion,oldVersion:job.oldVersion,newVersion:job.newVersion,receiptName:job.receiptName,error:job.error || '',account:job.account.email,startedAt:job.startedAt,completedAt:job.completedAt}) : null;
+export const publicJob = job => job ? ({id:job.id,mode:job.mode,phase:job.phase,title:job.title,scriptId:job.scriptId,webUrl:job.webUrl,version:job.bundleVersion,oldVersion:job.oldVersion,newVersion:job.newVersion,receiptName:job.receiptName,error:job.error || '',warning:job.warning || '',account:job.account.email,startedAt:job.startedAt,completedAt:job.completedAt}) : null;

@@ -4,11 +4,23 @@
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 目前版本：雲端 v0.2.77／工具 0.1.3（文件修訂 1）
+## 目前版本：雲端 v0.2.77／工具 0.1.4（文件修訂 2）
 
-雲端 v0.2.77（文件修訂 1）：看板底列改為透明，與標題區一同透出原背景；深色及照片背景沿用對比文字與陰影，保留底部操作留白。Windows 雲端工具維持 0.1.3，從簽章通道取得 0.2.77 後更新原部署。
+工具 0.1.4 的 57 項測試通過：含實際 HTTP 串流在 99% 停滯／斷線、下載完成但本機保存失敗、Google 寫入後回應遺失與重開接續，以及瀏覽器啟動失敗。Google 故障情境使用替身，不等於本次重做真人跨版本或新安裝驗收。
 
-本次雲端自動測試 715 項、Windows 雲端工具測試 37 項全部通過；註解基準 114 模組核對通過。隔離瀏覽器以 1920／390 寬度檢查預設、海洋、暮色、紋理、深色、照片及上傳圖片背景，共 14 個情境通過；雙配色簡報各 97 頁，第 95 頁同步透明底列教學。模擬與隔離測試不等同真人 Google 驗收。
+Windows 實際覆蓋安裝 0.1.1 → 0.1.4，退出碼 0；原 24 個加密設定與工作檔案 SHA-256 全部相同。已安裝程式實際啟動，顯示原教師帳號、原部署網址、工具 0.1.4／雲端 0.2.77，「檢查新版」完成後按鈕恢復可用。這是目前這台 Windows 的結果，沒有冒稱第二台電腦或全新帳號已驗收。
+
+2026-12-12 使用工具 0.1.4 的實際更新引擎與既有教師授權，再次核對並套用原部署的 0.2.77。程式相同，因此沿用 Google 第 14 版；實際執行原專案內容 PUT 與原部署 PUT，沒有重複建立版本。原網址、存取設定、OAuth 範圍及 9 個 Drive 項目比對一致，沒有重跑 Setup 或寫入課程。原教師視窗整頁重新整理後，登入、課程與 105% 縮放保留。這是同版本實際接續驗收，不是新的跨版本或首次登入測試。
+
+實際開啟原網址時，Windows 已接受瀏覽器啟動請求，但預設 Chrome 的多帳號視窗轉到 /u/2 後顯示 Google「無法開啟檔案」；原教師無痕視窗則正常。工具不能判定外部瀏覽器的登入狀態。若遇此情況，請複製原網址，貼到只登入原教師帳號的視窗，不要重建部署或課程。
+
+[工具驗收紀錄](releases/cloud-installer-v0.1.4-validation.json) · [發布後公開下載核對](releases/cloud-installer-v0.1.4-publication.json)
+
+[工具修正與驗收](releases/cloud-installer-v0.1.4.md)。下方原部署與底列驗收保留歷史結果。
+
+雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。
+
+先前 v0.2.77 底列發布時，雲端自動測試 715 項、Windows 雲端工具測試 37 項全部通過；註解基準 114 模組核對通過。隔離瀏覽器以 1920／390 寬度檢查預設、海洋、暮色、紋理、深色、照片及上傳圖片背景，共 14 個情境通過；雙配色簡報各 97 頁，第 95 頁同步透明底列教學。模擬與隔離測試不等同真人 Google 驗收。
 
 2026-12-12 已由原教師本人完成 Google 登入驗收：原正式部署從實際讀回的 v0.2.72／Google 第 13 版更新至 v0.2.77／第 14 版，沿用原 /exec。部署更新後，原存取設定、OAuth 範圍及 9 個 Drive 項目（3 個資料夾、6 個檔案，含 3 份 board.json）的中繼資料與檔案雜湊比對一致；部署工具未寫入 Script Properties 或課程檔案、未重跑 Setup。登入後「我的看板」仍有 3 個課程，原驗收課程 4 篇貼文及文字／PDF 附件入口仍在；整頁重新整理後教師身分、內容與透明底列保留。正式頁面 footer 背景讀值為 rgba(0, 0, 0, 0)，已目視確認黃底連續透出。不同背景的 14 項檢查屬隔離測試；瀏覽器另完成黃底及既存綠底的唯讀檢查。
 
@@ -16,9 +28,9 @@
 
 ilovecoollin 測試維持刪除／停止；兩個單機版未改動。學生真人手機跨裝置與 250 人負載沒有重測，不得冒稱通過。
 
-[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Workshop-v0.2.77-docs-r1.zip)
+[發布說明](releases/v0.2.77.md) · [驗收紀錄](releases/v0.2.77-validation.json) · [最終交付清單](FINAL-DELIVERY.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r2.zip)
 
-GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另存 `releases/v0.2.77-docs-r1-publication.json`，不放入自身 ZIP，避免雜湊循環。最新完整提示詞只以 `AI-HANDOFF-PROMPT.md` 為原文，回覆時不要另寫不同版本。
+GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另存 `releases/cloud-installer-v0.1.4-publication.json`，不放入自身 ZIP，避免雜湊循環。最新完整提示詞只以 `AI-HANDOFF-PROMPT.md` 為原文，回覆時不要另寫不同版本。
 
 底列透明修正在 `src/styles.css`，保留 `.hero` 透明與原本 Google Drive 文案。不可把雲端檔案整批覆蓋兩個單機版。
 
@@ -119,10 +131,10 @@ GitHub、Pages、Google 部署是三個獨立狀態。發布後回讀紀錄另�
 | --- | --- |
 | 正確本機目錄 | `C:\Users\user\Desktop\Mypad\github-workshop-publish` |
 | 倉庫 | [coollinyoung/mypad](https://github.com/coollinyoung/mypad) |
-| 遠端發布分支／版本 | `main`／雲端 `0.2.77`、工具 `0.1.3` |
+| 遠端發布分支／版本 | `main`／雲端 `0.2.77`、工具 `0.1.4` |
 | 此機工作分支 | `fix/word-cloud-capacity`；交接時與遠端 `main` 使用相同發布基準，修改前仍須核對 |
-| 已發布程式提交 | 以 `cloud-installer-v0.1.3`、`v0.2.77` tag 與目前 `main` 核對 |
-| Release | 雲端 [v0.2.77](https://github.com/coollinyoung/mypad/releases/tag/v0.2.77)；工具 [0.1.3](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3) |
+| 已發布程式提交 | 以 `cloud-installer-v0.1.4`、`v0.2.77` tag 與目前 `main` 核對 |
+| Release | 雲端 [v0.2.77](https://github.com/coollinyoung/mypad/releases/tag/v0.2.77)；工具 [0.1.4](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.4) |
 | 既有 PCPS 舊入口（本次未轉換） | [PCPS MyPad](https://coollinyoung.github.io/Google-padlet/mypad-pcps/app.html) |
 | 教師部署包 | [MyPad-v0.2.77.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-v0.2.77.zip)，手動替代方案 |
 | 研習網站 | [coollinyoung.github.io/mypad](https://coollinyoung.github.io/mypad/) |

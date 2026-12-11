@@ -14,15 +14,15 @@
 
 2026-12-11 已以真實 Google 帳號的學生角色完成首頁輸入代碼、加入新課程及進入看板；學生首頁與教師名單重新整理後保留，原兩個課程的資料與附件比對一致。[發布後真人驗收](docs/releases/v0.2.76-student-live.md)。本次為成人帳號擔任學生角色，未重跑真實在學學生或手機跨裝置。
 
-**[下載 Windows 雲端工具 0.1.3](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe)** · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+**[下載 Windows 雲端工具 0.1.4](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Cloud-Installer-0.1.4-x64.exe)** · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
-工具 0.1.3 的已發布 EXE 內附 0.2.74；請先「檢查新版 → 下載並驗證」取得 0.2.77，再更新原部署。更新保留原網址、登入設定與課程資料，不重跑 Setup。[線上更新說明](docs/ONLINE-UPDATES.md)。ilovecoollin 測試維持刪除／停止，不恢復；原本機版與 PCPS 本機版不變動。
+工具 0.1.4 內附 0.2.77。請先覆蓋安裝新版工具，沿用原設定；日後檢查新版、下載並驗證，再更新原部署。更新保留原網址、登入設定與課程資料，不重跑 Setup。[線上更新說明](docs/ONLINE-UPDATES.md)。ilovecoollin 測試維持刪除／停止，不恢復；原本機版與 PCPS 本機版不變動。
 
 歷史驗收（工具 0.1.0）：2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。 詳見 [實測紀錄](cloud-installer/VALIDATION.md)。
 
-[Windows 工具 0.1.3 發布說明](docs/releases/cloud-installer-v0.1.3.md) · [雲端 v0.2.77 驗證紀錄](docs/releases/v0.2.77-validation.json)：Windows 工具沿用既有 EXE；雲端 Release 提供新版部署包、簽章負載、離線 ZIP 與 SHA-256。
+[Windows 工具 0.1.4 發布說明](docs/releases/cloud-installer-v0.1.4.md) · [雲端 v0.2.77 驗證紀錄](docs/releases/v0.2.77-validation.json)：Windows 工具提供 0.1.4 修正版 EXE；雲端 Release 提供新版部署包、簽章負載、離線 ZIP 與 SHA-256。
 
-[公開下載與研習網站核對紀錄](docs/releases/v0.2.77-docs-r1-publication.json)記錄 Release 附件及 Pages 內容的完整性比對；Google 正式看板部署另行記錄。
+[公開下載與研習網站核對紀錄](docs/releases/cloud-installer-v0.1.4-publication.json)記錄 Release 附件及 Pages 內容的完整性比對；Google 正式看板部署另行記錄。
 
 歷史 v0.2.72：2026-12-09 已在獨立 Google 看板實際更新 0.2.71 → 0.2.72（Google 版本 7 → 8），沿用原部署網址與存取設定。有效師生登入在重新整理後保留，原 3 篇貼文與文字附件仍可查看；另新增一篇公開連結與兩頁 PDF 測試貼文。Padlet 網站封面／標題／說明、另開分頁、PDF 第一頁縮圖、第二頁與 200% 放大、Esc 返回、60% 看板縮放及重新整理保留、主功能表第一項 QR 均已實測。沒有重跑 Setup 或變更 OAuth 設定。 詳見 [本版實測與限制](docs/releases/v0.2.72.md)。
 
@@ -51,13 +51,13 @@ v0.2.70 補齊同包版本、Index 大小寫與 Google 來源提示列的處理�
 3. 新老師選「建立新的 MyPad」；工具取得私人部署網址後，依畫面建立「網頁應用程式」用戶端並匯入 JSON，再完成私人安裝頁授權。工具核對 Drive 回條後，自動完成同網址正式發布。
 4. 已有看板選「更新原有 MyPad」，核對原專案與正式部署。之後使用首頁「一鍵更新原看板」。原登入設定與課程資料沿用，不重跑初始化。
 
-工具 0.1.3 支援簽章下載後續雲端版本；先下載並驗證，再選原部署更新。Google 授權到期仍需重新登入。程式加密備份不等於課程資料備份。新安裝先關閉 Picker／Classroom，之後可選配；更新則保留原設定。Windows 安裝檔目前未簽署程式碼簽章，Release 提供 SHA-256。
+工具 0.1.3 起支援簽章下載後續雲端版本；先下載並驗證，再選原部署更新。Google 授權到期仍需重新登入。程式加密備份不等於課程資料備份。新安裝先關閉 Picker／Classroom，之後可選配；更新則保留原設定。Windows 安裝檔目前未簽署程式碼簽章，Release 提供 SHA-256。
 
 [完整首次設定與排錯](cloud-installer/README.md) · [第 86 頁起的工具安裝簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)
 
 ## 教師研習簡報與離線教材（免登入）
 
-雲端 v0.2.77（文件修訂 1）：看板底列改為透明，與標題區一同透出原背景；深色及照片背景沿用對比文字與陰影，保留底部操作留白。Windows 雲端工具維持 0.1.3，從簽章通道取得 0.2.77 後更新原部署。 [下載完整離線包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Workshop-v0.2.77-docs-r1.zip)。
+雲端 v0.2.77（文件修訂 2），Windows 雲端工具 0.1.4：內附 0.2.77，補強下載／驗證狀態、Google 延遲讀回與中斷接續。部署確認完成後開啟原看板；瀏覽器無法啟動時保留完成狀態與可複製網址。原網址、登入設定及課程資料沿用。 [下載完整離線包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r2.zip)。
 
 **[公開研習網站：觀看簡報與下載教材](https://coollinyoung.github.io/mypad/)**
 
@@ -67,16 +67,16 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
-- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Workshop-v0.2.77-docs-r1.zip)
-- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Workshop-v0.2.77-docs-r1.zip.sha256)
+- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r2.zip)
+- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Workshop-v0.2.77-docs-r2.zip.sha256)
 
 適合 **2 小時的教師研習**，兩版皆有 97 頁；第 83–85 頁新增三項安裝排錯。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-本次完整提示詞與離線文件核對見 [AI 接手提示詞](docs/AI-HANDOFF-PROMPT.md)、[工作交接手冊](docs/AI-HANDOFF.md)及[文件修訂 1 公開核對紀錄](docs/releases/v0.2.77-docs-r1-publication.json)。
+本次完整提示詞與離線文件核對見 [AI 接手提示詞](docs/AI-HANDOFF-PROMPT.md)、[工作交接手冊](docs/AI-HANDOFF.md)及[文件修訂 2 公開核對紀錄](docs/releases/cloud-installer-v0.1.4-publication.json)。
 
-教材更新日期：2026-12-12，雲端基準 0.2.77、文件修訂 1、Windows 工具 0.1.3。第 49 頁說明學生首頁加入操作及真人驗收，第 86–93 頁為工具安裝與歷史實測。離線 ZIP 包含雙配色 HTML、安裝說明、真人驗收、完整公開 Markdown 文件及 AI 交接文件；EXE 另行下載。
+教材更新日期：2026-12-12，雲端基準 0.2.77、文件修訂 2、Windows 工具 0.1.4。第 49 頁說明學生首頁加入操作及真人驗收，第 86–93 頁為工具安裝與歷史實測。離線 ZIP 包含雙配色 HTML、安裝說明、真人驗收、完整公開 Markdown 文件及 AI 交接文件；EXE 另行下載。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 

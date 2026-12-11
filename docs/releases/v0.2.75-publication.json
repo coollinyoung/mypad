@@ -1,0 +1,69 @@
+{
+  "commit": "c84dc85a29b79214b6c06ec807f6cb2ae7de0615",
+  "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.75",
+  "tag": "v0.2.75",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "COPYRIGHT.md",
+      "bytes": 407,
+      "sha256": "42b4d3e844fadac5590f3c11676597f355495d1ca31f3cdc7607b946f04c0b30",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/COPYRIGHT.md"
+    },
+    {
+      "name": "MyPad-Cloud-Bundle-0.2.75.json",
+      "bytes": 5704625,
+      "sha256": "ae8402e4f44628d5967640e7e808de470ef6902aef6f021afb16766553cc5050",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-Cloud-Bundle-0.2.75.json"
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 11779620,
+      "sha256": "0b196bd2b2c57ead830a55a062b5ec8937197c88004b1a9118816d9032b14246",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-Teacher-Workshop-RealScreenshots.zip"
+    },
+    {
+      "name": "MyPad-Teacher-Workshop-RealScreenshots.zip.sha256",
+      "bytes": 109,
+      "sha256": "fd39fb8f89bcfb898151295fbfa93a217b6b17371786ef2b629caec9a7e04f96",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256"
+    },
+    {
+      "name": "MyPad-v0.2.75.zip",
+      "bytes": 10964632,
+      "sha256": "fd2ec325ac931c95339026ac2e0b9b5e98f2041e8322b1a05df58f848f7dc6d6",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-v0.2.75.zip"
+    },
+    {
+      "name": "MyPad-v0.2.75.zip.sha256",
+      "bytes": 84,
+      "sha256": "a85e95a5d2702bd3b618a367d34cb544d84e3b6071fbd727c182d9b718bbddb1",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/MyPad-v0.2.75.zip.sha256"
+    },
+    {
+      "name": "stable.json",
+      "bytes": 426,
+      "sha256": "d24bad38e1d69e89e7df5e543be943059dda79352b15657674420f7a1593b7d0",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/stable.json"
+    },
+    {
+      "name": "VALIDATION.json",
+      "bytes": 1608,
+      "sha256": "42c5fd6e369c69a9d6f907cf83e7a977172451dabcc5097d794c6748e6fb42ce",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/VALIDATION.json"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 736,
+      "sha256": "26a59a31cb9b9c6fbbe976758e38a6043c6af9ea53e247064a2bfb1616c03635",
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.75/SHA256SUMS.txt"
+    }
+  ],
+  "date": "2026-12-11",
+  "google": {
+    "updatedVersion": "0.2.75",
+    "googleVersion": 11,
+    "scope": "Existing authorized test deployment only; ilovecoollin stopped"
+  }
+}

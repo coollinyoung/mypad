@@ -16,7 +16,7 @@ test('teacher landing preserves explicit boards, root share links, embeds and wo
  assert.equal(new URL(canonicalURL('https://example.test/app.html?view=board#login=secret')).searchParams.get('view'),'board');assert.ok(!canonicalURL('https://example.test/app.html?view=home').includes('home'));
 });
 test('search/category/sort are deterministic and never mutate saved board order',()=>{
- const a=[{title:'自然課',description:'水循環',isOwner:true,createdAt:'2026-01-01'},{title:'資訊課',isOwner:false,createdAt:'2026-01-02'},{title:'舊自然課',deleted:true,isOwner:true}];
+ const a=[{title:'自然課',description:'水循環',isOwner:true,canManage:true,createdAt:'2026-01-01'},{title:'資訊課',isOwner:false,canManage:true,createdAt:'2026-01-02'},{title:'舊自然課',deleted:true,isOwner:true}];
  assert.equal(filterTeacherBoards(a).length,2);assert.equal(filterTeacherBoards(a,{filter:'shared'})[0].title,'資訊課');assert.equal(filterTeacherBoards(a,{query:'水循環'})[0].title,'自然課');assert.equal(filterTeacherBoards(a,{filter:'trash'})[0].title,'舊自然課');assert.equal(a[0].title,'自然課');
 });
 test('gallery RPC exposes teacher cards only, separates trash and never exposes roster or Drive file IDs',()=>{
@@ -46,7 +46,7 @@ function ui(){
  const home=setupTeacherHome({api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));},context:()=>state,id:()=>hex(100),onVisibility(){},onIdentity(i){state.identity=i;},onCreate(){calls.push(['create']);},onLogout(){},handle(){}});
  return{win,$,state,home,jobs,calls};
 }
-const cards={boards:[{id:'',title:'<img src=x>自然',description:'探究課',sectionCount:3,postCount:4,isOwner:true,url:'https://example.test/?view=board'},{id:hex(2),title:'資訊',isOwner:false,url:'https://example.test/?board='+hex(2)}],deletedBoards:[]};
+const cards={canCreate:true,boards:[{id:'',title:'<img src=x>自然',description:'探究課',sectionCount:3,postCount:4,isOwner:true,canManage:true,url:'https://example.test/?view=board'},{id:hex(2),title:'資訊',isOwner:false,canManage:true,url:'https://example.test/?board='+hex(2)}],deletedBoards:[]};
 test('home displays counts, safe card text, category/search and explicit navigation',async()=>{
  const s=ui(),p=s.home.open();s.jobs.shift().resolve(cards);assert.equal(await p,true);assert.equal(s.$('homeTotal').textContent,'2');assert.equal(s.$('homeGrid').querySelectorAll('article').length,2);assert.equal(s.$('homeGrid').querySelectorAll('img').length,0);
  assert.equal(s.$('homeGrid').querySelector('a').href,'https://example.test/?view=board');s.$('homeSearch').value='探究';s.$('homeSearch').dispatchEvent(new s.win.Event('input'));assert.equal(s.$('homeGrid').querySelectorAll('article').length,1);
@@ -55,4 +55,27 @@ test('home displays counts, safe card text, category/search and explicit navigat
 test('logout discards in-flight gallery data; student automatic probe never displays cards',async()=>{
  const s=ui(),p=s.home.open();s.home.reset();s.state.token='changed';s.jobs.shift().resolve(cards);assert.equal(await p,false);assert.equal(s.$('homeGrid').children.length,0);
  const n=ui(),q=n.home.open({automatic:true});n.jobs.shift().reject({code:'FORBIDDEN'});assert.equal(await q,false);assert.equal(n.$('teacherHome').hidden,true);assert.equal(n.home.authorized,false);
+});
+
+
+test('student home lists joined courses, hides teacher actions and survives refresh',async()=>{
+ const s=ui();s.state.identity={sub:'student',name:'同學',email:'student@example.test'};
+ const studentCards={canCreate:false,boards:cards.boards.map(b=>({...b,isOwner:false,canManage:false,role:'student'})),deletedBoards:[]};
+ const p=s.home.open({automatic:true});assert.equal(s.calls[0][0],'listMyBoards');s.jobs.shift().resolve(studentCards);assert.equal(await p,true);
+ assert.equal(s.$('teacherHome').hidden,false);assert.equal(s.$('homeCreate').hidden,true);assert.equal(s.home.authorized,false);
+ assert.equal(s.$('homeGrid').querySelectorAll('article').length,2);assert.equal(s.$('homeGrid').querySelectorAll('button').length,0);
+ assert.equal(document.querySelector('[data-home-filter="trash"]').hidden,true);
+ s.$('homeCreate').click();assert.ok(!s.calls.some(c=>c[0]==='create'));
+ const q=s.home.open();s.jobs.shift().resolve(studentCards);await q;assert.equal(s.$('homeTotal').textContent,'2');
+ s.home.reset();assert.equal(s.$('homeGrid').children.length,0);
+});
+test('empty student home explains joining through the teacher link',async()=>{
+ const s=ui(),p=s.home.open();s.jobs.shift().resolve({boards:[],canCreate:false});assert.equal(await p,true);
+ assert.equal(s.$('homeGrid').children.length,0);assert.match(s.$('homeEmpty').textContent,/班級代碼/);assert.equal(s.$('homeCreate').hidden,true);
+});
+test('teacher with joined courses can manage only teaching cards',async()=>{
+ const s=ui(),p=s.home.open();s.jobs.shift().resolve({...cards,boards:[{id:hex(9),title:'旁聽課程',canManage:false,url:'https://example.test/'},...cards.boards]});await p;
+ assert.equal(s.home.sourceBoardId,'');assert.equal(s.$('homeGrid').querySelectorAll('.board-delete-button').length,2);
+ document.querySelector('[data-home-filter="joined"]').click();assert.equal(s.$('homeGrid').querySelectorAll('article').length,1);
+ assert.equal(s.$('homeGrid').querySelector('.board-delete-button'),null);
 });

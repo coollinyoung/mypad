@@ -627,7 +627,7 @@ function syncStudentView() {
     active = viewAccess.active;
   button.hidden = !!embedMode || homeUI.active || !state.token || !state.previewTeacher;
   $('teacherHomeButton').hidden =
-    !!embedMode || homeUI.active || !state.token || !state.previewTeacher || viewAccess.active;
+    !!embedMode || homeUI.active || !state.token || viewAccess.active;
   button.disabled = !!state.switchingView;
   button.textContent = active ? '返回老師模式' : '學生檢視';
   button.setAttribute('aria-pressed', String(active));
@@ -2510,7 +2510,7 @@ const homeUI = setupTeacherHome({
   },
 });
 /**
- * goTeacherHome：切換至教師首頁並保留正確的入口路由。
+ * goTeacherHome：師生皆可返回「我的看板」；函式名稱沿用既有模組介面。
  */
 function goTeacherHome() {
   const url = document.body.dataset.homeUrl;

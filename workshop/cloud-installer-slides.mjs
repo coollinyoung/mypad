@@ -11,7 +11,7 @@ const slide = (number, title, lead, items, aside, notes) => ({
   sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
 });
 export const cloudInstallerSlides = [
-  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.3 · 內附雲端 MyPad 0.2.74', [
+  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.3 · 內附 0.2.74 · 請線上下載 0.2.75', [
     ['下載命名的 EXE', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
     ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
     ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']

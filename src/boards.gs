@@ -285,6 +285,20 @@ function requireManagedBoard_(id, identity) {
  * listBoards — 逐板重新核對當前教師資格後列出可管理看板。知道某個 board ID 並不表示可列出或管理其內容。
  */
 function listBoards(token) {
+  return listBoardCards_(token, false);
+}
+/**
+ * listMyBoards — 師生共用首頁；只列出逐板驗證後可管理或 active 成員已加入的看板。
+ * 不依賴目前網址所指看板的成員資格，學生即使未加入預設牆也能看到其他已加入課程。
+ */
+function listMyBoards(token) {
+  return listBoardCards_(token, true);
+}
+/**
+ * listBoardCards_：管理清單與首頁共用授權投影。學生不取得刪除狀態、班級碼、
+ * Drive 位置或管理版號；貼文數只計算學生有權看到的內容，不透露教師未發布教材。
+ */
+function listBoardCards_(token, includeJoined) {
   return rpc_(() => {
     const identity = session_(token),
       p = PropertiesService.getScriptProperties(),
@@ -295,30 +309,36 @@ function listBoards(token) {
       ],
       visible = [];
     for (const entry of all) {
-      const b = managedBoardData_(entry.id);
-      if (!MyPadCore.isTeacher(b, identity)) continue;
-      const state = storageState_(entry.id);
+      const b = managedBoardData_(entry.id),
+        canManage = MyPadCore.isTeacher(b, identity);
+      if (!canManage && (!includeJoined || entry.status === 'deleted' ||
+          MyPadCore.memberOf(b, identity)?.status !== 'active')) continue;
+      const state = canManage ? storageState_(entry.id) : null;
       visible.push({
         id: entry.id,
         title: b.title,
         description: b.description || '',
         isOwner: MyPadCore.isOwner(b, identity),
+        canManage,
+        role: canManage ? 'teacher' : 'student',
         createdAt: b.createdAt,
         sectionCount: b.sections.length,
-        postCount: b.posts.filter((p) => !p.deletedAt).length,
+        postCount: b.posts.filter((p) => !p.deletedAt &&
+          (canManage || p.status === 'published' || p.authorSub === identity.sub)).length,
         appearance: MyPadCore.publicAppearance(b),
         url: boardURL_(entry.id),
-        revision: entry.managementRevision || 1,
         deleted: entry.status === 'deleted',
-        storageReady: state?.phase === 'ready',
-        folderUrl:
-          isDeploymentOwner && state?.folderId
-            ? 'https://drive.google.com/drive/folders/' + state.folderId
-            : null,
+        ...(canManage ? {
+          revision: entry.managementRevision || 1,
+          storageReady: state?.phase === 'ready',
+          folderUrl: isDeploymentOwner && state?.folderId
+            ? 'https://drive.google.com/drive/folders/' + state.folderId : null,
+        } : {}),
       });
     }
-    if (!visible.length) MyPadCore.fail('FORBIDDEN', '只有看板老師可以查看我的看板。');
+    if (!includeJoined && !visible.length) MyPadCore.fail('FORBIDDEN', '只有看板老師可以查看管理清單。');
     return {
+      canCreate: visible.some((b) => b.canManage),
       identity: { sub: identity.sub, name: identity.name, email: identity.email },
       homeUrl: boardURL_('', 'home'),
       currentId: MP_BOARD_CONTEXT?.id || '',
@@ -332,12 +352,24 @@ function listBoards(token) {
  * getBoardCardBackground — 只允許此看板教師讀取目前使用中的背景附件；重新核對資產引用，不能以任意檔案 ID 讀取 Drive。
  */
 function getBoardCardBackground(token, boardId, assetId) {
+  return boardCardBackground_(token, boardId, assetId, false);
+}
+/**
+ * getMyBoardBackground：首頁封面允許已加入的學生讀取；每次重新核對資格與目前資產，
+ * 不能利用舊卡片、已移除資格或任意附件識別碼讀取私人 Drive。
+ */
+function getMyBoardBackground(token, boardId, assetId) {
+  return boardCardBackground_(token, boardId, assetId, true);
+}
+function boardCardBackground_(token, boardId, assetId, includeJoined) {
   return rpc_(() => {
     const identity = session_(token);
     if (typeof boardId !== 'string' || (boardId !== '' && !/^[a-f0-9]{64}$/.test(boardId)))
       MyPadCore.fail('INVALID_INPUT', '看板識別碼不正確。');
-    const b = requireManagedBoard_(boardId, identity),
-      a = MyPadCore.backgroundAsset(b);
+    const b = managedBoardData_(boardId);
+    if (includeJoined) MyPadCore.requireMember(b, identity);
+    else MyPadCore.requireTeacher(b, identity);
+    const a = MyPadCore.backgroundAsset(b);
     if (boardState_(boardId).status === 'deleted' || !a || a.id !== assetId)
       MyPadCore.fail('NOT_FOUND', '封面已變更，請重新整理。');
     const bytes = drive_('drive/v3/files/' + encodeURIComponent(a.fileId) + '?alt=media')
@@ -501,6 +533,8 @@ function boardRpc(boardId, name, args) {
           'finishLogin',
           'logout',
           'listBoards',
+          'listMyBoards',
+          'getMyBoardBackground',
           'deleteBoard',
           'restoreBoard',
           'createBlankBoard',
@@ -508,6 +542,8 @@ function boardRpc(boardId, name, args) {
       );
       const methods = {
         getBoardCardBackground,
+        getMyBoardBackground,
+        listMyBoards,
         getActivitySchedules,
         setActivitySchedule,
         getPeerReviews,

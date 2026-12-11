@@ -1,6 +1,6 @@
 // Windows 雲端工具的教學附錄；沿用兩版簡報樣式，與手動安裝路線分開。
-export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.4';
-export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.4/MyPad-Cloud-Installer-0.1.4-x64.exe';
+export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.5';
+export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.5/MyPad-Cloud-Installer-0.1.5-x64.exe';
 export const toolGuideURL = 'https://coollinyoung.github.io/mypad/cloud-installer/';
 const validation = 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
@@ -11,7 +11,7 @@ const slide = (number, title, lead, items, aside, notes) => ({
   sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
 });
 export const cloudInstallerSlides = [
-  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.4 · 內附雲端 0.2.77', [
+  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.5 · 內附雲端 0.2.77', [
     ['下載命名的 EXE', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
     ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
     ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']
@@ -29,7 +29,7 @@ export const cloudInstallerSlides = [
     ['類型選「電腦版應用程式」', '建立後下載 JSON；不必填「網頁重新導向 URI」。']
   ], panel('兩種 JSON，用途不同', '電腦版 JSON 讓工具管理雲端程式。之後新看板的 Google 登入，才使用「網頁應用程式」JSON。', toolGuideURL, '開啟可複製的完整範圍清單'),
   '測試中的專案即使擁有者本人也須加入測試使用者。第 35 頁保留實際 Google 測試名單操作圖。五項完整範圍在工具首次設定頁與 HTML 安裝說明，不要只把簡報的縮寫貼到 Google。Google 可能要求驗證或管理員核准。'),
-  slide('04', '匯入 JSON，親自完成 Google 授權。', '在 Windows 工具左側開啟「首次 Google 設定」。', [
+  slide('04', '匯入 JSON，親自完成 Google 授權。', '在 Windows 工具左側開啟「Google 設定」。', [
     ['匯入電腦版 OAuth JSON', '直接選剛才下載的檔案，不必把密鑰貼到聊天、簡報或共用文件。'],
     ['按「連接 Google 帳號」', '在系統瀏覽器選老師帳號，親自審閱並允許所需權限。'],
     ['回到工具核對 Email', '瀏覽器顯示「已連接 Google」，工具顯示帳號並啟用安裝按鈕，才算完成。']
@@ -47,12 +47,13 @@ export const cloudInstallerSlides = [
     ['登入正式 MyPad，選擇課程', '用自己的 /exec 分享連結與 QR；不需要另架 GitHub Pages 或伺服器。']
   ], panel('卡住時接續原工作', 'Google 部署有時稍後才讀到新版本。工具會有限次重讀；未完成時從「工作與版本復原」接續，避免重複建立。', toolGuideURL, '查看安裝與接續說明'),
   'Google 藍色來源提示列仍由 Google 控制。每個 Chrome 設定檔只登入一個 Google 帳號；不同學生可用各自電腦登入。新安裝不變更原有其他課程。'),
-  slide('07', '日後更新，保留原看板入口。', '同一位部署擁有者登入，第一次選定原專案與正式部署。', [
-    ['先按「檢查新版」', '有新版時下載並驗證，再選原專案與正式部署，按「備份並更新原看板」。'],
-    ['下次按「一鍵更新原看板」', '工具先加密備份程式，再上傳核對、建立版本、切換原部署。'],
-    ['部署完成後自動開啟原看板', '開啟失敗或 Google 顯示無法開啟檔案時，複製原網址，貼到只登入教師帳號的視窗。']
-  ], panel('線上取得新版，自己決定更新時間', '下載中顯示百分比，收完後驗證與保存；尚未套用時，仍需按原看板更新。', toolReleaseURL, '取得版本、安裝檔與 SHA-256'),
-  '更新引擎不讀寫既有 Script Properties 或課程 Drive 檔案。遇到未發布草稿、暫存密鑰程式、他人修改或新增範圍會停止；Google 撤銷或到期仍須重登。原外部入口轉換依專用指南另做，不能把一般更新說成自動轉換入口。'),
+  slide('07', '更新，照熟悉的四個步驟。', 'Windows 工具 0.1.5 · 左側「軟體更新」· 原網址與資料保留', [
+    ['檢查更新', '先核對 Windows 工具，再讀取 Google 正式看板目前版本。'],
+    ['下載更新', '下載與驗證完成才可套用；已備妥的版本不必重複下載。'],
+    ['結束授課並更新', '確認後先備份。工具需要升級時先安裝、重開，再接續檢查看板。'],
+    ['開啟看板', '沿用原網址；若 Google 多帳號無法開啟，可複製網址至原教師視窗。']
+  ], panel('首次先覆蓋安裝新工具', '安裝 0.1.5 一次並保留原設定。後續由同一個更新頁完成下載與安裝，不必重選專案。', toolDownloadURL, '下載 Windows 工具'),
+  '工具重新開啟只自動檢查；雲端套用仍由教師確認。Windows 工具版本與雲端看板版本分開顯示。首次安裝或更換看板從獨立功能表操作；原專案授權撤銷或到期仍須本人重登。'),
   slide('08', '升級、復原，課程都留在原地。', '2026-12-09 · 獨立 Google 專案 · 兩個真實帳號分任師生角色', [
     ['學生加入與投稿通過', '以班級碼加入課程，學生投稿、教師審核，重新整理後身分與作品保留。'],
     ['跨版本升級與復原通過', '0.2.70 → 0.2.71 → 0.2.70；原 /exec 不變，復原後連升級後才新增的貼文也保留。'],

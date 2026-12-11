@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "toolVersion": "0.1.5",
+  "cloudVersion": "0.2.77",
+  "documentationRevision": 4,
+  "automatedTests": {
+    "passed": 67,
+    "failed": 0,
+    "googleService": "simulated"
+  },
+  "windows": {
+    "fromVersion": "0.1.4",
+    "toVersion": "0.1.5",
+    "installerResult": {
+      "version": "0.1.5",
+      "at": "2026-12-11T17:32:21.2071135Z",
+      "ok": true,
+      "code": "OK",
+      "stage": "installed"
+    },
+    "encryptedFiles": 25,
+    "changedFiles": 0,
+    "realRelaunchObserved": true,
+    "realTeacherAccountAndOriginalTargetRetained": true,
+    "downloadSource": "signed candidate served by isolated local HTTP fixture",
+    "rangeRequests": 30,
+    "limitation": "New updater module exercised through acceptance harness; old 0.1.4 UI has no Windows self-update feature. First install of 0.1.5 requires overwrite installer.",
+    "finalPackage": {
+      "installed": true,
+      "result": {
+        "version": "0.1.5",
+        "at": "2026-12-11T17:38:46.5212022Z",
+        "ok": true,
+        "code": "OK",
+        "stage": "installed"
+      },
+      "encryptedFiles": 25,
+      "changedFiles": 0,
+      "installedAsarMatchesBuild": true
+    }
+  },
+  "fixDuringAcceptance": "Windows PowerShell 5.1 needs UTF-8 BOM for the generated Traditional Chinese runner. No security policy changed.",
+  "cloud": {
+    "applicationUnchanged": true,
+    "deploymentNotChangedByThisRelease": true,
+    "existingGoogleVersion": 15,
+    "newTeacherAuthentication": false,
+    "studentPhoneRetested": false
+  },
+  "scope": {
+    "ilovecoollin": "stopped",
+    "standaloneRepos": "unchanged"
+  },
+  "packagedSourceVerification": {
+    "schema": 1,
+    "date": "2026-12-12",
+    "toolVersion": "0.1.5",
+    "cloudVersion": "0.2.77",
+    "automatedTests": {
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "googleFaults": "test doubles",
+      "downloadFaults": "real loopback HTTP streams; 99% stall/disconnect"
+    },
+    "packagedSourceFilesMatched": [
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/vault.cjs",
+      "lib/engine.mjs",
+      "lib/model.mjs",
+      "lib/google.mjs",
+      "lib/online-bundles.mjs",
+      "lib/auth.mjs",
+      "lib/update-key.mjs",
+      "ui/app.js",
+      "ui/index.html",
+      "ui/style.css",
+      "desktop/tool-update-launch.cjs",
+      "desktop/tool-update-runner.ps1",
+      "lib/tool-updates.mjs"
+    ],
+    "packagedPayloadHash": "dbedaa7e12820271b1f41e0d7ac641e99cea7afa44d774a668411139141a9184",
+    "publicDownload": {
+      "channel": "https://github.com/coollinyoung/mypad/releases/download/v0.2.77/MyPad-Cloud-Bundle-0.2.77.json",
+      "bytes": 5710819,
+      "sha256": "dbedaa7e12820271b1f41e0d7ac641e99cea7afa44d774a668411139141a9184",
+      "signatureVerified": true,
+      "cacheReload": true,
+      "packagedPayloadMatches": true,
+      "progressStages": [
+        "download",
+        "verify",
+        "ready"
+      ],
+      "finalPercent": 100
+    },
+    "scope": {
+      "standaloneUnchanged": true,
+      "pcpsUnchanged": true,
+      "ilovecoollin": "stopped",
+      "studentHumanCrossDevice": "not rerun"
+    }
+  }
+}

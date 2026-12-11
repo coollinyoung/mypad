@@ -25,6 +25,7 @@ https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.3
 10. https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md
 11. https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 12. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-publication.json
+13. https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.76-student-live.md
 
 【工作目錄與架構】
 原機正確目錄：C:\Users\user\Desktop\Mypad\github-workshop-publish
@@ -47,7 +48,8 @@ Windows 雲端管理工具與 SQLite 單機教學版是不同產品，不可跨�
 雲端 v0.2.76：首頁新增「加入課程」欄位，輸入六位班級代碼後更新清單。joinMyBoardByCode 鎖定並核對目前代碼，拒絕刪除課程、被移除成員及超額班級，保留錯誤次數限制及重送不重複加入。師生共用「我的看板」，學生只列已加入且有效的課程，可從課程上方返回；一般入口登入先到首頁，特定課程／QR／活動連結保留原目標。
 必讀 https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md
 listMyBoards 與 getMyBoardBackground 逐板驗證；listBoards 仍限教師管理。學生不能建立／刪除／還原看板，已移除者或已刪除課程不能出現在學生清單。
-只列同一部署，不合併其他教師的獨立部署。715 項測試通過，多課程案例是模擬 Google 服務；本次瀏覽器已登出，沒有重新真人加入；部署保留結果見本版 validation。
+只列同一部署，不合併其他教師的獨立部署。715 項測試為發布時結果；2026-12-11 已補做真實 Google 帳號學生角色驗收：從首頁輸入代碼，課程數 1 → 2，能進入新課程，學生首頁及教師名單整頁重整後仍保留。原 7 個 Drive 項目（5 檔案、2 資料夾）比對一致，原兩個課程不變。只有新驗收課程資料夾及 JSON 增加，原網址及程式雜湊不變。兩個成人帳號擔任師生，不能宣稱實際在學學生或手機跨裝置已驗收；見本版 student-live 與 validation。
+此次只補記真人驗收，程式、簽章更新負載及固定 Release 附件不變；離線包為發行時快照，最新結果以 main 的報告為準。
 工具 0.1.3 的已發布 EXE 內附 0.2.74，先檢查新版、下載並驗證 0.2.76，再更新原部署；本次不重發 Windows EXE。
 標題區 .hero 必須維持透明，不恢復固定米白底。深色背景調整文字配色，照片加文字陰影；切板、重置與重新整理須同步。
 程式在 src/appearance-client.js、src/backgrounds.js、src/styles.css。
@@ -55,7 +57,7 @@ listMyBoards 與 getMyBoardBackground 逐板驗證；listBoards 仍限教師管�
 本機模擬、瀏覽器檢查、真人 Google 驗收與發布核對必須分別記錄。歷史 v0.2.72 線上測試不能冒充本版重新驗收。
 
 【必須保留的注意事項】
-- ilovecoollin 原正式部署後續測試仍依 2026-12-09 指示停止，不得自行恢復憑證、重啟測試或將取消驗收寫成通過。
+- ilovecoollin 測試維持刪除／停止，不得自行恢復專案或憑證、重啟測試或將取消驗收寫成通過。
 - 更新原部署 ID 與 /exec，保留 Script Properties、登入設定、課程、附件、背景與權限；不重跑 Setup 或重新初始化。
 - GitHub Release、Pages 與 Apps Script 正式部署是三個狀態；各教師的部署不會隨 GitHub 自動更新；本次原測試部署狀態見 validation。
 - 所有寫入測試使用獨立環境，不能清空既有課程。

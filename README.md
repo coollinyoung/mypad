@@ -10,6 +10,8 @@
 
 雲端 **v0.2.76** 已加入首頁「加入課程」欄位：輸入六位班級代碼即可加入並更新名單；登入一般入口後選擇已加入課程，課程上方也能返回選課。教師管理權限保持逐板驗證。[操作說明](docs/TEACHER-HOME.md) · [發布說明](docs/releases/v0.2.76.md) · [本版驗證](docs/releases/v0.2.76-validation.json)。
 
+2026-12-11 已以真實 Google 帳號的學生角色完成首頁輸入代碼、加入新課程及進入看板；學生首頁與教師名單重新整理後保留，原兩個課程的資料與附件比對一致。[發布後真人驗收](docs/releases/v0.2.76-student-live.md)。本次為成人帳號擔任學生角色，未重跑真實在學學生或手機跨裝置。
+
 **[下載 Windows 雲端工具 0.1.3](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.3/MyPad-Cloud-Installer-0.1.3-x64.exe)** · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
 工具 0.1.3 的已發布 EXE 內附 0.2.74；請先「檢查新版 → 下載並驗證」取得 0.2.76，再更新原部署。更新保留原網址、登入設定與課程資料，不重跑 Setup。[線上更新說明](docs/ONLINE-UPDATES.md)。ilovecoollin 測試維持停止；本機版不變動。

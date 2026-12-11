@@ -34,8 +34,30 @@
   },
   "live": {
     "deploymentUpdated": true,
-    "newHumanEnrollmentTest": false,
-    "reason": "Existing Chrome MyPad session was logged out; no authentication automated.",
+    "newHumanEnrollmentTest": true,
+    "initialPublicationStatus": "Real enrollment was pending at publication because Chrome was logged out; completed in a follow-up on 2026-12-11 after user-operated Google login.",
+    "studentAcceptanceReport": "v0.2.76-student-live.md",
+    "studentAcceptance": {
+      "date": "2026-12-11",
+      "identityBasis": "Two real adult Google accounts, teacher and student application roles; not an actual school student test.",
+      "isolatedNewCourse": true,
+      "codeEnteredThroughMyBoardsUi": true,
+      "studentCardsBefore": 1,
+      "studentCardsAfter": 2,
+      "enteredNewCourse": true,
+      "studentCourseReload": true,
+      "studentHomeReloadRetainsBothCourses": true,
+      "teacherRosterCountAfterReload": 1,
+      "studentTeacherControlsAbsent": true,
+      "originalCourseFourPostsAndAttachmentEntriesVisible": true,
+      "originalDriveItemsCompared": 7,
+      "originalDriveFiles": 5,
+      "originalDriveFolders": 2,
+      "originalDriveItemChanges": 0,
+      "newDriveItems": 2,
+      "sameUrl": true,
+      "sameDeployedCode": true
+    },
     "from": "0.2.75",
     "to": "0.2.76",
     "googleVersionBefore": 11,
@@ -48,10 +70,11 @@
     "postUpdateConsistencyRechecked": true
   },
   "limitations": [
-    "首次加入與資料保存為模擬 Google 服務測試；不宣稱本版真人加入已通過。",
+    "2026-12-11 以真實成人 Google 帳號完成學生角色首頁加入與重整驗收；不是實際在學學生或手機跨裝置測試。",
     "只加入同一 Apps Script 部署；另一個老師的獨立部署須使用該入口。",
     "未重跑學生真人手機登入或 250 人負載。",
-    "ilovecoollin 測試維持停止；兩個本機版不變。"
+    "ilovecoollin 測試維持刪除／停止；兩個本機版不變。",
+    "本次為發布後補充驗收，固定 Release 安裝包、簽章負載及離線包維持發行時內容。"
   ],
   "packaging": {
     "windowsExeRebuilt": false,

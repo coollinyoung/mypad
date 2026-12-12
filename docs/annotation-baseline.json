@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.82",
+  "sourceVersion": "0.2.83",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Board layouts, QR label and settings panel alignment. 737 tests passed with simulated Google services. See release validation for live checks.",
+  "note": "Google sign-in lands on My Boards for all roles. Existing sessions support explicit navigation. See release validation for live checks.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "4408aba2de136d5457b97eabfd9f6995414cdddd7feecc45d352dec840cf53bc",
-      "annotatedBytes": 90364
+      "semanticSha256": "1a658f2ee9fe9e1ed614a6b96cdb0003529564615acb05b78b676b740056907e",
+      "annotatedBytes": 90510
     },
     {
       "path": "src/cloud-polling.js",
@@ -236,8 +236,8 @@
     },
     {
       "path": "src/login-client.js",
-      "semanticSha256": "48921dad07feaf3a19780a2d401e176eb7119870b22b47acb0df3a9c0319dd7f",
-      "annotatedBytes": 4792
+      "semanticSha256": "4efae339f115b764fd2c8844ae3752eeba3ec4f9787f903d44c42caeb286d02b",
+      "annotatedBytes": 4704
     },
     {
       "path": "src/login-navigation.js",
@@ -246,8 +246,8 @@
     },
     {
       "path": "src/login-redirect.js",
-      "semanticSha256": "ca97c02bee30829c2f3fe502eaaf48308bbbd31c1bb984e67ec04ee53fc4859f",
-      "annotatedBytes": 917
+      "semanticSha256": "80744c597339ca3d8593f028169f8aeb4cade8be236f08fec60c43a05736c03c",
+      "annotatedBytes": 1259
     },
     {
       "path": "src/lottery-client.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "618fb9a4bc699d51fa69bff68302e59dbc6992445897ed283ffcb02fca9da3bd",
-      "annotatedBytes": 59641
+      "semanticSha256": "c78555f0f941181a5427ef7e0f9075c3ccf670b3e7dbd158b9654c9138515734",
+      "annotatedBytes": 59624
     },
     {
       "path": "src/share-client.js",
@@ -416,13 +416,13 @@
     },
     {
       "path": "src/teacher-home-client.js",
-      "semanticSha256": "349a6645aa78671e57ebbc8a7ff3fa08e4822d864a8d71557f0e8aadb018d7e2",
-      "annotatedBytes": 13566
+      "semanticSha256": "172078310e921b57510dbd0ad02129a5223cb011d01dda74f63ac1d18109d241",
+      "annotatedBytes": 14007
     },
     {
       "path": "src/teacher-home.js",
-      "semanticSha256": "f41f990dde48a01d5bc3e3e960509830d27b623b8749a9cb47117e148555636e",
-      "annotatedBytes": 1838
+      "semanticSha256": "497af06555967e0f9c44ea4190ff43613ba8e7dffac77f6aa6dc6e11407dd677",
+      "annotatedBytes": 1690
     },
     {
       "path": "src/transfer-client.js",
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "02516649331485010677eb640359d165aa472ce930450e494588c623c0479db4",
+      "semanticSha256": "8618f4736268c2be6b7dad11df8f7a26b11190dc695f90688e197d43db5c39b7",
       "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,13 +522,13 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "bd0bc48d2459470d27c57a9d4c77bcc73cd087f4c88dd6f18268741fd345edb2",
-      "annotatedBytes": 7484
+      "semanticSha256": "529a3c0ca99683447ad483d54e28c62838320a0904dd6ef3c09439bf4c81fb21",
+      "annotatedBytes": 7993
     },
     {
       "path": "tools/package.mjs",
-      "semanticSha256": "8fc6654a01765452e236aae6ab707dda5894a72757590452c27a9d5ab6fa0d45",
-      "annotatedBytes": 2940
+      "semanticSha256": "b8073cfa295123578dcf23606ca39da97eb59ff1ad01706dfac6c88edb86e6f1",
+      "annotatedBytes": 2989
     },
     {
       "path": "tools/preview.mjs",
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "0880190ef7432d84943e3202192abed4e0343b4457cfda397bee4f50c0ab517a",
-      "annotatedBytes": 3434,
+      "semanticSha256": "a47286080628a255e027563f94d5d525e49798df606c186bbfa947d61ea4aa5b",
+      "annotatedBytes": 3827,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -548,8 +548,8 @@
     },
     {
       "path": "tools/verify-teacher-package.mjs",
-      "semanticSha256": "4025ee72ae7d318d6d54c13bdfd5ec9ac146d07791c5d451cdd6ca53c833884f",
-      "annotatedBytes": 4046
+      "semanticSha256": "a8a33f698b128fb5280632356d171a6697db629a231bd4bede53a0c30a4f74f4",
+      "annotatedBytes": 4358
     },
     {
       "path": "src/word-cloud-queue.gs",
@@ -598,39 +598,29 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/appearance-client.js",
-    "src/backgrounds.js",
-    "src/board-copy.js",
-    "src/board-scroll.js",
     "src/client.js",
-    "src/core.js",
-    "src/course-package.js",
-    "src/post-move-client.js",
-    "src/post-viewer.js",
-    "src/section-client.js",
+    "src/login-client.js",
+    "src/login-redirect.js",
     "src/server.gs",
-    "src/share-data.js",
+    "src/teacher-home-client.js",
+    "src/teacher-home.js",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
+    "tools/package.mjs",
     "tools/teacher-package.mjs",
-    "src/board-layout.js"
+    "tools/verify-teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
-    "src/appearance-client.js",
-    "src/backgrounds.js",
-    "src/board-copy.js",
-    "src/board-scroll.js",
     "src/client.js",
-    "src/core.js",
-    "src/course-package.js",
-    "src/post-move-client.js",
-    "src/post-viewer.js",
-    "src/section-client.js",
+    "src/login-client.js",
+    "src/login-redirect.js",
     "src/server.gs",
-    "src/share-data.js",
+    "src/teacher-home-client.js",
+    "src/teacher-home.js",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
+    "tools/package.mjs",
     "tools/teacher-package.mjs",
-    "src/board-layout.js"
+    "tools/verify-teacher-package.mjs"
   ]
 }

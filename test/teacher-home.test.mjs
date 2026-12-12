@@ -9,7 +9,8 @@ import {frameURL} from '../hosted-entry/core.js';
 import {canonicalURL} from '../src/share-data.js';
 const hex=n=>n.toString(16).padStart(64,'0');
 
-test('teacher landing preserves explicit boards, root share links, embeds and word-cloud targets',()=>{
+test('signed-in navigation preserves explicit boards and activities, while home takes priority outside embeds',()=>{
+ assert.equal(wantsTeacherHome({view:'home',wordcloud:hex(2),boardId:hex(1)}),true);
  assert.equal(wantsTeacherHome({}),true);assert.equal(wantsTeacherHome({view:'home',boardId:hex(1)}),true);
  for(const params of [{view:'board'},{boardId:hex(1)},{wordcloud:hex(2)},{embed:'board',view:'home'}])assert.equal(wantsTeacherHome(params),false);
  const u=frameURL('https://script.google.com/macros/s/TEST/exec','https://example.test/app.html?view=board',hex(3));assert.equal(new URL(u).searchParams.get('view'),'board');
@@ -36,32 +37,61 @@ test('co-teacher landing lists only authorized boards and can create from one wi
  const made=h.ctx.createBlankBoard(co,{operationId:hex(62),title:'協同教師的新課程',sourceBoardId:copy.boardId});assert.ok(made.ok,JSON.stringify(made));
  assert.equal(h.ctx.createBlankBoard(h.session('student'),{operationId:hex(63),title:'拒絕',sourceBoardId:copy.boardId}).error.code,'FORBIDDEN');
 });
-test('login handoff preserves home intention while explicit root course returns to course',()=>{
- for(const home of [false,true]){const h=harness();h.init();const verifier=hex(9),r=home?h.ctx.beginLogin(h.ctx.hash_(verifier),'home'):h.ctx.beginLogin(h.ctx.hash_(verifier));const state=new URL(r.value.url).searchParams.get('state');const request=new URL(r.value.url).searchParams;h.postExchange=()=>({id_token:h.sign({iss:'https://accounts.google.com',aud:'test.apps.googleusercontent.com',sub:'teacher',email:'teacher@example.test',email_verified:true,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+600,nonce:request.get('nonce')})});const page=h.ctx.doGet({parameter:{state,code:'google-code'}});assert.ok(page.text.includes('view='+(home?'home':'board')+'#login='));}
+test('teachers and students always return to home, including legacy login requests',()=>{
+ for (const [sub, view] of [['teacher', undefined], ['student', 'board'], ['student', 'home']]) {
+  const h=harness();h.init();
+  const verifier=hex(9),r=h.ctx.beginLogin(h.ctx.hash_(verifier),view);
+  const request=new URL(r.value.url).searchParams;
+  h.postExchange=()=>({id_token:h.sign({iss:'https://accounts.google.com',aud:'test.apps.googleusercontent.com',sub,email:sub+'@example.test',email_verified:true,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+600,nonce:request.get('nonce')})});
+  const page=h.ctx.doGet({parameter:{state:request.get('state'),code:'google-code'}});
+  assert.ok(page.text.includes('view=home#login='));
+  const handoff=page.text.match(/#login=([a-f0-9]{64})/)[1];
+  const session=h.ctx.finishLogin(handoff,verifier);
+  assert.ok(session.ok);
+  const list=h.ctx.listMyBoards(session.value.token);
+  assert.equal(list.value.canCreate,sub==='teacher');
+  assert.equal(list.value.boards.length,sub==='teacher'?1:0);
+ }
 });
-function ui(){
+function ui(activityTarget){
  const win=new Window();globalThis.document=win.document;document.body.innerHTML=readFileSync(new URL('../src/Index.html',import.meta.url),'utf8').split('<body>')[1].split('<script>')[0];
  const $=id=>document.getElementById(id);$('boardDeleteDialog').showModal=function(){this.open=true;};$('boardDeleteDialog').close=function(){this.open=false;};
  const state={token:'token',identity:{sub:'teacher',name:'老師',email:'teacher@example.test'},board:null},jobs=[],calls=[];
- const home=setupTeacherHome({api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));},context:()=>state,id:()=>hex(100),onVisibility(){},onIdentity(i){state.identity=i;},onCreate(){calls.push(['create']);},onLogout(){},handle(){}});
+ const home=setupTeacherHome({activityTarget,api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));},context:()=>state,id:()=>hex(100),onVisibility(){},onIdentity(i){state.identity=i;},onCreate(){calls.push(['create']);},onLogout(){},handle(){}});
  return{win,$,state,home,jobs,calls};
 }
 const cards={canCreate:true,boards:[{id:'',title:'<img src=x>自然',description:'探究課',sectionCount:3,postCount:4,isOwner:true,canManage:true,url:'https://example.test/?view=board'},{id:hex(2),title:'資訊',isOwner:false,canManage:true,url:'https://example.test/?board='+hex(2)}],deletedBoards:[]};
+test('only the authorized source card continues a word cloud after login, without auto-opening',async()=>{
+ const s=ui(()=>hex(12));document.body.dataset.board=hex(2);
+ const open=s.home.open();s.jobs.shift().resolve(cards);await open;
+ const links=[...s.$('homeGrid').querySelectorAll('a')];
+ assert.equal(links.length,2);
+ assert.equal(links.filter(l=>l.href.includes('wordcloud')).length,1);
+ const target=links.find(l=>l.href.includes('wordcloud'));
+ assert.equal(target.href,cards.boards[1].url+'&wordcloud='+hex(12));
+ assert.match(target.textContent,/文字雲活動/);
+ assert.equal(s.calls.length,1);
+ const reload=s.home.open();s.jobs.shift().resolve({boards:[],canCreate:false});await reload;
+ assert.equal(s.$('homeGrid').querySelectorAll('a').length,0);
+});
 test('home displays counts, safe card text, category/search and explicit navigation',async()=>{
  const s=ui(),p=s.home.open();s.jobs.shift().resolve(cards);assert.equal(await p,true);assert.equal(s.$('homeTotal').textContent,'2');assert.equal(s.$('homeGrid').querySelectorAll('article').length,2);assert.equal(s.$('homeGrid').querySelectorAll('img').length,0);
  assert.equal(s.$('homeGrid').querySelector('a').href,'https://example.test/?view=board');s.$('homeSearch').value='探究';s.$('homeSearch').dispatchEvent(new s.win.Event('input'));assert.equal(s.$('homeGrid').querySelectorAll('article').length,1);
  s.$('homeCreate').click();assert.equal(s.calls.at(-1)[0],'create');s.home.reset();assert.equal(s.$('teacherHome').hidden,true);assert.equal(s.$('homeGrid').children.length,0);
 });
-test('logout discards in-flight gallery data; student automatic probe never displays cards',async()=>{
+test('logout discards in-flight gallery data; unavailable home offers retry instead of entering a course',async()=>{
  const s=ui(),p=s.home.open();s.home.reset();s.state.token='changed';s.jobs.shift().resolve(cards);assert.equal(await p,false);assert.equal(s.$('homeGrid').children.length,0);
- const n=ui(),q=n.home.open({automatic:true});n.jobs.shift().reject({code:'FORBIDDEN'});assert.equal(await q,false);assert.equal(n.$('teacherHome').hidden,true);assert.equal(n.home.authorized,false);
+ const n=ui(),q=n.home.open();n.jobs.shift().reject({code:'FORBIDDEN'});assert.equal(await q,true);assert.equal(n.$('teacherHome').hidden,false);assert.equal(n.home.authorized,false);
+ assert.equal(n.$('homeRetry').hidden,false);assert.equal(n.$('homeGrid').children.length,0);
+ const retry=n.$('homeRetry').onclick();n.jobs.shift().resolve({boards:[],canCreate:false});await retry;
+ assert.equal(n.$('homeJoinCode').disabled,false);assert.equal(n.$('homeRetry').hidden,true);
 });
 
 
 test('student home lists joined courses, hides teacher actions and survives refresh',async()=>{
  const s=ui();s.state.identity={sub:'student',name:'同學',email:'student@example.test'};
  const studentCards={canCreate:false,boards:cards.boards.map(b=>({...b,isOwner:false,canManage:false,role:'student'})),deletedBoards:[]};
- const p=s.home.open({automatic:true});assert.equal(s.calls[0][0],'listMyBoards');s.jobs.shift().resolve(studentCards);assert.equal(await p,true);
+ const p=s.home.open();assert.equal(s.calls[0][0],'listMyBoards');s.jobs.shift().resolve(studentCards);assert.equal(await p,true);
  assert.equal(s.$('teacherHome').hidden,false);assert.equal(s.$('homeCreate').hidden,true);assert.equal(s.home.authorized,false);
  assert.equal(s.$('homeGrid').querySelectorAll('article').length,2);assert.equal(s.$('homeGrid').querySelectorAll('button').length,0);
  assert.equal(document.querySelector('[data-home-filter="trash"]').hidden,true);

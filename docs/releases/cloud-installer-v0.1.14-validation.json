@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-13",
+  "version": "0.1.14",
+  "boardVersion": "0.2.83",
+  "documentationRevision": 1,
+  "windowsX64": {
+    "schema": 1,
+    "product": "mypad-cloud-installer",
+    "version": "0.1.14",
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.14/MyPad-Cloud-Installer-0.1.14-x64.exe",
+    "bytes": 126300820,
+    "sha256": "1e7523f5654dfdf9aaf13a5c3a8edc990e9b27d9fe8a0da13d840740bc1847a1"
+  },
+  "authenticode": false,
+  "updateManifestSignatureVerified": true,
+  "tests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "packagedSourcesCompared": 26,
+  "packagedChecks": [
+    "cancel and time out Google sign-in",
+    "close Electron window while waiting, checking or downloading",
+    "reconcile previous update job using completed job or verified package"
+  ],
+  "testScope": "Isolated Electron and simulated services. No on-device upgrade to 0.1.14 performed."
+}

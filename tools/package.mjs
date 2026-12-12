@@ -7,7 +7,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { TEACHER_FILES, teacherArchive } from './teacher-package.mjs';
+import { TEACHER_FILES, teacherArchive, teacherArchiveName } from './teacher-package.mjs';
 import { createHash } from 'node:crypto';
 const version = JSON.parse(
   await readFile(new URL('../package.json', import.meta.url), 'utf8'),
@@ -54,12 +54,12 @@ const files = {};
 for (const [name, source] of Object.entries(TEACHER_FILES))
   files[name] = await readFile(path.join(root, source));
 const archive = teacherArchive(version, files),
-  zip = path.join(release, 'MyPad-v' + version + '.zip');
+  zip = path.join(release, teacherArchiveName(version, report.documentationRevision));
 await mkdir(release, { recursive: true });
 await writeFile(zip, archive);
 await writeFile(
   zip + '.sha256',
-  createHash('sha256').update(archive).digest('hex') + '  MyPad-v' + version + '.zip\n',
+  createHash('sha256').update(archive).digest('hex') + '  ' + path.basename(zip) + '\n',
 );
 console.log('Created ' + zip);
 console.log(

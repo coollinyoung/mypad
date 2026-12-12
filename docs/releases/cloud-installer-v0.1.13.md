@@ -4,6 +4,10 @@
 
 本版內附 MyPad 雲端看板 v0.2.82。看板已是這個版本的老師只需更新 Windows 工具，沿用原網址、Google 授權、課程與附件。請保留原部署，無須重跑首次設定。
 
+[完整離線包（修訂 2）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-Workshop-v0.2.82-docs-r2.zip) · [教師部署包（修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.82/MyPad-v0.2.82-docs-r2.zip) · [藍白簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-89) · [墨綠簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-92)
+
+[更新與取消實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.13-acceptance.md) · [附件校驗碼](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/SHA256SUMS-docs-r2.txt)
+
 ## 登入或下載停住時
 
 - 選錯帳號、關閉 Google 分頁或沒有回應時，回到工具按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘。登入未完成時，工具保留原帳號與看板設定。

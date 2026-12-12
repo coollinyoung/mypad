@@ -6,12 +6,14 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { unzipSync, strFromU8 } from 'fflate';
-import { TEACHER_FILES } from './teacher-package.mjs';
+import { TEACHER_FILES, teacherArchiveName } from './teacher-package.mjs';
 
 const root = new URL('../', import.meta.url);
 const version = JSON.parse(await readFile(new URL('package.json', root), 'utf8')).version;
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid package version');
-const archive = new URL(`release/MyPad-v${version}.zip`, root);
+const {documentationRevision} = JSON.parse(await readFile(new URL(`docs/installer-v${version}.json`, root), 'utf8'));
+const archiveName = teacherArchiveName(version, documentationRevision);
+const archive = new URL(`release/${archiveName}`, root);
 const bytes = await readFile(archive);
 const entries = unzipSync(bytes);
 const prefix = `MyPad-v${version}/`;
@@ -35,7 +37,7 @@ for (const line of checksumLines) {
 if (checked.size !== Object.keys(TEACHER_FILES).length) throw Error('Incomplete checksum list');
 const zipHash = digest(bytes);
 const checksum = (await readFile(new URL(archive.href + '.sha256'), 'utf8')).trim();
-if (checksum !== `${zipHash}  MyPad-v${version}.zip`) throw Error('ZIP checksum mismatch');
+if (checksum !== `${zipHash}  ${archiveName}`) throw Error('ZIP checksum mismatch');
 
 for (const [name, data] of Object.entries(entries)) {
   const text = strFromU8(data);
@@ -51,6 +53,7 @@ if (/\/\*WIZARD_JS\*\/|\/\*WIZARD_CSS\*\/|__CODE__|__PAGE__|__MANIFEST__/.test(s
   throw Error('Installer contains unresolved build placeholders');
 }
 const report = JSON.parse(strFromU8(entries[prefix + 'INSTALLER-REPORT.json']));
+if (report.documentationRevision !== documentationRevision) throw Error('Teacher documentation revision mismatch');
 // 測試轉接器只供限時負載測試；分送包不能包含其入口或測試身分產生器。
 const productionCode = strFromU8(entries[prefix + 'Code.gs']);
 if (/function (?:doPost|capacityBegin_|capacityOwner_)\s*\(/.test(productionCode)) {

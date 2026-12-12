@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-13",
+  "scope": "Windows 0.1.13 / cloud 0.2.82 / docs r2",
+  "windows": {
+    "from": "0.1.11",
+    "to": "0.1.13",
+    "installed": true,
+    "installedArchiveMatchesBuild": true,
+    "downloadMatchesManifest": true,
+    "verifiedBackupFiles": 31,
+    "encryptedFiles": 31,
+    "changesSinceLaunch": [
+      "session"
+    ],
+    "changesSinceDownload": [
+      "session"
+    ],
+    "changesSinceLoginTest": []
+  },
+  "installedLoginCancel": {
+    "controlsReenabled": true,
+    "changedEncryptedFiles": 0,
+    "newIdentityAuthorized": false
+  },
+  "isolatedWindow": {
+    "mockGoogle": true,
+    "accessDenied": true,
+    "cancel": true,
+    "escape": true,
+    "timeoutSeconds": 120,
+    "closeWhileWaiting": true,
+    "testDataUnchanged": true
+  },
+  "cloud": {
+    "sameUrl": true,
+    "version": "0.2.82",
+    "googleVersion": 21,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameContent": true,
+    "sameCourseFiles": true,
+    "previousCount": 9,
+    "count": 9,
+    "writes": 0,
+    "comparison": "v0.2.82 deployed baseline, metadata and available checksums",
+    "httpBefore": 200,
+    "httpAfter": 200,
+    "returnedPageUnchanged": true
+  },
+  "studentCrossDevice": "skipped",
+  "otherTest": "stopped"
+}

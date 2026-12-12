@@ -1,0 +1,38 @@
+{
+  "packedVersion": "0.1.10",
+  "payloadVersion": "0.2.81",
+  "payloadChecked": true,
+  "installer": {
+    "bytes": 126293089,
+    "sha256": "670118dc113feb08a04588e6376e3f0c6866fe8c0668ce8ee490e758dd12b715"
+  },
+  "slides": [
+    {
+      "theme": "blue",
+      "count": 101,
+      "page": 99,
+      "widths": [
+        1440,
+        390
+      ],
+      "offline": true
+    },
+    {
+      "theme": "green",
+      "count": 101,
+      "page": 99,
+      "widths": [
+        1440,
+        390
+      ],
+      "offline": true
+    }
+  ],
+  "tests": {
+    "passed": 73,
+    "failed": 0
+  },
+  "cloudVersion": "0.2.81",
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped"
+}

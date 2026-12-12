@@ -1,8 +1,8 @@
 {
-  "cloudVersion": "0.2.80",
-  "toolVersion": "0.1.9",
+  "cloudVersion": "0.2.81",
+  "toolVersion": "0.1.10",
   "revision": 1,
   "date": "2026-12-12",
-  "archive": "MyPad-Workshop-v0.2.80-docs-r1.zip",
-  "publicationReceipt": "v0.2.80-publication.json"
+  "archive": "MyPad-Workshop-v0.2.81-docs-r1.zip",
+  "publicationReceipt": "v0.2.81-publication.json"
 }

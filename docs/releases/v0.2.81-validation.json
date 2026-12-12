@@ -1,0 +1,178 @@
+{
+  "version": "0.2.81",
+  "date": "2026-12-12",
+  "feature": "true-color-background-preview",
+  "tests": {
+    "passed": 735,
+    "failed": 0,
+    "googleServices": "mocked"
+  },
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "windowsTool": {
+    "packedVersion": "0.1.10",
+    "payloadVersion": "0.2.81",
+    "payloadChecked": true,
+    "installer": {
+      "bytes": 126293089,
+      "sha256": "670118dc113feb08a04588e6376e3f0c6866fe8c0668ce8ee490e758dd12b715"
+    },
+    "slides": [
+      {
+        "theme": "blue",
+        "count": 101,
+        "page": 99,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      },
+      {
+        "theme": "green",
+        "count": 101,
+        "page": 99,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      }
+    ],
+    "tests": {
+      "passed": 73,
+      "failed": 0
+    }
+  },
+  "live": {
+    "version": "0.2.81",
+    "googleVersion": 20,
+    "readBackRetried": true,
+    "redeployedAfterReadBack": false,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameRawSnapshot": true,
+    "sameCanonicalFiles": true,
+    "changedCount": 0,
+    "removedCount": 0,
+    "writeRequests": 0,
+    "previousDeployment": 19,
+    "encryptedBackupReadBack": true,
+    "unchangedDriveEntries": 9,
+    "httpStatus": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "backgroundGallery": true,
+    "transparentPreview": true
+  },
+  "gallery": {
+    "solid": 42,
+    "gradient": 18,
+    "texture": 18,
+    "photo": 20,
+    "art": 12,
+    "total": 110
+  },
+  "preview": {
+    "browser": "Chrome",
+    "mode": "local preview",
+    "viewport": [
+      1440,
+      970
+    ],
+    "samples": [
+      {
+        "choice": "solid0",
+        "open": [
+          249,
+          251,
+          251
+        ],
+        "closed": [
+          249,
+          251,
+          251
+        ],
+        "pixels": 12240,
+        "diff": 0
+      },
+      {
+        "choice": "solid2",
+        "open": [
+          59,
+          65,
+          73
+        ],
+        "closed": [
+          59,
+          65,
+          73
+        ],
+        "pixels": 12240,
+        "diff": 0
+      },
+      {
+        "choice": "gradient1",
+        "open": [
+          196,
+          231,
+          241
+        ],
+        "closed": [
+          196,
+          231,
+          241
+        ],
+        "pixels": 12240,
+        "diff": 0
+      },
+      {
+        "choice": "texture2",
+        "open": [
+          237,
+          232,
+          221
+        ],
+        "closed": [
+          237,
+          232,
+          221
+        ],
+        "pixels": 12240,
+        "diff": 0
+      },
+      {
+        "choice": "photo4",
+        "open": [
+          213,
+          227,
+          231
+        ],
+        "closed": [
+          213,
+          227,
+          231
+        ],
+        "pixels": 12240,
+        "diff": 0
+      },
+      {
+        "choice": "art0",
+        "open": [
+          202,
+          225,
+          221
+        ],
+        "closed": [
+          202,
+          225,
+          221
+        ],
+        "pixels": 12240,
+        "diff": 0
+      }
+    ]
+  },
+  "summary": "雲端程式 735 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已比對工具 0.1.10 內含的 v0.2.81 程式。以 Chrome 離線預覽核對 110 款背景、照片與插畫載入、鍵盤操作及窄螢幕排版。兩套 101 頁簡報均已檢查圖庫教學頁。原 Google 部署從第 19 版更新至第 20 版，先備份並讀回核對。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回頁面的腳本與樣式符合本版。未重做正式帳號互動或 Windows 實機自動升級。另以 Chrome 在本地預覽比對淺色、深色、漸層、紋理、照片和插畫。每種取樣 12,240 個像素，開關「看板外觀」前後均無色差。"
+}

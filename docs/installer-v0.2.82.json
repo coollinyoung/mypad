@@ -8,12 +8,15 @@
   "setupFormatVersion": "0.2.69",
   "fullLiveAcceptanceComplete": false,
   "existingPCPSDeploymentChanged": false,
-  "releaseScope": "四種版面配置、班級 QR 碼與右側設定",
-  "cloudInstallerVersion": "0.1.11",
+  "releaseScope": "更新 Windows 工具、登入取消與舊工作核對。保留 v0.2.82 看板與原部署。",
+  "cloudInstallerVersion": "0.1.13",
+  "documentationRevision": 2,
+  "toolValidationReport": "releases/cloud-installer-v0.1.13-validation.json",
   "validationReport": "releases/v0.2.82-validation.json",
   "automatedTests": {
     "passed": 737,
     "failed": 0,
+    "executedAt": "2026-12-12T17:12:11.493Z",
     "googleServices": "mocked"
   }
 }

@@ -6,6 +6,14 @@
  */
 import { zipSync, unzipSync, strToU8 } from 'fflate';
 import { createHash } from 'node:crypto';
+
+// 只更新教材時保留既有附件，ZIP 內的看板版號與部署檔名維持不變。
+export function teacherArchiveName(version, revision = 1) {
+  if (!/^\d+\.\d+\.\d+$/.test(version) || !Number.isSafeInteger(revision) || revision < 1)
+    throw Error('Invalid teacher package version or revision');
+  return `MyPad-v${version}${revision === 1 ? '' : '-docs-r' + revision}.zip`;
+}
+
 // 只有白名單內的檔案可以分送；操作報告、本機憑證與真實課程資料不得進入部署包。
 export const TEACHER_FILES = {
   'COPYRIGHT.md': 'COPYRIGHT.md',

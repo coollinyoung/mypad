@@ -1,10 +1,34 @@
-# MyPad 雲端版｜AI 工作交接手冊
+# MyPad 雲端版 工作交接手冊
+
+## MyPad 雲端版 v0.2.78 · Windows 雲端工具 0.1.7 · 文件修訂 1｜2026-12-12
+
+在欄位標題旁按「⋯」→「隱藏欄位」，即可暫時收起整欄。要逐欄開放或一次調整多欄，請選齒輪 →「看板工具」→「欄位顯示設定」，勾選要顯示的欄位，再按「套用設定」。
+
+教師投影與學生看板同步顯示已開放的欄位。隱藏會保留原來的貼文、留言、投票與附件。全部隱藏時，教師可從看板中央的「欄位顯示設定」重新開放，學生暫時無法投稿。
+
+使用 0.1.5 或 0.1.6 的老師可在 Windows 雲端工具選「軟體更新」→「檢查更新」，下載並驗證，下課後按「結束授課並更新」。工具重新開啟後，確認將新版套用至原有看板。0.1.4 或更舊工具請先用相同 Windows 帳號覆蓋安裝 0.1.7。沿用原部署與網址，不要重新建立或執行首次設定。其他老師的獨立部署需各自更新。
+
+雲端程式 719 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已檢查封裝工具 0.1.7 內含 v0.2.78 程式，並在 Chrome 檢查欄位操作與兩套離線簡報。原 Google 部署由第 16 版更新至第 17 版，已先讀回核對加密的程式與設定備份。更新前後的 /exec 網址、存取設定、授權範圍和 9 個 Drive 項目比對一致。原網址回應 HTTP 200，已讀回新版頁面及欄位設定入口。未重做正式帳號互動驗收或 Windows 實機自動升級。
+
+學生真人跨裝置測試依要求略過。ilovecoollin 測試維持停止。
+
+[欄位操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [驗收報告](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.78-validation.json)
+
+維護 Google Apps Script 與 Drive 版。Windows 雲端工具 0.1.7 以 MyPad 專用 Chrome 或 Edge 視窗開啟原看板，毋須手動複製到無痕視窗。部署檔為 Code.gs、Index.html、appsscript.json。首次設定格式維持 0.2.69。保留部署 ID、/exec、Drive 資料與現有權限，更新前比對已部署版本及未發布修改，備份並驗證。程式備份無法取代課程資料備份。0.1.6 的真人更新紀錄僅屬歷史，請勿據此宣稱本次跑過相同實測。
+
+本版回歸測試見 test/section-visibility.test.mjs。雙配色簡報共 98 頁，欄位教學在第 96 頁。更新以同一產品的正式來源為準。
+
+[完整提示詞](https://github.com/coollinyoung/mypad/blob/main/docs/AI-HANDOFF-PROMPT.md) · [離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.78/MyPad-Workshop-v0.2.78-docs-r1.zip)
+
+## 先前版本紀錄
+
+以下依當時的版號與驗收範圍保存。現行版本及下載請以上方清單為準。
 
 文件更新：2026-12-12。對象：接手維護、修正、部署與發布本專案的 AI。
 
 此手冊記錄目前工作基準及已取得證據。它不取代當前使用者要求、系統／工具規範或日後版本的發布紀錄。接手時先核對 Git，不要把歷史測試當成剛完成的測試。
 
-## 目前版本：雲端 v0.2.77／工具 0.1.6（文件修訂 6）
+## 歷史版本：雲端 v0.2.77／工具 0.1.6（文件修訂 6）
 
 按「開啟看板」自動使用 MyPad 專用 Chrome／Edge 視窗，與日常多帳號 Cookie 分開。首頁、更新完成與工作紀錄、私人安裝授權入口共用此流程。每位教師採獨立且持續保存的資料夾；首次登入原 Google 教師帳號，之後依有效期沿用。不能宣稱免 Google 登入或永久不過期。專用視窗只使用該教師帳號；學校強制共用瀏覽器目錄的政策仍須資訊組處理。
 

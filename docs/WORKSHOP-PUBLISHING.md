@@ -1,4 +1,4 @@
-> MyPad 雲端版 v0.2.81 · Windows 雲端工具 0.1.10 · 文件修訂 1｜欄位顯示設定與更新教學。
+> MyPad 雲端版 v0.2.82 · Windows 雲端工具 0.1.11 · 文件修訂 1｜四種版面配置與更新教學。
 
 # MyPad 教師研習網站
 
@@ -11,7 +11,7 @@
 | 路徑 | 用途 |
 | --- | --- |
 | `docs/index.html` | 藍白風格的公開研習首頁 |
-| `docs/workshop/MyPad-workshop-blue.html` | 101 頁藍白版單檔簡報 |
+| `docs/workshop/MyPad-workshop-blue.html` | 102 頁藍白版單檔簡報 |
 | `docs/workshop/MyPad-workshop-green.html` | 相同內容的墨綠版 |
 | `docs/workshop/使用說明.txt` | 操作方式、教學安排、實際截圖來源與版本差異 |
 | `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip` | 兩版簡報及使用說明的離線包 |
@@ -22,7 +22,7 @@
 
 ## 目前文件修訂 1
 
-固定離線檔名為 MyPad-Workshop-v0.2.81-docs-r1.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.81.md)。
+固定離線檔名為 MyPad-Workshop-v0.2.82-docs-r1.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.82.md)。
 
 文件版次由 `workshop/documentation-release.json` 管理；`publicationReceipt` 指定本包自身的公開回讀檔名，封裝時排除該檔，已完成的舊版工具回執可以納入。公開文件統一 LF，ZIP 內的 `OFFLINE-MANIFEST.json` 與來源 Git blob 逐檔核對。
 
@@ -52,7 +52,7 @@
 
 ## 教材版本與來源
 
-文件更新日期為 2026-12-12，雲端 MyPad 0.2.81、工具 0.1.10（文件修訂 1）。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94 頁為縮圖／縮放／QR，第 95 頁為透明標題與底列，第 96 頁為欄位顯示，第 97–98 頁介紹貼文排程與外觀，第 99 頁為背景圖庫與原色預覽，第 100–101 頁為結語與資源。Google 操作使用先前實測截圖，不代表本版重新驗收；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `docs/workshop/使用說明.txt`。
+文件更新日期為 2026-12-12，雲端 MyPad 0.2.82、工具 0.1.11（文件修訂 1）。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94 頁為縮圖／縮放／QR，第 95 頁為透明標題與底列，第 96 頁為欄位顯示，第 97–98 頁介紹貼文排程與外觀，第 99 頁為背景圖庫與原色預覽，第 100 頁為四種版面配置，第 101–102 頁為結語與資源。Google 操作使用先前實測截圖，不代表本版重新驗收；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `docs/workshop/使用說明.txt`。
 
 簡報中的互動是單人教學示範，不連線至正式班級看板。只有目前頁碼與研習勾選狀態保存在使用者自己的瀏覽器中。
 
@@ -64,7 +64,7 @@
 
 
 2026-12-09 Windows 工具教材更新
-第 77 頁改為已提供的工具概覽；第 86–93 頁為下載、首次 API／電腦版 OAuth、匯入授權、新看板 Web OAuth、私人初始化、日後一鍵更新與實測界線。第 99 頁為背景圖庫與原色預覽，第 100–101 頁為結語與資源。原第 19–46 頁手動安裝實圖仍保留，兩條路線擇一；不把舊 Google 圖片改字冒充新截圖。
+第 77 頁改為已提供的工具概覽；第 86–93 頁為下載、首次 API／電腦版 OAuth、匯入授權、新看板 Web OAuth、私人初始化、日後一鍵更新與實測界線。第 99 頁為背景圖庫與原色預覽，第 100 頁為四種版面配置，第 101–102 頁為結語與資源。原第 19–46 頁手動安裝實圖仍保留，兩條路線擇一；不把舊 Google 圖片改字冒充新截圖。
 工具 0.1.0 正式版：已通過 0.2.70↔0.2.71 跨版本更新與復原、師生角色加入／投稿／重整、原網址、課程及文字附件保留。學生角色使用成人帳號；沒有擴大至其他版本或所有附件類型。
 工具下載：https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0
 HTML 安裝說明：https://coollinyoung.github.io/mypad/cloud-installer/

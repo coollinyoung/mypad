@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.83",
+  "sourceVersion": "0.2.84",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Google sign-in lands on My Boards for all roles. Existing sessions support explicit navigation. See release validation for live checks.",
+  "note": "Release v0.2.84. Board confirmations are screen-reader only. Errors and prompts requiring action appear in a dismissible corner notice. See test/board-message.test.mjs.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "1a658f2ee9fe9e1ed614a6b96cdb0003529564615acb05b78b676b740056907e",
-      "annotatedBytes": 90510
+      "semanticSha256": "f8be441467614cfba327a52bff2a9f198205a4102698de9080553dae312ebd26",
+      "annotatedBytes": 90405
     },
     {
       "path": "src/cloud-polling.js",
@@ -236,8 +236,8 @@
     },
     {
       "path": "src/login-client.js",
-      "semanticSha256": "4efae339f115b764fd2c8844ae3752eeba3ec4f9787f903d44c42caeb286d02b",
-      "annotatedBytes": 4704
+      "semanticSha256": "aecd1d71a73efc6e687a66dcf82a40e3dbb8ff2934171e7bb7110b2929b3c252",
+      "annotatedBytes": 4734
     },
     {
       "path": "src/login-navigation.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "c78555f0f941181a5427ef7e0f9075c3ccf670b3e7dbd158b9654c9138515734",
+      "semanticSha256": "a87c0e2c0a210c137331721b8019f639c498e5f0ea091027cabf1d54be9a9bcc",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "8618f4736268c2be6b7dad11df8f7a26b11190dc695f90688e197d43db5c39b7",
+      "semanticSha256": "0171ad4b74c7b5475d8692edd81f977ee3339be839af72385f453008aba2b462",
       "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "a47286080628a255e027563f94d5d525e49798df606c186bbfa947d61ea4aa5b",
+      "semanticSha256": "cd8ece5cd3e8b4c2baad87dda852c7d41bcea64501a4d3e3b36012c2f45ac1a8",
       "annotatedBytes": 3827,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -595,32 +595,27 @@
       "path": "src/board-layout.js",
       "semanticSha256": "645f27448cb5ae27d670e63753e8b8fda49ed2125418d2f05c5b126d88645c90",
       "annotatedBytes": 3631
+    },
+    {
+      "path": "src/board-message.js",
+      "semanticSha256": "1a97e02a504f9a90cafda9f0e5823c03f311969730df2d15ad92eda31b49dfe3",
+      "annotatedBytes": 630
     }
   ],
   "changedFromPreviousBaseline": [
     "src/client.js",
     "src/login-client.js",
-    "src/login-redirect.js",
     "src/server.gs",
-    "src/teacher-home-client.js",
-    "src/teacher-home.js",
     "tools/build.mjs",
-    "tools/package-workshop.mjs",
-    "tools/package.mjs",
     "tools/teacher-package.mjs",
-    "tools/verify-teacher-package.mjs"
+    "src/board-message.js"
   ],
   "reviewedFunctionalChanges": [
     "src/client.js",
     "src/login-client.js",
-    "src/login-redirect.js",
     "src/server.gs",
-    "src/teacher-home-client.js",
-    "src/teacher-home.js",
     "tools/build.mjs",
-    "tools/package-workshop.mjs",
-    "tools/package.mjs",
     "tools/teacher-package.mjs",
-    "tools/verify-teacher-package.mjs"
+    "src/board-message.js"
   ]
 }

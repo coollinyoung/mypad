@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.84",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "移除看板白色訊息列",
+  "cloudInstallerVersion": "0.1.15",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.15-validation.json",
+  "validationReport": "releases/v0.2.84-validation.json",
+  "automatedTests": {
+    "passed": 742,
+    "failed": 0,
+    "executedAt": "2026-12-12T19:26:40.824Z",
+    "googleServices": "mocked"
+  }
+}

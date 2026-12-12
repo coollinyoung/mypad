@@ -92,7 +92,7 @@ export function setupLogin({
       if (request !== generation) return;
       destination = null;
       show('idle');
-      tell('已開啟 Google 登入頁，請選擇帳戶。');
+      tell('已開啟 Google 登入頁，請選擇帳戶。', false, { needsAction: true });
     } catch (e) {
       if (request === generation) {
         cancel();

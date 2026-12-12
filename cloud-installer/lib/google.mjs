@@ -24,9 +24,12 @@ export class Google {
   }
   async paged(base,route,key) {
     let all=[],pageToken='';
+    const seen=new Set();
     do {
       const page=await this.request(base,route+(pageToken?(route.includes('?')?'&':'?')+'pageToken='+encodeURIComponent(pageToken):''));
       all.push(...(page[key] || [])); pageToken=page.nextPageToken || '';
+      if(pageToken&&seen.has(pageToken))throw Error('Google 重複傳回同一頁，已停止讀取。請稍後重試。');
+      if(pageToken)seen.add(pageToken);
       if (all.length>5000) throw Error('項目數量過多，請改用編輯器網址指定專案。');
     } while(pageToken);
     return all;

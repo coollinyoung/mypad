@@ -12,6 +12,78 @@ import {bootstrapFiles} from '../lib/bootstrap.mjs';
 
 // 測試假的加密介面；真正 Windows DPAPI 另由打包後的 Electron 檢查。
 const cipher={isEncryptionAvailable:()=>true,encryptString:s=>Buffer.from(s).map(x=>x^0xa5),decryptString:b=>Buffer.from(b).map(x=>x^0xa5).toString()};
+test('重查畫面不反覆解密課程備份，工作改變會重新取得摘要',async t=>{
+ const dir=await mkdtemp(path.join(os.tmpdir(),'mypad-cloud-info-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ let reads=0;const vault=new Vault(dir,{...cipher,decryptString:b=>{reads++;return cipher.decryptString(b);}});
+ const id='a'.repeat(32),job={id,mode:'update',phase:'upload',original:'SENSITIVE_SOURCE',bootstrapKey:'TEST'};
+ await vault.put(id,job);const info=await vault.jobInfo(id);
+ assert.equal(info.phase,'upload');assert(!('original' in info));assert(!('bootstrapKey' in info));
+ await vault.jobInfo(id);assert.equal(reads,1);
+ await vault.put(id,{...job,phase:'complete'});assert.equal((await vault.jobInfo(id)).phase,'complete');assert.equal(reads,2);
+ await new Vault(dir,cipher).put(id,{...job,phase:'rolled-back'});assert.equal((await vault.jobInfo(id)).phase,'rolled-back');
+ await assert.rejects(vault.jobInfo('session'),/編號/);
+});
+test('登入和網路等待可切換頁面、取消或按 Esc，失敗後按鈕會恢復',async t=>{
+ const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
+ const $=id=>win.document.getElementById(id),tick=()=>new Promise(r=>setImmediate(r));
+ const state={clientConfigured:true,account:{email:'owner@example.test'},target:{webUrl:'https://script.google.com/macros/s/TEST/exec'},jobs:[],cloudVersion:'0.2.82',version:'0.1.13'};
+ let stop,count=0;
+ win.myPadCloud={invoke:async action=>{
+  if(action==='state')return{ok:true,value:structuredClone(state)};
+  if(action==='cancel'){count++;stop({ok:false,error:'已取消等待'});return{ok:true,value:true};}
+  return new Promise(resolve=>{stop=resolve;});
+ },onProgress:()=>{}};
+ vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});
+ await tick();$('login').click();
+ assert.equal($('operation').hidden,false);assert.match($('operationTitle').textContent,/Google/);
+ assert.equal($('cancelOperation').disabled,false);assert.equal($('login').disabled,true);
+ win.document.querySelector('nav [data-tab="updates"]').click();assert.equal($('updates').hidden,false);
+ $('cancelOperation').click();await tick();assert.equal(count,1);
+ assert.equal($('operation').hidden,true);assert.equal($('openHomeTarget').disabled,false);
+ assert.match($('notice').textContent,/取消/);assert.equal($('login').disabled,false);
+ $('checkOnline').click();assert.match($('operationTitle').textContent,/更新/);
+ win.document.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Escape'}));await tick();
+ assert.equal(count,2);assert.equal($('checkOnline').disabled,false);
+ $('checkOnline').click();stop({ok:false,error:'網路失敗'});await tick();
+ assert.equal($('operation').hidden,true);assert.match($('notice').textContent,/網路失敗/);assert.equal($('login').disabled,false);
+});
+test('背景核對回條逾時即停止輪詢，手動繼續才恢復',async t=>{
+ const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
+ const tick=()=>new Promise(r=>setImmediate(r));let timer,now=0,calls=0;
+ const state={clientConfigured:true,account:{email:'owner@example.test'},jobs:[{id:'a',mode:'install',phase:'awaiting-google'}]};
+ win.myPadCloud={invoke:async action=>{if(action==='resume')calls++;return{ok:true,value:state};},onProgress:()=>{}};
+ vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:f=>{timer=f;},Date:{now:()=>now}});
+ await tick();await timer();assert.equal(calls,1);
+ now=121000;await timer();await timer();assert.equal(calls,1);
+ assert.match(win.document.getElementById('notice').textContent,/暫停/);
+ win.document.querySelector('[data-job-action="resume"]').click();await tick();await timer();assert.equal(calls,3);
+});
+test('舊工作封存保留加密檔原始內容，拒絕變更中的工作與重複封存',async t=>{
+ const dir=await mkdtemp(path.join(os.tmpdir(),'mypad-cloud-archive-'));t.after(()=>rm(dir,{recursive:true,force:true}));
+ const vault=new Vault(dir,cipher),id='1'.repeat(32),job={id,mode:'update',phase:'upload',original:'TEST'};
+ await vault.put(id,job);
+ await assert.rejects(vault.archiveUpdate({...job,phase:'version'}),/變更/);
+ const bytes=await readFile(vault.file(id));await vault.archiveUpdate(job);
+ const reopened=new Vault(dir,cipher);
+ assert.deepEqual(await reopened.list(),[]);assert.deepEqual(await reopened.archived(),['archived-'+id]);
+ assert.deepEqual(await readFile(reopened.file('archived-'+id)),bytes);
+ assert.deepEqual(await reopened.get('archived-'+id),job);
+ await assert.rejects(reopened.archiveUpdate(job),/變更/);
+});
+test('工具及看板已更新時，封存工作僅列於歷史，首頁不要求接續或復原',async t=>{
+ const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
+ const target={scriptId:'s',deploymentId:'d',version:'0.2.82',title:'原看板'};
+ const job={...target,id:'1',mode:'update',phase:'archived',version:'0.2.79'};
+ const state={version:'0.1.12',toolUpdate:{version:'0.1.11',newer:false},cloudVersion:'0.2.82',account:{email:'teacher@example.test'},target,inspection:target,jobs:[job],targetPending:null};
+ win.myPadCloud={invoke:async()=>({ok:true,value:state}),onProgress:()=>{}};
+ vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});
+ await new Promise(resolve=>setImmediate(resolve));
+ const $=id=>win.document.getElementById(id);
+ assert.match($('jobs').textContent,/已封存/);assert.equal($('jobs').querySelector('button'),null);
+ assert.equal($('currentJob').textContent,'');assert.match($('updateSummary').textContent,/最新版本/);
+ assert.doesNotMatch($('toolVersionStatus').textContent,/0\.1\.11/);
+ assert.equal($('quickUpdate').hidden,true);assert.equal($('openTarget').hidden,false);assert.equal($('stepOpen').getAttribute('aria-current'),'step');
+});
 test('加密工作重新開啟可還原、原子覆寫、拒絕路徑穿越及無加密降級',async t=>{
  const dir=await mkdtemp(path.join(os.tmpdir(),'mypad-cloud-vault-'));t.after(()=>rm(dir,{recursive:true,force:true}));
  const vault=new Vault(dir,cipher),job='1'.repeat(32),value={secret:'FICTIONAL_ONLY',phase:'upload'};

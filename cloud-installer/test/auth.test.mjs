@@ -43,3 +43,49 @@ test('逾時及瀏覽器開啟失敗會關閉本機登入服務',async()=>{
  await assert.rejects(fetch(cb));
  await assert.rejects(authorize(client,async()=>{throw Error('cannot open');}),/系統瀏覽器/);
 });
+test('關閉 Google 分頁後可立刻取消，舊回跳服務停止，重試可正常啟動',async()=>{
+ for(let i=0;i<2;i++){
+  const controller=new AbortController();let cb;
+  await assert.rejects(authorize(client,async address=>{
+   cb=new URL(address).searchParams.get('redirect_uri');controller.abort();
+  },{signal:controller.signal}),/已取消登入/);
+  await assert.rejects(fetch(cb));
+ }
+});
+test('開始監聽前就取消，不開瀏覽器，不留下回跳服務',async()=>{
+ const controller=new AbortController();let opened=false;controller.abort();
+ await assert.rejects(authorize(client,async()=>{opened=true;},{signal:controller.signal}),/取消/);
+ assert.equal(opened,false);
+});
+test('收到不符的 state 仍不交換憑證，老師可手動停止等待',async()=>{
+ const controller=new AbortController();let status,count=0;
+ await assert.rejects(authorize(client,async address=>{
+  const cb=new URL(new URL(address).searchParams.get('redirect_uri'));
+  cb.searchParams.set('state','incorrect');status=(await fetch(cb)).status;
+  controller.abort();
+ },{signal:controller.signal,fetcher:()=>{count++;}}),/已取消/);
+ assert.equal(status,400);assert.equal(count,0);
+});
+for(const stage of ['token','identity'])test('取消會中止 '+stage+' 連線，遲到的回應不能完成登入',async()=>{
+ const controller=new AbortController();let requested,aborted=false,late,callback,calls=0;
+ const credentials=response({access_token:'FAKE',scope:SCOPES.join(' ')});
+ const operation=authorize(client,async address=>{
+   const u=new URL(address),cb=new URL(u.searchParams.get('redirect_uri'));
+   cb.searchParams.set('code','TEST');cb.searchParams.set('state',u.searchParams.get('state'));
+   callback=fetch(cb).catch(()=>null);
+ },{signal:controller.signal,fetcher:async(_,options)=>{
+   calls++;if(stage==='identity'&&calls===1)return credentials;
+   options.signal.addEventListener('abort',()=>{aborted=true;});
+   const wait=new Promise(resolve=>{late=resolve;});requested=true;
+   controller.abort();return wait;
+ }});
+ await assert.rejects(operation,/取消/);assert(requested&&aborted);
+ late(stage==='token'?credentials:response({sub:'late',email_verified:true,email:'late@example.test'}));
+ await callback;await new Promise(r=>setImmediate(r));assert.equal(calls,stage==='token'?1:2);
+});
+test('網路失敗不把登入請求或原始錯誤內容帶到畫面',async()=>{
+ await assert.rejects(authorize(client,async address=>{
+  const u=new URL(address),cb=new URL(u.searchParams.get('redirect_uri'));
+  cb.searchParams.set('state',u.searchParams.get('state'));cb.searchParams.set('code','FAKE');await fetch(cb);
+ },{fetcher:async()=>{throw new TypeError('network error');}}),/檢查網路/);
+});

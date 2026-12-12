@@ -2,19 +2,23 @@
 const {app,BrowserWindow,ipcMain,dialog,shell,safeStorage,clipboard}=require('electron');
 const fs=require('node:fs/promises'),path=require('node:path'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
 const {Vault}=require('./vault.cjs');
+const {matchingUpdates,unfinished,reconcileUpdates}=require('./update-history.cjs');
 const {openBoard}=require('./board-browser.cjs');
+const {Operations,allowClose}=require('./operations.cjs');
+const operations=new Operations();
 // 驗收可指定獨立本機資料目錄；省略時完全沿用既有教師的加密設定。
 const testProfile=app.commandLine.getSwitchValue('mypad-profile');
 if(testProfile){if(!path.isAbsolute(testProfile))throw Error('驗收目錄必須是絕對路徑。');require('node:fs').mkdirSync(testProfile,{recursive:true});app.setPath('userData',testProfile);}
-let win,vault,bundle,session=null,client=null,engine,authBusy=false,actionBusy=false,model,google,auth,online,packagedBundle,available=null,updateNotice='',downloadProgress=null,inspection=null;
+let win,vault,bundle,session=null,client=null,engine,authBusy=false,model,google,auth,online,packagedBundle,available=null,updateNotice='',downloadProgress=null,inspection=null;
 let toolUpdates=null,toolAvailable=null,toolReady=null,toolNotice='',afterToolUpdate=false;
 const page=path.join(__dirname,'../ui/index.html'),pageUrl=pathToFileURL(page).href;
 const links={api:'https://script.google.com/home/usersettings',cloud:'https://console.cloud.google.com/auth/clients',enable:'https://console.cloud.google.com/apis/library/script.googleapis.com',drive:'https://console.cloud.google.com/apis/library/drive.googleapis.com',brand:'https://console.cloud.google.com/auth/overview'};
 async function open(url){
   const u=new URL(url);if(u.protocol!=='https:'||!['accounts.google.com','script.google.com','console.cloud.google.com','github.com'].includes(u.hostname))throw Error('不允許開啟這個網址。');
-  if(u.hostname==='script.google.com'&&u.pathname.startsWith('/macros/')){
-    await openBoard({url:u.href,accountId:requireAccount().sub,userData:app.getPath('userData')});
-  }else await shell.openExternal(u.href);
+  const launch=u.hostname==='script.google.com'&&u.pathname.startsWith('/macros/')
+    ?openBoard({url:u.href,accountId:requireAccount().sub,userData:app.getPath('userData')})
+    :shell.openExternal(u.href);
+  await operations.launch(launch);
 }
 async function readJsonFile(kind){
   const chosen=await dialog.showOpenDialog(win,{title:kind==='installed'?'匯入安裝工具的電腦版 OAuth JSON':'匯入看板的網頁 OAuth JSON',properties:['openFile'],filters:[{name:'Google OAuth JSON',extensions:['json']}]});
@@ -26,7 +30,8 @@ async function token(){
   if(!session||!client)throw Error('請先登入 Google。');
   if(session.tokens.expiresAt<Date.now()+90000){
     if(!session.tokens.refresh_token)throw Error('登入已過期，請重新連接 Google。');
-    const next=await auth.exchange(client,{grant_type:'refresh_token',refresh_token:session.tokens.refresh_token});
+    const next=await auth.exchange(client,{grant_type:'refresh_token',refresh_token:session.tokens.refresh_token},operations.fetch);
+    operations.signal?.throwIfAborted();
     session.tokens={...session.tokens,...next};await vault.put('session',session);
   }
   return session.tokens.access_token;
@@ -34,17 +39,19 @@ async function token(){
 function requireAccount(){if(!session?.account)throw Error('請先登入 Google。');return session.account;}
 const targetKey=()=> 'target-'+createHash('sha256').update(requireAccount().sub).digest('hex');
 // 只讀取正式部署對應的不可變版本；本機負載版本不代表老師的看板已更新。
-async function inspectTarget(target){
+async function inspectTarget(target,reconcile=false){
   const meta=await engine.owned(target.scriptId,requireAccount());
   const deployment=await google.deployment(target.scriptId,target.deploymentId),web=model.entry(deployment);
   if(!deployment.deploymentConfig.versionNumber)throw Error('請選擇正式 /exec 看板。');
   if(target.webUrl&&target.webUrl!==web.url)throw Error('原看板網址不符，請重新確認要管理的看板。');
   const files=(await google.content(target.scriptId,deployment.deploymentConfig.versionNumber)).files;
   const version=model.cloudVersion(files);
-  return {...target,title:meta.name,webUrl:web.url,version,checkedAt:new Date().toISOString()};
+  const checked={...target,title:meta.name,webUrl:web.url,version,checkedAt:new Date().toISOString()};
+  if(reconcile)await reconcileUpdates({vault,account:requireAccount(),target:checked,deployment,files,model,google,bundle});
+  return checked;
 }
 async function targetPending(target){
-  const jobs=[];for(const key of await vault.list()){const j=await vault.get(key);if(j?.mode==='update'&&j.account?.sub===session?.account.sub&&j.scriptId===target.scriptId&&j.deploymentId===target.deploymentId&&!['complete','rolled-back'].includes(j.phase))jobs.push(j);}
+  const jobs=(await matchingUpdates(vault,requireAccount(),target)).filter(unfinished);
   if(jobs.length>1)throw Error('原看板有多筆未完成工作，請到「工作與版本復原」核對後再更新。');
   return jobs[0]||null;
 }
@@ -66,17 +73,31 @@ async function runJob(job){
   if(job.phase==='complete')try{inspection={scriptId:job.scriptId,deploymentId:job.deploymentId,title:job.title,webUrl:job.webUrl,version:job.bundleVersion,checkedAt:job.completedAt||new Date().toISOString()};await vault.put(targetKey(),inspection);}catch{result.warning=(result.warning||'')+' 雲端部署已完成，但無法記住本機捷徑。請保留原看板網址並檢查磁碟空間。';}
   return result;
 }
-async function getJob(id){const job=await vault.get(id);if(!job||job.account.sub!==requireAccount().sub)throw Error('找不到此帳號的安裝工作。');return job;}
+async function getJob(id){
+  if(typeof id!=='string'||!/^[a-f0-9]{32}$/.test(id))throw Error('無效的工作編號。');
+  const job=await vault.get(id);
+  if(!job||job.account.sub!==requireAccount().sub)throw Error('找不到此帳號的安裝工作。');
+  return job;
+}
 function notify(job){if(win&&!win.isDestroyed())win.webContents.send('cloud:progress',job);}
 async function state(){
-  const jobs=[];for(const key of await vault.list()){const j=await vault.get(key);if(j?.account?.sub&&j.account.sub===session?.account.sub)jobs.push(model.publicJob(j));}
   const target=session?.account?await vault.get(targetKey()):null;
-  const pending=target?await targetPending(target).catch(()=>null):null;
-  return {version:app.getVersion(),cloudVersion:bundle.version,available:available?{version:available.manifest.version,newer:available.newer}:null,toolUpdate:toolAvailable?{version:toolAvailable.manifest.version,newer:toolAvailable.newer,ready:!!toolReady}:null,toolNotice,afterToolUpdate,inspection,targetPending:pending?model.publicJob(pending):null,updateNotice,downloadProgress,clientConfigured:!!client,clientProject:client?.project_id || '',account:session?.account || null,target,jobs:jobs.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)),busy:engine?.busy || authBusy};
+  const jobs=[],active=[];
+  if(session?.account)for(const key of [...await vault.list(),...await vault.archived()]){
+    const j=await vault.jobInfo(key);
+    if(j?.account?.sub!==session.account.sub)continue;
+    const archived=key.startsWith('archived-');
+    const summary=model.publicJob(j);
+    if(archived)Object.assign(summary,{phase:'archived',error:'',warning:''});
+    jobs.push(summary);
+    if(!archived&&target&&j.mode==='update'&&j.scriptId===target.scriptId&&j.deploymentId===target.deploymentId&&unfinished(j))active.push(summary);
+  }
+  const pending=active.length===1?active[0]:null;
+  return {version:app.getVersion(),cloudVersion:bundle.version,available:available?{version:available.manifest.version,newer:available.newer}:null,toolUpdate:toolAvailable?{version:toolAvailable.manifest.version,newer:toolAvailable.newer,ready:!!toolReady}:null,toolNotice,afterToolUpdate,inspection,targetPending:pending,updateNotice,downloadProgress,clientConfigured:!!client,clientProject:client?.project_id || '',account:session?.account || null,target,jobs:jobs.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)),busy:engine?.busy || authBusy};
 }
 const actions={
   // 僅允許固定聯絡信箱，不讓 renderer 傳入任意外部網址。
-  async contactMaker(){await shell.openExternal('mailto:coollinyoung@gmail.com');},
+  async contactMaker(){await operations.launch(shell.openExternal('mailto:coollinyoung@gmail.com'));},
   state,
   async checkOnline(){
     if(engine.busy||authBusy)throw Error('請等待目前工作完成。');downloadProgress=null;inspection=null;available=null;toolAvailable=null;toolReady=null;updateNotice='正在檢查更新…';
@@ -85,7 +106,7 @@ const actions={
       // 先升級工具，避免舊工具嘗試解讀要求新版工具的雲端負載。
       if(!toolAvailable?.newer)available=await online.check(bundle.version);
       const target=session?.account?await vault.get(targetKey()):null;
-      if(target&&!toolAvailable?.newer)inspection=await inspectTarget(target);
+      if(target&&!toolAvailable?.newer)inspection=await inspectTarget(target,true);
       updateNotice=toolAvailable?.newer?'先更新 Windows 工具。工具重新開啟後，會接著檢查原雲端看板。':available?.newer?'已找到新版。先下載，等授課結束後再更新。':'版本已核對。已備妥的程式不必重複下載。';
     }
     catch(error){inspection=null;updateNotice='版本尚未核對完成，原看板未變更。請重試「檢查更新」。';throw error;}
@@ -100,14 +121,20 @@ const actions={
       return state();
     }
     if(engine.busy||authBusy||!available?.newer)throw Error('請先檢查新版，並等待目前工作完成。');
-    try{const next=await online.receive(available.envelope,bundle.version);await vault.put('online-version',next.version);bundle=next;available=null;updateNotice='下載與驗證完成。上課結束後按「結束授課並更新」。';}
+    try{const next=await online.receive(available.envelope,bundle.version);operations.commit();await vault.put('online-version',next.version);bundle=next;available=null;updateNotice='下載與驗證完成。上課結束後按「結束授課並更新」。';}
     catch(error){downloadProgress=null;updateNotice='下載或本機保存未完成，原看板未變更。請檢查網路與磁碟空間後重試。';throw error;}
     downloadProgress=null;return state();
   },
   async importClient(){if(engine.busy||authBusy)throw Error('請等待目前工作完成。');const next=await readJsonFile('installed');if(!next)return state();client=next;session=null;inspection=null;await vault.put('client',client);await vault.put('session',null);return state();},
   async login(){
     if(!client)throw Error('請先完成一次性設定，匯入電腦版 OAuth JSON。');if(authBusy||engine.busy)throw Error('已有工作進行中。');authBusy=true;
-    try{session=await auth.authorize(client,open);inspection=null;await vault.put('session',session);return state();}finally{authBusy=false;}
+    try{
+      const next=await auth.authorize(client,open,{signal:operations.signal});
+      operations.commit();
+      await vault.put('session',next);
+      session=next;inspection=null;
+    }finally{authBusy=false;}
+    return state();
   },
   async logout(){if(engine.busy||authBusy)throw Error('請等待目前工作完成。');session=null;inspection=null;await vault.put('session',null);return state();},
   async projects(){requireAccount();return(await google.projects()).map(p=>({id:p.id,name:p.name}));},
@@ -116,6 +143,7 @@ const actions={
   async update(value){engine.bundle=bundle;const job=await engine.newUpdate(requireAccount(),model.scriptId(value.scriptId),String(value.deploymentId));return runJob(job);},
   async selectTarget(value){
     const target=await inspectTarget({scriptId:model.scriptId(value.scriptId),deploymentId:String(value.deploymentId)});
+    operations.commit();
     await vault.put(targetKey(),target);inspection=null;updateNotice='已記住原看板。請按「檢查更新」；此步驟沒有更新或重建看板。';return state();
   },
   async quickUpdate(){
@@ -125,9 +153,16 @@ const actions={
     const pending=await targetPending(target);
     const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新原雲端看板',message:pending?'接續上次尚未完成的更新？':'現在更新「'+target.title+'」？',detail:'將先保存程式備份，再更新原部署。原網址、登入設定、課程與附件保留；請先讓師生完成目前操作。'});
     if(answer.response!==1)return{canceled:true};
-    if(pending)return runJob(pending);
-    inspection=await inspectTarget(target);
+    // 確認視窗開啟期間可能已有其他電腦更新，不能直接接續先前快照。
+    inspection=null;
+    inspection=await inspectTarget(target,true);
+    const active=await targetPending(target);
+    if(active){
+      if(active.id!==pending?.id)throw Error('更新工作已變更，請重新檢查更新。');
+      return runJob(active);
+    }
     if(model.compareVersions(inspection.version,bundle.version)>=0)return{alreadyCurrent:true};
+    if(pending)throw Error('上次工作已結束，請再按「檢查更新」確認下一版。');
     return actions.update(target);
   },
   async installToolUpdate(){
@@ -136,6 +171,7 @@ const actions={
     const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新 Windows 雲端工具',message:'安裝工具 '+toolAvailable.manifest.version+' 並重新開啟？',detail:'先備份本機加密授權與工作紀錄，再覆蓋安裝。原 Google 看板、網址與課程不變；重新開啟後會自動檢查雲端看板是否也需要更新。'});
     if(answer.response!==1)return{canceled:true};
     const checked=await toolUpdates.verifyCached(toolReady.envelope);
+    operations.commit();
     const {installedScope,launchToolUpdate}=require('./tool-update-launch.cjs');
     const scope=await installedScope(process.execPath);
     await launchToolUpdate({profile:app.getPath('userData'),installer:checked.file,manifest:checked.manifest,executable:process.execPath,scope,runner:path.join(__dirname,'tool-update-runner.ps1'),testProfile:!!testProfile});
@@ -161,7 +197,7 @@ function createWindow(){
   win.webContents.on('will-navigate',(event,url)=>{if(url!==pageUrl)event.preventDefault();});
   win.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false));
   win.loadFile(page);
-  win.on('close',event=>{if(engine.busy||authBusy||actionBusy){event.preventDefault();dialog.showMessageBox(win,{type:'info',message:'目前正在執行 Google 操作，請等待完成後關閉。'});}});
+  allowClose(win,dialog,operations);
 }
 if(!app.requestSingleInstanceLock())app.quit();
 else{
@@ -175,23 +211,31 @@ else{
    if(createHash('sha256').update(bytes).digest('hex')!==integrity.sha256)throw Error('安裝包完整性不符，請重新下載。');
    packagedBundle=bundle=JSON.parse(bytes);
    const {OnlineBundles,compare}=await import('../lib/online-bundles.mjs'),{UPDATE_KEY}=await import('../lib/update-key.mjs');
-   online=new OnlineBundles({directory:path.join(app.getPath('userData'),'cloud-bundles'),key:UPDATE_KEY,toolVersion:app.getVersion(),onProgress:value=>{downloadProgress=value;if(win&&!win.isDestroyed())win.webContents.send('cloud:download',value);}});
+   online=new OnlineBundles({directory:path.join(app.getPath('userData'),'cloud-bundles'),key:UPDATE_KEY,toolVersion:app.getVersion(),fetcher:operations.fetch,onProgress:value=>{downloadProgress=value;if(win&&!win.isDestroyed())win.webContents.send('cloud:download',value);}});
    const {ToolUpdates}=await import('../lib/tool-updates.mjs');
-   toolUpdates=new ToolUpdates({directory:path.join(app.getPath('userData'),'tool-updates'),key:UPDATE_KEY,current:app.getVersion(),onProgress:value=>{downloadProgress=value;if(win&&!win.isDestroyed())win.webContents.send('cloud:download',value);}});
+   toolUpdates=new ToolUpdates({directory:path.join(app.getPath('userData'),'tool-updates'),key:UPDATE_KEY,current:app.getVersion(),fetcher:operations.fetch,onProgress:value=>{downloadProgress=value;if(win&&!win.isDestroyed())win.webContents.send('cloud:download',value);}});
    afterToolUpdate=app.commandLine.hasSwitch('after-tool-update');
-   try{const result=JSON.parse((await fs.readFile(path.join(app.getPath('userData'),'tool-updates','install-result.json'),'utf8')).replace(/^\uFEFF/,''));toolNotice=result.ok&&result.version===app.getVersion()?'Windows 工具已更新至 '+app.getVersion()+'，Google 授權與看板設定保留。':'上次工具更新未完成（'+String(result.code).replace(/[^A-Z_]/g,'').slice(0,40)+'），原資料保留。可重新檢查更新或開啟下載資料夾覆蓋安裝。';}catch{}
+   try{
+     const result=JSON.parse((await fs.readFile(path.join(app.getPath('userData'),'tool-updates','install-result.json'),'utf8')).replace(/^\uFEFF/,''));
+     // 手動覆蓋安裝後，舊版安裝回條不能用來判斷新版失敗。
+     if(result.ok&&result.version===app.getVersion())toolNotice='Windows 工具已更新至 '+app.getVersion()+'，Google 授權與看板設定保留。';
+     else if(!result.version||compare(result.version,app.getVersion())>=0)toolNotice='上次工具更新未完成（'+String(result.code).replace(/[^A-Z_]/g,'').slice(0,40)+'），原資料保留。可重新檢查更新或開啟下載資料夾覆蓋安裝。';
+   }catch{}
    const cached=await vault.get('online-version');
    if(cached)try{if(compare(cached,bundle.version)>0)bundle=await online.load(cached);}catch{updateNotice='先前下載無法驗證，目前使用內附版本。請重新檢查新版。';}
    client=await vault.get('client');session=await vault.get('session');
-   google=new Google(token);engine=new Engine({api:google,store:vault,bundle,open,onChange:notify});
+   google=new Google(token,operations.fetch);engine=new Engine({api:google,store:vault,bundle,open,onChange:notify,wait:operations.wait});
    ipcMain.handle('cloud:action',async(event,{action,value}={})=>{
     if(event.sender!==win?.webContents||event.senderFrame!==win.webContents.mainFrame||event.senderFrame.url!==pageUrl)throw Error('不允許的操作來源。');
+    if(action==='cancel')return{ok:true,value:operations.stop()};
     if(!Object.hasOwn(actions,action))return{ok:false,error:'未知操作。'};
     // 一次只允許一項具狀態的操作；避免連點、背景核對或切帳號彼此交錯。
     if(action==='state')return{ok:true,value:await state()};
-    if(actionBusy)return{ok:false,error:'目前操作仍在進行，請稍候。'};
-    actionBusy=true;
-    try{return{ok:true,value:await actions[action](value)};}catch(error){return{ok:false,error:String(error.message || '操作失敗。').slice(0,600)};}finally{actionBusy=false;}
+    try{return{ok:true,value:await operations.run(action,()=>actions[action](value))};}
+    catch(error){
+      const message=error.name==='TimeoutError'?'連線逾時，請檢查網路後重試。':error.message==='fetch failed'?'無法連線，請檢查網路後重試。':error.message;
+      return{ok:false,error:String(message||'操作失敗。').slice(0,600)};
+    }
    });
    createWindow();
   }catch(error){dialog.showErrorBox('MyPad 安裝工具無法啟動',error.message);app.quit();}

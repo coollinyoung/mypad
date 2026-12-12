@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-13",
+  "version": "0.1.13",
+  "boardVersion": "0.2.82",
+  "documentationRevision": 2,
+  "windowsX64": {
+    "schema": 1,
+    "product": "mypad-cloud-installer",
+    "version": "0.1.13",
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-Cloud-Installer-0.1.13-x64.exe",
+    "bytes": 126300989,
+    "sha256": "e7247860f4d4f7c11c52934b40c9cc74cd910bd708cb886042502aa7febe7a24"
+  },
+  "authenticode": false,
+  "updateManifestSignatureVerified": true,
+  "tests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "packagedSourcesCompared": 26,
+  "packagedChecks": [
+    "OAuth loopback cancelled, closed or timed out",
+    "Electron BrowserWindow close while login/check/download pending",
+    "Superseded update history with verified matching package or completed job"
+  ],
+  "testScope": "Local isolation and simulated Google responses. See separate installed tool record for live checks.",
+  "studentCrossDevice": "skipped"
+}

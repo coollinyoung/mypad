@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "cloudVersion": "0.2.82",
+  "windowsTool": "0.1.13",
+  "documentationRevision": 2,
+  "materialsCommit": "13b4e73cd86bfbd24c9e6894526afbd8f48f3f69",
+  "notes": "Public assets downloaded and checked by SHA-256. This receipt is generated after publication and excluded from the archive.",
+  "latest": "cloud-installer-v0.1.13",
+  "releaseBodiesMatchGit": true,
+  "publicCore": {
+    "commit": "38748a3e797e15aca22c075065569fc3938de122",
+    "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.13",
+    "tag": "cloud-installer-v0.1.13",
+    "draft": false,
+    "prerelease": false,
+    "assets": [
+      {
+        "name": "MyPad-Cloud-Installer-0.1.13-x64.exe",
+        "bytes": 126300989,
+        "sha256": "e7247860f4d4f7c11c52934b40c9cc74cd910bd708cb886042502aa7febe7a24",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-Cloud-Installer-0.1.13-x64.exe"
+      },
+      {
+        "name": "MyPad-Cloud-Installer-Guide.html",
+        "bytes": 17097,
+        "sha256": "16b578b8edb264157f80c98a4b77c1d88deb73edd3c252607e34e1ccb1c2ca43",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-Cloud-Installer-Guide.html"
+      },
+      {
+        "name": "cloud-installer-v0.1.13-validation.json",
+        "bytes": 987,
+        "sha256": "6e8350625d0e3298da6818ee95fa6e2d547763747879d18d179334ac0c5ea7a2",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/cloud-installer-v0.1.13-validation.json"
+      },
+      {
+        "name": "tool-stable.json",
+        "bytes": 431,
+        "sha256": "93f0e0df3e1118c3cf9b14477c8dd97cede46dfe0dafe07d86ff1735bf7d169a",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/tool-stable.json"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 391,
+        "sha256": "b8d99f45949d4e54ae7af7aee8def6b6c96667f65ba756cae8db77b8dfcd45b2",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/SHA256SUMS.txt"
+      }
+    ]
+  },
+  "publicAdditions": [
+    {
+      "commit": "13b4e73cd86bfbd24c9e6894526afbd8f48f3f69",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.82",
+      "tag": "v0.2.82",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "MyPad-v0.2.82-docs-r2.zip",
+          "bytes": 14684292,
+          "sha256": "744d6fed6f81248411b080cae12c28085c8b5ea42912e51513975949ccd70025",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/MyPad-v0.2.82-docs-r2.zip"
+        },
+        {
+          "name": "MyPad-v0.2.82-docs-r2.zip.sha256",
+          "bytes": 92,
+          "sha256": "b937bd0b1f6c77b19e7eb223f3b68db5ceab40c1f7b52dc44ff9c1fe7ba17356",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/MyPad-v0.2.82-docs-r2.zip.sha256"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.82-docs-r2.zip",
+          "bytes": 12802013,
+          "sha256": "15649dd691e786482da8ee5674365bb7a942373a0486e38c9b3175d3bd841054",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/MyPad-Workshop-v0.2.82-docs-r2.zip"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.82-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "cb39e4df59c233879024b2273552556b9128b3c9728121c2c2a886b68f9ff6f6",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/MyPad-Workshop-v0.2.82-docs-r2.zip.sha256"
+        },
+        {
+          "name": "cloud-installer-v0.1.13-installed.json",
+          "bytes": 1243,
+          "sha256": "572221105a4e0915466cb5589a68a5cb7b75606f0c33bb90b00cfca9c611bc07",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/cloud-installer-v0.1.13-installed.json"
+        },
+        {
+          "name": "cloud-installer-v0.1.13-acceptance.md",
+          "bytes": 2119,
+          "sha256": "d00a4ed3da26792a0d52bcee27ef438112ca60c449e3148a580edeb74affdb24",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/cloud-installer-v0.1.13-acceptance.md"
+        },
+        {
+          "name": "SHA256SUMS-docs-r2.txt",
+          "bytes": 609,
+          "sha256": "020f461500622ff7c857dd684e9a076aba8369780a93b430efd0aebac38e9fcc",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.82/SHA256SUMS-docs-r2.txt"
+        }
+      ]
+    },
+    {
+      "commit": "13b4e73cd86bfbd24c9e6894526afbd8f48f3f69",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.13",
+      "tag": "cloud-installer-v0.1.13",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "MyPad-v0.2.82-docs-r2.zip",
+          "bytes": 14684292,
+          "sha256": "744d6fed6f81248411b080cae12c28085c8b5ea42912e51513975949ccd70025",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-v0.2.82-docs-r2.zip"
+        },
+        {
+          "name": "MyPad-v0.2.82-docs-r2.zip.sha256",
+          "bytes": 92,
+          "sha256": "b937bd0b1f6c77b19e7eb223f3b68db5ceab40c1f7b52dc44ff9c1fe7ba17356",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-v0.2.82-docs-r2.zip.sha256"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.82-docs-r2.zip",
+          "bytes": 12802013,
+          "sha256": "15649dd691e786482da8ee5674365bb7a942373a0486e38c9b3175d3bd841054",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-Workshop-v0.2.82-docs-r2.zip"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.82-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "cb39e4df59c233879024b2273552556b9128b3c9728121c2c2a886b68f9ff6f6",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-Workshop-v0.2.82-docs-r2.zip.sha256"
+        },
+        {
+          "name": "cloud-installer-v0.1.13-installed.json",
+          "bytes": 1243,
+          "sha256": "572221105a4e0915466cb5589a68a5cb7b75606f0c33bb90b00cfca9c611bc07",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/cloud-installer-v0.1.13-installed.json"
+        },
+        {
+          "name": "cloud-installer-v0.1.13-acceptance.md",
+          "bytes": 2119,
+          "sha256": "d00a4ed3da26792a0d52bcee27ef438112ca60c449e3148a580edeb74affdb24",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/cloud-installer-v0.1.13-acceptance.md"
+        },
+        {
+          "name": "MyPad-workshop-blue.html",
+          "bytes": 9437020,
+          "sha256": "5ccf38a2ce38dc7c0a54de3a0dfb6aa33285eee055f1f36c1cbaca2ffa5de317",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-workshop-blue.html"
+        },
+        {
+          "name": "MyPad-workshop-green.html",
+          "bytes": 9419647,
+          "sha256": "3ca1293002378466da7664f9bd7031afa92113b169b9f0e631ee5c3fe6add87c",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/MyPad-workshop-green.html"
+        },
+        {
+          "name": "SHA256SUMS-docs-r2.txt",
+          "bytes": 792,
+          "sha256": "ef653cec480a2ff121825df4e5e2ad05d04a27c3c11cbf46d58bd3f9b1d1fe80",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.13/SHA256SUMS-docs-r2.txt"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://coollinyoung.github.io/mypad/",
+      "bytes": 40765,
+      "sha256": "8bd17956f5a3b872f51882160a3a64aa50746c284166fd8fd27154b145dc67ae"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/cloud-installer/",
+      "bytes": 17097,
+      "sha256": "16b578b8edb264157f80c98a4b77c1d88deb73edd3c252607e34e1ccb1c2ca43"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html",
+      "bytes": 9437020,
+      "sha256": "5ccf38a2ce38dc7c0a54de3a0dfb6aa33285eee055f1f36c1cbaca2ffa5de317"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html",
+      "bytes": 9419647,
+      "sha256": "3ca1293002378466da7664f9bd7031afa92113b169b9f0e631ee5c3fe6add87c"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Workshop-v0.2.82-docs-r2.zip",
+      "bytes": 12802013,
+      "sha256": "15649dd691e786482da8ee5674365bb7a942373a0486e38c9b3175d3bd841054"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+      "bytes": 12802013,
+      "sha256": "15649dd691e786482da8ee5674365bb7a942373a0486e38c9b3175d3bd841054"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/updates/tool-stable.json",
+      "bytes": 431,
+      "sha256": "93f0e0df3e1118c3cf9b14477c8dd97cede46dfe0dafe07d86ff1735bf7d169a"
+    },
+    {
+      "url": "https://coollinyoung.github.io/mypad/updates/stable.json",
+      "bytes": 426,
+      "sha256": "238d5e9691917aa27f8aca99b7a2f99f372e5c6e2f6438b4f00db6f6dd6da077"
+    }
+  ],
+  "raw": [
+    {
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/README.md",
+      "bytes": 25105,
+      "sha256": "27386e97eb7b611f53d46006d6b48578036b98fffedd8d0f046afecad698c7cd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/AI-HANDOFF-PROMPT.md",
+      "bytes": 14823,
+      "sha256": "c4661279056926b09c1ebe9c39a5af6e3ee680736e8df9a1c7451cb49b7b2822"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/AI-HANDOFF.md",
+      "bytes": 53925,
+      "sha256": "7a363ad7e95075068b9d95e2d553213ca85254c2bc845f301db9cde868f6a88b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/FINAL-DELIVERY.md",
+      "bytes": 8772,
+      "sha256": "442df42607b8f7afa288c2da1d9eb9b4e37924add9a003032592beae46dca5cc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/releases/cloud-installer-v0.1.13-acceptance.md",
+      "bytes": 2119,
+      "sha256": "d00a4ed3da26792a0d52bcee27ef438112ca60c449e3148a580edeb74affdb24"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/releases/cloud-installer-v0.1.13-installed.json",
+      "bytes": 1243,
+      "sha256": "572221105a4e0915466cb5589a68a5cb7b75606f0c33bb90b00cfca9c611bc07"
+    }
+  ],
+  "archiveVerification": {
+    "teacherFiles": 31,
+    "changed": [
+      "MyPad-v0.2.82/INSTALL.html",
+      "MyPad-v0.2.82/INSTALLER-REPORT.json",
+      "MyPad-v0.2.82/README.txt",
+      "MyPad-v0.2.82/TEST-REPORT.txt",
+      "MyPad-v0.2.82/VALIDATION.txt",
+      "MyPad-v0.2.82/SHA256SUMS.txt"
+    ],
+    "identicalSignedDeploymentSources": 3,
+    "offlineFiles": 135,
+    "verifiedOfflineManifestEntries": 134,
+    "identicalGitFiles": 133,
+    "offlineStartLinks": true
+  },
+  "checks": {
+    "installerTests": 103,
+    "boardTests": 737,
+    "slidesPerEdition": 102,
+    "browserSpotCheck": {
+      "editions": [
+        "blue",
+        "green"
+      ],
+      "slides": [
+        6,
+        86,
+        89,
+        92,
+        101
+      ],
+      "viewport": [
+        "1440x900",
+        "390x844"
+      ]
+    },
+    "signedToolFeed": {
+      "from": "0.1.11",
+      "offered": "0.1.13",
+      "repeatUpdate": false
+    },
+    "signedBoardFeed": {
+      "current": "0.2.82",
+      "repeatUpdate": false
+    }
+  },
+  "installationAndReadOnlyChecks": {
+    "date": "2026-12-13",
+    "scope": "Windows 0.1.13 / cloud 0.2.82 / docs r2",
+    "windows": {
+      "from": "0.1.11",
+      "to": "0.1.13",
+      "installed": true,
+      "installedArchiveMatchesBuild": true,
+      "downloadMatchesManifest": true,
+      "verifiedBackupFiles": 31,
+      "encryptedFiles": 31,
+      "changesSinceLaunch": [
+        "session"
+      ],
+      "changesSinceDownload": [
+        "session"
+      ],
+      "changesSinceLoginTest": []
+    },
+    "installedLoginCancel": {
+      "controlsReenabled": true,
+      "changedEncryptedFiles": 0,
+      "newIdentityAuthorized": false
+    },
+    "isolatedWindow": {
+      "mockGoogle": true,
+      "accessDenied": true,
+      "cancel": true,
+      "escape": true,
+      "timeoutSeconds": 120,
+      "closeWhileWaiting": true,
+      "testDataUnchanged": true
+    },
+    "cloud": {
+      "sameUrl": true,
+      "version": "0.2.82",
+      "googleVersion": 21,
+      "sameAccess": true,
+      "sameScopes": true,
+      "sameContent": true,
+      "sameCourseFiles": true,
+      "previousCount": 9,
+      "count": 9,
+      "writes": 0,
+      "comparison": "v0.2.82 deployed baseline, metadata and available checksums",
+      "httpBefore": 200,
+      "httpAfter": 200,
+      "returnedPageUnchanged": true
+    },
+    "studentCrossDevice": "skipped",
+    "otherTest": "stopped"
+  },
+  "scope": {
+    "standaloneEditionsChanged": false,
+    "studentCrossDevice": "skipped",
+    "ilovecoollin": "stopped"
+  }
+}

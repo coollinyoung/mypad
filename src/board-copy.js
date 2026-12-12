@@ -113,6 +113,7 @@ export function cloneTeachingBoard(source, identity, raw, now) {
         ...cloneStickyNotes(p, identity, id, now),
         copiedFromName: p.copiedFromName || p.authorName,
         title: p.title,
+        ...(p.mapPin ? { mapPin: { ...p.mapPin } } : {}),
         ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
         body: p.body,
         sectionId,

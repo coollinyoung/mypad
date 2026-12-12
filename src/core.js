@@ -1,3 +1,4 @@
+import { validMapPin, sameMapPin } from './map-pin.js';
 /**
  * 【繁體中文註解版】共學牆的業務規則中心（瀏覽器與伺服器共用）
  * 這裡只操作傳入的看板物件，不直接呼叫 Drive 或修改 DOM。伺服器先驗證登入，再把可信的 identity 傳入；畫面上的角色標籤不能替代這一層檢查。
@@ -489,12 +490,14 @@ function samePoll(a, b) {
  * postContent — 驗證貼文欄位、本文、連結、附件、投票與白板草稿，產生允許保存的欄位。不要直接將未檢查的 input 合併進貼文。
  */
 function postContent(b, identity, input, postId) {
-  const scheduling = {};
+  const postOptions = {};
+  if (!validMapPin(input.mapPin)) fail('INVALID_INPUT', '請重新選擇地圖位置與顏色。');
+  if (input.mapPin !== undefined) postOptions.mapPin = input.mapPin ? { ...input.mapPin } : null;
   if (input.displayWindow !== undefined) {
     if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有老師可以設定貼文顯示時間。');
     const w = input.displayWindow;
     if (!validDisplayWindow(w)) fail('INVALID_INPUT', '請確認顯示時間，停止時間必須晚於開始時間。');
-    scheduling.displayWindow = w ? { startAt: w.startAt || null, endAt: w.endAt || null } : null;
+    postOptions.displayWindow = w ? { startAt: w.startAt || null, endAt: w.endAt || null } : null;
   }
   const title = content(input.title, 120, '標題', true),
     body = content(input.body, 10000, '內文');
@@ -518,7 +521,8 @@ function postContent(b, identity, input, postId) {
   if (typeof whiteboardEnabled !== 'boolean') fail('INVALID_INPUT', '白板設定不正確。');
   if (!whiteboardEnabled && existing?.stickyNotes?.length)
     fail('WHITEBOARD_HAS_NOTES', '白板已有便利貼，請保留白板以免遺失討論內容。');
-  if (!body && !attachmentIds.length && !normalizedLinks.length && !poll && !whiteboardEnabled)
+  const mapPin = input.mapPin === undefined ? existing?.mapPin : input.mapPin;
+  if (!body && !mapPin && !attachmentIds.length && !normalizedLinks.length && !poll && !whiteboardEnabled)
     fail('INVALID_INPUT', '請填寫內容、加入附件或建立投票。');
   const attachments = attachmentIds.map((id) => {
     const a = (b.assets || []).find((a) => a.id === id);
@@ -555,7 +559,7 @@ function postContent(b, identity, input, postId) {
     poll,
     photoLayout,
     whiteboardEnabled,
-    ...scheduling,
+    ...postOptions,
     ...draft,
   };
 }
@@ -579,6 +583,7 @@ function sameContent(post, fields) {
   return (
     (fields.stickyDraftSignature === undefined ||
       post.stickyDraftSignature === fields.stickyDraftSignature) &&
+    (fields.mapPin === undefined || sameMapPin(post.mapPin, fields.mapPin)) &&
     (fields.displayWindow === undefined ||
       (post.displayWindow?.startAt === fields.displayWindow?.startAt &&
        post.displayWindow?.endAt === fields.displayWindow?.endAt)) &&
@@ -1308,6 +1313,7 @@ function boardView(board, identity, owner) {
         title: p.title,
         body: p.body,
         sectionId: p.sectionId,
+        ...(p.mapPin ? { mapPin: { ...p.mapPin } } : {}),
         ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
         pinned: p.pinned === true,
         recommended: p.recommended === true,

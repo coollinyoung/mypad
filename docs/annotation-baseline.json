@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.80",
+  "sourceVersion": "0.2.81",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release adds 110 board backgrounds. 735 tests passed with simulated Google services. See release validation for live checks.",
+  "note": "Appearance preview shows the same color with the settings open and closed. 735 tests passed with simulated Google services. See release validation for live checks.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "3dc99774f50bcf4eb4cc620a6180407ee4e79ed42ec09e228141a0d76a4fe3dd",
+      "semanticSha256": "d56a86018affbae0b9e3bd9ed606ac953d6d3eaf022ec6b0abf91e05e7781052",
       "annotatedBytes": 59641
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "1ec4c1443647580a4e55d6fc652712f9ed800b221258a9f8522e4d09067c1920",
+      "semanticSha256": "755d735202e40c29026aa60eba620f758dafa49e108e095cc39639502d28877b",
       "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,7 +522,7 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "57b51e9e049bd4cf0db1e60f4b72cfc962be904c65508c8c0036bff866300a0e",
+      "semanticSha256": "6435961a42d6238fcb635873707f0e2042eeb6b35e5264130bee4ca72c712980",
       "annotatedBytes": 7411
     },
     {
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "74dff0a03070f421d142086d5ccea0e247f1ad4e07406f27e11e045449662425",
+      "semanticSha256": "ff24689562d17892592b72c477180b274dec5c46b78d9b9d65de4932dc7f031a",
       "annotatedBytes": 3387,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -593,25 +593,15 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/appearance-client.js",
-    "src/background-photos.js",
-    "src/background-picker.js",
-    "src/backgrounds.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
-    "tools/teacher-package.mjs",
-    "src/background-art.js"
+    "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
-    "src/appearance-client.js",
-    "src/background-photos.js",
-    "src/background-picker.js",
-    "src/backgrounds.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
-    "tools/teacher-package.mjs",
-    "src/background-art.js"
+    "tools/teacher-package.mjs"
   ]
 }

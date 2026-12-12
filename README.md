@@ -8,7 +8,15 @@
 
 **[最終交付清單：GitHub、Windows 工具、安裝說明、雙配色簡報與離線包](docs/FINAL-DELIVERY.md)** — 集中保存本次正式版網址，並附可直接轉分享給其他老師的文字。
 
-## v0.2.79 正式版 · 貼文排程與看板外觀
+## v0.2.80 正式版 · 110 款看板背景
+
+開啟看板右上角的齒輪，選「看板外觀」，往下捲到「背景設定」。先選分類，再點縮圖。勾號表示目前選用的背景，等「已保存」出現後即可關閉。
+
+內建 42 個純色、18 個漸層、18 個紋理、20 張照片與 12 幅插畫。照片新增 17 張，包含留白較多的海面、雲朵與霧山。原有三張照片仍可選，舊看板會沿用原背景。
+
+切換分類只會瀏覽，點選縮圖才會套用並自動儲存，全班同步。滑鼠停留可看名稱。也可在「純色」自訂顏色、在「自訂」上傳圖片，或按「恢復預設背景」。
+
+[110 款背景圖庫教學](https://github.com/coollinyoung/mypad/blob/main/docs/BACKGROUND-GALLERY.md) · [簡報操作示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-99)
 
 老師新增或編輯自己的貼文時，展開主題下方的「顯示時間」，依臺北時間設定「開始顯示」和「停止顯示」。開始留白就立即顯示，停止留白就持續顯示。
 
@@ -28,11 +36,11 @@
 
 [圖文說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-96) · [下載與交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
 
-**[下載 Windows 雲端工具 0.1.8](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.8/MyPad-Cloud-Installer-0.1.8-x64.exe)** · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/) · [雲端 v0.2.79 說明](docs/releases/v0.2.79.md)
+**[下載 Windows 雲端工具 0.1.9](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.9/MyPad-Cloud-Installer-0.1.9-x64.exe)** · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/) · [雲端 v0.2.80 說明](docs/releases/v0.2.80.md)
 
-使用 0.1.5 至 0.1.7 的老師可在 Windows 雲端工具選「軟體更新」→「檢查更新」，下載並驗證，下課後按「結束授課並更新」。工具重新開啟後，確認將新版套用至原有看板。0.1.4 或更舊工具請先用相同 Windows 帳號覆蓋安裝 0.1.8。沿用原部署與網址，不要重新建立或執行首次設定。其他老師的獨立部署需各自更新。 工具沿用 MyPad 專用瀏覽器。[線上更新說明](docs/ONLINE-UPDATES.md)
+使用 0.1.5 至 0.1.8 的老師可在 Windows 雲端工具選「軟體更新」→「檢查更新」，下載並驗證，下課後按「結束授課並更新」。工具重新開啟後，確認將新版套用至原有看板。0.1.4 或更舊工具請先用相同 Windows 帳號覆蓋安裝 0.1.9。沿用原部署與網址，不要重新建立或執行首次設定。其他老師的獨立部署需各自更新。 工具沿用 MyPad 專用瀏覽器。[線上更新說明](docs/ONLINE-UPDATES.md)
 
-目前發布 **v0.2.79 教師部署包**。本版沿用 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
+目前發布 **v0.2.80 教師部署包**。本版沿用 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
 
 [直接入口與資料保留轉換指引](docs/GOOGLE-ONLY-ENTRY.md)。本版自動測試使用模擬 Google 服務，另已完成原教師的真實 Google 登入、原部署更新與透明底列驗收；未重做學生真人手機登入，也未切換其他 PCPS 線上設定。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
@@ -61,7 +69,7 @@ v0.2.70 補齊同包版本、Index 大小寫與 Google 來源提示列的處理�
 
 ## 教師研習簡報與離線教材（免登入）
 
-雲端 v0.2.79（文件修訂 1），Windows 雲端工具 0.1.8：工具與看板共用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」流程，保留原網址、Google 授權、課程與附件。 [下載完整離線包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.8/MyPad-Workshop-v0.2.79-docs-r1.zip)。
+雲端 v0.2.80（文件修訂 1），Windows 雲端工具 0.1.9：工具與看板共用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」流程，保留原網址、Google 授權、課程與附件。 [下載完整離線包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.9/MyPad-Workshop-v0.2.80-docs-r1.zip)。
 
 **[公開研習網站：觀看簡報與下載教材](https://coollinyoung.github.io/mypad/)**
 
@@ -71,16 +79,16 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
-- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.8/MyPad-Workshop-v0.2.79-docs-r1.zip)
-- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.8/MyPad-Workshop-v0.2.79-docs-r1.zip.sha256)
+- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.9/MyPad-Workshop-v0.2.80-docs-r1.zip)
+- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.9/MyPad-Workshop-v0.2.80-docs-r1.zip.sha256)
 
-適合 **2 小時的教師研習**，兩版皆有 100 頁；第 83–85 頁新增三項安裝排錯。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
+適合 **2 小時的教師研習**，兩版皆有 101 頁；第 83–85 頁新增三項安裝排錯。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-[AI 接手提示詞](docs/AI-HANDOFF-PROMPT.md) · [工作交接](docs/AI-HANDOFF.md) · [本版驗收](docs/releases/v0.2.79-validation.json)
+[AI 接手提示詞](docs/AI-HANDOFF-PROMPT.md) · [工作交接](docs/AI-HANDOFF.md) · [本版驗收](docs/releases/v0.2.80-validation.json)
 
-2026-12-12 · MyPad 雲端版 v0.2.79 · Windows 雲端工具 0.1.8 · 文件修訂 1。雙配色簡報各 100 頁，第 96 頁說明隱藏欄位，第 97–98 頁介紹貼文排程與看板外觀。
+2026-12-12 · MyPad 雲端版 v0.2.80 · Windows 雲端工具 0.1.9 · 文件修訂 1。雙配色簡報各 101 頁，第 96 頁說明隱藏欄位，第 97–98 頁介紹貼文排程與看板外觀，第 99 頁示範背景圖庫。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 
@@ -100,12 +108,12 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 ## 手動安裝替代方案：教師部署包（不需建置）
 
-**[下載 MyPad v0.2.79 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.79/MyPad-v0.2.79.zip)**
+**[下載 MyPad v0.2.80 教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.80/MyPad-v0.2.80.zip)**
 
-[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.79) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.79/MyPad-v0.2.79.zip.sha256)
+[版本說明與附件](https://github.com/coollinyoung/mypad/releases/tag/v0.2.80) · [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.80/MyPad-v0.2.80.zip.sha256)
 
-1. 下載上方的 **MyPad-v0.2.79.zip**，完整解壓縮到電腦上的資料夾。
-2. 進入解壓縮後的 **MyPad-v0.2.79** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
+1. 下載上方的 **MyPad-v0.2.80.zip**，完整解壓縮到電腦上的資料夾。
+2. 進入解壓縮後的 **MyPad-v0.2.80** 資料夾，用電腦版 **Chrome 或 Edge** 開啟 **START.html**。請先解壓縮，不要在 ZIP 預覽內直接執行。
 3. 依安裝精靈完成四步：「建立 MyPad → Google 登入 → Drive 選檔 → 套用並開啟」。每位老師使用自己的 Google 帳號與部署設定。
 4. 在最後一步執行暫存設定程式、完成 Google 授權，刪除暫存 **Setup.gs** 後發布新版本，再按「開啟我的 MyPad」。
 5. 教師登入後先到「我的看板」，點選課程卡片，或按「建立空白看板」準備新課程。進入課程後才開啟齒輪，設定背景與功能、取得學生分享連結與六位數班級代碼。
@@ -114,7 +122,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 想先看介面可開啟包內 **PREVIEW.html**；它是示範資料，不會保存至 Google Drive。既有看板升級請看 **INSTALL.html** 的升級指引。既有看板改用直接入口前須新增 /exec 回跳 URI；更早版本另須依指引初始化背景補送。
 
-GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.79.zip**。
+GitHub 自動提供的 **Source code (zip)**／**Source code (tar.gz)** 及 **Code → Download ZIP** 都是供閱讀與開發的原始碼；教師安裝請選上方明確命名的 **MyPad-v0.2.80.zip**。
 
 ## 可以做什麼
 
@@ -164,7 +172,7 @@ npm run preview
 npm run package
 ```
 
-此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.79.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
+此命令先建置、執行自動測試，再輸出 `release/MyPad-v0.2.80.zip` 與 SHA-256。老師解壓縮後開啟 `START.html`，依四步驟完成設定。OAuth 授權、Google 存取設定及學校管理員限制等必要操作仍須由帳號持有人完成。
 
 ## 從哪些檔案開始
 
@@ -213,7 +221,7 @@ GitHub 只提供程式與教材下載；教師無須擁有 GitHub 帳號。看�
 
 ## 驗證範圍與限制
 
-雲端程式 732 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已比對工具 0.1.8 內含的 v0.2.79 程式。以 Chrome 離線預覽驗證貼文定時出現、到期隱藏、清除時間後重現及學生檢視。原 Google 部署從第 17 版更新至第 18 版，先備份並讀回核對。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回頁面的腳本與樣式符合本版。未重做正式帳號互動或 Windows 實機自動升級。
+雲端程式 735 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已比對工具 0.1.9 內含的 v0.2.80 程式。以 Chrome 離線預覽核對 110 款背景、照片與插畫載入、鍵盤操作及窄螢幕排版。兩套 101 頁簡報均已檢查新增的圖庫頁。原 Google 部署從第 18 版更新至第 19 版，先備份並讀回核對。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回頁面的腳本與樣式符合本版。未重做正式帳號互動或 Windows 實機自動升級。
 - 自動測試使用虛構身分及模擬 Google 服務。最新執行結果見 [驗證記錄](docs/VALIDATION.md)。
 - 先前版本的 250 個虛擬學生線上實測：250／250 份答案完整存入 Drive，無缺漏或重複。收到保存確認的中位數 215.3 秒、P95 474.8 秒、最慢 587.8 秒（約 9 分 48 秒）。老師改題後全班最慢 25.4 秒更新，清空後最慢 21.2 秒更新；同步時間由教師操作起算。未達 5 秒同步，未涵蓋 250 個真實 Google 登入或完整瀏覽器繪圖。 詳見 [容量測試結果](docs/WORD-CLOUD-RELIABILITY.md)。
 - 單檔上限 100 MiB、單篇附件合計 1 GiB；相片集最多 20 張。介面將二進位容量簡寫為 MB／GB。

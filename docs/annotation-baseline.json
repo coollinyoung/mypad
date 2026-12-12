@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.79",
+  "sourceVersion": "0.2.80",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release adds post scheduling, authorization and timed refresh, board widths, fonts and appearance auto-save. 732 tests passed with simulated Google services. See release validation for live checks.",
+  "note": "Release adds 110 board backgrounds. 735 tests passed with simulated Google services. See release validation for live checks.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -41,8 +41,8 @@
     },
     {
       "path": "src/appearance-client.js",
-      "semanticSha256": "59de86715a8c823268860ac391d04ac7bda79fa2474103655dd853f191751e9b",
-      "annotatedBytes": 19556
+      "semanticSha256": "c49cc7212b1c71d35bc6b7c2ccb882d2a5f09183afdbb96e929481132a38252d",
+      "annotatedBytes": 19420
     },
     {
       "path": "src/attachments.gs",
@@ -51,18 +51,18 @@
     },
     {
       "path": "src/background-photos.js",
-      "semanticSha256": "c1a80f2ef8c990a43039056632b9a8b8ca7068637b1ffedabd60a61168eb7885",
-      "annotatedBytes": 656
+      "semanticSha256": "569b2865e3b1e8bac3171ce8c168ddc801aac2df4f53f3b3eed7a14c22d91472",
+      "annotatedBytes": 2184
     },
     {
       "path": "src/background-picker.js",
-      "semanticSha256": "6b9a33d6392d3f8ccd8627b06529f6d602944f672650e2fb96154226a56aa6ff",
-      "annotatedBytes": 4305
+      "semanticSha256": "57f8a1ebf0be9b4e87a79c9f311acb7aadffa49fbbad21b3faaecb3f4316ce6e",
+      "annotatedBytes": 5795
     },
     {
       "path": "src/backgrounds.js",
-      "semanticSha256": "715ce4efb9d550bb704160b974a80d726b7d124f79da0f372465c8e6d3285cc3",
-      "annotatedBytes": 8019
+      "semanticSha256": "3ad5eaf1168477aa906c021f13e3490111302ba9ee5bd7838ba3dade6b15a785",
+      "annotatedBytes": 17370
     },
     {
       "path": "src/board-copy-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "cf1686343c70eff3750a2c40bb5c47c5b6819420d434421def3e201fdfe02c24",
+      "semanticSha256": "3dc99774f50bcf4eb4cc620a6180407ee4e79ed42ec09e228141a0d76a4fe3dd",
       "annotatedBytes": 59641
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "42f65d22cb0b6f33c73fde38effb297587a7dc70e716d9df87f4214f032dee43",
+      "semanticSha256": "1ec4c1443647580a4e55d6fc652712f9ed800b221258a9f8522e4d09067c1920",
       "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,7 +522,7 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "72cc9a20c524726e8fcac280fc255cf0622d63e9056ff4f5912f3e8c151b6bdd",
+      "semanticSha256": "57b51e9e049bd4cf0db1e60f4b72cfc962be904c65508c8c0036bff866300a0e",
       "annotatedBytes": 7411
     },
     {
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "fdba4017ad6f6dfc5c947db67495461defbb0c65dcac73a27836acf5e6ec6bd7",
-      "annotatedBytes": 3330,
+      "semanticSha256": "74dff0a03070f421d142086d5ccea0e247f1ad4e07406f27e11e045449662425",
+      "annotatedBytes": 3387,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -585,52 +585,33 @@
       "path": "src/post-time-client.js",
       "semanticSha256": "586b085bbb7478dd60974e184496adc6124d1f9339c197aa019be73962a59f72",
       "annotatedBytes": 4634
+    },
+    {
+      "path": "src/background-art.js",
+      "semanticSha256": "43d1749f6d102c21751cb127d2a52f6e8cc8383b8dbdc20afb64e5a9cea2a00b",
+      "annotatedBytes": 7068
     }
   ],
   "changedFromPreviousBaseline": [
     "src/appearance-client.js",
+    "src/background-photos.js",
+    "src/background-picker.js",
     "src/backgrounds.js",
-    "src/board-copy.js",
-    "src/client.js",
-    "src/copy-client.js",
-    "src/copying.js",
-    "src/core.js",
-    "src/course-package.js",
-    "src/menu-client.js",
-    "src/peer-review.js",
-    "src/post-viewer.js",
     "src/server.gs",
-    "src/share-client.js",
-    "src/share-data.js",
-    "src/sticky-board.js",
-    "preview/demo.js",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
     "tools/teacher-package.mjs",
-    "src/post-time.js",
-    "src/post-time-client.js"
+    "src/background-art.js"
   ],
   "reviewedFunctionalChanges": [
     "src/appearance-client.js",
+    "src/background-photos.js",
+    "src/background-picker.js",
     "src/backgrounds.js",
-    "src/board-copy.js",
-    "src/client.js",
-    "src/copy-client.js",
-    "src/copying.js",
-    "src/core.js",
-    "src/course-package.js",
-    "src/menu-client.js",
-    "src/peer-review.js",
-    "src/post-viewer.js",
     "src/server.gs",
-    "src/share-client.js",
-    "src/share-data.js",
-    "src/sticky-board.js",
-    "preview/demo.js",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
     "tools/teacher-package.mjs",
-    "src/post-time.js",
-    "src/post-time-client.js"
+    "src/background-art.js"
   ]
 }

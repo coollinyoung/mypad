@@ -1,6 +1,6 @@
 {
   "name": "mypad-cloud-installer",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "description": "MyPad 雲端安裝與更新工具：首次設定、原網址更新與版本復原",
   "author": "coollinyoung",

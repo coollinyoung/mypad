@@ -1,0 +1,75 @@
+{
+  "version": "0.2.80",
+  "date": "2026-12-12",
+  "feature": "background-gallery",
+  "tests": {
+    "passed": 735,
+    "failed": 0,
+    "googleServices": "mocked"
+  },
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "windowsTool": {
+    "packedVersion": "0.1.9",
+    "payloadVersion": "0.2.80",
+    "payloadChecked": true,
+    "installer": {
+      "bytes": 126293047,
+      "sha256": "ad256e9956820ad82c502c17325b30865892380ca7bda4007945035c71b6e501"
+    },
+    "slides": [
+      {
+        "theme": "blue",
+        "count": 101,
+        "page": 99,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      },
+      {
+        "theme": "green",
+        "count": 101,
+        "page": 99,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      }
+    ],
+    "tests": {
+      "passed": 73,
+      "failed": 0
+    }
+  },
+  "live": {
+    "version": "0.2.80",
+    "googleVersion": 19,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameRawSnapshot": true,
+    "sameCanonicalFiles": true,
+    "changedCount": 0,
+    "removedCount": 0,
+    "writeRequests": 0,
+    "previousDeployment": 18,
+    "encryptedBackupReadBack": true,
+    "unchangedDriveEntries": 9,
+    "httpStatus": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "backgroundGallery": true
+  },
+  "gallery": {
+    "solid": 42,
+    "gradient": 18,
+    "texture": 18,
+    "photo": 20,
+    "art": 12,
+    "total": 110
+  },
+  "summary": "雲端程式 735 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已比對工具 0.1.9 內含的 v0.2.80 程式。以 Chrome 離線預覽核對 110 款背景、照片與插畫載入、鍵盤操作及窄螢幕排版。兩套 101 頁簡報均已檢查新增的圖庫頁。原 Google 部署從第 18 版更新至第 19 版，先備份並讀回核對。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回頁面的腳本與樣式符合本版。未重做正式帳號互動或 Windows 實機自動升級。"
+}

@@ -13,11 +13,11 @@ function setup(custom,{stored,appearance={revision:1,background:null},role='teac
  return{node,state,ui,saved,calls,submit:()=>node('appearanceForm').onsubmit({preventDefault(){}}),pick:(type,index=0)=>node('background-options-'+type).children[index].onclick()};
 }
 test('background categories switch without changing selection; a choice paints the wall and flushes on closing settings',async()=>{
- const s=setup();assert.equal(s.node('backgroundTabs').children.length,5);s.node('background-tab-gradient').onclick();assert.equal(s.node('saveAppearance').disabled,true);assert.equal(s.calls.length,0);
+ const s=setup();assert.equal(s.node('backgroundTabs').children.length,6);s.node('background-tab-gradient').onclick();assert.equal(s.node('saveAppearance').disabled,true);assert.equal(s.calls.length,0);
  s.pick('gradient',1);assert.match(s.node('backgroundPreviewSurface').style.backgroundImage,/linear-gradient/);assert.match(document.body.style.backgroundImage,/linear-gradient/);assert.equal(s.node('saveAppearance').hidden,true);
  await s.ui.flush();assert.equal(s.calls[0].args[1].backgroundTheme.preset,'ocean');assert.match(document.body.style.backgroundImage,/linear-gradient/);assert.equal(s.node('saveAppearance').disabled,true);
 });
-test('keyboard navigation selects all five categories and custom color becomes the saved theme',async()=>{
+test('keyboard navigation selects all six categories and custom color becomes the saved theme',async()=>{
  const s=setup();s.node('background-tab-solid').onkeydown({key:'End',preventDefault(){}});assert.equal(s.node('background-tab-upload').attrs['aria-selected'],'true');assert.equal(s.node('background-panel-upload').hidden,false);
  s.node('backgroundColor').value='#345678';s.node('backgroundColor').oninput();await s.submit();assert.equal(document.body.style.backgroundColor,'#345678');assert.equal(s.node('backgroundColorValue').textContent,'#345678');
 });
@@ -30,7 +30,7 @@ test('unsaved choices survive other-window updates and stale saves surface confl
  const s=setup(async()=>{throw{code:'APPEARANCE_CONFLICT',message:'版本衝突'};});s.pick('texture',0);s.state.board.appearance={revision:2,theme:{type:'gradient',preset:'dusk'}};s.ui.sync();assert.match(s.node('backgroundPreviewSurface').style.backgroundImage,/radial-gradient/);assert.match(document.body.style.backgroundImage,/linear-gradient/);assert.match(s.node('appearanceStatus').textContent,/草稿已保留/);await s.submit();assert.equal(s.calls.length,0);assert.equal(s.node('reloadAppearance').hidden,false);await s.node('reloadAppearance').onclick();assert.equal(s.node('reloadAppearance').hidden,true);
 });
 test('uncertain save freezes the choice and retries exactly the same operation',async()=>{
- let attempt=0;const s=setup(async(name,args,state)=>{if(!attempt++)throw Error('offline');return{saved:true,board:{...state.board,appearance:{revision:2,theme:args[1].backgroundTheme}}};});s.pick('photo',2);await s.submit();assert.match(s.node('saveAppearance').textContent,/重試/);assert.equal(s.node('background-tab-solid').disabled,true);s.pick('solid');await s.submit();assert.deepEqual(s.calls[0].args,s.calls[1].args);assert.equal(s.state.board.appearance.theme.preset,'alpine-lake');
+ let attempt=0;const s=setup(async(name,args,state)=>{if(!attempt++)throw Error('offline');return{saved:true,board:{...state.board,appearance:{revision:2,theme:args[1].backgroundTheme}}};});s.node('background-options-photo').children.find((button)=>button.title==='山間湖泊').onclick();await s.submit();assert.match(s.node('saveAppearance').textContent,/重試/);assert.equal(s.node('background-tab-solid').disabled,true);s.pick('solid');await s.submit();assert.deepEqual(s.calls[0].args,s.calls[1].args);assert.equal(s.state.board.appearance.theme.preset,'alpine-lake');
 });
 test('late uploaded-image fetch cannot restore a background after teacher switches to a preset',async()=>{
  let finish;const s=setup(()=>new Promise(r=>finish=r),{appearance:{revision:1,background:{id:'asset'}}});s.state.board.appearance={revision:2,theme:{type:'solid',color:'#112233'},background:null};s.ui.sync();finish({mime:'image/jpeg',base64:'YQ=='});await tick();assert.equal(document.body.style.backgroundColor,'#112233');assert.equal(document.body.style.backgroundImage,'none');

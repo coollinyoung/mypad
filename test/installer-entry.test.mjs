@@ -73,7 +73,7 @@ test('shared callback preserves PKCE, exact redirect and copied board through th
  h.postExchange=o=>{assert.equal(o.payload.redirect_uri,entry.callback);assert.equal(sha(o.payload.code_verifier),params.get('code_challenge'));return{id_token:h.sign({iss:'https://accounts.google.com',aud:s.clientId,sub:'student',email:'student@example.test',email_verified:true,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+600,nonce:params.get('nonce')})};};
  const routed=new URL(callbackURL(resolveEntry(entry.callback).deploymentURL,entry.callback+'&state='+params.get('state')+'&code=synthetic-code'));
  const page=h.ctx.doGet({parameter:Object.fromEntries(routed.searchParams)}),handoff=page.text.match(/#login=([a-f0-9]{64})/)[1];
- assert.ok(page.text.includes(entry.app.replace(/&/g,'&amp;')+'&amp;board='+board+'#login='));
+ assert.ok(page.text.includes(entry.app.replace(/&/g,'&amp;')+'&amp;board='+board+'&amp;view=home#login='));
  assert.equal(h.ctx.finishLogin(handoff,'d'.repeat(64)).ok,false);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,true);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,false);
  const legacy=h.ctx.doGet({parameter:{wordcloud:verifier}});assert.ok(legacy.text.includes('?deployment=TEACHER_A&amp;view=board&amp;wordcloud='+verifier));
 });

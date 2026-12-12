@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.83",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "師生登入先到「我的看板」。已登入後保留選課與活動導覽。",
+  "cloudInstallerVersion": "0.1.14",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.14-validation.json",
+  "validationReport": "releases/v0.2.83-validation.json",
+  "automatedTests": {
+    "passed": 740,
+    "failed": 0,
+    "executedAt": "2026-12-12T17:39:16.129Z",
+    "googleServices": "mocked"
+  }
+}

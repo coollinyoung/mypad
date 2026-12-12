@@ -2266,6 +2266,8 @@ async function init() {
       tell('這個看板尚未完成設定，請老師依安裝指引完成部署。', true);
       return;
     }
+    // 先接回這次選擇的帳號。舊 session 過期時也不能清掉新登入的驗證資料。
+    if (await finishLoginRedirect(window.google?.script, loginUI.finish)) return;
     const saved = JSON.parse(store.get('mypad:session') || 'null');
     if (saved?.token && saved?.identity) {
       state.token = saved.token;
@@ -2278,7 +2280,6 @@ async function init() {
       loginUI.showLogin();
       syncAccount(null);
     }
-    finishLoginRedirect(window.google?.script, loginUI.finish);
   } catch (e) {
     if (!state.token) {
       loginUI.showLogin();
@@ -2517,6 +2518,7 @@ const boardCopyUI = setupBoardCopies({
 const homeUI = setupTeacherHome({
   api,
   context: () => state,
+  activityTarget: () => wordCloudUI.pendingTarget(),
   id,
   photos: backgroundPhotos,
   deletion: boardCopyUI.deletion,
@@ -2555,14 +2557,10 @@ function goTeacherHome() {
 }
 $('teacherHomeButton').onclick = goTeacherHome;
 /**
- * openLanding：依登入角色與明確指定的目的地決定首頁或課程畫面。
+ * 已登入時才依連結開啟指定課程。一般入口不因上次留下的文字雲目標跳過首頁。
  */
-async function openLanding() {
-  if (homeIntent && !wordCloudUI.pendingTarget()) {
-    const shown = await homeUI.open({ automatic: true });
-    if (shown || !state.token) return;
-  }
-  return refresh();
+function openLanding() {
+  return homeIntent ? homeUI.open() : refresh();
 }
 const copyUI = setupCopying({
   api,
@@ -2660,7 +2658,6 @@ const loginUI = setupLogin({
   digest,
   flush: () => hostedStorage?.flush(),
   target: () => wordCloudUI.pendingTarget(),
-  home: () => homeIntent && !wordCloudUI.pendingTarget(),
   hasSession: () => !!state.token,
   accept(r, p) {
     wordCloudUI.setTarget(p.wordcloud);
@@ -2670,7 +2667,8 @@ const loginUI = setupLogin({
     syncAccount();
     $('logoutButton').hidden = false;
   },
-  afterLogin: openLanding,
+  // 含手動貼回驗證碼及舊版回跳。外部嵌入的展示頁不得顯示私人課程清單。
+  afterLogin: () => embedMode ? refresh() : homeUI.open(),
   tell,
   handle,
 });

@@ -20,6 +20,7 @@ export function setupTeacherHome({
   api,
   context,
   id,
+  activityTarget = () => null,
   photos = {},
   deletion: sharedDeletion,
   onVisibility,
@@ -159,17 +160,27 @@ export function setupTeacherHome({
       };
       $('homeGrid').append(add);
     }
+    // 入口外殼可能不保留分頁中的活動代碼。只讓已授權的原課程卡片接續文字雲。
+    const activity = activityTarget();
     for (const b of items) {
       const card = node('article', 'home-card'),
-        link = node(b.deleted ? 'div' : 'a', 'home-card-open');
+        link = node(b.deleted ? 'div' : 'a', 'home-card-open'),
+        resume = !b.deleted && b.id === (document.body.dataset.board || '') &&
+          /^[a-f0-9]{64}$/.test(activity || '');
       if (!b.deleted) {
         link.href = b.url;
+        if (resume) {
+          const url = new URL(b.url);
+          url.searchParams.set('wordcloud', activity);
+          link.href = url.href;
+        }
         link.target = '_top';
-        link.setAttribute('aria-label', '開啟看板：' + b.title);
+        link.setAttribute('aria-label', (resume ? '開啟文字雲活動：' : '開啟看板：') + b.title);
       }
       const cover = node('div', 'home-card-cover');
       decorateCover(cover, b);
-      cover.append(node('span', 'home-card-role', b.isOwner ? '我的課程' : b.canManage ? '協同教學' : '我參加的'));
+      const role = b.isOwner ? '我的課程' : b.canManage ? '協同教學' : '我參加的';
+      cover.append(node('span', 'home-card-role', resume ? role + ' · 文字雲活動' : role));
       const mini = node('div', 'home-card-mini');
       for (let i = 0; i < 3; i++) {
         const col = node('div');
@@ -218,7 +229,7 @@ export function setupTeacherHome({
             ? '尚未加入看板。請在上方「加入課程」輸入老師提供的班級代碼；也可以開啟課程連結或掃描班級 QR 碼。'
             : '從「建立空白看板」開始準備下一堂課。';
   }
-  async function open({ automatic = false } = {}) {
+  async function open() {
     if (!context().token || context().board?.studentView || document.body.dataset.embed)
       return false;
     const token = context().token,
@@ -264,10 +275,6 @@ export function setupTeacherHome({
       return true;
     } catch (e) {
       if (!current(run, token)) return false;
-      if (e.code === 'FORBIDDEN' && automatic) {
-        visibility(false);
-        return false;
-      }
       if (e.code === 'LOGIN_REQUIRED') {
         reset();
         handle(e);

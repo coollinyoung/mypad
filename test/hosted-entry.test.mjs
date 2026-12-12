@@ -41,14 +41,14 @@ test('child accepts persistence only from its configured shell, and waits for wr
  handler({...event,origin:'https://evil.test'});assert.equal(child.get('session','mypad:session'),null);handler(event);await child.ready;assert.equal(child.get('session','mypad:session'),'token');
  child.set('local','mypad:pending-login','pending');const flushed=child.flush(),last=sent.at(-1)[0];assert.equal(last.type,'flush');handler({...event,data:{channel:protocol,nonce,type:'ack',id:last.id,ok:true}});await flushed;child.dispose();
 });
-test('hosted OAuth uses exact configured callback, preserves PKCE and binding, and returns to copied board',()=>{
+test('hosted OAuth uses exact configured callback, preserves PKCE and board binding, and opens home',()=>{
  const h=harness();h.init();h.ctx.configureHostedEntry_(deploy,app,callback);
  const verifier='c'.repeat(64),start=h.ctx.beginLogin(sha(verifier)),params=new URL(start.value.url).searchParams;
  assert.equal(params.get('redirect_uri'),callback);assert.equal(params.get('prompt'),'select_account');
  const stateKey='oauth:'+sha(params.get('state')),entry=JSON.parse(h.cache.get(stateKey));entry.boardId=board;h.cache.set(stateKey,JSON.stringify(entry));
  h.postExchange=o=>{assert.equal(o.payload.redirect_uri,callback);assert.equal(sha(o.payload.code_verifier),params.get('code_challenge'));return{id_token:h.sign({iss:'https://accounts.google.com',aud:'test.apps.googleusercontent.com',sub:'student',email:'s@example.test',email_verified:true,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+600,nonce:params.get('nonce')})};};
  const page=h.ctx.doGet({parameter:{entryCallback:'1',state:params.get('state'),code:'google-code'}}),handoff=page.text.match(/#login=([a-f0-9]{64})/)[1];
- assert.ok(page.text.includes(app+'?board='+board+'#login='));assert.equal(page.frameMode,'ALLOWALL');assert.equal(h.ctx.finishLogin(handoff,'d'.repeat(64)).ok,false);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,true);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,false);
+ assert.ok(page.text.includes(app+'?board='+board+'&amp;view=home#login='));assert.equal(page.frameMode,'ALLOWALL');assert.equal(h.ctx.finishLogin(handoff,'d'.repeat(64)).ok,false);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,true);assert.equal(h.ctx.finishLogin(handoff,verifier).ok,false);
  assert.equal(page.text.includes('test-secret'),false);
 });
 test('hosted entry requires valid nonce and configured origin; ordinary deployments keep existing behavior',()=>{

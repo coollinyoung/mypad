@@ -76,9 +76,9 @@ test('QR, embed and word-cloud URLs retain the new board and strip login/private
  assert.equal(canonicalURL(base),'https://script.google.com/macros/s/TEST/exec?board='+op(1));assert.ok(embedCode(base).includes('board='+op(1)+'&amp;embed=board'));
  const u=new URL(wordCloudURL(base,op(3)));assert.equal(u.searchParams.get('board'),op(1));assert.equal(u.searchParams.get('wordcloud'),op(3));assert.equal(u.hash,'');assert.equal(u.searchParams.has('token'),false);
 });
-test('OAuth callback returns to the copied board while retaining the registered base redirect URI',()=>{
+test('OAuth callback opens home with the copied board verifier scope and registered base redirect URI',()=>{
  const h=setup(),copy=duplicate(h),verifier='b'.repeat(64),hash=h.ctx.hash_(verifier),login=h.ctx.boardRpc(copy.boardId,'beginLogin',[hash]);assert.equal(login.ok,true);
  const u=new URL(login.value.url);assert.equal(u.searchParams.get('redirect_uri'),h.properties.get('MYPAD_WEB_APP_URL'));const state=u.searchParams.get('state'),entry=JSON.parse(h.cache.get('oauth:'+h.ctx.hash_(state)));
  h.postExchange=o=>{assert.equal(o.payload.redirect_uri,h.properties.get('MYPAD_WEB_APP_URL'));return{id_token:h.sign({iss:'https://accounts.google.com',sub:'teacher',email:'teacher@example.test',email_verified:true,name:'老師',aud:'test.apps.googleusercontent.com',nonce:entry.nonce,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600})};};
- const page=h.ctx.doGet({parameter:{state,code:'google-code'}});assert.ok(page.text.includes('?board='+copy.boardId+'#login='));
+ const page=h.ctx.doGet({parameter:{state,code:'google-code'}});assert.ok(page.text.includes('?board='+copy.boardId+'&amp;view=home#login='));
 });

@@ -18,7 +18,6 @@ export function setupLogin({
   launch,
   flush = async () => {},
   target = () => null,
-  home = () => false,
   accept,
   afterLogin,
   hasSession,
@@ -86,9 +85,7 @@ export function setupLogin({
       if (request !== generation) return;
       const challenge = await digest(verifier);
       if (request !== generation) return;
-      const r = await (home()
-        ? api('beginLogin', challenge, 'home')
-        : api('beginLogin', challenge));
+      const r = await api('beginLogin', challenge);
       if (request !== generation) return;
       show('redirecting');
       await destination.navigate(r.url);

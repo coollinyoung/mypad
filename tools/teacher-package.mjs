@@ -33,7 +33,7 @@ export const TEACHER_FILES = {
   'PREVIEWS-ZOOM-QR.md': 'docs/PREVIEWS-ZOOM-QR.md',
   'LOTTERY-ROSTER.md': 'docs/LOTTERY-ROSTER.md',
   'VALIDATION.txt': 'tools/INSTALLER-VALIDATION.txt',
-  'INSTALLER-REPORT.json': 'docs/installer-v0.2.82.json',
+  'INSTALLER-REPORT.json': 'docs/installer-v0.2.83.json',
   'FUNCTIONAL-REVIEW.md': 'docs/FUNCTIONAL-REVIEW-2026-12-07.md',
   'FUNCTIONAL-REVIEW.json': 'docs/functional-review-2026-12-07.json',
   'INSTALL-TROUBLESHOOTING.md': 'docs/INSTALL-TROUBLESHOOTING.md',

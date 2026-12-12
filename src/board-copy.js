@@ -66,7 +66,7 @@ export function cloneTeachingBoard(source, identity, raw, now) {
   next.sections = source.sections.map((s, i) => {
     const id = 'section-' + prefix + '-' + i;
     sections.set(s.id, id);
-    return { id, name: s.name, ...(s.postingGroupId ? { postingGroupId: s.postingGroupId } : {}) };
+    return { id, name: s.name, ...(s.hidden === true ? { hidden: true } : {}), ...(s.postingGroupId ? { postingGroupId: s.postingGroupId } : {}) };
   });
   next.assets = [];
   let assetIndex = 0;

@@ -505,9 +505,7 @@ window.MYPAD_DEMO = {
           canManage: core.isTeacher(v.board, identity),
           role: core.isTeacher(v.board, identity) ? 'teacher' : 'student',
           createdAt: v.board.createdAt,
-          sectionCount: v.board.sections.length,
-          postCount: v.board.posts.filter((p) => !p.deletedAt &&
-            (core.isTeacher(v.board, identity) || p.status === 'published' || p.authorSub === identity.sub)).length,
+          ...core.boardContentCounts(v.board, identity),
           appearance: core.publicAppearance(v.board),
           url: demoBoardURL(id),
           revision: v.managementRevision || 1,

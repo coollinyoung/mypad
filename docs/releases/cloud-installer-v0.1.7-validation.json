@@ -1,0 +1,36 @@
+{
+  "packedVersion": "0.1.7",
+  "payloadVersion": "0.2.78",
+  "payloadChecked": true,
+  "installer": {
+    "bytes": 125130321,
+    "sha256": "5cf44b2346f642585f4df15caeaa5daeab7b08d3034643e6a8b37e105420f05b"
+  },
+  "slides": [
+    {
+      "theme": "blue",
+      "count": 98,
+      "page": 96,
+      "widths": [
+        1440,
+        390
+      ],
+      "offline": true
+    },
+    {
+      "theme": "green",
+      "count": 98,
+      "page": 96,
+      "widths": [
+        1440,
+        390
+      ],
+      "offline": true
+    }
+  ],
+  "tests": {
+    "passed": 73,
+    "failed": 0
+  },
+  "installedOnTeacherPC": false
+}

@@ -1,6 +1,6 @@
 // Windows 雲端工具的教學附錄；沿用兩版簡報樣式，與手動安裝路線分開。
-export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.6';
-export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.6/MyPad-Cloud-Installer-0.1.6-x64.exe';
+export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.7';
+export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.7/MyPad-Cloud-Installer-0.1.7-x64.exe';
 export const toolGuideURL = 'https://coollinyoung.github.io/mypad/cloud-installer/';
 const validation = 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
@@ -11,7 +11,7 @@ const slide = (number, title, lead, items, aside, notes) => ({
   sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
 });
 export const cloudInstallerSlides = [
-  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.6 · 內附雲端 0.2.77', [
+  slide('01', '下載工具，讓程式替你部署。', 'Windows 11 x64 · 工具 0.1.7 · 內附雲端 0.2.78', [
     ['下載命名的 EXE', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
     ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
     ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']
@@ -47,12 +47,12 @@ export const cloudInstallerSlides = [
     ['登入正式 MyPad，選擇課程', '用自己的 /exec 分享連結與 QR；不需要另架 GitHub Pages 或伺服器。']
   ], panel('卡住時接續原工作', 'Google 部署有時稍後才讀到新版本。工具會有限次重讀；未完成時從「工作與版本復原」接續，避免重複建立。', toolGuideURL, '查看安裝與接續說明'),
   'Google 藍色來源提示列仍由 Google 控制。每個 Chrome 設定檔只登入一個 Google 帳號；不同學生可用各自電腦登入。新安裝不變更原有其他課程。'),
-  slide('07', '更新，照熟悉的四個步驟。', 'Windows 工具 0.1.6 · 左側「軟體更新」· 原網址與資料保留', [
+  slide('07', '更新，照熟悉的四個步驟。', 'Windows 工具 0.1.7 · 左側「軟體更新」· 原網址與資料保留', [
     ['檢查更新', '先核對 Windows 工具，再讀取 Google 正式看板目前版本。'],
     ['下載更新', '下載與驗證完成才可套用；已備妥的版本不必重複下載。'],
     ['結束授課並更新', '確認後先備份。工具需要升級時先安裝、重開，再接續檢查看板。'],
     ['開啟看板', '自動開啟專用瀏覽器，首次登入原教師帳號，之後沿用。原網址不變。']
-  ], panel('升級後直接開啟看板', '0.1.5 可直接更新，較舊工具先覆蓋安裝。專用瀏覽器首次登入原教師帳號，後續保留登入環境。', toolDownloadURL, '下載 Windows 工具'),
+  ], panel('升級後直接開啟看板', '0.1.5、0.1.6 可直接更新，較舊工具先覆蓋安裝。專用瀏覽器首次登入原教師帳號，後續保留登入環境。', toolDownloadURL, '下載 Windows 工具'),
   '工具重新開啟只自動檢查；雲端套用仍由教師確認。Windows 工具版本與雲端看板版本分開顯示。首次安裝或更換看板從獨立功能表操作；原專案授權撤銷或到期仍須本人重登。'),
   slide('08', '升級、復原，課程都留在原地。', '2026-12-09 · 獨立 Google 專案 · 兩個真實帳號分任師生角色', [
     ['學生加入與投稿通過', '以班級碼加入課程，學生投稿、教師審核，重新整理後身分與作品保留。'],

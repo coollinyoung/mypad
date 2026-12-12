@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 // 只有白名單內的檔案可以分送；操作報告、本機憑證與真實課程資料不得進入部署包。
 export const TEACHER_FILES = {
   'COPYRIGHT.md': 'COPYRIGHT.md',
+  'SECTION-VISIBILITY.md': 'docs/SECTION-VISIBILITY.md',
   'TEACHER-HOME.md': 'docs/TEACHER-HOME.md',
   'START.html': 'dist/START.html',
   'INSTALL.html': 'dist/INSTALL.html',
@@ -21,7 +22,7 @@ export const TEACHER_FILES = {
   'PREVIEWS-ZOOM-QR.md': 'docs/PREVIEWS-ZOOM-QR.md',
   'LOTTERY-ROSTER.md': 'docs/LOTTERY-ROSTER.md',
   'VALIDATION.txt': 'tools/INSTALLER-VALIDATION.txt',
-  'INSTALLER-REPORT.json': 'docs/installer-v0.2.77.json',
+  'INSTALLER-REPORT.json': 'docs/installer-v0.2.78.json',
   'FUNCTIONAL-REVIEW.md': 'docs/FUNCTIONAL-REVIEW-2026-12-07.md',
   'FUNCTIONAL-REVIEW.json': 'docs/functional-review-2026-12-07.json',
   'INSTALL-TROUBLESHOOTING.md': 'docs/INSTALL-TROUBLESHOOTING.md',

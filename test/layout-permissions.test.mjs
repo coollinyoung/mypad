@@ -105,7 +105,8 @@ test('column edit, copy, delete, reorder and archive controls are teacher-only',
   const s=clientFixture(role),col=document.createElement('section'),head=document.createElement('div');col.className='column';head.innerHTML='<h2>第一欄</h2>';col.append(head);s.$('board').append(col);
   s.sections.decorate(head,col,s.state.board.sections[0],0);s.copy.section(head,s.state.board.sections[0]);
   assert.equal(!!head.querySelector('.column-drag-handle'),role==='teacher');assert.equal(!!head.querySelector('.column-menu'),role==='teacher');
-  for(const label of ['修改名稱','複製欄位','刪除欄位','向左移動','向右移動'])assert.equal(Array.from(head.querySelectorAll('button'),b=>b.textContent).includes(label),role==='teacher');
+  for(const label of ['修改名稱','隱藏欄位','複製欄位','刪除欄位','向左移動','向右移動'])assert.equal(Array.from(head.querySelectorAll('button'),b=>b.textContent).includes(label),role==='teacher');
+  assert.equal(s.$('sectionVisibilityButton').hidden,role!=='teacher');
   assert.equal(s.$('sectionArchiveButton').hidden,role!=='teacher');
   if(role==='student'){s.$('sectionArchiveButton').hidden=false;s.$('sectionArchiveButton').click();assert.equal(s.$('sectionArchiveDialog').open,false);}
   assert.equal(s.calls.length,0);

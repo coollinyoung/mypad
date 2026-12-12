@@ -1,0 +1,61 @@
+{
+  "version": "0.2.78",
+  "date": "2026-12-12",
+  "feature": "section-visibility",
+  "tests": {
+    "passed": 719,
+    "failed": 0
+  },
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "summary": "雲端程式 719 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已檢查封裝工具 0.1.7 內含 v0.2.78 程式，並在 Chrome 檢查欄位操作與兩套離線簡報。原 Google 部署由第 16 版更新至第 17 版，已先讀回核對加密的程式與設定備份。更新前後的 /exec 網址、存取設定、授權範圍和 9 個 Drive 項目比對一致。原網址回應 HTTP 200，已讀回新版頁面及欄位設定入口。未重做正式帳號互動驗收或 Windows 實機自動升級。",
+  "googleServices": "mocked for automated tests",
+  "live": {
+    "oldVersion": 16,
+    "newVersion": 17,
+    "encryptedCodeAndConfigBackupReadBack": true,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "unchangedDriveEntries": 9,
+    "originalPageStatus": 200,
+    "visibilityControlInPage": true,
+    "liveTeacherInteractionRetested": false
+  },
+  "tool": {
+    "packedVersion": "0.1.7",
+    "payloadVersion": "0.2.78",
+    "payloadChecked": true,
+    "installer": {
+      "bytes": 125130321,
+      "sha256": "5cf44b2346f642585f4df15caeaa5daeab7b08d3034643e6a8b37e105420f05b"
+    },
+    "slides": [
+      {
+        "theme": "blue",
+        "count": 98,
+        "page": 96,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      },
+      {
+        "theme": "green",
+        "count": 98,
+        "page": 96,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      }
+    ],
+    "tests": {
+      "passed": 73,
+      "failed": 0
+    },
+    "installedOnTeacherPC": false
+  }
+}

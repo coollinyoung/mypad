@@ -353,9 +353,7 @@ function listBoardCards_(token, includeJoined) {
         canManage,
         role: canManage ? 'teacher' : 'student',
         createdAt: b.createdAt,
-        sectionCount: b.sections.length,
-        postCount: b.posts.filter((p) => !p.deletedAt &&
-          (canManage || p.status === 'published' || p.authorSub === identity.sub)).length,
+        ...MyPadCore.boardContentCounts(b, identity),
         appearance: MyPadCore.publicAppearance(b),
         url: boardURL_(entry.id),
         deleted: entry.status === 'deleted',

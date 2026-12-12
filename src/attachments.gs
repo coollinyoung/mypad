@@ -23,7 +23,7 @@ function uploadBoardBackground(token, input) {
   });
 }
 /**
- * setBoardAppearance：核對教師身分與外觀版號後，保存名稱、說明及背景引用。
+ * setBoardAppearance：核對教師身分與外觀版號後，保存名稱、說明、字型、貼文寬度及背景引用。
  * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
  * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。

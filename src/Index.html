@@ -34,12 +34,40 @@
 <button type="button" data-settings-page="appearance" data-teacher-page><span aria-hidden="true">◐</span>看板外觀</button>
 <button type="button" data-settings-page="classroom" data-teacher-page><span aria-hidden="true">♙</span>班級與資料</button>
 <button type="button" data-settings-page="account"><span aria-hidden="true">◎</span>我的帳號</button>
-<p class="settings-nav-note">設定會自動保存<br>並同步到這個看板</p><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></nav><div class="drawer-body" tabindex="0" aria-label="可捲動的功能面板">
+<p class="settings-nav-note">功能開關自動保存<br>看板外觀自動儲存</p><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></nav><div class="drawer-body" tabindex="0" aria-label="可捲動的功能面板">
 <div id="boardTools" class="drawer-status" hidden><span id="moderationStatus" class="review-status" role="status"></span><span id="interactionStatus" class="status"></span></div>
 <div data-settings-panel="tools"><section id="drawerBoardActions" hidden><h3>看板工具</h3><div class="drawer-action-grid"><button id="shareButton" type="button" hidden><span aria-hidden="true">↗</span>分享與匯出</button><button id="menuNewBoard" type="button" hidden><span aria-hidden="true">＋</span>新增空白看板</button><button id="menuNewPost" type="button"><span aria-hidden="true">＋</span>新增貼文</button><button id="peerReviewButton" type="button" hidden>指定同儕互評</button><button id="wordCloudButton" type="button"><span aria-hidden="true">☁</span>文字雲活動</button><button id="lotteryButton" type="button" hidden><span aria-hidden="true">✦</span>老師抽籤</button><button id="menuAddSection" type="button" hidden><span aria-hidden="true">▥</span>增加欄位</button><button id="sectionVisibilityButton" type="button" hidden>欄位顯示設定</button></div>
 <label class="field drawer-jump">前往欄位<select id="sectionJump" aria-label="前往分類"></select></label><button id="refreshButton" class="drawer-action" type="button">↻ 重新整理看板</button>
 <h3>整理與回收</h3><div class="drawer-action-list"><button id="trashButton" type="button">我的回收區</button><button id="myBoardsButton" type="button" hidden>我的看板</button><button id="sectionArchiveButton" type="button" hidden>已刪欄位</button><button id="retryCopyButton" type="button" hidden>確認上次複製</button></div></section>
-</div><div data-settings-panel="appearance"><section id="appearanceSection" hidden><h3>看板外觀設定</h3><form id="appearanceForm"><label class="field">看板名稱<input id="appearanceName" required maxlength="120" placeholder="例如：五年甲班共學牆"></label><label class="field">看板說明<textarea id="appearanceDescription" maxlength="1000" rows="3" placeholder="說明這個看板的用途或活動規則"></textarea></label><fieldset class="background-settings"><legend>背景設定</legend>
+</div><div data-settings-panel="appearance"><section id="appearanceSection" hidden><form id="appearanceForm">
+<div class="appearance-feedback">
+  <h3 id="appearanceSample">看板外觀</h3>
+  <p id="appearanceStatus" class="drawer-setting-status" role="status" aria-live="polite">變更會自動儲存</p>
+  <button id="saveAppearance" type="submit" hidden>重試儲存</button>
+  <button id="reloadAppearance" class="quiet small" type="button" hidden>捨棄草稿並載入最新設定</button>
+</div>
+<label class="field">看板名稱<input id="appearanceName" required maxlength="120" placeholder="例如：五年甲班共學牆"></label><label class="field">看板說明<textarea id="appearanceDescription" maxlength="1000" rows="3" placeholder="說明這個看板的用途或活動規則"></textarea></label>
+<div class="post-width-setting">
+  <div>
+    <strong id="postWidthLabel">貼文寬度</strong>
+    <small id="postWidthHint">字級不變，全班同步。</small>
+  </div>
+  <div class="post-width-options" role="radiogroup" aria-labelledby="postWidthLabel" aria-describedby="postWidthHint">
+    <label><input id="postWidthStandard" type="radio" name="postWidth" value="standard" checked><span>標準</span></label>
+    <label><input id="postWidthWide" type="radio" name="postWidth" value="wide"><span>寬</span></label>
+  </div>
+</div>
+<fieldset class="board-fonts" aria-describedby="boardFontHint">
+  <legend>中文字型</legend>
+  <div class="board-font-options">
+    <label><input type="radio" id="boardFont-default" name="boardFont" value="default" checked><span><b aria-hidden="true">學習</b>預設</span></label>
+    <label><input type="radio" id="boardFont-hei" name="boardFont" value="hei"><span><b aria-hidden="true">學習</b>黑體</span></label>
+    <label><input type="radio" id="boardFont-ming" name="boardFont" value="ming"><span><b aria-hidden="true">學習</b>明體</span></label>
+    <label><input type="radio" id="boardFont-kai" name="boardFont" value="kai"><span><b aria-hidden="true">學習</b>楷體</span></label>
+  </div>
+  <small id="boardFontHint">套用到看板標題、欄位與貼文。字型依裝置略有不同。</small>
+</fieldset>
+<fieldset class="background-settings"><legend>背景設定</legend>
 <div id="backgroundTabs" class="background-tabs" role="tablist" aria-label="背景分類"></div>
 <div id="background-panel-solid" class="background-panel"><div id="background-options-solid" class="background-options"></div><label class="background-color-label">自訂顏色<input id="backgroundColor" type="color" value="#f8dc99"><output id="backgroundColorValue">#F8DC99</output></label></div>
 <div id="background-panel-texture" class="background-panel" hidden><div id="background-options-texture" class="background-options"></div></div>
@@ -47,7 +75,7 @@
 <div id="background-panel-photo" class="background-panel" hidden><div id="background-options-photo" class="background-options background-photo-options"></div></div>
 <div id="background-panel-upload" class="background-panel" hidden><button id="chooseBackground" class="secondary" type="button">＋ 選擇背景圖片</button><input id="backgroundInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><p class="hint">JPG、PNG、WebP，原圖最多 10 MB；自動縮小至最長邊 1,600 像素。圖片填滿畫面時，邊緣可能裁切。</p></div>
 <p class="appearance-label">背景預覽</p><div id="backgroundPreviewSurface" class="background-preview"><img id="backgroundPreview" alt="背景圖片預覽" hidden><div id="backgroundDefault">MyPad<br><small>讓每個想法，都有位置</small></div></div><p id="backgroundName" class="hint"></p><p id="backgroundCredit" class="hint" hidden>照片：<a id="backgroundCreditLink" target="_blank" rel="noopener noreferrer"></a></p><button id="removeBackground" class="quiet small" type="button">恢復預設背景</button>
-</fieldset><p id="backgroundLoadStatus" class="hint" role="status"></p><p id="appearanceStatus" class="drawer-setting-status" role="status" aria-live="polite"></p><button id="saveAppearance" type="submit">儲存看板外觀</button><button id="reloadAppearance" class="quiet small" type="button">捨棄草稿並載入最新設定</button></form></section>
+</fieldset><p id="backgroundLoadStatus" class="hint" role="status"></p></form></section>
 </div><div data-settings-panel="features"><section id="menuSettings" hidden><h3 class="settings-page-title">功能開關</h3><p class="drawer-hint">點選開關即可保存。除「學生投稿」外，關閉後老師與學生都暫停使用該功能；原有作品與紀錄保留。</p><div id="featureSettingsList"></div><p id="settingStatus" class="drawer-setting-status" role="status" aria-live="polite"></p><button id="settingRetry" type="button" hidden>確認／重試設定</button></section>
 <p id="studentFeatureStatus" class="drawer-hint" hidden></p>
 </div><div data-settings-panel="schedule" hidden><section id="schedulePanel" hidden>
@@ -70,6 +98,18 @@
 <form id="postForm"><div class="composer-head"><div class="window-actions"><button id="closeEditor" type="button" class="icon-button" aria-label="關閉貼文框">×</button><button id="expandEditor" type="button" class="icon-button" aria-label="放大貼文框">↗</button><button id="minimizeEditor" type="button" class="icon-button" aria-label="縮小並保留草稿">−</button></div><h2 id="editorHeading" class="sr-only">新增貼文</h2><button id="submitButton" type="submit" disabled>發布</button></div>
 <label class="sr-only" for="postTitle">主題</label><input id="postTitle" class="subject" required maxlength="120" placeholder="主題" autocomplete="off">
 <p id="editNotice" class="edit-notice" hidden></p>
+<details id="postTimePanel" class="post-time" hidden>
+  <summary>顯示時間<span id="postTimeLabel"></span></summary>
+  <div class="post-time-inputs">
+    <label>開始顯示<input type="datetime-local" id="postStartAt" step="1"></label>
+    <label>停止顯示<input type="datetime-local" id="postEndAt" step="1"></label>
+  </div>
+  <p id="postTimeError" role="alert"></p>
+  <div class="post-time-note">
+    <span>臺北時間。開始留白就立即顯示，停止留白就持續顯示。<br>到期後可在該欄的「排程與已到期」重新編輯。</span>
+    <button type="button" id="postTimeClear">清除時間</button>
+  </div>
+</details>
 <div id="attachmentTools" class="attachment-tools" aria-label="貼文工具"><button id="uploadTool" type="button" data-icon="upload">上傳檔案</button><button id="albumTool" type="button" data-icon="album" aria-pressed="false">相片集</button><button id="cameraTool" type="button" data-icon="camera">相機</button><button id="linkTool" type="button" data-icon="link">連結</button><button id="driveTool" type="button" data-icon="drive">Google Drive</button><button id="pollTool" type="button" data-icon="poll" aria-pressed="false">投票</button><button id="stickyTool" type="button" data-icon="sticky" aria-pressed="false">便利貼白板</button></div><div id="stickyComposerHint" hidden><button id="stickyDraftPreview" type="button" class="sticky-card-preview" aria-label="開啟便利貼白板草稿"></button><p class="help">點縮圖繼續編輯；發布貼文時一起保存白板。</p></div>
 <input id="fileInput" type="file" multiple hidden><input id="albumInput" type="file" multiple accept="image/jpeg,image/png,image/webp" hidden><input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
 <div id="albumOptions" class="album-options" hidden><label class="share-check"><input id="albumLayout" type="checkbox">以相片集方式顯示照片</label><p id="albumSummary"></p><p class="hint">最多 20 張，含其他附件與連結合計最多 20 項、1 GB。相片集選入的照片原圖最多 100 MB，較大的照片會縮小為最長邊 2,048 像素。</p></div><div id="attachmentList" class="attachment-list" aria-live="polite"></div>

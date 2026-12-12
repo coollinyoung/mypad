@@ -6,17 +6,19 @@
  */
 // Portable teaching content: an allowlist, never a copy of the private board JSON.
 // Account IDs, class membership, comments, likes and activity responses stay behind.
+import { validDisplayWindow } from './post-time.js';
 import {
   createBoard,
   requireTeacher,
   backgroundAsset,
+  boardPostWidth,
   boardSettings,
   submitPost,
   fail,
   fileMetadata,
   teacherEmail,
 } from './core.js';
-import { normalizeBackgroundTheme } from './backgrounds.js';
+import { normalizeBackgroundTheme, normalizeBoardFont } from './backgrounds.js';
 import { FEATURE_KEYS } from './feature-settings.js';
 import { stickySize, validStickyRect, STICKY_COLORS } from './sticky-layout.js';
 
@@ -67,6 +69,8 @@ export function courseSnapshot(board, identity) {
     title: board.title,
     description: board.description,
     sections,
+    postWidth: boardPostWidth(board),
+    boardFont: normalizeBoardFont(board.boardFont) || 'default',
     backgroundTheme: normalizeBackgroundTheme(board.backgroundTheme) || {
       type: bg ? 'upload' : 'default',
     },
@@ -78,6 +82,7 @@ export function courseSnapshot(board, identity) {
       .map((p) => ({
         title: p.title,
         body: p.body,
+        ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
         section: board.sections.findIndex((s) => s.id === p.sectionId),
         pinned: p.pinned === true,
         recommended: p.recommended === true,
@@ -151,6 +156,8 @@ export function validateCourse(raw) {
         used.add(key);
         return key;
       };
+    if (raw.boardFont !== undefined && !normalizeBoardFont(raw.boardFont)) bad();
+    if (raw.postWidth !== undefined && !['standard', 'wide'].includes(raw.postWidth)) bad();
     const theme = field('背景樣式', () => {
       const theme = normalizeBackgroundTheme(raw.backgroundTheme);
       if (!theme) bad();
@@ -170,6 +177,7 @@ export function validateCourse(raw) {
       field('貼文 ' + (i + 1), () => {
         if (
           !p ||
+          !validDisplayWindow(p.displayWindow) ||
           !Number.isInteger(p.section) ||
           !sections[p.section] ||
           !['published', 'pending', 'rejected'].includes(p.status) ||
@@ -194,6 +202,7 @@ export function validateCourse(raw) {
         return {
           pinned: p.pinned === undefined ? false : bool(p.pinned),
           recommended: p.recommended === undefined ? false : bool(p.recommended),
+          ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
           title: text(p.title, 120, true),
           body: text(p.body, 10000),
           section: p.section,
@@ -230,6 +239,8 @@ export function validateCourse(raw) {
       title: text(raw.title, 120, true),
       description: text(raw.description, 1000),
       sections,
+      postWidth: boardPostWidth(raw),
+      boardFont: normalizeBoardFont(raw.boardFont) || 'default',
       backgroundTheme: theme,
       background,
       moderationRequired: bool(raw.moderationRequired),
@@ -286,6 +297,7 @@ export function buildCourseBoard(manifest, source, identity, operationId, title,
         operationId: id,
         title: p.title,
         body: p.body,
+        ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
         sectionId: b.sections[p.section].id,
         color: p.color,
         links: p.links,
@@ -323,6 +335,8 @@ export function buildCourseBoard(manifest, source, identity, operationId, title,
   b.locked = !m.interactions.posting;
   b.moderationRequired = m.moderationRequired;
   b.interactions = m.interactions;
+  b.postWidth = m.postWidth;
+  b.boardFont = m.boardFont;
   b.backgroundTheme = m.backgroundTheme;
   b.appearanceRevision = 1;
   b.backgroundId = m.background ? b.assets.find((a) => a.courseKey === m.background).id : null;

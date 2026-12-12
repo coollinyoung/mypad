@@ -1,0 +1,19 @@
+{
+  "appVersion": "0.2.79",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "貼文排程與看板外觀",
+  "cloudInstallerVersion": "0.1.8",
+  "validationReport": "releases/v0.2.79-validation.json",
+  "automatedTests": {
+    "passed": 732,
+    "failed": 0,
+    "googleServices": "mocked"
+  }
+}

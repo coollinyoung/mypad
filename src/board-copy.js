@@ -4,12 +4,14 @@
  * 只複製教學內容與設定；學生名單、投票紀錄、文字雲答案及抽籤歷史不沿用。這裡暫留的來源 fileId 不得直接對外發布。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
+import { normalizeBoardFont } from './backgrounds.js';
 import { cloneStickyNotes } from './sticky-board.js';
 import {
   checkBoard,
   requireTeacher,
   createBoard,
   backgroundAsset,
+  boardPostWidth,
   publicAsset,
   teacherEmail,
   fail,
@@ -52,6 +54,8 @@ export function cloneTeachingBoard(source, identity, raw, now) {
   next.moderationRequired = source.moderationRequired !== false;
   next.interactions = { ...source.interactions };
   next.appearanceRevision = 1;
+  next.postWidth = boardPostWidth(source);
+  next.boardFont = normalizeBoardFont(source.boardFont) || 'default';
   if (source.backgroundTheme)
     next.backgroundTheme = JSON.parse(JSON.stringify(source.backgroundTheme));
   // Preserve the teaching layout's group labels/restrictions, never student assignments.
@@ -108,6 +112,7 @@ export function cloneTeachingBoard(source, identity, raw, now) {
         ...cloneStickyNotes(p, identity, id, now),
         copiedFromName: p.copiedFromName || p.authorName,
         title: p.title,
+        ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
         body: p.body,
         sectionId,
         color: p.color || 'ink',

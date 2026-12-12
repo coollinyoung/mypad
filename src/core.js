@@ -4,13 +4,15 @@
  * b 是可變的完整看板資料；函式常回傳 changed，讓呼叫端決定是否寫入 Drive。version 是全板同步版號，revision 則用來避免同一筆內容被舊畫面覆寫。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
+import { postVisibleAt, validDisplayWindow, nextPostChangeAt } from './post-time.js';
+export { postVisibleAt, boardUnchanged } from './post-time.js';
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import { publicSchedules } from './activity-schedule.js';
 import { highlightRevision } from './post-highlights.js';
 import { FEATURE_KEYS, FEATURE_NAMES } from './feature-settings.js';
 import { normalizeStickyDraft, stickyPreview } from './sticky-layout.js';
 import { isPhoto, MAX_ALBUM_ITEMS, MAX_POST_BYTES } from './photo-album.js';
-import { normalizeBackgroundTheme } from './backgrounds.js';
+import { normalizeBackgroundTheme, normalizeBoardFont } from './backgrounds.js';
 import { reactionView, storedReaction, validReaction } from './reactions.js';
 import { sectionGroupAllowed } from './group-access.js';
 export class AppError extends Error {
@@ -54,6 +56,10 @@ export function backgroundAsset(b) {
     (b.assets || []).find((a) => a.id === b.backgroundId && validBackgroundAsset(b, a)) || null
   );
 }
+// 舊看板沒有寬度欄位，維持原來的 340px。新看板明確採用標準寬度。
+export function boardPostWidth(board) {
+  return board.postWidth === 'standard' ? 'standard' : 'wide';
+}
 /**
  * publicAppearance：建立可交給目前閱讀者的外觀資料，排除私人檔案資訊。
  */
@@ -61,6 +67,8 @@ export function publicAppearance(b) {
   const a = backgroundAsset(b);
   return {
     revision: appearanceRevision(b),
+    postWidth: boardPostWidth(b),
+    boardFont: normalizeBoardFont(b.boardFont) || 'default',
     background: a ? publicAsset(a) : null,
     ...(b.backgroundTheme
       ? { theme: normalizeBackgroundTheme(b.backgroundTheme) || { type: 'default' } }
@@ -92,7 +100,7 @@ export function validateBackground(input, bytes) {
   return meta;
 }
 /**
- * setBoardAppearance — 教師保存名稱、說明與背景，核對背景附件已完整保存且屬於可用的教師背景，再增加外觀與看板版號。
+ * setBoardAppearance — 教師保存名稱、說明、貼文寬度、字型與背景，核對背景附件已完整保存且屬於可用的教師背景，再增加外觀與看板版號。
  */
 export function setBoardAppearance(b, identity, input) {
   requireTeacher(b, identity);
@@ -109,6 +117,15 @@ export function setBoardAppearance(b, identity, input) {
       (typeof backgroundId !== 'string' || !/^[a-f0-9]{32,64}$/.test(backgroundId)))
   )
     fail('INVALID_INPUT', '請檢查看板名稱、說明與背景設定。');
+  // 舊客戶端未傳寬度時保留原設定，也不改變重送憑據的格式。
+  if (input.postWidth !== undefined && !['standard', 'wide'].includes(input.postWidth))
+    fail('INVALID_INPUT', '貼文寬度請選擇「標準」或「寬」。');
+  if (input.boardFont !== undefined && !normalizeBoardFont(input.boardFont))
+    fail('INVALID_INPUT', '請選擇看板提供的中文字型。');
+  const currentFont = normalizeBoardFont(b.boardFont) || 'default';
+  const boardFont = input.boardFont ?? currentFont;
+  const currentWidth = boardPostWidth(b);
+  const postWidth = input.postWidth ?? currentWidth;
   // Omitted themes remain compatible with old upload clients and their saved retry receipts.
   const theme =
     input.backgroundTheme === undefined ? null : normalizeBackgroundTheme(input.backgroundTheme);
@@ -124,6 +141,8 @@ export function setBoardAppearance(b, identity, input) {
       backgroundId,
       baseRevision: input.baseRevision,
       ...(theme ? { backgroundTheme: theme } : {}),
+      ...(input.postWidth !== undefined ? { postWidth } : {}),
+      ...(input.boardFont !== undefined ? { boardFont } : {}),
     }),
     receipt = (b.appearanceOperations || []).find((r) => r.id === input.operationId);
   if (receipt) {
@@ -144,6 +163,8 @@ export function setBoardAppearance(b, identity, input) {
   if (
     b.title === title &&
     b.description === description &&
+    postWidth === currentWidth &&
+    boardFont === currentFont &&
     (b.backgroundId || null) === backgroundId &&
     JSON.stringify(before) === JSON.stringify(after)
   )
@@ -151,6 +172,8 @@ export function setBoardAppearance(b, identity, input) {
   b.title = title;
   b.description = description;
   b.backgroundId = backgroundId;
+  b.postWidth = postWidth;
+  b.boardFont = boardFont;
   b.appearanceRevision = appearanceRevision(b) + 1;
   b.version++;
   if (theme) b.backgroundTheme = theme;
@@ -202,13 +225,13 @@ export function isSectionHidden(b, sectionId) {
 }
 
 /** 只過濾上課畫面。備份、課程移轉及原始資料保留隱藏內容。 */
-function displayedBoard(b) {
+function displayedBoard(b, teacher = false, now = Date.now()) {
   const hidden = new Set(b.sections.filter((s) => s.hidden === true).map((s) => s.id));
-  if (!hidden.size) return b;
+  if (!hidden.size && (teacher || !b.posts.some((p) => p.displayWindow))) return b;
   return {
     ...b,
     sections: b.sections.filter((s) => !hidden.has(s.id)),
-    posts: b.posts.filter((p) => !hidden.has(p.sectionId)),
+    posts: b.posts.filter((p) => !hidden.has(p.sectionId) && (teacher || postVisibleAt(p, now))),
   };
 }
 
@@ -249,6 +272,7 @@ export function canReadPost(b, identity, p) {
   return (
     !p.deletedAt &&
     !isSectionHidden(b, p.sectionId) &&
+    (isTeacher(b, identity) || postVisibleAt(p)) &&
     (isTeacher(b, identity) || p.status === 'published' || p.authorSub === identity.sub)
   );
 }
@@ -324,6 +348,8 @@ export function createBoard(owner, now) {
   return {
     schemaVersion: 1,
     version: 1,
+    postWidth: 'standard',
+    boardFont: 'default',
     title: '我的班級共學牆',
     description: '分享觀察、提出問題，一起留下學習紀錄。',
     ownerSub: owner.sub,
@@ -454,6 +480,13 @@ function samePoll(a, b) {
  * postContent — 驗證貼文欄位、本文、連結、附件、投票與白板草稿，產生允許保存的欄位。不要直接將未檢查的 input 合併進貼文。
  */
 function postContent(b, identity, input, postId) {
+  const scheduling = {};
+  if (input.displayWindow !== undefined) {
+    if (!isTeacher(b, identity)) fail('FORBIDDEN', '只有老師可以設定貼文顯示時間。');
+    const w = input.displayWindow;
+    if (!validDisplayWindow(w)) fail('INVALID_INPUT', '請確認顯示時間，停止時間必須晚於開始時間。');
+    scheduling.displayWindow = w ? { startAt: w.startAt || null, endAt: w.endAt || null } : null;
+  }
   const title = content(input.title, 120, '標題', true),
     body = content(input.body, 10000, '內文');
   const attachmentIds = input.attachmentIds || [],
@@ -513,6 +546,7 @@ function postContent(b, identity, input, postId) {
     poll,
     photoLayout,
     whiteboardEnabled,
+    ...scheduling,
     ...draft,
   };
 }
@@ -536,6 +570,9 @@ function sameContent(post, fields) {
   return (
     (fields.stickyDraftSignature === undefined ||
       post.stickyDraftSignature === fields.stickyDraftSignature) &&
+    (fields.displayWindow === undefined ||
+      (post.displayWindow?.startAt === fields.displayWindow?.startAt &&
+       post.displayWindow?.endAt === fields.displayWindow?.endAt)) &&
     post.title === fields.title &&
     post.body === fields.body &&
     post.sectionId === fields.sectionId &&
@@ -1144,7 +1181,7 @@ export function castVote(b, identity, input) {
   requireMember(b, identity);
   operation(input);
   const p = b.posts.find((p) => p.id === input.postId);
-  if (!p || p.deletedAt || p.status !== 'published' || isSectionHidden(b, p.sectionId))
+  if (!p || p.deletedAt || p.status !== 'published' || !postVisibleAt(p) || isSectionHidden(b, p.sectionId))
     fail('POLL_UNAVAILABLE', '投票尚未發布或已移除，請重新整理看板。');
   if (!p.poll) fail('POLL_UNAVAILABLE', '這篇貼文沒有投票。');
   if (p.poll.revision !== input.pollRevision)
@@ -1209,14 +1246,16 @@ export function publicStudentBoard(b, identity) {
  * boardView — 完整資料到公開 DTO 的轉換點。學生只看已發布及自己的貼文；回收區只包含自己的內容；附件與互動透過各自的公開轉換函式。
  */
 function boardView(board, identity, owner) {
-  const b = displayedBoard(board);
+  const now = Date.now();
+  const b = displayedBoard(board, owner, now);
   return {
     ...(owner ? {
       sectionVisibility: board.sections.map((s) => ({
         id: s.id, name: s.name, hidden: s.hidden === true,
       })),
     } : {}),
-    serverNow: new Date().toISOString(),
+    serverNow: new Date(now).toISOString(),
+    nextPostChangeAt: nextPostChangeAt(board, now),
     schedules: publicSchedules(b, owner),
     appearance: publicAppearance(b),
     settings: boardSettings(b),
@@ -1260,6 +1299,7 @@ function boardView(board, identity, owner) {
         title: p.title,
         body: p.body,
         sectionId: p.sectionId,
+        ...(p.displayWindow ? { displayWindow: { ...p.displayWindow } } : {}),
         pinned: p.pinned === true,
         recommended: p.recommended === true,
         highlightRevision: highlightRevision(p),
@@ -1302,7 +1342,7 @@ function responsePost(b, identity, input) {
   requireMember(b, identity);
   operation(input);
   const p = b.posts.find((p) => p.id === input.postId);
-  if (!p || p.deletedAt || p.status !== 'published' || isSectionHidden(b, p.sectionId))
+  if (!p || p.deletedAt || p.status !== 'published' || !postVisibleAt(p) || isSectionHidden(b, p.sectionId))
     fail('RESPONSE_UNAVAILABLE', '這篇貼文尚未發布或已移除，請重新整理。');
   return p;
 }

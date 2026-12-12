@@ -4,6 +4,7 @@
  * 修改一張便利貼同時增加白板、貼文與看板的版號，讓縮圖與滿版視圖都知道要更新。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
+import { postVisibleAt } from './post-time.js';
 import { activityWindow, requireActivityTime } from './activity-time.js';
 import {
   checkBoard,
@@ -31,7 +32,7 @@ function postFor(b, identity, postId, preview = false) {
     !p ||
     !p.whiteboardEnabled ||
     !canReadPost(b, identity, p) ||
-    (preview && p.status !== 'published')
+    (preview && (p.status !== 'published' || !postVisibleAt(p)))
   )
     fail('WHITEBOARD_UNAVAILABLE', '白板已關閉或貼文無法查看。');
   return p;

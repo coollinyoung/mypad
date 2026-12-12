@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.78', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.79', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -739,7 +739,7 @@ function getEmbedBoard(token, knownVersion) {
     const identity = session_(token),
       b = readBoardForSync_();
     MyPadCore.requireMember(b, identity);
-    if (Number.isInteger(knownVersion) && knownVersion === b.version)
+    if (MyPadCore.boardUnchanged(b, knownVersion))
       return { notModified: true, version: b.version, serverNow: new Date().toISOString() };
     return MyPadCore.shareSnapshot(MyPadCore.publicBoard(b, identity));
   });
@@ -1070,7 +1070,7 @@ function getBoard(token, knownVersion) {
     // Keep display names separate from course files: reading a board must not
     // rewrite coursework, trigger a storage migration, or depend on Drive quota.
     if (teacher) rememberTeacherName_(identity);
-    if (Number.isInteger(knownVersion) && knownVersion === board.version && !join?.changed)
+    if (MyPadCore.boardUnchanged(board, knownVersion) && !join?.changed)
       return Object.assign(
         { notModified: true, version: board.version, serverNow: new Date().toISOString() },
         teacher ? { joinCode: join.code, joinCodeRevision: join.revision } : {},
@@ -1096,7 +1096,7 @@ function getStudentBoard(token, knownVersion) {
     const identity = session_(token),
       board = readBoardForSync_();
     MyPadCore.requireStudentPreview(board, identity);
-    return Number.isInteger(knownVersion) && knownVersion === board.version
+    return MyPadCore.boardUnchanged(board, knownVersion)
       ? { notModified: true, version: board.version, serverNow: new Date().toISOString() }
       : MyPadCore.publicStudentBoard(board, identity);
   });

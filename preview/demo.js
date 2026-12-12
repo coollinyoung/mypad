@@ -615,7 +615,7 @@ window.MYPAD_DEMO = {
             posts: [],
           };
         core.requireMember(board, identity);
-        if (args[1] === board.version)
+        if (core.boardUnchanged(board, args[1]))
           return {
             notModified: true,
             version: board.version,

@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "version": "0.2.84",
+  "tool": "0.1.15",
+  "documentationRevision": 1,
+  "tests": {
+    "passed": 742,
+    "failed": 0,
+    "googleServices": "mock"
+  },
+  "browser": {
+    "scenarios": 7,
+    "buildPassed": 7,
+    "returnedWebClientPassed": 7,
+    "identityProvider": "simulated",
+    "roles": [
+      "teacher",
+      "co-teacher",
+      "student"
+    ],
+    "flows": [
+      "previous session",
+      "home list retry",
+      "join course",
+      "manual handoff",
+      "QR",
+      "select board and refresh",
+      "resume correct word cloud"
+    ]
+  },
+  "deployment": {
+    "from": "0.2.83",
+    "oldVersion": 22,
+    "googleVersion": 23,
+    "encryptedBackupVerified": true,
+    "ownershipVerified": true,
+    "editorAndPublishedSourceMatch": true,
+    "mergedSignedPayloadMatches": true,
+    "readBackRetried": true,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "driveMetadataAndAvailableChecksumsMatch": true,
+    "itemsBefore": 9,
+    "itemsAfter": 9,
+    "changed": 0,
+    "removed": 0,
+    "httpStatus": 200,
+    "scriptsMatch": true,
+    "stylesMatch": true
+  },
+  "studentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "standaloneChanges": true,
+  "realAccountSignInRetested": false,
+  "boardFeedback": {
+    "desktop": true,
+    "mobile": true,
+    "whiteStrip": false,
+    "layoutShift": false,
+    "postRetainedOnReload": true,
+    "dismissibleErrors": true,
+    "simulatedServices": true
+  }
+}

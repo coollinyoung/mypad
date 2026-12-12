@@ -14,7 +14,6 @@
  <div class="home-feedback"><p id="homeStatus" role="status" aria-live="polite"></p><span id="homeResults"></span><button id="homeRetry" class="secondary" type="button" hidden>重新讀取</button></div><div id="homeGrid" class="home-grid"></div><p id="homeEmpty" class="home-empty" hidden></p></div>
  </section><section class="hero"><div class="hero-copy"><p class="eyebrow">一起學習，一起累積</p><h1 id="boardTitle">我的班級共學牆</h1><p id="description">分享觀察、提出問題，一起留下學習紀錄。</p></div>
 </section>
-<div id="message" role="status" aria-live="polite" hidden></div>
 <section id="deletedBoardPanel" class="panel" hidden><h2>這個看板已刪除</h2><p id="deletedBoardMessage"></p><button id="deletedMyBoards" type="button" hidden>開啟我的看板</button> <button id="deletedLogout" type="button" class="secondary">登出</button></section>
 <section id="embedViewer" hidden><p class="embedded-note">唯讀展示 · <a id="openFullBoard" target="_blank" rel="noopener noreferrer">開啟完整看板</a></p><div id="embedContent"></div><div id="slideControls" hidden><button id="slidePrevious" aria-label="上一張投影片">←</button><span id="slidePosition"></span><button id="slideNext" aria-label="下一張投影片">→</button><button id="slidePlay" aria-pressed="false">自動播放</button></div></section>
 <section id="loginLoading" class="panel" role="status" aria-live="polite">正在確認登入狀態…</section>
@@ -317,4 +316,8 @@
   <footer class="post-media-status"><span id="postViewerStatus" role="status" aria-live="polite"></span><button id="postViewerRetry" class="quiet small" type="button" hidden>重新載入</button></footer></section>
   <aside id="postViewerCard" class="post-viewer-card" aria-label="貼文內容與討論"></aside></div>
 </dialog>
+<div id="boardFeedback" class="sr-only">
+  <span role="status" aria-atomic="true"></span>
+  <button type="button" aria-label="關閉提示" hidden>×</button>
+</div>
 <script>/*MYPAD_CLIENT*/</script></body></html>

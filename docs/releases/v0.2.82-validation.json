@@ -1,0 +1,92 @@
+{
+  "version": "0.2.82",
+  "date": "2026-12-12",
+  "feature": "board-layouts-and-settings",
+  "tests": {
+    "passed": 737,
+    "failed": 0,
+    "googleServices": "mocked"
+  },
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "layouts": {
+    "modes": [
+      "columns",
+      "wall",
+      "table",
+      "timeline"
+    ],
+    "widths": [
+      390,
+      768,
+      1130,
+      1440
+    ],
+    "browser": "Chrome",
+    "environment": "offline preview",
+    "settingsPages": 6,
+    "qrSingleLine": true,
+    "postViewer": true,
+    "orderPreserved": true,
+    "studentSession": "simulated Google services",
+    "liveStudentLogin": false
+  },
+  "windowsTool": {
+    "packedVersion": "0.1.11",
+    "payloadVersion": "0.2.82",
+    "payloadChecked": true,
+    "installer": {
+      "bytes": 126296493,
+      "sha256": "fba5865007a878ba0c70d16d4d6ea92acd7c05e5ec5b1d8810f4bec1f35918f6"
+    },
+    "slides": [
+      {
+        "theme": "blue",
+        "count": 102,
+        "page": 100,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      },
+      {
+        "theme": "green",
+        "count": 102,
+        "page": 100,
+        "widths": [
+          1440,
+          390
+        ],
+        "offline": true
+      }
+    ],
+    "tests": {
+      "passed": 73,
+      "failed": 0
+    }
+  },
+  "live": {
+    "version": "0.2.82",
+    "googleVersion": 21,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameRawSnapshot": true,
+    "sameCanonicalFiles": true,
+    "changedCount": 0,
+    "removedCount": 0,
+    "writeRequests": 0,
+    "previousDeployment": 20,
+    "encryptedBackupReadBack": true,
+    "unchangedDriveEntries": 9,
+    "httpStatus": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "fourLayouts": true,
+    "transparentPreview": true,
+    "readBackRetried": true,
+    "redeployedAfterReadBack": false
+  },
+  "summary": "雲端程式 737 項自動測試通過，Google 服務採模擬。Windows 雲端工具另有 73 項通過。工具 0.1.11 內含 v0.2.82。Chrome 已在 390、768、1130、1440 像素寬度檢查班級 QR 碼單行顯示與六個設定分類的定位。四種版面均可切換並放大閱讀，切回欄位後貼文順序不變。兩套 102 頁簡報的第 100 頁已在桌面與手機寬度檢查。原 Google 部署完成加密備份及讀回後，由第 20 版更新至第 21 版。首次讀回不一致，稍後再查已相符，沒有重複部署。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回的網頁包含四種版面，腳本與樣式符合新版。本次未重做真人登入或在授課電腦執行安裝。"
+}

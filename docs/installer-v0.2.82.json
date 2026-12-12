@@ -1,0 +1,19 @@
+{
+  "appVersion": "0.2.82",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "四種版面配置、班級 QR 碼與右側設定",
+  "cloudInstallerVersion": "0.1.11",
+  "validationReport": "releases/v0.2.82-validation.json",
+  "automatedTests": {
+    "passed": 737,
+    "failed": 0,
+    "googleServices": "mocked"
+  }
+}

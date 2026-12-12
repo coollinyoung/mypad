@@ -1,10 +1,10 @@
 # MyPad 雲端版 驗收紀錄
 
-## MyPad 雲端版 v0.2.85 · Windows 雲端工具 0.1.16 · 文件修訂 1｜2026-12-13
+## MyPad 雲端版 v0.2.86 · Windows 雲端工具 0.1.17 · 文件修訂 1｜2026-12-13
 
-在「看板外觀」的「版面配置」選「地圖」。放大到街區可看到路名、學校與地標。點空白處或拖放彩色圖釘，選附近地名，或按「查附近門牌」選地址。
+在「看板外觀」的「版面配置」選「地圖」。左側清單依欄位顯示貼文與縮圖。點清單會移到對應圖釘，點圖釘也會選取貼文。手機可從左下角展開清單。未設定地點的貼文集中在下方「未定位」區。
 
-選名稱會保留原落點。請用公共地標練習，避免分享住家位置。「街道」會連線載入附近圖資，按「查附近門牌」才會把約略座標送到 Photon。關閉「街道」仍可用內建地圖及自訂名稱。
+放大看路名、學校與地標。點空白處或拖放彩色圖釘選地點，選名稱會保留原落點。請用公共場所練習，避免分享住家位置。「街道」會連線載入圖資，按「查附近門牌」才會把約略座標送到 Photon。關閉「街道」仍可用內建地圖及自訂名稱。
 
 [地圖貼文教學](https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md) · [藍白版第 101 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-101) · [墨綠版第 101 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-101)
 
@@ -14,13 +14,13 @@
 
 已登入時，主動點選課程、開啟指定連結或重新整理課程，會保留原目的地。清單讀取失敗可在首頁按「重新讀取」。嵌入展示頁不顯示私人課程清單。
 
-已有看板的老師請在「軟體更新」確認原看板升到 v0.2.85，無須重跑首次設定。原網址、Google 授權、課程與附件保留。
+已有看板的老師請在「軟體更新」確認原看板升到 v0.2.86，無須重跑首次設定。原網址、Google 授權、課程與附件保留。
 
 選錯帳號、關閉 Google 分頁或登入沒有回應時，回到工具按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，未完成時保留原帳號與看板設定。登入、檢查或下載期間可直接按右上角 ×。若已送出雲端部署變更，請選「保留進度並關閉」，下次先檢查更新。
 
 若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
 
-[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.16/MyPad-Cloud-Installer-0.1.16-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.85/MyPad-v0.2.85.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.85/MyPad-Workshop-v0.2.85-docs-r1.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.16-acceptance.md)
+[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.17/MyPad-Cloud-Installer-0.1.17-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.86/MyPad-v0.2.86.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.86/MyPad-Workshop-v0.2.86-docs-r1.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.17-acceptance.md)
 
 [四種版面教學](https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-LAYOUTS.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-100)
 
@@ -54,23 +54,23 @@
 
 教師投影與學生看板同步顯示已開放的欄位。隱藏會保留原來的貼文、留言、投票與附件。全部隱藏時，教師可從看板中央的「欄位顯示設定」重新開放，學生暫時無法投稿。
 
-0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.85 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
+0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.86 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
 
-雲端看板 755 項、Windows 工具 103 項自動化測試通過。Windows 工具 0.1.16 封裝內 26 個檔案核對一致，另以隔離環境驗證登入取消、逾時、關閉視窗及舊更新工作核對。未在原電腦覆蓋安裝 0.1.16。
+雲端看板 757 項、Windows 工具 103 項自動化測試通過。Windows 工具 0.1.17 封裝內 26 個檔案核對一致，另以隔離環境驗證登入取消、逾時、關閉視窗及舊更新工作核對。未在原電腦覆蓋安裝 0.1.17。
 
-Chrome 使用模擬身分測試建置版與原網址讀回的前端。載入板橋國小附近的即時街道圖，驗證選取學校、路名、門牌、重新整理、取消查詢及離線操作。門牌回歸測試使用先前實際取得的 Photon 回應。
+Chrome 使用模擬身分測試建置版與原網址讀回的前端。已用模擬身分測試清單與縮圖、共用座標、圖釘與清單雙向選取、未定位區、學生預覽及 320 至 2523 像素版面。載入板橋國小附近的即時街道圖，驗證選取學校、路名、門牌、重新整理、取消查詢及離線操作。門牌回歸測試使用先前實際取得的 Photon 回應。
 
 Chrome 以模擬 Google 帳號測試 7 組情境，建置版及從原網址讀回的前端程式均通過。涵蓋教師、協同教師、學生、新舊帳號切換、清單重試、手動驗證碼、加入課程、選課與重新整理。兩個文字雲活動並存時，能接回指定活動。這次沒有用真人帳號重新授權登入。
 
-原 Google 看板已從 v0.2.84（第 23 版）原址更新至 v0.2.85（第 24 版）。更新前核對加密備份。上傳回應中斷後，讀回內容與已簽署的目標版本一致，沿用原工作完成部署。原網址回應 HTTP 200，前端程式及樣式符合建置結果。網址、存取權限、授權範圍及 9 個 Drive 項目的資訊與可用校驗碼均保留。
+原 Google 看板已從 v0.2.85（第 24 版）原址更新至 v0.2.86（第 25 版）。更新前核對加密備份。上傳後讀回確認內容與已簽署的目標版本一致，沿用原工作完成部署。原網址回應 HTTP 200，前端程式及樣式符合建置結果。網址、存取權限、授權範圍及 9 個 Drive 項目的資訊與可用校驗碼均保留。
 
 學生真人跨裝置測試依要求略過。ilovecoollin 測試維持停止。
 
-[欄位操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [驗收報告](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.85-validation.json)
+[欄位操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [驗收報告](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.86-validation.json)
 
 「看板外觀」開啟時，.function-drawer 的 ::backdrop 須透明，視窗外側不得投影。保留其他設定頁的遮罩、原有關閉操作、背景識別碼及自動儲存。請用開關視窗前後同一區域的像素比對預覽效果。
 
-[正式發布後的下載與更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.85-docs-r1-publication.json)
+[正式發布後的下載與更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.86-docs-r1-publication.json)
 
 程式從 src/board-layout.js 產生各版面。boardLayout 僅接受 columns、wall、table、timeline，舊看板未指定時用 columns。時間軸以每欄建立時間排序顯示，缺少時間的貼文排在末尾。保留欄位、附件、排程與學生權限限制，並核對課程複製、ZIP 匯入與舊客戶端保存。
 

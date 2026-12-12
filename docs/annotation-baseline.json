@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.85",
+  "sourceVersion": "0.2.86",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.85. Reviewed map layout, offline administrative data, OpenFreeMap streets, on-demand Photon addresses and post location handling. See docs/MAP.md and test/map.test.mjs and test/map-street.test.mjs.",
+  "note": "Release v0.2.86. Full map viewport, grouped post list, pin selection, unlocated posts and responsive controls. See docs/MAP.md and test/map-list.test.mjs.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -41,8 +41,8 @@
     },
     {
       "path": "src/appearance-client.js",
-      "semanticSha256": "0b6248727a9e6bbd548895eaaa58f878f4fa538eb2f9b551ac414d5e3390c4e5",
-      "annotatedBytes": 20974
+      "semanticSha256": "507684158b1c01e5e359ba6cd3a81e6c0c47174423c7ec32787a6ae1f9343dea",
+      "annotatedBytes": 20986
     },
     {
       "path": "src/attachments.gs",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "50bd197a27f683451fd75edda5c2bc4199de8038f02eb3c2953934f653977103",
-      "annotatedBytes": 91338
+      "semanticSha256": "6e206b83f02f9ab81e906010c149d9ddc033908757e9e95e5af238aca3f29f26",
+      "annotatedBytes": 91524
     },
     {
       "path": "src/cloud-polling.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "434d38841169dc280288db7a1956f599bc0529b949c260b1b4afefcda31921f7",
+      "semanticSha256": "631d624bf11e1de49ad1bf5ef2d8418d78a22203d8c84a7749d272cecc9de9be",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "4f2336aaeab059e882d6be8c9fa20d2fa6f7dab6a5aa4f6b031e788bce332444",
+      "semanticSha256": "dfac7d92158413ecb5cae1c5d7814f912f271af7e8dc7ef3cfc9aa6006bc1b35",
       "annotatedBytes": 6171,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "0f947aa75169a5d2f28bce455826680bf2d8a98bc2b3cf08ae4875a08f12b40a",
+      "semanticSha256": "1fe1993d74661a35aa81d97deb047070b2f42c814b2f8374aab30a6b84666785",
       "annotatedBytes": 3827,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -618,8 +618,8 @@
     },
     {
       "path": "src/map-tile.js",
-      "semanticSha256": "7db41fa9f568268b72b151348f01bcb7fc299dbc3c144a1cf0774f31af6592bd",
-      "annotatedBytes": 13378
+      "semanticSha256": "9d62da72993b9783e5e63b18bfb7edd94f45ca90680daff3f907f24fed961f66",
+      "annotatedBytes": 13435
     },
     {
       "path": "src/map-atlas.js",
@@ -628,13 +628,13 @@
     },
     {
       "path": "src/map-client.js",
-      "semanticSha256": "1e85d9cf6514663fd168301188876826df8f82f7d1f030a611aa4845de93cf29",
-      "annotatedBytes": 7231
+      "semanticSha256": "9c7a5533a50a2538901a341d2999cb24e76e0de395e486c00b96d0773397e5c6",
+      "annotatedBytes": 12169
     },
     {
       "path": "src/map-geo.js",
-      "semanticSha256": "c4c6818160ed0ecfb61911a13912ba51b97ac22e7a74d7fd0f4162c8c59ab1b4",
-      "annotatedBytes": 4385
+      "semanticSha256": "c57cb6b6a3a84f33799cb41967117f1b6bf1db4154f1b1ddee9f65ad43b50251",
+      "annotatedBytes": 5123
     },
     {
       "path": "src/map-pin.js",
@@ -643,8 +643,8 @@
     },
     {
       "path": "src/map-surface.js",
-      "semanticSha256": "3a8de235714615914d133a18836e96e3ece3fe253af052167e73874ed18f4f7e",
-      "annotatedBytes": 26868
+      "semanticSha256": "a500dfff176b546faaef8eecca7b6b756e5a5bdd311f07fff9244294ecae4836",
+      "annotatedBytes": 28434
     },
     {
       "path": "tools/build-map-data.mjs",
@@ -654,52 +654,24 @@
   ],
   "changedFromPreviousBaseline": [
     "src/appearance-client.js",
-    "src/backgrounds.js",
-    "src/board-copy.js",
-    "src/board-scroll.js",
     "src/client.js",
-    "src/copying.js",
-    "src/core.js",
-    "src/course-package.js",
     "src/server.gs",
-    "src/share-data.js",
     "tools/build.mjs",
-    "tools/package-workshop.mjs",
     "tools/teacher-package.mjs",
-    "src/map-address.js",
-    "src/map-licenses.js",
-    "src/map-streets.js",
     "src/map-tile.js",
-    "src/map-atlas.js",
     "src/map-client.js",
     "src/map-geo.js",
-    "src/map-pin.js",
-    "src/map-surface.js",
-    "tools/build-map-data.mjs"
+    "src/map-surface.js"
   ],
   "reviewedFunctionalChanges": [
     "src/appearance-client.js",
-    "src/backgrounds.js",
-    "src/board-copy.js",
-    "src/board-scroll.js",
     "src/client.js",
-    "src/copying.js",
-    "src/core.js",
-    "src/course-package.js",
     "src/server.gs",
-    "src/share-data.js",
     "tools/build.mjs",
-    "tools/package-workshop.mjs",
     "tools/teacher-package.mjs",
-    "src/map-address.js",
-    "src/map-licenses.js",
-    "src/map-streets.js",
     "src/map-tile.js",
-    "src/map-atlas.js",
     "src/map-client.js",
     "src/map-geo.js",
-    "src/map-pin.js",
-    "src/map-surface.js",
-    "tools/build-map-data.mjs"
+    "src/map-surface.js"
   ]
 }

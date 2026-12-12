@@ -1,6 +1,14 @@
 # MyPad 雲端版 驗收紀錄
 
-## MyPad 雲端版 v0.2.79 · Windows 雲端工具 0.1.8 · 文件修訂 1｜2026-12-12
+## MyPad 雲端版 v0.2.80 · Windows 雲端工具 0.1.9 · 文件修訂 1｜2026-12-12
+
+開啟看板右上角的齒輪，選「看板外觀」，往下捲到「背景設定」。先選分類，再點縮圖。勾號表示目前選用的背景，等「已保存」出現後即可關閉。
+
+內建 42 個純色、18 個漸層、18 個紋理、20 張照片與 12 幅插畫。照片新增 17 張，包含留白較多的海面、雲朵與霧山。原有三張照片仍可選，舊看板會沿用原背景。
+
+切換分類只會瀏覽，點選縮圖才會套用並自動儲存，全班同步。滑鼠停留可看名稱。也可在「純色」自訂顏色、在「自訂」上傳圖片，或按「恢復預設背景」。
+
+[110 款背景圖庫教學](https://github.com/coollinyoung/mypad/blob/main/docs/BACKGROUND-GALLERY.md) · [簡報操作示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-99)
 
 老師新增或編輯自己的貼文時，展開主題下方的「顯示時間」，依臺北時間設定「開始顯示」和「停止顯示」。開始留白就立即顯示，停止留白就持續顯示。
 
@@ -14,13 +22,13 @@
 
 教師投影與學生看板同步顯示已開放的欄位。隱藏會保留原來的貼文、留言、投票與附件。全部隱藏時，教師可從看板中央的「欄位顯示設定」重新開放，學生暫時無法投稿。
 
-使用 0.1.5 至 0.1.7 的老師可在 Windows 雲端工具選「軟體更新」→「檢查更新」，下載並驗證，下課後按「結束授課並更新」。工具重新開啟後，確認將新版套用至原有看板。0.1.4 或更舊工具請先用相同 Windows 帳號覆蓋安裝 0.1.8。沿用原部署與網址，不要重新建立或執行首次設定。其他老師的獨立部署需各自更新。
+使用 0.1.5 至 0.1.8 的老師可在 Windows 雲端工具選「軟體更新」→「檢查更新」，下載並驗證，下課後按「結束授課並更新」。工具重新開啟後，確認將新版套用至原有看板。0.1.4 或更舊工具請先用相同 Windows 帳號覆蓋安裝 0.1.9。沿用原部署與網址，不要重新建立或執行首次設定。其他老師的獨立部署需各自更新。
 
-雲端程式 732 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已比對工具 0.1.8 內含的 v0.2.79 程式。以 Chrome 離線預覽驗證貼文定時出現、到期隱藏、清除時間後重現及學生檢視。原 Google 部署從第 17 版更新至第 18 版，先備份並讀回核對。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回頁面的腳本與樣式符合本版。未重做正式帳號互動或 Windows 實機自動升級。
+雲端程式 735 項自動測試通過，Google 服務採模擬。Windows 工具另有 73 項通過。已比對工具 0.1.9 內含的 v0.2.80 程式。以 Chrome 離線預覽核對 110 款背景、照片與插畫載入、鍵盤操作及窄螢幕排版。兩套 101 頁簡報均已檢查新增的圖庫頁。原 Google 部署從第 18 版更新至第 19 版，先備份並讀回核對。原網址、存取設定、授權範圍及 9 個 Drive 項目一致。原網址回應 HTTP 200，讀回頁面的腳本與樣式符合本版。未重做正式帳號互動或 Windows 實機自動升級。
 
 學生真人跨裝置測試依要求略過。ilovecoollin 測試維持停止。
 
-[欄位操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [驗收報告](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.79-validation.json)
+[欄位操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [驗收報告](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.80-validation.json)
 
 ## 先前版本紀錄
 

@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.88",
+  "sourceVersion": "0.2.89",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "v0.2.88 docs r2. Offline START.html now links to the prior publication receipt when available and identifies all five layouts. No application change.",
+  "note": "Release v0.2.89. AI teaching assistant section and post planning.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "dd46d4aa647961c5a071089cfd8585bbe46c648913a83eec76fda375c3c90f22",
+      "semanticSha256": "5ce2a3dab75931a61269d0f9f0d977797abeaed337454a02b0de1a53493659b7",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "e83cf6e876369a3f107c394fd104a503a9c417508ddeb5acb7be22db104329cb",
+      "semanticSha256": "02e9d3515dfa8858b640dda0b66abdebbc43ecc2a078cbf0669c69d1a27bf6c0",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "e035f2299818bcd963a0e0eb2e08d9ea02d5d9b0c7c299f25a195c2caca607d9",
+      "semanticSha256": "fa7dbccc1ce73b6b2a63b98caf6f99f62d3e57fb70560dfe92d66b5299504114",
       "annotatedBytes": 3952,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -653,23 +653,23 @@
     },
     {
       "path": "src/ai-client.js",
-      "semanticSha256": "fdda50f0bb6e6cd7bbd2356a5c509e8de95434e17fa7b2ad41e9befc1c0f577e",
-      "annotatedBytes": 21225
+      "semanticSha256": "d7040eaad8097e2baba070ae9a740d7a314d21724da0ea6ccb78d40c8e0be279",
+      "annotatedBytes": 29063
     },
     {
       "path": "src/ai-format.js",
-      "semanticSha256": "658d3f61da3b29ad7a1c20479422dfa8f7c00d2bd73aa2589f3859d26097b813",
-      "annotatedBytes": 5529
+      "semanticSha256": "1c3e7264e5dd25ca9f5970c42892465990a80921e36a87b8ee87360944a7d071",
+      "annotatedBytes": 8780
     },
     {
       "path": "src/ai-posts.js",
-      "semanticSha256": "a716b447a43f9b7ded11d809f4696a758a73e3f9a6881f01ed0e28f26ded9a98",
-      "annotatedBytes": 9187
+      "semanticSha256": "f6be62a010b11c424d17a89785f7a033e770d39ff4ea8cde3e847f4a843cd882",
+      "annotatedBytes": 11332
     },
     {
       "path": "src/ai-provider.js",
-      "semanticSha256": "072c31c4b7e775a892efdc62bb4dd5c4a44a3c277d8b421c5d9a0e04dc78b2d5",
-      "annotatedBytes": 2520
+      "semanticSha256": "96e82931004ac7b89b4dcd7c0c07a559d68f9633756a8332cdc652d57458a1dd",
+      "annotatedBytes": 2548
     },
     {
       "path": "src/ai.gs",
@@ -678,12 +678,19 @@
     },
     {
       "path": "tools/mypad-mcp.mjs",
-      "semanticSha256": "2b3590952d276f528b5daea52fe2a64138a00394429952680478c7ba62b63d10",
-      "annotatedBytes": 8110
+      "semanticSha256": "84c2b1ea64d1a924d6b9b168f6707f7b9c22753bcf081be4404245994963da26",
+      "annotatedBytes": 8658
     }
   ],
   "changedFromPreviousBaseline": [
-    "tools/package-workshop.mjs"
+    "src/server.gs",
+    "tools/build.mjs",
+    "tools/teacher-package.mjs",
+    "src/ai-client.js",
+    "src/ai-format.js",
+    "src/ai-posts.js",
+    "src/ai-provider.js",
+    "tools/mypad-mcp.mjs"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "version": "0.1.20",
+  "feature": "AI 助教建立欄位與貼文",
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "paidModelCalls": false,
+  "realModelAccounts": false,
+  "publicationReceipt": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json",
+  "cloudVersion": "0.2.89",
+  "tests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.20-x64.exe",
+    "sha256": "280bfd18f84c24c60b53a5045e7f7c9cb0ae5c1939cca6d2e02c57fdf69d0794",
+    "bytes": 127595560
+  },
+  "authenticode": false,
+  "updateManifestSigned": true,
+  "packagedChecks": {
+    "matchedSources": 26,
+    "loginCancelCloseTimeout": true,
+    "windowCloseDuringLoginCheckDownload": true,
+    "updateReconciliation": true,
+    "isolated": true,
+    "productionWindowsInstall": false
+  }
+}

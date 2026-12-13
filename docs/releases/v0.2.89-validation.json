@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-14",
+  "version": "0.2.89",
+  "feature": "AI 助教建立欄位與貼文",
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "paidModelCalls": false,
+  "realModelAccounts": false,
+  "publicationReceipt": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json",
+  "toolVersion": "0.1.20",
+  "documentationRevision": 1,
+  "tests": {
+    "passed": 774,
+    "failed": 0
+  },
+  "deployment": {
+    "from": "0.2.88",
+    "previousGoogleVersion": 27,
+    "googleVersion": 28,
+    "encryptedBackupVerified": true,
+    "interruptedUploadReconciled": true,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameCourseFiles": true,
+    "driveEntries": 9,
+    "status": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "aiPlannerPresent": true
+  },
+  "teacherPackage": {
+    "name": "MyPad-v0.2.89.zip",
+    "sha256": "3328bc247e0bc22beeccb35b94e54ff2e7050771dc538a39d22f77cc6f5692cf"
+  },
+  "browser": {
+    "aiPlanner": true,
+    "preview": true,
+    "editableSections": true,
+    "productionPostsCreated": false,
+    "model": "mocked"
+  },
+  "annotations": 135,
+  "aiAssistant": "AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位。已驗證預覽與欄位分配、同名欄位沿用、隱藏欄位保護、送審與直接發布權限、批次操作與撤回保護。外部模型使用模擬回應。"
+}

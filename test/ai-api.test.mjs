@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { handle, httpBridge, send } from '../tools/mypad-mcp.mjs';
 
+test('MCP · create_posts 可同時送審新欄名和對應貼文', async () => {
+  const list = await handle({ jsonrpc: '2.0', id: 1, method: 'tools/list' });
+  const schema = list.result.tools.find((t) => t.name === 'create_posts').inputSchema;
+  assert.equal(schema.properties.sections.items.type, 'string');
+  assert.equal(schema.properties.posts.items.properties.section.type, 'string');
+  const args = { sections: ['課程'], posts: [{ title: '觀察', body: '問題', section: '課程' }] };
+  const requestId = 'plan-example-001';
+  const r = await handle({
+    jsonrpc: '2.0', id: 2, method: 'tools/call',
+    params: { name: 'create_posts', arguments: { requestId, ...args } },
+  }, async (v) => v);
+  assert.deepEqual(r.result, { action: 'create_posts', args, requestId });
+});
+
 test('MCP · 工具白名單與 HTTP 獨立授權', async (t) => {
   const secret = 'X'.repeat(44);
   const bridge = httpBridge(secret, async (req) => ({ content: [{ type: 'text', text: req.action }] }));
@@ -90,6 +104,21 @@ test('AI · Apps Script doPost 只寫入已授權的子看板，撤銷後拒絕�
   );
   assert.equal(c.boardRpc(id, 'getBoard', [token]).value.posts.length, 1);
   assert.equal(c.getBoard(token).value.posts.length, JSON.parse(before).posts.length);
+  const plan = {
+    action: 'create_posts', requestId: 'board-plan-demo-0001',
+    args: { sections: ['走讀任務'], posts: [{ title: '觀察', body: '看見了什麼？', section: '走讀任務' }] },
+  };
+  assert.equal(post(plan).value.status, 'awaiting_review');
+  const draft = rpc({ action: 'status' }).value.drafts[0];
+  const child = () => c.boardRpc(id, 'getBoard', [token]).value;
+  assert.ok(!child().sections.some(s => s.name === '走讀任務'));
+  const publish = rpc({ action: 'publish', requestId: 'board-plan-approval-0001',
+    sections: draft.sections, posts: draft.posts, draftId: draft.id });
+  assert.ok(publish.ok, JSON.stringify(publish.error));
+  const saved = child();
+  assert.equal(saved.sections.at(-1).name, '走讀任務');
+  assert.equal(saved.posts.find(p => p.title === '觀察').sectionId, saved.sections.at(-1).id);
+  assert.ok(!c.getBoard(token).value.sections.some(s => s.name === '走讀任務'));
   assert.equal(rpc({ action: 'revoke' }).ok, true);
   assert.equal(post(request).error.code, 'AI_DENIED');
 });

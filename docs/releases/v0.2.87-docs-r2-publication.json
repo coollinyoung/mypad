@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "repository": "https://github.com/coollinyoung/mypad",
+  "version": "0.2.87",
+  "windowsTool": "0.1.18",
+  "documentationRevision": 2,
+  "materialsCommit": "0cf4fe8dfaff99972141cf7266785f2fafadea17",
+  "originalPublication": "docs/releases/v0.2.87-docs-r1-publication.json",
+  "verification": "每個列出的新附件均以匿名方式重新下載並核對長度和 SHA-256。解壓公開 ZIP，逐位元組核對 Git 中的提示詞、工作交接手冊、版面及地圖說明。既有附件的識別碼、名稱、大小及 GitHub 提供的摘要均未更動。",
+  "latest": "cloud-installer-v0.1.18",
+  "releases": [
+    {
+      "tag": "v0.2.87",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.87",
+      "previousAssetsRetained": 9,
+      "totalAssets": 11,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.87-docs-r2.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip",
+          "bytes": 13514273,
+          "sha256": "977029fe30959d021a3799029bb04e4b2b911a9e1f82129eeaaf24be678e46d2"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.87-docs-r2.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "50a6e9398314be7913288786de2e7d5b61c692e84c5c9ccc67657d767dce326b"
+        }
+      ]
+    },
+    {
+      "tag": "cloud-installer-v0.1.18",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.18",
+      "previousAssetsRetained": 10,
+      "totalAssets": 12,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.87-docs-r2.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r2.zip",
+          "bytes": 13514273,
+          "sha256": "977029fe30959d021a3799029bb04e4b2b911a9e1f82129eeaaf24be678e46d2"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.87-docs-r2.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "50a6e9398314be7913288786de2e7d5b61c692e84c5c9ccc67657d767dce326b"
+        }
+      ]
+    }
+  ],
+  "archiveVerification": {
+    "archive": "MyPad-Workshop-v0.2.87-docs-r2.zip",
+    "bytes": 13514273,
+    "sha256": "977029fe30959d021a3799029bb04e4b2b911a9e1f82129eeaaf24be678e46d2",
+    "entries": 164,
+    "handOffSHA256": {
+      "BOARD-LAYOUTS.md": "2cca80ea1c85d1a4c63c7ac9ad4ab23efc99b0f261277135d923927801102b70",
+      "MAP.md": "4658e6c92bf771a8e235f339ea518a91a05ca1966416119d3591b06f54e3406a",
+      "releases/v0.2.87-docs-r1-publication.json": "f8ea4a3f9aa360ef4da3764b22dbf298088f431940b41ed9cb52887c20f31572",
+      "FINAL-DELIVERY.md": "88ef4cdf7160f119111060e1ee2726d72d78d169a3cd83769032e5da6c303d12"
+    },
+    "manifestEntries": 163,
+    "sourceMatches": 162,
+    "adjustedLocalLinks": 0,
+    "generated": [
+      "START.html",
+      "OFFLINE-MANIFEST.json"
+    ],
+    "slidesPerTheme": 104,
+    "promptSections": 12,
+    "requiredReading": 21,
+    "originalPromptURLsPreserved": true
+  },
+  "offlineSlides": {
+    "themes": [
+      "blue",
+      "green"
+    ],
+    "slidesPerTheme": 104,
+    "viewportWidths": [
+      1440,
+      390
+    ],
+    "checkedPages": [
+      6,
+      47,
+      49,
+      52,
+      86,
+      89,
+      92,
+      101,
+      102,
+      103
+    ],
+    "mapPage": 101,
+    "aiPage": 102,
+    "scriptErrors": 0
+  },
+  "scope": {
+    "applicationCodeChanged": false,
+    "installerReissued": false,
+    "updatesChanged": false,
+    "productionDeployment": false,
+    "courseDataChanged": false,
+    "paidModelTest": false,
+    "externalChatSignIn": false,
+    "studentCrossDevice": "skipped",
+    "ilovecoollin": "stopped"
+  }
+}

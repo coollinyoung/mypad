@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "repository": "https://github.com/coollinyoung/mypad",
+  "version": "0.2.88",
+  "windowsTool": "0.1.19",
+  "documentationRevision": 4,
+  "materialsCommit": "6d14a6d1b52bea97c8f63249ad43965185f1f4c1",
+  "originalPublication": "docs/releases/v0.2.88-docs-r3-publication.json",
+  "originalPublicationCommit": "cfc59dce3e8253efc515851da0835c41c078bef2",
+  "verification": "每個列出的新附件均以匿名方式重新下載並核對長度和 SHA-256。解壓公開 ZIP，逐位元組核對 Git 中的提示詞、工作交接手冊、版面及地圖說明，以及修訂 3 的補充提示詞、附件回執及公開回讀明細。既有附件的識別碼、名稱、大小及 GitHub 提供的摘要均未更動。",
+  "previousPublicReadback": {
+    "revision": 3,
+    "head": "cfc59dce3e8253efc515851da0835c41c078bef2",
+    "matched": 44,
+    "expected": 44,
+    "githubRaw": 35,
+    "githubPages": 9,
+    "failures": 0,
+    "versionQueries": 0,
+    "details": "docs/releases/v0.2.88-docs-r3-readback.json"
+  },
+  "publicReadback": "docs/releases/v0.2.88-docs-r4-readback.json",
+  "latest": "cloud-installer-v0.1.19",
+  "releases": [
+    {
+      "tag": "v0.2.88",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.88",
+      "previousAssetsRetained": 13,
+      "totalAssets": 15,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r4.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r4.zip",
+          "bytes": 13629792,
+          "sha256": "0489eb12df81f7484b2ecbfb1074e2bc477c8ec499ba4250150aa60c0a1ee2cf"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r4.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r4.zip.sha256",
+          "bytes": 101,
+          "sha256": "3f242c5fbc3fe4a518633436eff75b2456b181a740da3482e16eb4285bea27bb"
+        }
+      ]
+    },
+    {
+      "tag": "cloud-installer-v0.1.19",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.19",
+      "previousAssetsRetained": 14,
+      "totalAssets": 16,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r4.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Workshop-v0.2.88-docs-r4.zip",
+          "bytes": 13629792,
+          "sha256": "0489eb12df81f7484b2ecbfb1074e2bc477c8ec499ba4250150aa60c0a1ee2cf"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r4.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Workshop-v0.2.88-docs-r4.zip.sha256",
+          "bytes": 101,
+          "sha256": "3f242c5fbc3fe4a518633436eff75b2456b181a740da3482e16eb4285bea27bb"
+        }
+      ]
+    }
+  ],
+  "archiveVerification": {
+    "archive": "MyPad-Workshop-v0.2.88-docs-r4.zip",
+    "bytes": 13629792,
+    "sha256": "0489eb12df81f7484b2ecbfb1074e2bc477c8ec499ba4250150aa60c0a1ee2cf",
+    "entries": 174,
+    "handOffSHA256": {
+      "BOARD-LAYOUTS.md": "3b35acf6c5430392e0f70943b1e624daa95526227bfbdd1f17b68375573118e9",
+      "MAP.md": "4658e6c92bf771a8e235f339ea518a91a05ca1966416119d3591b06f54e3406a",
+      "releases/v0.2.88-docs-r3-publication.json": "bd2bc48904159ebe68cca2906d34a6d9c2b4d7de92473f6c7d80e51a8ca66821",
+      "FINAL-DELIVERY.md": "0cbf22e6905e0c2d5f6722bff27ac2b20388d93785781face3b6f0c01a166d0c",
+      "releases/v0.2.88-docs-r2-publication.json": "66120c54bffe9ccb8aa648588eb8043091818bc69511b18dcff594529a7b6c9b",
+      "releases/v0.2.88-docs-r1-publication.json": "42958d44a22ac27a0c28a02f003d22fc0cb67b98f2a4c347c9693a2c4c208b89",
+      "releases/v0.2.88-docs-r3-readback.json": "d0b6e4b0cfe76e0baa03b5ccc614b7245235898d59e375496c00725deec2ef28"
+    },
+    "manifestEntries": 173,
+    "sourceMatches": 172,
+    "adjustedLocalLinks": 0,
+    "generated": [
+      "START.html",
+      "OFFLINE-MANIFEST.json"
+    ],
+    "slidesPerTheme": 105,
+    "revision3PromptWithResultsSHA256": "b1b4e248e47d8c8829dc966816e2c5c42950851895688aba42959f681f349418",
+    "revision3PromptWithResultsIncluded": true,
+    "originalPublicationIncluded": true,
+    "originalArchivePreserved": true,
+    "promptSections": 12,
+    "requiredReading": 26,
+    "originalPromptURLsPreserved": true
+  },
+  "offlineSlides": {
+    "themes": [
+      "blue",
+      "green"
+    ],
+    "slidesPerTheme": 105,
+    "viewportWidths": [
+      1440,
+      390
+    ],
+    "checkedPages": [
+      6,
+      47,
+      49,
+      52,
+      86,
+      89,
+      92,
+      101,
+      102,
+      103,
+      104
+    ],
+    "mapPage": 101,
+    "aiPage": 102,
+    "menuPage": 103,
+    "scriptErrors": 0
+  },
+  "scope": {
+    "applicationCodeChanged": false,
+    "standaloneEditionsChanged": false,
+    "installerReissued": false,
+    "updatesChanged": false,
+    "productionDeployment": false,
+    "courseDataChanged": false,
+    "paidModelTest": false,
+    "externalChatSignIn": false,
+    "studentCrossDevice": "skipped",
+    "ilovecoollin": "stopped"
+  }
+}

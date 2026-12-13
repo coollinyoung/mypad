@@ -1,4 +1,4 @@
-> 雲端 v0.2.88 · Windows 工具 0.1.19 · 文件修訂 1｜登入選課與更新教學。
+> 雲端 v0.2.88 · Windows 工具 0.1.19 · 文件修訂 2｜登入選課與更新教學。
 
 # MyPad 教師研習網站
 
@@ -32,7 +32,13 @@
 | `docs/workshop-qr.svg` | 指向公開研習首頁的 QR 碼，保留完整白色留邊 |
 | `docs/.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
 
-## 目前文件修訂 1
+## 目前文件修訂 2
+
+文件修訂 2 收錄完整的 12 章26 份必讀文件連結及修訂 1 正式發布後的公開下載與更新驗收。看板仍為 v0.2.88，Windows 工具仍為 0.1.19。只更新文件，不用重裝或重新部署。原網址、登入設定、權限、課程與附件維持不變。
+
+[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256) · [修訂 2 公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r2-publication.json)
+
+[修訂 1 原包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r1.zip) · [修訂 1 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r1.zip.sha256) · [原程式發布與線上更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r1-publication.json)
 
 在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
 
@@ -40,7 +46,7 @@
 
 [藍白版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103) · [墨綠版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103)
 
-雙配色簡報各 105 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。教師包採 MyPad-v0.2.88.zip，原始附件繼續保留。第 101 頁介紹地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。固定離線檔名為 MyPad-Workshop-v0.2.88-docs-r1.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.88.md)。
+雙配色簡報各 105 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。教師包採 MyPad-v0.2.88.zip，原始附件繼續保留。第 101 頁介紹地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。固定離線檔名為 MyPad-Workshop-v0.2.88-docs-r2.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.88.md)。
 
 文件版次由 `workshop/documentation-release.json` 管理；`publicationReceipt` 指定本包自身的公開回讀檔名，封裝時排除該檔，已完成的舊版工具回執可以納入。公開文件統一 LF，ZIP 內的 `OFFLINE-MANIFEST.json` 與來源 Git blob 逐檔核對。
 
@@ -70,7 +76,7 @@
 
 ## 教材版本與來源
 
-文件更新日期為 2026-12-13，雲端 MyPad 0.2.88、工具 0.1.19（文件修訂 1）。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94 頁為縮圖／縮放／QR，第 95 頁為透明標題與底列，第 96 頁為欄位顯示，第 97–98 頁介紹貼文排程與外觀，第 99 頁為背景圖庫與原色預覽，第 100 頁為四種基本版面，第 101 頁為地圖貼文，第 102 頁為 AI 助教，第 103 頁為功能表，第 104–105 頁為結語與資源。Google 操作使用先前實測截圖，不代表本版重新驗收；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `docs/workshop/使用說明.txt`。
+文件更新日期為 2026-12-13，雲端 MyPad 0.2.88、工具 0.1.19（文件修訂 2）。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94 頁為縮圖／縮放／QR，第 95 頁為透明標題與底列，第 96 頁為欄位顯示，第 97–98 頁介紹貼文排程與外觀，第 99 頁為背景圖庫與原色預覽，第 100 頁為四種基本版面，第 101 頁為地圖貼文，第 102 頁為 AI 助教，第 103 頁為功能表，第 104–105 頁為結語與資源。Google 操作使用先前實測截圖，不代表本版重新驗收；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `docs/workshop/使用說明.txt`。
 
 簡報中的互動是單人教學示範，不連線至正式班級看板。只有目前頁碼與研習勾選狀態保存在使用者自己的瀏覽器中。
 

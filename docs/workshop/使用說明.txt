@@ -1,4 +1,4 @@
-MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 1｜2026-12-13
+MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 2｜2026-12-13
 
 功能表圖示對齊
 
@@ -58,7 +58,10 @@ https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
 完整交付清單　https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Cloud-Installer-0.1.19-x64.exe
 教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-v0.2.88.zip
-完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r1.zip
+完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip
+修訂 2 校驗檔　https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256
+修訂 2 公開下載驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r2-publication.json
+原程式驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r1-publication.json
 
 MyPad由板橋國小 楊凱文製作
 Email:coollinyoung@gmail.com

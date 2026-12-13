@@ -2,7 +2,7 @@
   "edition": "zh-TW-annotated",
   "sourceVersion": "0.2.88",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.88. Align settings icons and keep the QR code shortcut on one line.",
+  "note": "v0.2.88 docs r2. Offline START.html now links to the prior publication receipt when available and identifies all five layouts. No application change.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "02bb3004e09f1ec31cef3063ec79ba1b5bef90f0f74f6a7457bd70c5da30b8f1",
-      "annotatedBytes": 8537
+      "semanticSha256": "d4f36c2e0c6d7070cad7ad8f9b26ca5fc2e4b5ac72fe29379e09aff935b66f9e",
+      "annotatedBytes": 8865
     },
     {
       "path": "tools/package.mjs",
@@ -683,10 +683,7 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/server.gs",
-    "tools/build.mjs",
-    "tools/package-workshop.mjs",
-    "tools/teacher-package.mjs"
+    "tools/package-workshop.mjs"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

@@ -1,14 +1,14 @@
-MyPad v0.2.86（文件修訂 1）與 Windows 雲端工具 0.1.17
+MyPad v0.2.87（文件修訂 1）與 Windows 雲端工具 0.1.18
 
-在「看板外觀」的「版面配置」選「地圖」。左側清單依欄位顯示貼文與縮圖。點清單會移到對應圖釘，點圖釘也會選取貼文。手機可從左下角展開清單。未設定地點的貼文集中在下方「未定位」區。
-放大看路名、學校與地標。點空白處或拖放彩色圖釘選地點，選名稱會保留原落點。請用公共場所練習，避免分享住家位置。「街道」會連線載入圖資，按「查附近門牌」才會把約略座標送到 Photon。關閉「街道」仍可用內建地圖及自訂名稱。
+開啟「設定」→「看板工具」→「AI 助教」。先選「匯入」→「載入範例」→「預覽貼文」。每批可編輯 1 至 20 篇，調整欄位、顏色、排程、圖釘與連結，再按「確認發布」。
+使用 ChatGPT 或 Gemini 網頁可先複製提示詞，再匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。
 https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
 
 變更設定、發布貼文、留言或按讚時，看板上方不再出現白色長條，貼文位置也不會被往下推。一般結果仍可用螢幕閱讀器聽取。操作失敗或需要手動處理時，請查看左下角的提示。按「×」即可關閉。
 
 教師、協同教師和學生每次登入雲端版都先到「我的看板」。從課程連結或班級 QR 碼登入也一樣。還沒加入課程時，請在首頁輸入六位班級代碼，再點選課程卡片。從文字雲登入時，請點選標示「文字雲活動」的卡片。
 
-0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.86 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
+0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.87 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
 選錯帳號、登入分頁關閉或連線沒有回應時，按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，期間可直接關閉。若已送出部署變更，請選「保留進度並關閉」，下次先檢查更新。
 https://coollinyoung.github.io/mypad/cloud-installer/
 
@@ -56,3 +56,6 @@ https://coollinyoung.github.io/mypad/cloud-installer/
 詳見 GOOGLE-ONLY-ENTRY.md、VALIDATION.txt、TEST-REPORT.txt。課程分享與既有功能仍保留；其他功能操作見 https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
 
 安裝排錯見 INSTALL.html 與 INSTALL-TROUBLESHOOTING.md：同包取用、Index 大寫及更新原部署。Google 藍色來源提示列可按 × 暫時關閉，並非安裝錯誤。
+https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
+https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
+https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102

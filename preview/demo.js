@@ -19,6 +19,8 @@ import demoPDF from '../test/fixtures/reader-demo.pdf';
 import { copyItem } from '../src/copying.js';
 import { cloneTeachingBoard, createBlankTeachingBoard } from '../src/board-copy.js';
 import * as core from '../src/core.js';
+import { teacherAi } from '../src/ai-posts.js';
+import sha256 from 'node-forge/lib/sha256.js';
 import { shareSnapshot } from '../src/share-data.js';
 import * as sticky from '../src/sticky-board.js';
 import * as cloud from '../src/word-cloud.js';
@@ -723,6 +725,19 @@ window.MYPAD_DEMO = {
           state: lottery.getLotteryState(board, identity),
           result: r.result || null,
         };
+      }
+      // 示範版只試用匯入與撤回，不提供外部金鑰，也不連線至 AI 服務。
+      case 'aiAssistant': {
+        const input = args[1];
+        if (!['status', 'publish', 'undo'].includes(input?.action))
+          core.fail('DEMO_ONLY', '示範頁只提供貼文匯入、預覽及撤回。');
+        const result = teacherAi(board, identity, input, {
+          id: demoBoardId, endpoint: '', get: () => null,
+          hash: value => sha256.create().update(value, 'utf8').digest().toHex(),
+          random: () => crypto.randomUUID().replaceAll('-', ''),
+        });
+        if (input.action !== 'status') persistDemoBoards();
+        return result;
       }
       case 'submitPost': {
         const r = core.submitPost(board, identity, args[1], new Date().toISOString());

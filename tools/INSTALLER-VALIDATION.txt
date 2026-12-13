@@ -1,7 +1,7 @@
-MyPad 雲端版 v0.2.86 · Windows 雲端工具 0.1.17 · 文件修訂 1
+MyPad 雲端版 v0.2.87 · Windows 雲端工具 0.1.18 · 文件修訂 1
 
-在「看板外觀」的「版面配置」選「地圖」。左側清單依欄位顯示貼文與縮圖。點清單會移到對應圖釘，點圖釘也會選取貼文。手機可從左下角展開清單。未設定地點的貼文集中在下方「未定位」區。
-放大看路名、學校與地標。點空白處或拖放彩色圖釘選地點，選名稱會保留原落點。請用公共場所練習，避免分享住家位置。「街道」會連線載入圖資，按「查附近門牌」才會把約略座標送到 Photon。關閉「街道」仍可用內建地圖及自訂名稱。
+開啟「設定」→「看板工具」→「AI 助教」。先選「匯入」→「載入範例」→「預覽貼文」。每批可編輯 1 至 20 篇，調整欄位、顏色、排程、圖釘與連結，再按「確認發布」。
+使用 ChatGPT 或 Gemini 網頁可先複製提示詞，再匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。
 https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
 
 變更設定、發布貼文、留言或按讚時，看板上方不再出現白色長條，貼文位置也不會被往下推。一般結果仍可用螢幕閱讀器聽取。操作失敗或需要手動處理時，請查看左下角的提示。按「×」即可關閉。
@@ -21,13 +21,16 @@ https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
 
 原有看板預設沿用欄位版面。切換版面不會改寫貼文順序，也不會公開隱藏欄位或未到發布時間的貼文。
 
-雲端看板 757 項、Windows 工具 103 項自動化測試通過。Windows 工具 0.1.17 封裝內 26 個檔案核對一致，另以隔離環境驗證登入取消、逾時、關閉視窗及舊更新工作核對。未在原電腦覆蓋安裝 0.1.17。
+雲端看板 767 項、Windows 工具 103 項自動化測試通過。Windows 工具 0.1.18 封裝內 26 個檔案核對一致，另以隔離環境驗證登入取消、逾時、關閉視窗及舊更新工作核對。未在原電腦覆蓋安裝 0.1.18。
 
-Chrome 使用模擬身分測試建置版與原網址讀回的前端。已用模擬身分測試清單與縮圖、共用座標、圖釘與清單雙向選取、未定位區、學生預覽及 320 至 2523 像素版面。載入板橋國小附近的即時街道圖，驗證選取學校、路名、門牌、重新整理、取消查詢及離線操作。門牌回歸測試使用先前實際取得的 Photon 回應。
+以模擬教師在 Chrome 桌面與 390 像素窄螢幕驗證範例匯入、編輯、發布、整批撤回、API 送審、圖釘與排程，以及撤銷金鑰。模型回覆使用模擬資料，未使用付費模型或外部聊天帳號。另用原網址讀回的前端搭配模擬登入與資料測試，未在正式看板寫入測試貼文。
 
-Chrome 以模擬 Google 帳號測試 7 組情境，建置版及從原網址讀回的前端程式均通過。涵蓋教師、協同教師、學生、新舊帳號切換、清單重試、手動驗證碼、加入課程、選課與重新整理。兩個文字雲活動並存時，能接回指定活動。這次沒有用真人帳號重新授權登入。
+本次未用真人帳號重新授權登入。
 
-原 Google 看板已從 v0.2.85（第 24 版）原址更新至 v0.2.86（第 25 版）。更新前核對加密備份。上傳後讀回確認內容與已簽署的目標版本一致，沿用原工作完成部署。原網址回應 HTTP 200，前端程式及樣式符合建置結果。網址、存取權限、授權範圍及 9 個 Drive 項目的資訊與可用校驗碼均保留。
+原 Google 看板已從 v0.2.86（第 25 版）原址更新至 v0.2.87（第 26 版）。更新前核對加密備份。上傳回應中斷後，讀回確認內容與目標一致，接續原工作。原網址回應 HTTP 200，前端程式與樣式符合建置結果。網址、存取權限、授權範圍及 9 個 Drive 項目的資訊與可用校驗碼均保留。
 學生真人跨裝置測試略過。ilovecoollin 測試維持停止。
-工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.17-acceptance.md
-原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.86-validation.json
+工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.18-acceptance.md
+原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.87-validation.json
+https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
+https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
+https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102

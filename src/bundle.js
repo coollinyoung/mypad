@@ -5,6 +5,8 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
 export * from './core.js';
+export * from './ai-posts.js';
+export * from './ai-provider.js';
 export * from './activity-schedule.js';
 export * from './sticky-board.js';
 export { configuredEntry } from '../hosted-entry/routing.js';

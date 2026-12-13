@@ -74,7 +74,8 @@ const server =
   (await readFile(path.join(root, 'src/link-preview.gs'), 'utf8')) + '\n' +
   (await readFile(path.join(root, 'src/hosted-entry.gs'), 'utf8')) +
   '\n' +
-  (await readFile(path.join(root, 'src/server.gs'), 'utf8'));
+  (await readFile(path.join(root, 'src/server.gs'), 'utf8')) + '\n' +
+  (await readFile(path.join(root, 'src/ai.gs'), 'utf8'));
 // Keep the multi-megabyte PDF/browser assets out of the Apps Script RPC startup path.
 await writeFile(path.join(out, 'Index.html'), html);
 const code =
@@ -152,7 +153,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.86',
+      version: '0.2.87',
       edition: 'zh-TW-annotated',
       capacity250Verified: false, // 整體效能與 250 個真實帳號尚未驗收。
       wordCloud250VirtualPersistenceVerified: true,

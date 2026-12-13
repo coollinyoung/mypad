@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "version": "0.2.87",
+  "toolVersion": "0.1.18",
+  "documentationRevision": 1,
+  "feature": "ai-assistant",
+  "tests": {
+    "passed": 767,
+    "failed": 0
+  },
+  "browser": {
+    "desktop": true,
+    "mobileWidth": 390,
+    "simulatedIdentity": true,
+    "previewEditPublishUndo": true,
+    "apiDraftAndRevoke": true,
+    "scheduleAndMapPin": true,
+    "modelResponses": "mocked",
+    "externalChatAccounts": false,
+    "liveHtmlWithMockRpc": true
+  },
+  "deployment": {
+    "from": "0.2.86",
+    "oldVersion": 25,
+    "googleVersion": 26,
+    "backupVerified": true,
+    "resumedAfterUpload": true,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameCourseFiles": true,
+    "driveItems": 9,
+    "httpStatus": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true
+  },
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped"
+}

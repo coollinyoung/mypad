@@ -571,6 +571,7 @@ function boardRpc(boardId, name, args) {
         ].includes(name),
       );
       const methods = {
+        aiAssistant,
         getBoardCardBackground,
         getMyBoardBackground,
         listMyBoards,

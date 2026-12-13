@@ -56,7 +56,15 @@ const report = JSON.parse(strFromU8(entries[prefix + 'INSTALLER-REPORT.json']));
 if (report.documentationRevision !== documentationRevision) throw Error('Teacher documentation revision mismatch');
 // 測試轉接器只供限時負載測試；分送包不能包含其入口或測試身分產生器。
 const productionCode = strFromU8(entries[prefix + 'Code.gs']);
-if (/function (?:doPost|capacityBegin_|capacityOwner_)\s*\(/.test(productionCode)) {
+// 正式 JSON 入口必須與受金鑰保護的 AI 模組相同，且不可有第二個 doPost。
+const aiModule = (await readFile(new URL('src/ai.gs', root), 'utf8')).replaceAll('\r\n', '\n').trim();
+if (
+  !aiModule.includes('function doPost(e)') ||
+  !aiModule.includes('MyPadCore.verifyAiKey(') ||
+  !productionCode.replaceAll('\r\n', '\n').includes(aiModule) ||
+  (productionCode.match(/\bfunction\s+doPost\s*\(/g) || []).length !== 1 ||
+  /\bfunction\s+capacity\w+_\s*\(/.test(productionCode)
+) {
   throw Error('Temporary capacity test entry must not ship');
 }
 const cloudReport = JSON.parse(strFromU8(entries[prefix + 'WORD-CLOUD-TEST.json']).replace(/^\uFEFF/, ''));

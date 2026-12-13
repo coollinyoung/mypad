@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.87",
+  "sourceVersion": "0.2.88",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.87. Teacher preview, AI post API, model adapters and MCP bridge. See docs/AI-ASSISTANT.md.",
+  "note": "Release v0.2.88. Align settings icons and keep the QR code shortcut on one line.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "d88857428a2c25afb0cd849b2899b0d79be8ed463ff26c6299c7d9a9061f73eb",
+      "semanticSha256": "dd46d4aa647961c5a071089cfd8585bbe46c648913a83eec76fda375c3c90f22",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "fdb9fda6c0b50681164f3ced69f0a019d16ccded229bf7b8b59738648593337b",
+      "semanticSha256": "e83cf6e876369a3f107c394fd104a503a9c417508ddeb5acb7be22db104329cb",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "39e6c49657bf31181d0fd4711c8bb53ec8948c7835e8e44c9f73208bebdf7f1f",
-      "annotatedBytes": 8359
+      "semanticSha256": "02bb3004e09f1ec31cef3063ec79ba1b5bef90f0f74f6a7457bd70c5da30b8f1",
+      "annotatedBytes": 8537
     },
     {
       "path": "tools/package.mjs",
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "03ece81a8e8ec79ae5830448c0115e23a689dc2104e4b933636095bd8ff69369",
+      "semanticSha256": "e035f2299818bcd963a0e0eb2e08d9ea02d5d9b0c7c299f25a195c2caca607d9",
       "annotatedBytes": 3952,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -683,21 +683,10 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/boards.gs",
-    "src/bundle.js",
-    "src/menu-client.js",
     "src/server.gs",
-    "preview/demo.js",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
-    "tools/teacher-package.mjs",
-    "tools/verify-teacher-package.mjs",
-    "src/ai-client.js",
-    "src/ai-format.js",
-    "src/ai-posts.js",
-    "src/ai-provider.js",
-    "src/ai.gs",
-    "tools/mypad-mcp.mjs"
+    "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

@@ -19,3 +19,30 @@ test('class QR shortcut is the first main menu item with one unique existing han
   assert.equal(w.document.querySelector('.settings-nav button').id,'classAccessButton');
   assert.equal(w.document.querySelectorAll('#classAccessButton').length,1);
 });
+
+test('class QR and settings share the icon column on desktop and the same row on mobile', (t) => {
+  const html = readFileSync(new URL('../src/Index.html', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  for (const width of [681, 680]) {
+    const w = new Window({ width });
+    t.after(() => w.close());
+    w.document.body.innerHTML = html.replace('/*MYPAD_STYLES*/', () => css);
+    const nav = w.document.querySelector('.settings-nav');
+    nav.querySelector('#classAccessButton').hidden = false;
+    const reference = w.getComputedStyle(nav.querySelector('[data-settings-page="features"]'));
+    assert.equal(w.getComputedStyle(nav.querySelector('#classAccessLabel')).whiteSpace, 'nowrap');
+    for (const button of nav.querySelectorAll('button')) {
+      const style = w.getComputedStyle(button);
+      const icon = w.getComputedStyle(button.querySelector('span[aria-hidden="true"]'));
+      assert.equal(icon.flexShrink, '0');
+      assert.equal(icon.width, '22px');
+      assert.equal(style.justifyContent, 'flex-start');
+      const properties = width > 680
+        ? ['borderLeftWidth', 'paddingLeft', 'gap']
+        : ['marginTop', 'marginBottom'];
+      for (const property of properties) {
+        assert.equal(style[property], reference[property], button.textContent + ' ' + property);
+      }
+    }
+  }
+});

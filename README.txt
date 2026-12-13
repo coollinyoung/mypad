@@ -1,4 +1,17 @@
-MyPad v0.2.87 — AI 助教與批次發文
+MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 1
+
+功能表圖示對齊
+
+在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
+
+手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
+
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.88 的看板只要重新整理頁面。
+
+藍白版第 103 頁
+https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
+墨綠版第 103 頁
+https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103
 
 開啟「設定」→「看板工具」→「AI 助教」。先選「匯入」→「載入範例」→「預覽貼文」。每批可編輯 1 至 20 篇，調整欄位、顏色、排程、圖釘與連結，再按「確認發布」。
 使用 ChatGPT 或 Gemini 網頁可先複製提示詞，再匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "repository": "https://github.com/coollinyoung/mypad",
+  "version": "0.2.88",
+  "windowsTool": "0.1.19",
+  "documentationRevision": 2,
+  "materialsCommit": "50ad2e64c327308d4eabf088b61613c346d74546",
+  "originalPublication": "docs/releases/v0.2.88-docs-r1-publication.json",
+  "originalPublicationCommit": "1f469aa8ea691e1b18b774d60b544f6ac564c970",
+  "verification": "每個列出的新附件均以匿名方式重新下載並核對長度和 SHA-256。解壓公開 ZIP，逐位元組核對 Git 中的提示詞、工作交接手冊、版面及地圖說明。既有附件的識別碼、名稱、大小及 GitHub 提供的摘要均未更動。",
+  "latest": "cloud-installer-v0.1.19",
+  "releases": [
+    {
+      "tag": "v0.2.88",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.88",
+      "previousAssetsRetained": 9,
+      "totalAssets": 11,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r2.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip",
+          "bytes": 13572483,
+          "sha256": "c75c7573396ebbcdbe570f36f6ac6784bcccd51dc3fd18b9dcc23512a898b685"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r2.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "39df6bc424ad88717a24bbbc159b7c4429ab4fd5647441c069880db5d92e4937"
+        }
+      ]
+    },
+    {
+      "tag": "cloud-installer-v0.1.19",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.19",
+      "previousAssetsRetained": 10,
+      "totalAssets": 12,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r2.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Workshop-v0.2.88-docs-r2.zip",
+          "bytes": 13572483,
+          "sha256": "c75c7573396ebbcdbe570f36f6ac6784bcccd51dc3fd18b9dcc23512a898b685"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.88-docs-r2.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "39df6bc424ad88717a24bbbc159b7c4429ab4fd5647441c069880db5d92e4937"
+        }
+      ]
+    }
+  ],
+  "archiveVerification": {
+    "archive": "MyPad-Workshop-v0.2.88-docs-r2.zip",
+    "bytes": 13572483,
+    "sha256": "c75c7573396ebbcdbe570f36f6ac6784bcccd51dc3fd18b9dcc23512a898b685",
+    "entries": 169,
+    "handOffSHA256": {
+      "BOARD-LAYOUTS.md": "3b35acf6c5430392e0f70943b1e624daa95526227bfbdd1f17b68375573118e9",
+      "MAP.md": "4658e6c92bf771a8e235f339ea518a91a05ca1966416119d3591b06f54e3406a",
+      "releases/v0.2.88-docs-r1-publication.json": "42958d44a22ac27a0c28a02f003d22fc0cb67b98f2a4c347c9693a2c4c208b89",
+      "FINAL-DELIVERY.md": "ecf40272d30df621223cab484569e3c6cc42acdac83f05c5bc2a58248c80b3ca"
+    },
+    "manifestEntries": 168,
+    "sourceMatches": 167,
+    "adjustedLocalLinks": 0,
+    "generated": [
+      "START.html",
+      "OFFLINE-MANIFEST.json"
+    ],
+    "slidesPerTheme": 105,
+    "originalPromptSHA256": "7616c71499f7fd851076d48eaa23a72ece32c769e8db2396213427023769267c",
+    "originalPromptIncluded": true,
+    "originalPublicationIncluded": true,
+    "originalArchivePreserved": true,
+    "promptSections": 12,
+    "requiredReading": 26,
+    "originalPromptURLsPreserved": true
+  },
+  "offlineSlides": {
+    "themes": [
+      "blue",
+      "green"
+    ],
+    "slidesPerTheme": 105,
+    "viewportWidths": [
+      1440,
+      390
+    ],
+    "checkedPages": [
+      6,
+      47,
+      49,
+      52,
+      86,
+      89,
+      92,
+      101,
+      102,
+      103,
+      104
+    ],
+    "mapPage": 101,
+    "aiPage": 102,
+    "menuPage": 103,
+    "scriptErrors": 0
+  },
+  "scope": {
+    "applicationCodeChanged": false,
+    "standaloneEditionsChanged": false,
+    "installerReissued": false,
+    "updatesChanged": false,
+    "productionDeployment": false,
+    "courseDataChanged": false,
+    "paidModelTest": false,
+    "externalChatSignIn": false,
+    "studentCrossDevice": "skipped",
+    "ilovecoollin": "stopped"
+  }
+}

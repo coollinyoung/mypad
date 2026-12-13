@@ -30,13 +30,13 @@
 
 [師生首頁教學](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md) · [藍白簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-47) · [墨綠簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-49) · [交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
 
-### 四種版面配置、班級 QR 碼與右側設定
+### 五種版面配置、班級 QR 碼與右側設定
 
-[四種版面教學](https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-LAYOUTS.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-100)
+[五種版面教學](https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-LAYOUTS.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-100)
 
 按右上角齒輪，選「看板外觀」→「版面配置」。點選版面即可預覽，等「已保存」出現，全班就會套用同一種版面。
 
-「欄位」可拖曳整理貼文。「電子牆」把各欄貼文排在一起，卡片會標示欄名。「表格」依欄位分組，每篇貼文一列。「時間軸」依欄位展開，各欄按建立時間從左向右排列。
+「欄位」可拖曳整理貼文。「電子牆」把各欄貼文排在一起，卡片會標示欄名。「表格」依欄位分組，每篇貼文一列。「時間軸」依欄位展開，各欄按建立時間從左向右排列。「地圖」依地點呈現貼文，未設定座標的貼文保留在「未定位」區。
 
 「班級代碼與 QR 碼」維持單行。電腦上的設定面板固定在右側，手機小螢幕改用全螢幕，可左右滑動上方分類。
 
@@ -111,7 +111,7 @@ v0.2.70 補齊同包版本、Index 大小寫與 Google 來源提示列的處理�
 
 ## 教師研習簡報與離線教材（免登入）
 
-雲端 v0.2.87（文件修訂 1），Windows 雲端工具 0.1.18：工具與看板共用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」流程，保留原網址、Google 授權、課程與附件。 [下載完整離線包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r1.zip)。
+雲端 v0.2.87（文件修訂 2），Windows 雲端工具 0.1.18：工具與看板共用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」流程，保留原網址、Google 授權、課程與附件。 [下載完整離線包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r2.zip)。
 
 **[公開研習網站：觀看簡報與下載教材](https://coollinyoung.github.io/mypad/)**
 
@@ -121,8 +121,8 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 - [藍白版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-1)
 - [墨綠版 HTML 簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-1)
-- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r1.zip)
-- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r1.zip.sha256)
+- [下載完整離線簡報包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r2.zip)
+- [SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Workshop-v0.2.87-docs-r2.zip.sha256)
 
 適合 **2 小時的教師研習**，兩版皆有 104 頁；第 83–85 頁新增三項安裝排錯。第 19–46 頁為逐步安裝圖解，Google 設定使用實際操作截圖並標示 **1、2、3**；點選步驟可切換對應圖片，點圖放大、按 Esc 返回。補充截圖有來源與新舊介面差異說明。
 
@@ -130,7 +130,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 [測試學生操作](docs/TEST-STUDENTS.md) · [工作交接](docs/VALIDATION.md) · [本版驗收](docs/releases/v0.2.87-validation.json)
 
-2026-12-13 · MyPad 雲端版 v0.2.87 · Windows 雲端工具 0.1.18 · 文件修訂 1。雙配色簡報各 104 頁。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。第 96 頁說明隱藏欄位，第 97–98 頁介紹貼文排程與看板外觀，第 99 頁示範背景圖庫，第 100 頁介紹四種基本版面，第 101 頁示範地圖貼文，第 102 頁示範 AI 助教。
+2026-12-13 · MyPad 雲端版 v0.2.87 · Windows 雲端工具 0.1.18 · 文件修訂 2。雙配色簡報各 104 頁。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。第 96 頁說明隱藏欄位，第 97–98 頁介紹貼文排程與看板外觀，第 99 頁示範背景圖庫，第 100 頁介紹四種基本版面，第 101 頁示範地圖貼文，第 102 頁示範 AI 助教。
 
 網站由 GitHub Pages 發布 `main` 分支的 `/docs` 目錄。檔案位於 [`docs/workshop`](docs/workshop) 與 [`docs/downloads`](docs/downloads)，更新與來源說明見 [研習網站維護說明](docs/WORKSHOP-PUBLISHING.md)。
 

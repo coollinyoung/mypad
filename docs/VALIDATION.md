@@ -1,6 +1,19 @@
 # MyPad 雲端版 驗收紀錄
 
-## MyPad 雲端版 v0.2.87 · Windows 雲端工具 0.1.18 · 文件修訂 1｜2026-12-13
+## MyPad 雲端版 v0.2.87 · Windows 雲端工具 0.1.18 · 文件修訂 2｜2026-12-13
+
+**文件修訂 2**　本次只更新交接文件、教學與離線包，無須重新安裝或部署。原網址、登入設定、權限、課程與附件維持不變。
+
+[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.87-docs-r2-publication.json)
+
+[原程式發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.87-docs-r1-publication.json)記錄當時的測試和附件。此包收錄原驗收紀錄，本次離線包的公開回讀結果另存於 GitHub，以免將檔案本身的雜湊放回包內。
+
+雲端版 9 個、工具 10 個，共 19 個原發布附件已匿名下載並核對 SHA-256。隔離用戶端經正式通道從看板 v0.2.86、工具 0.1.17 偵測並下載 v0.2.87 與 0.1.18，確認簽章、快取重讀與最新版不重複提示。原看板原址更新另有部署紀錄。正式 API 未帶金鑰呼叫 list_boards，收到 AI_DENIED，沒有回傳看板資料。原完整離線包 163 項，教師部署包 34 項。
+
+原安裝檔 `MyPad-Cloud-Installer-0.1.18-x64.exe` 共 127591316 bytes，SHA-256 為 `d688669a08d773f11063712a9a1eab54dc6a47d76390541c9111c107a419eb1c`。更新清單有獨立簽章，Windows EXE 未加 Authenticode 簽章。
+
+本次文件核對不重跑原程式測試。模型回覆採模擬資料，未驗收付費模型或真人 ChatGPT、Gemini 帳號串接。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
 
 開啟「設定」→「看板工具」→「AI 助教」。先選「匯入」→「載入範例」→「預覽貼文」。每批可編輯 1 至 20 篇，調整欄位、顏色、排程、圖釘與連結，再按「確認發布」。
 
@@ -26,13 +39,13 @@
 
 若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
 
-[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Cloud-Installer-0.1.18-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-v0.2.87.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r1.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.18-acceptance.md)
+[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.18/MyPad-Cloud-Installer-0.1.18-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-v0.2.87.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.18-acceptance.md)
 
-[四種版面教學](https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-LAYOUTS.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-100)
+[五種版面教學](https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-LAYOUTS.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-100)
 
 按右上角齒輪，選「看板外觀」→「版面配置」。點選版面即可預覽，等「已保存」出現，全班就會套用同一種版面。
 
-「欄位」可拖曳整理貼文。「電子牆」把各欄貼文排在一起，卡片會標示欄名。「表格」依欄位分組，每篇貼文一列。「時間軸」依欄位展開，各欄按建立時間從左向右排列。
+「欄位」可拖曳整理貼文。「電子牆」把各欄貼文排在一起，卡片會標示欄名。「表格」依欄位分組，每篇貼文一列。「時間軸」依欄位展開，各欄按建立時間從左向右排列。「地圖」依地點呈現貼文，未設定座標的貼文保留在「未定位」區。
 
 「班級代碼與 QR 碼」維持單行。電腦上的設定面板固定在右側，手機小螢幕改用全螢幕，可左右滑動上方分類。
 
@@ -78,7 +91,7 @@
 
 [正式發布後的下載與更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.87-docs-r1-publication.json)
 
-程式從 src/board-layout.js 產生各版面。boardLayout 僅接受 columns、wall、table、timeline，舊看板未指定時用 columns。時間軸以每欄建立時間排序顯示，缺少時間的貼文排在末尾。保留欄位、附件、排程與學生權限限制，並核對課程複製、ZIP 匯入與舊客戶端保存。
+程式從 src/board-layout.js 產生各版面。版面設定 `boardLayout` 支援五種值，分別是欄位 `columns`、電子牆 `wall`、表格 `table`、時間軸 `timeline` 和地圖 `map`。舊看板未指定時沿用 `columns`。時間軸以各欄內的貼文建立時間排序顯示，缺少時間的貼文排在末尾。保留欄位、附件、排程與學生權限限制，並核對課程複製、ZIP 匯入與舊客戶端保存。
 
 ## 先前版本紀錄
 

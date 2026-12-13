@@ -1,10 +1,10 @@
 # Windows 雲端工具 驗收紀錄
 
-## MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 2｜2026-12-13
+## MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 3｜2026-12-13
 
-文件修訂 2 收錄完整的 12 章26 份必讀文件連結及修訂 1 正式發布後的公開下載與更新驗收。看板仍為 v0.2.88，Windows 工具仍為 0.1.19。只更新文件，不用重裝或重新部署。原網址、登入設定、權限、課程與附件維持不變。
+文件修訂 3 同步 12 章 26 份必讀文件連結，補入修訂 2 的兩筆提交、離線包與交接文件校驗碼、4 個公開附件驗收及 40 項公開回讀結果。看板仍為 v0.2.88，Windows 工具仍為 0.1.19。無須重裝或重新部署。原網址、登入設定、權限、課程與附件維持不變。
 
-[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256) · [修訂 2 公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r2-publication.json)
+[完整離線說明包（文件修訂 3）](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r3.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r3.zip.sha256) · [修訂 3 公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r3-publication.json)
 
 僅維護 coollinyoung/mypad。保留原 Google 專案、部署 ID、/exec 網址、授權和所有資料。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。本機版 mypad-standalone 與板橋國小版 pcps-mypad-standalone 均不得改動。未重做真人登入、付費模型或外部聊天帳號串接、正式課程試貼及 250 人負載測試。
 
@@ -18,7 +18,7 @@
 
 在 Windows 雲端工具按「軟體更新」→「檢查更新」→「下載更新」。下課後按「結束授課並更新」。若先更新工具，重新開啟後請再確認原看板已是 v0.2.88。已更新者直接重新整理看板，免重跑首次設定。工具 0.1.4 或更舊版本請用同一 Windows 帳號覆蓋安裝 0.1.19。
 
-[Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Cloud-Installer-0.1.19-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-v0.2.88.zip) · [完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip) · [離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256)
+[Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Cloud-Installer-0.1.19-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-v0.2.88.zip) · [完整離線說明包（文件修訂 3）](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r3.zip) · [離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r3.zip.sha256)
 
 藍白版與墨綠版簡報各 105 頁。第 92 頁介紹線上更新，第 101 頁示範地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表和班級 QR 碼。
 
@@ -27,6 +27,23 @@
 ### 功能表維護
 
 維護 src/styles.css 的 .settings-nav 時，分類按鈕使用 justify-content: flex-start 靠左排列，圖示寬度固定為 1.375rem 且不得壓縮。QR 碼按鈕使用內框，與其他分類共用間距。681 像素以上垂直排列，680 像素以下左右滑動。test/board-zoom.test.mjs 檢查兩個臨界寬度。
+
+### 文件修訂 2 發布後公開下載驗收
+
+[修訂 2 原包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256) · [修訂 2 公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r2-publication.json)
+
+- [文件與離線包提交 50ad2e64c327308d4eabf088b61613c346d74546](https://github.com/coollinyoung/mypad/commit/50ad2e64c327308d4eabf088b61613c346d74546)
+- [公開下載驗收提交 23c05b8192b4942d71652862dbc3301cbd1d6fda](https://github.com/coollinyoung/mypad/commit/23c05b8192b4942d71652862dbc3301cbd1d6fda)
+
+修訂 2 在兩個正式發布頁各新增 ZIP 和校驗檔。原有 19 個附件均保留，當時看板 11 個、工具 12 個，合計 23 個附件。新增 4 個附件均通過匿名下載、大小與 SHA-256 驗證。兩份 ZIP 相同，40 項公開網址及檔案回讀全數通過，零失敗，無須加上避開快取的查詢參數。
+
+修訂 2 的 MyPad-Workshop-v0.2.88-docs-r2.zip 為 13572483 bytes，共 169 個檔案。168 筆清單校驗全部通過，167 個對應 Git 檔案一致。START.html 內部連結均有效，原始提示詞及手冊與當時 GitHub 版本逐位元組相同。兩版簡報各 105 頁，離線與網站各以 1440 和 390 像素抽查第 6、47、49、52、86、89、92、101、102、103、104 頁，未出現 JavaScript 錯誤。
+
+| 修訂 2 原檔 | SHA-256 |
+|---|---|
+| 完整離線 ZIP | c75c7573396ebbcdbe570f36f6ac6784bcccd51dc3fd18b9dcc23512a898b685 |
+
+上述校驗碼只用於修訂 2 的封裝原檔。修訂 3 收錄發布後的前兩次驗收回執，並保留所有舊包。核對本次封裝請使用上方修訂 3 的獨立校驗檔和驗收回執。發布後回執不寫回同一份 ZIP。
 
 ### 文件修訂 1 的正式發布結果
 
@@ -52,7 +69,7 @@
 | [MyPad-v0.2.88.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-v0.2.88.zip) | 18616197 | 8df3f71b6cc44ead765dfb47ff09cba352ba08681307927ff1f152133ec33d5d |
 | [MyPad-Workshop-v0.2.88-docs-r1.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r1.zip) | 13560020 | f458b5b7160b683de1947ba519236ed612734c6739939933d1253cb7e1737720 |
 
-教師部署包有 34 個檔案，3 個部署檔與已簽章的更新內容一致。修訂 1 離線包有 168 個檔案，167 筆清單校驗通過，166 個對應的 Git 檔案一致。修訂 2 另收錄修訂 1 的驗收 JSON。修訂 2 的檔案數與雜湊請查上方獨立校驗檔和回執，回執不放回同一份 ZIP。
+教師部署包有 34 個檔案，3 個部署檔與已簽章的更新內容一致。修訂 1 離線包有 168 個檔案，167 筆清單校驗通過，166 個對應的 Git 檔案一致。修訂 1 的驗收 JSON 已自修訂 2 起隨包提供。
 
 [修訂 1 原包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r1.zip) · [修訂 1 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r1.zip.sha256) · [原程式發布與線上更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r1-publication.json)
 
@@ -62,7 +79,7 @@
 
 ## 雲端 v0.2.87 · Windows 工具 0.1.18 · 文件修訂 2
 
-**文件修訂 2**　本次只更新交接文件、教學與離線包，無須重新安裝或部署。原網址、登入設定、權限、課程與附件維持不變。
+**文件修訂 3**　本次只更新交接文件、教學與離線包，無須重新安裝或部署。原網址、登入設定、權限、課程與附件維持不變。
 
 [完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.87/MyPad-Workshop-v0.2.87-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.87-docs-r2-publication.json)
 

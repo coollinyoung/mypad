@@ -1,4 +1,4 @@
-MyPad 雲端版 v0.2.92 · Windows 雲端工具 0.1.23 · 文件修訂 1｜2026-12-14
+MyPad 雲端版 v0.2.92 · Windows 雲端工具 0.1.23 · 文件修訂 2｜2026-12-14
 
 教師刪除學生貼文、留言與回覆
 
@@ -80,7 +80,7 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 完整交付清單　https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.23/MyPad-Cloud-Installer-0.1.23-x64.exe
 教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-v0.2.92.zip
-完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r1.zip
+完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r2.zip
 
 MyPad由板橋國小 楊凱文製作
 Email:coollinyoung@gmail.com
@@ -92,5 +92,9 @@ Email:coollinyoung@gmail.com
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102
-文件修訂 1 校驗碼　https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r1.zip.sha256
+文件修訂 2 校驗碼　https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r2.zip.sha256
 文件下載驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json
+
+已公開下載並比對雲端看板 9 件與 Windows 工具 10 件附件，19 件大小與 SHA-256 均相符。另回讀 28 個網站與原始檔。雲端版 v0.2.91 與工具 0.1.22 均可查得新版，簽章、下載、快取重讀及最新版判斷均通過。教師刪除操作見雙配色簡報第 60 頁。
+文件修訂 2 收錄正式發布後的驗收紀錄，保留原安裝檔、部署包和更新通道。已更新程式的老師不必重新安裝。
+文件修訂 2 公開回讀　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r2-publication.json

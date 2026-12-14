@@ -1,8 +1,8 @@
 # MyPad 共學牆｜繁體中文詳細註解版
 
-**[三版本最終交付清單](docs/FINAL-DELIVERY-ALL.md)** · [一鍵複製與列印](https://coollinyoung.github.io/mypad/delivery/) · [純文字版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.txt)
+**[三版本最終交付清單](docs/FINAL-DELIVERY-ALL.md)** · [一鍵複製與列印](https://coollinyoung.github.io/mypad/delivery/) · [PDF 列印版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.pdf) · [HTML 網頁版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.html) · [TXT 純文字版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.txt)
 
-2026-12-14 收錄雲端版 v0.2.92（工具 0.1.23）、本機版 v1.0.40 與板橋國小版 v1.0.22。
+2026-12-14 收錄雲端版 v0.2.92（工具 0.1.23，文件修訂 3）、本機版 v1.0.40 與板橋國小版 v1.0.22（文件修訂 2）。
 
 ## 教師刪除學生貼文、留言與回覆
 

@@ -1,4 +1,4 @@
-> 雲端 v0.2.96 · Windows 工具 0.1.27 · 文件修訂 2｜登入選課與更新教學。
+> 雲端 v0.2.96 · Windows 工具 0.1.27 · 文件修訂 3｜登入選課與更新教學。
 
 # MyPad 教師研習網站
 
@@ -32,11 +32,11 @@
 | `docs/workshop-qr.svg` | 指向公開研習首頁的 QR 碼，保留完整白色留邊 |
 | `docs/.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
 
-## 目前文件修訂 2
+## 目前文件修訂 3
 
-第 60 頁說明授課教師與協同教師的刪除權限。離線包收錄驗收紀錄、顯示名稱與刪除操作說明、建置驗收及程式發布後的公開下載紀錄。文件修訂 2 的公開下載結果與校驗檔另存於 GitHub。
+第 60 頁說明授課教師與協同教師的刪除權限。離線包收錄驗收紀錄、顯示名稱與刪除操作說明、建置驗收及程式發布後的公開下載紀錄。文件修訂 3 的公開下載結果與校驗檔另存於 GitHub。
 
-[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r2-publication.json)
+[完整離線說明包（文件修訂 3）](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r3.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r3.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r3-publication.json)
 
 第 102 頁示範 AI 建立欄位與貼文。免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
 
@@ -46,7 +46,7 @@
 
 [藍白版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103) · [墨綠版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103)
 
-雙配色簡報各 105 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。教師包採 MyPad-v0.2.96.zip，原始附件繼續保留。第 101 頁介紹地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。固定離線檔名為 MyPad-Workshop-v0.2.96-docs-r2.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.96.md)。
+雙配色簡報各 105 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。教師包採 MyPad-v0.2.96.zip，原始附件繼續保留。第 101 頁介紹地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。固定離線檔名為 MyPad-Workshop-v0.2.96-docs-r3.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.96.md)。
 
 文件版次由 `workshop/documentation-release.json` 管理；`publicationReceipt` 指定本包自身的公開回讀檔名，封裝時排除該檔，已完成的舊版工具回執可以納入。公開文件統一 LF，ZIP 內的 `OFFLINE-MANIFEST.json` 與來源 Git blob 逐檔核對。
 

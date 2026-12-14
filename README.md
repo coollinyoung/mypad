@@ -1,5 +1,9 @@
 # MyPad 共學牆｜繁體中文詳細註解版
 
+**[三版本最終交付清單](docs/FINAL-DELIVERY-ALL.md)** · [一鍵複製與列印](https://coollinyoung.github.io/mypad/delivery/) · [純文字版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.txt)
+
+2026-12-14 收錄雲端版 v0.2.91（工具 0.1.22）、本機版 v1.0.39 與板橋國小版 v1.0.21 的安裝程式、部署包、離線教材、雙配色簡報及 AI 教學與交接文件。
+
 ## 留言網址與縮圖
 
 在留言或回覆貼上以 https://、http:// 或 www. 開頭的網址。送出後，點網址或下方的預覽卡即可另開分頁。舊留言重新載入就會套用，無須重新張貼。
@@ -19,9 +23,9 @@
 [操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/POST-PINNING.md) · [本版驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 
-接手維護請先讀 ：正確工作目錄、架構、部署發布、驗證證據與待辦。
+接手維護請先讀 [雲端版 AI 操作驗收紀錄](docs/VALIDATION.md)：正確工作目錄、架構、部署發布、驗證證據與待辦。
 
-開啟新對話時，可直接複製 ，填入這次需求後交給 AI。
+開啟新對話時，可直接複製 [雲端版 測試學生操作](docs/TEST-STUDENTS.md)，填入這次需求後交給 AI。
 
 讓老師用自己的 Google 帳號建立共學牆，教材、學生作品、附件與背景保存在老師自己的 Google Drive。學生以 Google 帳號登入，再用六位數班級代碼加入。
 
@@ -49,7 +53,7 @@
 
 [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip.sha256)
 
-文件修訂 2 收錄留言網址與縮圖操作說明及正式發布後的公開下載驗收結果。[文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
+文件修訂 2 收錄留言網址與縮圖操作說明及正式發布後的公開下載驗收結果。[](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
 
 [看板驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-validation.json) · [工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.22-validation.json) · [發布後公開下載與更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
@@ -173,7 +177,7 @@ QR 投影畫面提供「**下載 QR 碼圖片**」及「**複製研習網址**�
 
 離線使用：下載 ZIP → 完整解壓縮 → 使用 Chrome 或 Edge 開啟 `MyPad-workshop-blue.html` 或 `MyPad-workshop-green.html`。無須登入或安裝建置工具；簡報可離線播放，實際部署 Google 服務仍需網路與自己的 Google 帳號。
 
-[本版驗收](docs/releases/v0.2.91-validation.json)
+[測試學生操作](docs/TEST-STUDENTS.md) · [工作交接](docs/VALIDATION.md) · [本版驗收](docs/releases/v0.2.91-validation.json)
 
 2026-12-14 · MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 2。雙配色簡報各 105 頁。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。第 96 頁說明隱藏欄位，第 97–98 頁介紹貼文排程與看板外觀，第 99 頁示範背景圖庫，第 100 頁介紹四種基本版面，第 101 頁示範地圖貼文，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。
 

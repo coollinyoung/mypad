@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.91",
+  "sourceVersion": "0.2.92",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.91. Clickable comment links and thumbnail previews.",
+  "note": "Release v0.2.92. Teachers can moderate student posts, comments and replies at the point of reading.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "b3ee506ccf603c57e20d045292b164e915dd7a85c1e7b387fad1c9c20a27d406",
-      "annotatedBytes": 91561
+      "semanticSha256": "da3457b883ab39fb789f3cdff4b466dbee300ac2e21266254fe50dfb469fc20c",
+      "annotatedBytes": 90854
     },
     {
       "path": "src/cloud-polling.js",
@@ -156,8 +156,8 @@
     },
     {
       "path": "src/core.js",
-      "semanticSha256": "2a70c41a5a46a462a6993df52be988d73bd5567c881125687fcc1ab65642fd92",
-      "annotatedBytes": 66909
+      "semanticSha256": "a94bb9dbbaab5e8ad7ab8f5de5e21a222419ac9bb3c1729653a981c0bfe313ed",
+      "annotatedBytes": 67395
     },
     {
       "path": "src/course-archive.js",
@@ -341,8 +341,8 @@
     },
     {
       "path": "src/responses-client.js",
-      "semanticSha256": "27198c0ae015034472e78e7cbeabfa412d419a0bc1dd84641c9b43ab4350d2d0",
-      "annotatedBytes": 22922
+      "semanticSha256": "3879d1c921ef19028b0e2c56f7662b1e91b0594c9c4285254e165639952cd998",
+      "annotatedBytes": 23312
     },
     {
       "path": "src/section-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "fcf46ef38e5717ce34fedcf3ea7503504161aa175fd847942eb41930ad1496a6",
+      "semanticSha256": "148bc27f952617b8673193c14bf3daf24ab3c89035bb6fe70f6cb6d4219e4e52",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "d0f32848b8f546a89b4de7d8ae25001129bbe4f8e5d29388a28ed2e3cd34ce88",
+      "semanticSha256": "e9919403ea253c29c7ff11ff774875655cd005dc50bcb999f0c7aec383eb03e1",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "81db1a4a74c694b8bb4d9f2cd41f96881c0c7101ec06d168cec38ab561b8f90e",
+      "semanticSha256": "d54a9320147aa5cbb8200b51054cb32119a8b70334ab9ed01134023c64b95261",
       "annotatedBytes": 3952,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -583,8 +583,8 @@
     },
     {
       "path": "src/post-time-client.js",
-      "semanticSha256": "586b085bbb7478dd60974e184496adc6124d1f9339c197aa019be73962a59f72",
-      "annotatedBytes": 4634
+      "semanticSha256": "74d0ba6e5a1418bc7cdba3e9fa843f761e5166b9cddbcc817db2f548c52e9552",
+      "annotatedBytes": 4705
     },
     {
       "path": "src/background-art.js",
@@ -593,8 +593,8 @@
     },
     {
       "path": "src/board-layout.js",
-      "semanticSha256": "197da07f336d29b27bc249fa080c327702bed273a744370fde26580cab0d77e8",
-      "annotatedBytes": 3975
+      "semanticSha256": "601253d4a55862508e6e08e5d8e9a560804350e95c6007a98c658ce9a9d69539",
+      "annotatedBytes": 3988
     },
     {
       "path": "src/board-message.js",
@@ -680,18 +680,23 @@
       "path": "tools/mypad-mcp.mjs",
       "semanticSha256": "84c2b1ea64d1a924d6b9b168f6707f7b9c22753bcf081be4404245994963da26",
       "annotatedBytes": 8658
+    },
+    {
+      "path": "src/delete-client.js",
+      "semanticSha256": "48f114d852da046dee4b3a7f2360c61c2e31ad5dd36536df58663e86fc9b97b9",
+      "annotatedBytes": 3350
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/bundle.js",
     "src/client.js",
+    "src/core.js",
     "src/responses-client.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/teacher-package.mjs",
-    "src/link-preview.js",
-    "src/link-preview.gs",
-    "src/link-preview-client.js"
+    "src/post-time-client.js",
+    "src/board-layout.js",
+    "src/delete-client.js"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

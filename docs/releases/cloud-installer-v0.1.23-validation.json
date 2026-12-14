@@ -1,0 +1,24 @@
+{
+  "version": "0.1.23",
+  "cloud": "0.2.92",
+  "automatedTests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.23-x64.exe",
+    "bytes": 127599575,
+    "sha256": "1d09f0ae1bb8ce88c12f12428ae62c67f335194daa4930f965cb23f4d7c3ec5e"
+  },
+  "packedSourcesMatch": 26,
+  "extractedAsarMatched": true,
+  "authenticode": false,
+  "isolatedChecks": [
+    "DPAPI",
+    "cancel login",
+    "timeout",
+    "window close",
+    "history reconciliation"
+  ],
+  "installedViaNsis": false
+}

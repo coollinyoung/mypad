@@ -8,9 +8,12 @@ const error=code=>e=>e.code===code;
 function setup(){const b=c.createBoard(teacher,'created');c.joinBoard(b,author,'created');c.joinBoard(b,other,'created');const p=c.submitPost(b,author,original,'created').post;return{b,p};}
 function edit(p,extra={}){return{...original,operationId:'edit-operation-0001',postId:p.id,baseRevision:c.postRevision(p),title:'新標題',...extra};}
 function action(p,name){return{postId:p.id,baseRevision:c.postRevision(p),operationId:name+'-operation-00001'};}
-test('only the original author may edit/delete/restore, including when requester is the teacher',()=>{
- const{b,p}=setup();for(const who of [teacher,other]){assert.throws(()=>c.updatePost(b,who,edit(p),'now'),error('FORBIDDEN'));assert.throws(()=>c.deletePost(b,who,action(p,'delete'),'now'),error('FORBIDDEN'));}
- c.deletePost(b,author,action(p,'delete'),'now');for(const who of [teacher,other])assert.throws(()=>c.restorePost(b,who,action(p,'restore'),'now'),error('FORBIDDEN'));
+test('teachers can remove a student post but only its author may edit or restore it',()=>{
+ const {b,p}=setup();
+ for(const who of [teacher,other]) assert.throws(()=>c.updatePost(b,who,edit(p),'now'),error('FORBIDDEN'));
+ assert.throws(()=>c.deletePost(b,other,action(p,'delete'),'now'),error('FORBIDDEN'));
+ c.deletePost(b,teacher,action(p,'delete'),'now');
+ for(const who of [teacher,other]) assert.throws(()=>c.restorePost(b,who,action(p,'restore'),'now'),error('FORBIDDEN'));
 });
 test('editing all fields retains post identity and created time, resets student approval, and hides the revision from peers',()=>{
  const{b,p}=setup();c.moderate(b,teacher,p.id,'published',1);assert.equal(c.publicBoard(b,other).posts.length,1);
@@ -44,7 +47,7 @@ test('mutation membership and revisions are required; invalid content cannot cha
  const{b,p}=setup();for(const input of [edit(p,{title:''}),edit(p,{links:['javascript:alert(1)']}),edit(p,{baseRevision:undefined})])assert.throws(()=>c.updatePost(b,author,input,'now'));assert.equal(p.title,'原標題');assert.equal(p.revision,1);b.members.find(m=>m.sub===author.sub).status='removed';for(const fn of [c.updatePost,c.deletePost,c.restorePost])assert.throws(()=>fn(b,author,edit(p),'now'),error('JOIN_REQUIRED'));
 });
 function liveSetup(){const h=harness();h.init();const token=h.session();h.ctx.joinClass(token,h.properties.get('MYPAD_JOIN_CODE'));return{h,token,read:()=>JSON.parse(h.files.get(h.properties.get('MYPAD_DATA_ID')))};}
-test('generated RPC rejects unauthenticated and non-author updates/deletes/restores',()=>{
+test('generated RPC rejects unauthenticated and peer updates/deletes/restores',()=>{
  const{h,token,read}=liveSetup();h.ctx.submitPost(token,original);const p=read().posts[0];for(const method of ['updatePost','deletePost','restorePost'])assert.equal(h.ctx[method]('bad',edit(p)).error.code,'LOGIN_REQUIRED');
  h.session('other');h.ctx.joinClass(token,h.properties.get('MYPAD_JOIN_CODE'));for(const method of ['updatePost','deletePost','restorePost'])assert.equal(h.ctx[method](token,edit(p)).error.code,'FORBIDDEN');
  h.session('teacher');assert.equal(h.ctx.updatePost(token,edit(p)).error.code,'FORBIDDEN');assert.equal(read().posts[0].title,'原標題');

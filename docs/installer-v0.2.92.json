@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.92",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "教師刪除學生貼文、留言與回覆",
+  "cloudInstallerVersion": "0.1.23",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.23-validation.json",
+  "validationReport": "releases/v0.2.92-validation.json",
+  "automatedTests": {
+    "passed": 788,
+    "failed": 0,
+    "executedAt": "2026-12-14T05:00:33.809Z",
+    "googleServices": "mocked"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "version": "0.2.92",
+  "date": "2026-12-14",
+  "feature": "教師刪除學生貼文、留言與回覆",
+  "automatedTests": {
+    "passed": 788,
+    "failed": 0
+  },
+  "layouts": [
+    "columns",
+    "wall",
+    "table",
+    "timeline",
+    "map"
+  ],
+  "tested": [
+    "teacher",
+    "co-teacher",
+    "permission revocation",
+    "student isolation",
+    "cancel",
+    "post, comment and reply",
+    "reload",
+    "mobile width"
+  ],
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "authenticode": false,
+  "installedViaNsis": false,
+  "extractedAsarMatched": true,
+  "live": {
+    "from": "0.2.91",
+    "to": "0.2.92",
+    "googleFrom": 30,
+    "googleTo": 31,
+    "encryptedBackupVerified": true,
+    "courseEntries": 9,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameCourseFiles": true,
+    "browserScriptsMatch": true,
+    "teacherDelete": true,
+    "stylesMatch": true,
+    "recoveredUpload": true
+  },
+  "tool": {
+    "version": "0.1.23",
+    "cloud": "0.2.92",
+    "automatedTests": {
+      "passed": 103,
+      "failed": 0
+    },
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.23-x64.exe",
+      "bytes": 127599575,
+      "sha256": "1d09f0ae1bb8ce88c12f12428ae62c67f335194daa4930f965cb23f4d7c3ec5e"
+    },
+    "packedSourcesMatch": 26,
+    "extractedAsarMatched": true,
+    "authenticode": false,
+    "isolatedChecks": [
+      "DPAPI",
+      "cancel login",
+      "timeout",
+      "window close",
+      "history reconciliation"
+    ],
+    "installedViaNsis": false
+  }
+}

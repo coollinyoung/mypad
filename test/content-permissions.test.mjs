@@ -62,6 +62,24 @@ for(const copied of [false,true]){
   }
  });
 
+
+ test(route+': teacher can remove student replies, comments and posts without taking ownership',()=>{
+  const s=fixture(copied);
+  s.as('teacher');
+  const read=()=>s.ok(s.call('getBoard')).posts.find(p=>p.id===s.posts.alice);
+  assert.equal(read().canDelete,true);
+  for(const who of ['bob','alice']){
+   s.ok(s.call('deleteComment',s.request('comment',s.comments[who])));
+   assert.ok(s.comment(s.comments[who]).deletedAt);
+  }
+  assert.equal(read().responses.comments.length,1);
+  const request=s.request('post',s.posts.alice);
+  assert.equal(s.ok(s.call('deletePost',request)).deleted,true);
+  assert.equal(read(),undefined);
+  assert.equal(s.post(s.posts.alice).authorSub,'alice');
+  s.as('alice');assert.ok(s.ok(s.call('getBoard')).trash.some(p=>p.id===s.posts.alice));
+ });
+
  test(route+': authors can complete all six operations without changing other content or reply ownership',()=>{
   const s=fixture(copied);
   for(const kind of ['post','comment']){

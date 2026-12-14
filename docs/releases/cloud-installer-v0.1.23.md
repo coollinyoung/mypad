@@ -8,7 +8,7 @@
 
 工具 0.1.5 以上請從「軟體更新」檢查、下載更新，下課後再確認更新。若先更新了工具，請重開工具，確認原看板也已更新。0.1.4 或更早的工具請先用原 Windows 帳號覆蓋安裝。保留原部署、網址、授權設定、課程和附件，不要建立新看板。
 
-[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.23/MyPad-Cloud-Installer-0.1.23-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r2.zip) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json)
+[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.23/MyPad-Cloud-Installer-0.1.23-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r3.zip) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json)
 
 [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [操作與還原](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md) · [教師教材](https://coollinyoung.github.io/mypad/)
 
@@ -26,10 +26,12 @@ MyPad-Cloud-Installer-0.1.23-x64.exe · SHA-256 1d09f0ae1bb8ce88c12f12428ae62c67
 
 [工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.23-validation.json)
 
-### 正式發布後驗收與文件修訂 2
+### 正式發布後驗收與文件修訂 3
 
 已公開下載並比對雲端看板 9 件與 Windows 工具 10 件附件，19 件大小與 SHA-256 均相符。另回讀 28 個網站與原始檔。雲端版 v0.2.91 與工具 0.1.22 均可查得新版，簽章、下載、快取重讀及最新版判斷均通過。教師刪除操作見雙配色簡報第 60 頁。
 
-文件修訂 2 收錄正式發布後的驗收紀錄，保留原安裝檔、部署包和更新通道。已更新程式的老師不必重新安裝。
+文件修訂 2 的完整離線包包含 198 個項目。已公開下載並核對 4 件文件附件，另完成 26 項公開回讀。[查看文件修訂 2 驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r2-publication.json)。
 
-[程式公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r2.zip.sha256) · [文件回讀](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r2-publication.json)
+文件修訂 3 補齊教師刪除與還原規則、前次公開下載驗收結果。程式、安裝檔及更新通道不變，已更新程式的老師無須重新安裝。
+
+[程式公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r3.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r3.zip.sha256) · [文件回讀](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r3-publication.json)

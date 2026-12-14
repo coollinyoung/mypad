@@ -1,0 +1,58 @@
+{
+  "version": "0.2.94",
+  "documentationRevision": 1,
+  "date": "2026-12-14",
+  "feature": "看板工具的圖示與文字對齊",
+  "testsPassed": 792,
+  "layout": {
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "renderedCases": 12,
+    "widths": [
+      1440,
+      820,
+      390,
+      320
+    ],
+    "fontPercent": [
+      100,
+      150,
+      200
+    ],
+    "realAppleHardware": false,
+    "realStudent": false
+  },
+  "summary": "看板自動測試 792 項通過。雲端工具 103 項通過，另核對教師部署包 35 個檔案、工具封裝、Windows 加密儲存與登入取消。以 Chromium 與 WebKit 進行 12 組版面檢查，涵蓋 320 至 1440 像素、150% 及 200% 字級。九個按鈕同欄對齊、無溢出，隱藏按鈕不佔位。角色與隱藏欄數變動後仍保留圖示。",
+  "preservation": "原 Google 看板從 v0.2.93 第 32 版更新至 v0.2.94 第 33 版。原網址、存取設定與授權範圍均保留，9 筆課程檔案及資料夾紀錄一致。原網址回應 HTTP 200，腳本及樣式與建置檔相符。",
+  "limits": "瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。",
+  "publicReceipt": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.94-docs-r1-publication.json",
+  "deployment": {
+    "previous": 32,
+    "current": 33,
+    "unchangedItems": 9,
+    "urlPreserved": true,
+    "accessPreserved": true,
+    "scopesPreserved": true,
+    "http": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true
+  },
+  "teacherPackage": {
+    "version": "0.2.94",
+    "files": 35,
+    "bytes": 18652147,
+    "sha256": "5ff9719ed03e06afc458e91aeea89d5f41f210d31831793e6770f19ed70b9ff5",
+    "passed": 792
+  },
+  "tool": {
+    "version": "0.1.25",
+    "passed": 103,
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.25-x64.exe",
+      "bytes": 127602120,
+      "sha256": "341106b25fe83852a7c61b197ca536252d8e7e703b05e7a2a8b658cb2d31543e"
+    }
+  }
+}

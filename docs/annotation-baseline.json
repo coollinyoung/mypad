@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.93",
+  "sourceVersion": "0.2.94",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.93. Safari classroom login, touch publishing and photo handling.",
+  "note": "Release v0.2.94. Align board tool icons and preserve dynamic labels.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -281,8 +281,8 @@
     },
     {
       "path": "src/peer-review-client.js",
-      "semanticSha256": "10f2f3c46b48726facc1fd8fd4c6d00acebdc200eb3a9489b8b3125abbe1d3e2",
-      "annotatedBytes": 21080
+      "semanticSha256": "6a5ec0473d5a2241ef161621b29fcabc12f13b8ca364d35b3546ec8094a6b23a",
+      "annotatedBytes": 21085
     },
     {
       "path": "src/peer-review.gs",
@@ -346,12 +346,12 @@
     },
     {
       "path": "src/section-client.js",
-      "semanticSha256": "56c396ee79c10e9361d34899f68eea0d2cb5c5bbea85ad2c6ad3f885b4224cd5",
-      "annotatedBytes": 17474
+      "semanticSha256": "0d930abdbfa09715ea330f15877e775d6e5ff75f81ac1205913c4f0541d3fb94",
+      "annotatedBytes": 17501
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "cff507d83e8b7fa024b4cca16da9aab7e28b85f203fb310a9c04d69edb09bf70",
+      "semanticSha256": "b8c584d74a17b03c5c05dd72116f551ea09d2151549b73f661c6d89539fb46e4",
       "annotatedBytes": 59604
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "bde33737d8f9096162013e3c598634f208c703efbc41e9bcb4162dbbf5e64558",
+      "semanticSha256": "82229a0d1ffbde200344bbff3d0ecb48b7244c285210b1e04f7882b454dca6ce",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "d4f36c2e0c6d7070cad7ad8f9b26ca5fc2e4b5ac72fe29379e09aff935b66f9e",
-      "annotatedBytes": 8865
+      "semanticSha256": "d9d6e66a2238b8f85e9e32a27c4a67006966951d983843ac1efe514678466037",
+      "annotatedBytes": 9168
     },
     {
       "path": "tools/package.mjs",
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "e98ca3e3ea4e3956bc7bbfed34fdce2802d1503e31a3855ef2f8ac806b0278db",
+      "semanticSha256": "d4dcd7c23ef16454e861f8f343ddfdc6c0cd7eeb3f761e847fa6d3fc6868199c",
       "annotatedBytes": 3985,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -688,15 +688,11 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/album-photo.js",
-    "src/client.js",
-    "src/login-client.js",
-    "src/login-navigation.js",
+    "src/peer-review-client.js",
+    "src/section-client.js",
     "src/server.gs",
-    "src/teacher-home-client.js",
-    "hosted-entry/app.js",
-    "hosted-entry/oauth.js",
     "tools/build.mjs",
+    "tools/package-workshop.mjs",
     "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [

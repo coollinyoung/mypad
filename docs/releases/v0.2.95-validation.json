@@ -1,0 +1,74 @@
+{
+  "version": "0.2.95",
+  "documentationRevision": 1,
+  "date": "2026-12-14",
+  "feature": "自訂帳號顯示名稱",
+  "testsPassed": 795,
+  "displayName": {
+    "ui": [
+      {
+        "i": 0,
+        "type": "chrome",
+        "layout": {
+          "overflow": 0,
+          "visible": true
+        },
+        "student": true,
+        "save": true,
+        "reload": true,
+        "invalid": true,
+        "reset": true,
+        "menu": true,
+        "cancel": true
+      },
+      {
+        "i": 0,
+        "type": "webkit",
+        "layout": {
+          "overflow": 0,
+          "visible": true
+        },
+        "student": true,
+        "save": true,
+        "reload": true,
+        "invalid": true,
+        "reset": true,
+        "menu": true,
+        "cancel": true
+      }
+    ],
+    "realAppleHardware": false,
+    "realStudent": false
+  },
+  "summary": "看板自動測試 795 項通過。雲端工具 103 項通過，另核對教師部署包 35 個檔案、工具封裝、Windows 加密儲存與登入取消。以虛構學生帳號在 Chrome 桌面與 WebKit 窄螢幕驗證首頁及功能表，涵蓋空白攔截、改名、重新整理、取消和恢復原名。雲端操作使用模擬 Google 服務。",
+  "preservation": "原 Google 看板從 v0.2.94 第 33 版更新至 v0.2.95 第 34 版。原網址、存取設定與授權範圍均保留，9 筆課程檔案及資料夾紀錄一致。原網址回應 HTTP 200，腳本及樣式與建置檔相符。",
+  "limits": "瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。",
+  "publicReceipt": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r1-publication.json",
+  "deployment": {
+    "previous": 33,
+    "current": 34,
+    "unchangedItems": 9,
+    "urlPreserved": true,
+    "accessPreserved": true,
+    "scopesPreserved": true,
+    "http": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true
+  },
+  "teacherPackage": {
+    "version": "0.2.95",
+    "files": 35,
+    "bytes": 18660693,
+    "sha256": "18b6f669139d35890dc00dcbe3d75d1a3f9eefd6b6b37da8e9ef144f5aee6ab1",
+    "passed": 795
+  },
+  "tool": {
+    "version": "0.1.26",
+    "passed": 103,
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.26-x64.exe",
+      "bytes": 127604031,
+      "sha256": "c184cd91ac60b4b5f3773c8e11ab6806ea9f18dd82eb1e098d1370e6521bccde"
+    }
+  }
+}

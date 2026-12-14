@@ -1,13 +1,13 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.94",
+  "sourceVersion": "0.2.95",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.94. Align board tool icons and preserve dynamic labels.",
+  "note": "Release v0.2.95. Account display names and author projections.",
   "files": [
     {
       "path": "src/account-identity-client.js",
-      "semanticSha256": "610ed08b416f17bdb06242562438b974cb2d8add5b7a0738a95ba1a96c54d15c",
-      "annotatedBytes": 787
+      "semanticSha256": "a6ac3819056b86b199b77161bbc28cfea1f950d40d30f6870c7066f221b14cf3",
+      "annotatedBytes": 3671
     },
     {
       "path": "src/activity-schedule-client.js",
@@ -96,8 +96,8 @@
     },
     {
       "path": "src/boards.gs",
-      "semanticSha256": "d9f8994d97862dca706953442492fe3268f0b1dc30b5c24bf269010d89974c65",
-      "annotatedBytes": 30763
+      "semanticSha256": "5796678975aa457714c4e086b107d8dc95e87b30212269ed022ffb146dd13800",
+      "annotatedBytes": 30934
     },
     {
       "path": "src/bundle.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "857de6fb8bf41a627dccb0edc1cc811e7bd708b3a4e092d64478f41028df2c97",
-      "annotatedBytes": 93274
+      "semanticSha256": "55fed13b7aed36ed8b3710364a6066da5ae25aae9eb902e3672a62fa5ffe1d58",
+      "annotatedBytes": 94146
     },
     {
       "path": "src/cloud-polling.js",
@@ -156,8 +156,8 @@
     },
     {
       "path": "src/core.js",
-      "semanticSha256": "a94bb9dbbaab5e8ad7ab8f5de5e21a222419ac9bb3c1729653a981c0bfe313ed",
-      "annotatedBytes": 67395
+      "semanticSha256": "93b03f203b2052f4e26bc19c86d5510f6e14c615355e8c8c9578a402e0d6bfcb",
+      "annotatedBytes": 69069
     },
     {
       "path": "src/course-archive.js",
@@ -266,8 +266,8 @@
     },
     {
       "path": "src/menu-client.js",
-      "semanticSha256": "6cfff9b40cee2e3b17def0d853dc96692147eb0dab5c733f7b441cc87326b627",
-      "annotatedBytes": 9823
+      "semanticSha256": "f998f34ca39bab7accc4e7e7d807ef5ee32af1167972bb6c20e8701766f949af",
+      "annotatedBytes": 9903
     },
     {
       "path": "src/pdf-reader.js",
@@ -351,18 +351,18 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "b8c584d74a17b03c5c05dd72116f551ea09d2151549b73f661c6d89539fb46e4",
-      "annotatedBytes": 59604
+      "semanticSha256": "b6c3257fcf7a16ab6051342420f2ad577e6e05a161bb1b4980cf1272733fc946",
+      "annotatedBytes": 60788
     },
     {
       "path": "src/share-client.js",
-      "semanticSha256": "516d1c7ffaf9ab5fbaf00eb272f0d5c2681d117adee0fa3f0ee5ca0a251081f1",
-      "annotatedBytes": 26963
+      "semanticSha256": "ad006685a674012d3811cd35f863375d479752353e94d53b36d32aca7d1971ee",
+      "annotatedBytes": 27038
     },
     {
       "path": "src/share-data.js",
-      "semanticSha256": "6773f8fc1d1dd279a03a64378cc55833a62171d55e68a4a555f3d898ba07f72c",
-      "annotatedBytes": 12970
+      "semanticSha256": "e45ee7bc57f788143cc42b2c65466489b1929b99ff9bfe0985fec71fd8d9e6a9",
+      "annotatedBytes": 13052
     },
     {
       "path": "src/share-invitation.js",
@@ -416,8 +416,8 @@
     },
     {
       "path": "src/teacher-home-client.js",
-      "semanticSha256": "d7ec6ef8446e98a415ade3c4db6dfdde937341c82c984aeba1ab28cb7e52cf28",
-      "annotatedBytes": 14493
+      "semanticSha256": "68730be144f3c7906457f9a63148c09dd5f06afdf4a53ee290b3a5e799593bf7",
+      "annotatedBytes": 14528
     },
     {
       "path": "src/teacher-home.js",
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "82229a0d1ffbde200344bbff3d0ecb48b7244c285210b1e04f7882b454dca6ce",
+      "semanticSha256": "7c6fd31c9bffb99a779f94ae3c835efc51b61e6782364d3a70cdccfa054a8015",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "d4dcd7c23ef16454e861f8f343ddfdc6c0cd7eeb3f761e847fa6d3fc6868199c",
+      "semanticSha256": "76da191641dd07cc3d5d241806494b6bf387318930df4e2b40f47b96c6275709",
       "annotatedBytes": 3985,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -578,8 +578,8 @@
     },
     {
       "path": "src/post-time.js",
-      "semanticSha256": "62a7cf7da18b5ea50874d01a7272748283b969d6b95ffffa80076c4b14c78ed3",
-      "annotatedBytes": 1817
+      "semanticSha256": "90cf7a6e1a1efa4a22a515023a23eb2b75bc8c2d63430f8709e30f533ea8c934",
+      "annotatedBytes": 1935
     },
     {
       "path": "src/post-time-client.js",
@@ -688,12 +688,18 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/peer-review-client.js",
-    "src/section-client.js",
+    "src/account-identity-client.js",
+    "src/boards.gs",
+    "src/client.js",
+    "src/core.js",
+    "src/menu-client.js",
     "src/server.gs",
+    "src/share-client.js",
+    "src/share-data.js",
+    "src/teacher-home-client.js",
     "tools/build.mjs",
-    "tools/package-workshop.mjs",
-    "tools/teacher-package.mjs"
+    "tools/teacher-package.mjs",
+    "src/post-time.js"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

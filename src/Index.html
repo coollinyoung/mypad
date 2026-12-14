@@ -7,7 +7,7 @@
 <section id="teacherHome" class="teacher-home-page" aria-label="我的看板首頁" hidden>
  <aside class="home-sidebar"><p class="home-eyebrow">MY WORKSPACE</p><h2 id="homeGreeting">我的看板</h2><p id="homeEmail" class="home-email"></p>
  <nav class="home-navigation" aria-label="我的看板分類"><button data-home-filter="all" type="button" aria-pressed="true">▦ 全部看板 <span>0</span></button><button data-home-filter="owned" type="button" aria-pressed="false">▤ 我的課程 <span>0</span></button><button data-home-filter="shared" type="button" aria-pressed="false">♧ 協同教學 <span>0</span></button><button data-home-filter="joined" type="button" aria-pressed="false">▧ 我參加的 <span>0</span></button><button data-home-filter="trash" type="button" aria-pressed="false">♲ 已刪除看板 <span>0</span></button></nav>
- <div class="home-sidebar-note"><strong>一個課程，一面共學牆。</strong><p>教材、作品與背景，保存在老師自己的 Google Drive。</p></div><button id="homeLogout" class="secondary" type="button">登出帳號</button><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></aside>
+ <div class="home-sidebar-note"><strong>一個課程，一面共學牆。</strong><p>教材、作品與背景，保存在老師自己的 Google Drive。</p></div><button id="homeDisplayName" class="secondary" type="button">更改顯示名稱</button><button id="homeLogout" class="secondary" type="button">登出帳號</button><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></aside>
  <div class="home-content"><header class="home-heading"><div><p class="home-eyebrow">每一堂課，都有自己的空間</p><h1 id="homeHeading">我的看板</h1><p class="home-subtitle">共 <strong id="homeTotal">—</strong> 個使用中的看板</p></div><button id="homeCreate" class="home-create" type="button">＋ 建立空白看板</button></header>
  <section class="home-join" aria-labelledby="homeJoinTitle"><div><h2 id="homeJoinTitle">加入課程</h2><p id="homeJoinHint">輸入老師提供的 6 位數字班級代碼，加入此入口的課程。</p></div><form id="homeJoinForm"><label for="homeJoinCode">班級代碼</label><div class="home-join-fields"><input id="homeJoinCode" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required autocomplete="off" placeholder="6 位數字" aria-describedby="homeJoinHint" disabled><button id="homeJoinSubmit" type="submit" disabled>加入課程</button></div></form><p id="homeJoinStatus" role="status" aria-live="polite"></p></section>
  <div class="home-toolbar"><label class="home-search"><span aria-hidden="true">⌕</span><input id="homeSearch" type="search" placeholder="搜尋課程或看板名稱" aria-label="搜尋課程看板"></label><label class="home-sort">排序<select id="homeSort" aria-label="看板排序"><option value="newest">最新建立</option><option value="title">看板名稱</option></select></label><button id="homeRefresh" class="secondary" type="button">重新整理</button></div>
@@ -23,6 +23,22 @@
 <div id="boardScrollDock" class="board-scroll-dock" role="group" aria-label="看板橫向移動" hidden><button id="boardScrollLeft" type="button" aria-label="向左移動欄位" title="向左移動欄位">←</button><div id="boardScrollTrack" class="board-scroll-track" role="region" aria-label="水平捲動條，可拖曳或使用左右方向鍵" tabindex="0"><div id="boardScrollSpacer" aria-hidden="true"></div></div><button id="boardScrollRight" type="button" aria-label="向右移動欄位" title="向右移動欄位">→</button><div class="board-zoom" role="group" aria-label="看板縮放"><button id="boardZoomOut" type="button" aria-label="縮小看板 5%">−</button><input id="boardZoomSlider" type="range" min="50" max="150" step="5" value="100" aria-label="看板顯示比例"><button id="boardZoomIn" type="button" aria-label="放大看板 5%">＋</button><button id="boardZoomReset" type="button" title="恢復 100%" aria-label="恢復看板原始比例"><output id="boardZoomValue" for="boardZoomSlider">100%</output></button></div></div>
 <footer class="footer">MyPad · 老師的資料，保存在老師的 Google Drive。</footer>
 <button id="newPostButton" class="floating-add" aria-label="新增貼文" hidden><span aria-hidden="true">＋</span>貼文</button>
+<dialog id="displayNameDialog" aria-labelledby="displayNameTitle">
+  <form id="displayNameForm">
+    <h2 id="displayNameTitle">更改顯示名稱</h2>
+    <p class="hint">登入姓名　<strong id="registeredName"></strong></p>
+    <label for="displayNameInput">顯示名稱</label>
+    <input id="displayNameInput" type="text" autocomplete="off" spellcheck="false" maxlength="80"
+      placeholder="輸入同學認得的名稱" aria-describedby="displayNameHelp displayNameError" />
+    <p id="displayNameHelp" class="hint">限 1 至 20 個字。這裡所有看板的新舊貼文、留言與回覆都會顯示此名稱。登入姓名和班級名冊不會更改。</p>
+    <p id="displayNameError" role="alert" hidden></p>
+    <div class="display-name-actions">
+      <button id="displayNameReset" class="secondary" type="button">恢復原名</button>
+      <button id="displayNameCancel" class="secondary" type="button">取消</button>
+      <button id="displayNameSave" type="submit">儲存</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="functionDrawer" class="function-drawer" aria-labelledby="drawerTitle">
 <header class="drawer-header"><div><p>MyPad 共學牆</p><h2 id="drawerTitle">功能與設定</h2></div><button id="closeDrawer" class="icon-button" type="button" aria-label="關閉功能選單">×</button></header>
 <div class="settings-shell"><nav class="settings-nav" aria-label="設定分類">
@@ -178,7 +194,8 @@
 <p id="scheduleStatus" role="status" aria-live="polite"></p><h4>已設定的時段</h4><div id="scheduleOverview"></div>
 </section>
 </div><div data-settings-panel="classroom"><section id="ownerBar" class="drawer-owner" hidden><h3>班級與資料</h3><button id="groupsButton" class="drawer-action" type="button" hidden>學生分組與欄位投稿權限</button><button id="classroomButton" class="drawer-action" type="button" hidden>從 Google Classroom 匯入學生名單</button><button id="coTeachersButton" class="drawer-action" type="button" hidden>協同教師</button><div class="drawer-join"><span>班級代碼 <code id="teacherJoinCode"></code></span><button id="copyCodeButton" class="secondary small" type="button">複製代碼</button></div><button id="regenerateCodeButton" class="secondary small" type="button" aria-describedby="joinCodeHint" hidden>重新產生班級代碼</button><p id="joinCodeHint" class="drawer-hint">更換後舊代碼立即失效；已加入的學生不受影響。</p><p id="joinCodeStatus" class="drawer-setting-status" role="status" aria-live="polite"></p><div class="drawer-action-list"><button id="exportButton" type="button">匯出完整文字與索引（JSON）</button><a id="driveLink" target="_blank" rel="noreferrer">開啟我的 Drive 資料夾 ↗</a></div></section>
-</div><div data-settings-panel="account"><section class="drawer-account"><h3>目前帳號</h3><div><div class="account-identity"><span id="drawerAccountName"></span><span id="drawerAccountEmail" class="account-email" hidden></span></div><button id="logoutButton" class="secondary small" type="button" hidden>登出</button></div></section>
+</div><div data-settings-panel="account"><section class="drawer-account"><h3>目前帳號</h3><div><div class="account-identity"><span id="drawerAccountName"></span><span id="drawerAccountEmail" class="account-email" hidden></span></div><button id="logoutButton" class="secondary small" type="button" hidden>登出</button></div>
+              <button id="drawerDisplayName" class="secondary" type="button">更改顯示名稱</button></section>
 </div></div></div></dialog>
 <div id="editorOverlay" class="overlay" hidden><section id="composer" role="dialog" aria-modal="true" aria-labelledby="editorHeading" class="composer">
 <form id="postForm"><div class="composer-head"><div class="window-actions"><button id="closeEditor" type="button" class="icon-button" aria-label="關閉貼文框">×</button><button id="expandEditor" type="button" class="icon-button" aria-label="放大貼文框">↗</button><button id="minimizeEditor" type="button" class="icon-button" aria-label="縮小並保留草稿">−</button></div><h2 id="editorHeading" class="sr-only">新增貼文</h2><button id="submitButton" type="submit" disabled>發布</button></div>

@@ -277,7 +277,7 @@ export function setupTeacherHome({
       if (!canCreate && !['all', 'joined'].includes(filter)) filter = 'all';
       sourceBoardId = boards.find((b) => b.canManage)?.id ?? '';
       if (r.identity) onIdentity(r.identity);
-      $('homeGreeting').textContent = '您好，' + (context().identity?.name || '同學');
+      $('homeGreeting').textContent = '您好，' + (context().identity?.displayName || context().identity?.name || '同學');
       $('homeEmail').textContent = context().identity?.email || '';
       $('homeCreate').disabled = !canCreate;
       $('homeCreate').hidden = !canCreate;

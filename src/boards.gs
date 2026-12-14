@@ -368,7 +368,8 @@ function listBoardCards_(token, includeJoined) {
     if (!includeJoined && !visible.length) MyPadCore.fail('FORBIDDEN', '只有看板老師可以查看管理清單。');
     return {
       canCreate: visible.some((b) => b.canManage),
-      identity: { sub: identity.sub, name: identity.name, email: identity.email },
+      identity: { sub: identity.sub, name: identity.name, email: identity.email,
+        ...(identity.displayNames?.get(identity.sub) ? { displayName: identity.displayNames.get(identity.sub) } : {}) },
       homeUrl: boardURL_('', 'home'),
       currentId: MP_BOARD_CONTEXT?.id || '',
       boards: visible.filter((e) => !e.deleted),
@@ -563,6 +564,7 @@ function boardRpc(boardId, name, args) {
           'logout',
           'listBoards',
           'listMyBoards',
+          'setDisplayName',
           'joinMyBoardByCode',
           'getMyBoardBackground',
           'deleteBoard',
@@ -574,6 +576,7 @@ function boardRpc(boardId, name, args) {
         aiAssistant,
         getBoardCardBackground,
         getMyBoardBackground,
+        setDisplayName,
         listMyBoards,
         joinMyBoardByCode,
         getActivitySchedules,

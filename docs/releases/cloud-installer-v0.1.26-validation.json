@@ -1,0 +1,13 @@
+{
+  "version": "0.1.26",
+  "passed": 103,
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.26-x64.exe",
+    "bytes": 127604031,
+    "sha256": "c184cd91ac60b4b5f3773c8e11ab6806ea9f18dd82eb1e098d1370e6521bccde"
+  },
+  "cloud": "0.2.95",
+  "dpapi": true,
+  "packedSources": 26,
+  "limits": "瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。"
+}

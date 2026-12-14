@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.94', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.95', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -739,7 +739,7 @@ function getEmbedBoard(token, knownVersion) {
     const identity = session_(token),
       b = readBoardForSync_();
     MyPadCore.requireMember(b, identity);
-    if (MyPadCore.boardUnchanged(b, knownVersion))
+    if (MyPadCore.boardUnchanged(b, knownVersion, identity.displayNames?.revision))
       return { notModified: true, version: b.version, serverNow: new Date().toISOString() };
     return MyPadCore.shareSnapshot(MyPadCore.publicBoard(b, identity));
   });
@@ -1028,7 +1028,7 @@ function finishLogin(code, verifier) {
         JSON.stringify({ identity: entry.identity, expires }),
         MP.SESSION_SECONDS,
       );
-      return { token, identity: entry.identity, expires };
+      return { token, identity: MyPadCore.accountProfile(displayIdentity_(entry.identity)), expires };
     }),
   );
 }
@@ -1041,8 +1041,33 @@ function session_(token) {
   const session = jsonCache_('session:' + hash_(token));
   if (!session || session.expires <= now_())
     MyPadCore.fail('LOGIN_REQUIRED', '登入已過期，請重新登入；作品仍保存在老師 Drive。');
-  return session.identity;
+  return displayIdentity_(session.identity);
 }
+
+// 設定屬於此部署中的登入帳號，與所選課程無關。名稱只在需要投影片或看板資料時讀取。
+function displayIdentity_(identity) {
+  const props = PropertiesService.getScriptProperties();
+  const revision = props.getProperty('MYPAD_DISPLAY_REVISION');
+  let entries;
+  return MyPadCore.withDisplayNames(identity, revision, (sub) => {
+    if (!entries) entries = props.getProperties();
+    return entries['MYPAD_DISPLAY_' + hash_(sub)];
+  });
+}
+
+function setDisplayName(token, value) {
+  return rpc_(() => locked_(() => {
+    const identity = session_(token), name = MyPadCore.normalizeDisplayName(value);
+    const props = PropertiesService.getScriptProperties();
+    const key = 'MYPAD_DISPLAY_' + hash_(identity.sub);
+    if ((props.getProperty(key) || '') !== name) {
+      // 版號也供其他已開啟的看板輪詢，不必逐一改寫課程或貼文。
+      props.setProperties({ [key]: name, MYPAD_DISPLAY_REVISION: random_() });
+    }
+    return { displayName: name };
+  }));
+}
+
 /**
  * logout：使目前 MyPad session 失效，不登出整個瀏覽器的 Google 帳號。
  * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
@@ -1070,7 +1095,7 @@ function getBoard(token, knownVersion) {
     // Keep display names separate from course files: reading a board must not
     // rewrite coursework, trigger a storage migration, or depend on Drive quota.
     if (teacher) rememberTeacherName_(identity);
-    if (MyPadCore.boardUnchanged(board, knownVersion) && !join?.changed)
+    if (MyPadCore.boardUnchanged(board, knownVersion, identity.displayNames?.revision) && !join?.changed)
       return Object.assign(
         { notModified: true, version: board.version, serverNow: new Date().toISOString() },
         teacher ? { joinCode: join.code, joinCodeRevision: join.revision } : {},
@@ -1096,7 +1121,7 @@ function getStudentBoard(token, knownVersion) {
     const identity = session_(token),
       board = readBoardForSync_();
     MyPadCore.requireStudentPreview(board, identity);
-    return MyPadCore.boardUnchanged(board, knownVersion)
+    return MyPadCore.boardUnchanged(board, knownVersion, identity.displayNames?.revision)
       ? { notModified: true, version: board.version, serverNow: new Date().toISOString() }
       : MyPadCore.publicStudentBoard(board, identity);
   });

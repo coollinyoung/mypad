@@ -1,4 +1,6 @@
-# MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 1｜工具實測
+# MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 2｜工具實測
+
+文件修訂 2 收錄驗收紀錄及程式正式發布後的公開下載驗收紀錄。保留原網址與資料，無須重新安裝或部署。解壓後開啟 START.html。[程式驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r2-publication.json)
 
 在「軟體更新」檢查並下載，下課後按「結束授課並更新」。工具升級後再確認原看板版本。已是 v0.2.89 的看板重新整理即可。0.1.4 或更舊的工具請用原 Windows 帳號覆蓋安裝。沿用原部署與資料，免重新設定。
 
@@ -12,7 +14,7 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，SHA-256 為 280bfd18f84c24c60b53a5045e7f7c9cb0ae5c1939cca6d2e02c57fdf69d0794。Windows EXE 未加 Authenticode 簽章。看板與工具更新清單均使用 Ed25519 簽章。
 
-公開下載與更新通道的實測結果另存於 GitHub，避免將離線包本身的校驗碼寫回同一份 ZIP。
+原發布的驗收紀錄已收進文件修訂 2。新版離線包的校驗碼由 GitHub 另行提供。
 
 [看板驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-validation.json) · [工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.20-validation.json) · [工具實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.20-acceptance.md) · [公開下載紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json)
 

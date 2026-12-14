@@ -1,6 +1,6 @@
 # MyPad 雲端版 驗收紀錄
 
-## MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 1｜2026-12-14
+## MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 2｜2026-12-14
 
 在「設定」→「看板工具」→「AI 助教」選「欄位與貼文」，輸入欄位數、貼文總篇數及教學需求。也可選「只建欄位」或「只寫貼文」。
 
@@ -8,9 +8,11 @@
 
 同名可見欄位會沿用，隱藏欄位受保護。每批最多 20 篇，每個看板合計最多 50 欄。復原時貼文移至回收桶，只封存本批新建且未被修改、沒有其他貼文的欄位。
 
+教師在預覽中改欄名時，貼文歸屬會跟著調整。外部工具可用 `create_posts` 同送 `sections` 與 `posts`，只建空欄時傳入 `posts: []`。預設送審，教師確認後才寫入。單欄操作 `create_section` 限明確授權直接發布的金鑰使用。
+
 [AI 助教操作與 API 串接](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [藍色示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102) · [綠色示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102)
 
-[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.20/MyPad-Cloud-Installer-0.1.20-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-v0.2.89.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r1.zip) · [校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r1.zip.sha256) · [發布後回讀紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json)
+[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.20/MyPad-Cloud-Installer-0.1.20-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-v0.2.89.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip) · [校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256) · [發布後回讀紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json)
 
 在「軟體更新」檢查並下載，下課後按「結束授課並更新」。工具升級後再確認原看板版本。已是 v0.2.89 的看板重新整理即可。0.1.4 或更舊的工具請用原 Windows 帳號覆蓋安裝。沿用原部署與資料，免重新設定。
 
@@ -28,7 +30,21 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，SHA-256 為 280bfd18f84c24c60b53a5045e7f7c9cb0ae5c1939cca6d2e02c57fdf69d0794。Windows EXE 未加 Authenticode 簽章。看板與工具更新清單均使用 Ed25519 簽章。
 
-公開下載與更新通道的實測結果另存於 GitHub，避免將離線包本身的校驗碼寫回同一份 ZIP。
+### 程式正式發布後的公開下載驗收
+
+看板 9 個、Windows 工具 10 個，共 19 個正式附件均已匿名下載並核對 SHA-256。另核對 8 項 GitHub Pages 資源、9 份 GitHub 原文，並在 main 核對 39 份相關檔案。教師部署包有 34 個檔案，3 個部署檔與簽章內容一致。文件修訂 1 的離線包共 176 個檔案，175 筆清單校驗通過，174 份對應 Git 檔案一致。
+
+在公開教師部署包的示範環境建立 3 欄、3 篇貼文，驗證欄名調整及整批撤回，再只建 3 個空欄。隔離環境由 v0.2.88 與工具 0.1.19 檢查更新，驗證兩份 Ed25519 簽章、下載、快取重讀及最新版辨識。未在授課電腦覆蓋安裝工具，未在原看板新增測試貼文。
+
+原版 [MyPad-Workshop-v0.2.89-docs-r1.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r1.zip) 的 SHA-256 為 `7055fbf5c26457e5cfdde3ff96d934a16b379dab207bf8284393145b5150a25f`。請用下方獨立校驗碼核對新版文件。
+
+[正式發布驗收原始紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json)
+
+### 文件修訂 2（2026-12-14）
+
+文件修訂 2 收錄驗收紀錄及程式正式發布後的公開下載驗收紀錄。保留原網址與資料，無須重新安裝或部署。解壓後開啟 START.html。本次文件包的公開下載驗收另存於 GitHub，方便獨立核對 ZIP 的 SHA-256。
+
+[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r2-publication.json)
 
 [看板驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-validation.json) · [工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.20-validation.json) · [工具實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.20-acceptance.md) · [公開下載紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json)
 

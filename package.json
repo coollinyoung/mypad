@@ -1,6 +1,6 @@
 {
   "name": "mypad-teacher-kit",
-  "version": "0.2.95",
+  "version": "0.2.96",
   "private": true,
   "type": "module",
   "scripts": {
@@ -23,6 +23,7 @@
     "@babel/parser": "7.28.5",
     "esbuild": "0.28.2",
     "happy-dom": "21.0.4",
-    "jsqr": "1.4.0"
+    "jsqr": "1.4.0",
+    "playwright-core": "1.65.2"
   }
 }

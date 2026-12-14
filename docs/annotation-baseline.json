@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.95",
+  "sourceVersion": "0.2.96",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.95. Account display names and author projections.",
+  "note": "Release v0.2.96. Account button spacing and delivery ZIP inclusion.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "b6c3257fcf7a16ab6051342420f2ad577e6e05a161bb1b4980cf1272733fc946",
+      "semanticSha256": "17a44daf4be26471521932bc9d4d771d3ca226322ff9f28c2948297551bc4033",
       "annotatedBytes": 60788
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "7c6fd31c9bffb99a779f94ae3c835efc51b61e6782364d3a70cdccfa054a8015",
+      "semanticSha256": "41921fe6d34d2fbd78b19345194502f480d7b02719a968c9b181b87d42612fb8",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "d9d6e66a2238b8f85e9e32a27c4a67006966951d983843ac1efe514678466037",
-      "annotatedBytes": 9168
+      "semanticSha256": "6184f3f0f9e605a42fc78d44b8250f7dc47c608eef92696c5ef9770988e1c812",
+      "annotatedBytes": 9174
     },
     {
       "path": "tools/package.mjs",
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "76da191641dd07cc3d5d241806494b6bf387318930df4e2b40f47b96c6275709",
+      "semanticSha256": "47f119889dc277013fd00cb5d450fbe81e120e7b97508c31102c4a116c7f7dd6",
       "annotatedBytes": 3985,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -688,18 +688,10 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/account-identity-client.js",
-    "src/boards.gs",
-    "src/client.js",
-    "src/core.js",
-    "src/menu-client.js",
     "src/server.gs",
-    "src/share-client.js",
-    "src/share-data.js",
-    "src/teacher-home-client.js",
     "tools/build.mjs",
-    "tools/teacher-package.mjs",
-    "src/post-time.js"
+    "tools/package-workshop.mjs",
+    "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

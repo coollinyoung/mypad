@@ -1,0 +1,272 @@
+{
+  "version": "0.2.96",
+  "feature": "帳號按鈕間距與防重疊檢查",
+  "documentationRevision": 1,
+  "date": "2026-12-15",
+  "automatedTestsPassed": 796,
+  "failed": 0,
+  "accountLayout": [
+    {
+      "i": 0,
+      "type": "chrome",
+      "layout": {
+        "overflow": 0,
+        "visible": true
+      },
+      "results": [
+        {
+          "width": 320,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            273
+          ],
+          "gaps": [
+            18.8125
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 375,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            328
+          ],
+          "gaps": [
+            18.8125
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 680,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            633
+          ],
+          "gaps": [
+            18.8125
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 681,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            360.75
+          ],
+          "gaps": [
+            18.8125
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 820,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            494.1875
+          ],
+          "gaps": [
+            18.8125
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 1440,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            607
+          ],
+          "gaps": [
+            18.8125
+          ],
+          "overflow": 0,
+          "hit": true
+        }
+      ],
+      "student": true,
+      "save": true,
+      "reload": true,
+      "invalid": true,
+      "reset": true,
+      "menu": true,
+      "cancel": true
+    },
+    {
+      "i": 0,
+      "type": "webkit",
+      "layout": {
+        "overflow": 0,
+        "visible": true
+      },
+      "results": [
+        {
+          "width": 320,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            288
+          ],
+          "gaps": [
+            18.796875
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 375,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            343
+          ],
+          "gaps": [
+            18.796875
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 680,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            648
+          ],
+          "gaps": [
+            18.796875
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 681,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            375.75
+          ],
+          "gaps": [
+            18.796875
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 820,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            509.1875
+          ],
+          "gaps": [
+            18.796875
+          ],
+          "overflow": 0,
+          "hit": true
+        },
+        {
+          "width": 1440,
+          "ids": [
+            "logoutButton",
+            "drawerDisplayName"
+          ],
+          "widths": [
+            52,
+            622
+          ],
+          "gaps": [
+            18.796875
+          ],
+          "overflow": 0,
+          "hit": true
+        }
+      ],
+      "student": true,
+      "save": true,
+      "reload": true,
+      "invalid": true,
+      "reset": true,
+      "menu": true,
+      "cancel": true
+    }
+  ],
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.27-x64.exe",
+    "bytes": 127604214,
+    "sha256": "3819e8c074c0eb7cbce52ea03a43d5494303a3adf9edbae0e54a525749ec40df"
+  },
+  "studentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "limits": "瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。",
+  "deployment": {
+    "previous": 34,
+    "current": 35,
+    "unchangedItems": 9,
+    "urlPreserved": true,
+    "accessPreserved": true,
+    "scopesPreserved": true,
+    "http": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "uploadResumed": true
+  },
+  "teacherPackage": {
+    "version": "0.2.96",
+    "files": 35,
+    "bytes": 18661294,
+    "sha256": "412fcbe1dcbd4682de7af61e086cf886ad309bd96ffb01aedfbd53adba2496b9",
+    "passed": 796
+  },
+  "tool": {
+    "version": "0.1.27",
+    "passed": 103,
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.27-x64.exe",
+      "bytes": 127604214,
+      "sha256": "3819e8c074c0eb7cbce52ea03a43d5494303a3adf9edbae0e54a525749ec40df"
+    }
+  }
+}

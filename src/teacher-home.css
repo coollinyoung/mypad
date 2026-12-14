@@ -103,6 +103,18 @@ body.teacher-home {
 .home-sidebar-note p {
   margin: 8px 0 25px;
 }
+.home-account-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  flex-shrink: 0;
+  margin-top: 12px;
+}
+.home-account-actions > button {
+  min-height: 48px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 .home-content {
   padding: 48px clamp(24px, 4vw, 64px) 64px;
   min-width: 0;
@@ -439,11 +451,6 @@ body.teacher-home {
     min-width: max-content;
     font-size: 13px;
     gap: 10px;
-  }
-  .home-sidebar > #homeLogout {
-    margin-top: 12px;
-    padding: 7px 13px;
-    font-size: 12px;
   }
   .home-content {
     padding: 26px 18px;

@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "repository": "https://github.com/coollinyoung/mypad",
+  "version": "0.2.89",
+  "windowsTool": "0.1.20",
+  "documentationRevision": 2,
+  "materialsCommit": "74358aab6d6a77e611b4359c1e1e6d103d486a39",
+  "originalPublication": "docs/releases/v0.2.89-docs-r1-publication.json",
+  "originalPublicationCommit": "2edbac99af5c23e86877cbf5a54ac66f1ea5b99e",
+  "verification": {
+    "anonymous": true,
+    "originalAssetsRedownloadedAndVerified": 19,
+    "originalHashesSource": "docs/releases/v0.2.89-docs-r1-publication.json",
+    "newAssetsDownloadedAndVerified": 4,
+    "method": "SHA-256 and length, offline extraction and Git content comparison. Release notes match Git. Application tags and update feeds unchanged.",
+    "publicMainFiles": 38,
+    "publicPages": 11,
+    "originalReceiptIncluded": true,
+    "archiveRecheckedAfterDownload": true,
+    "primaryPromptAndManualByteIdentical": true
+  },
+  "latest": "cloud-installer-v0.1.20",
+  "releases": [
+    {
+      "tag": "v0.2.89",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.89",
+      "previousAssetsRetained": 9,
+      "totalAssets": 11,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.89-docs-r2.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip",
+          "bytes": 13609298,
+          "sha256": "6a4c3380342f55ff58be19a653490e81c9552a4a8c6819fd71163f2f595b9810"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.89-docs-r2.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "0094452fed8381f902e43a8a96c267940a73440259433ffe73f7f64d56bea47c"
+        }
+      ]
+    },
+    {
+      "tag": "cloud-installer-v0.1.20",
+      "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.20",
+      "previousAssetsRetained": 10,
+      "totalAssets": 12,
+      "assets": [
+        {
+          "name": "MyPad-Workshop-v0.2.89-docs-r2.zip",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.20/MyPad-Workshop-v0.2.89-docs-r2.zip",
+          "bytes": 13609298,
+          "sha256": "6a4c3380342f55ff58be19a653490e81c9552a4a8c6819fd71163f2f595b9810"
+        },
+        {
+          "name": "MyPad-Workshop-v0.2.89-docs-r2.zip.sha256",
+          "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.20/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256",
+          "bytes": 101,
+          "sha256": "0094452fed8381f902e43a8a96c267940a73440259433ffe73f7f64d56bea47c"
+        }
+      ]
+    }
+  ],
+  "archiveVerification": {
+    "name": "MyPad-Workshop-v0.2.89-docs-r2.zip",
+    "sha256": "6a4c3380342f55ff58be19a653490e81c9552a4a8c6819fd71163f2f595b9810",
+    "bytes": 13609298,
+    "entries": 178,
+    "exactGitMatches": 176,
+    "offlineLinkOrLineEndingAdaptations": [],
+    "generated": [
+      "START.html",
+      "OFFLINE-MANIFEST.json"
+    ],
+    "verifiedHandoffFiles": {
+      "docs/releases/v0.2.89-docs-r1-publication.json": "c9cbc8a7736d445062683dcb3a015a8365cbd2e86d44b5d40ecbaa29a1ec4387",
+      "docs/AI-ASSISTANT.md": "a14820c71c6653bbfd92079e9ce37851102ffaef05b07dc1f5810ab4bcb62b5f",
+      "docs/FINAL-DELIVERY.md": "f417371fa794cf3946c746f003d15ea283c2118726bab5fb13d6e59979e22f8d",
+      "docs/VALIDATION.md": "761cddaa09e63962d7ce1ecf62d0ea85e1739879e505ee8ad3a96ea43fdccfbd",
+      "docs/releases/v0.2.89.md": "aa289648cab3c9f63509055934c3bf2855074c872b2c42fb0e45f466610e3b29",
+      "docs/releases/cloud-installer-v0.1.20.md": "dc34d571c36f64670f216b96822a02d6ffd36b1f412376ca118cc3b326a9e106"
+    },
+    "originalPromptTextSha256": "2cd2b49770bf1bf89fda6e180e830cf7bb4899c5a0b8cc45976b0578ea53bd93",
+    "currentPromptTextSha256": "34b37cbe3a60b9750ba3b7e4db092f01ba34c197bad247d93f3675eff8b6a33e",
+    "requiredLinks": [
+      "README.md",
+      "docs/FINAL-DELIVERY.md",
+      "docs/AI-ASSISTANT.md",
+      "docs/DEPLOYMENT.md",
+      "docs/TEACHER-GUIDE.md",
+      "docs/ONLINE-UPDATES.md",
+      "docs/TEACHER-HOME.md",
+      "docs/ARCHITECTURE.md",
+      "docs/DATA-MODEL.md",
+      "docs/DEVELOPMENT.md",
+      "docs/WORKSHOP-PUBLISHING.md",
+      "docs/VALIDATION.md",
+      "docs/MAP.md",
+      "docs/BOARD-LAYOUTS.md",
+      "docs/BACKGROUND-GALLERY.md",
+      "docs/POST-TIME.md",
+      "docs/SECTION-VISIBILITY.md",
+      "cloud-installer/README.md",
+      "docs/WORD-CLOUD-RELIABILITY.md",
+      "docs/releases/v0.2.89.md",
+      "docs/releases/v0.2.89-validation.json",
+      "docs/releases/cloud-installer-v0.1.20-validation.json",
+      "docs/releases/cloud-installer-v0.1.20-acceptance.md",
+      "docs/releases/v0.2.89-docs-r1-publication.json",
+      "docs/releases/v0.2.89-docs-r2-publication.json",
+      "tools/mypad-mcp.mjs"
+    ]
+  },
+  "offlineSlides": {
+    "offline": true,
+    "themes": [
+      "blue",
+      "green"
+    ],
+    "slidesPerTheme": 105,
+    "checkedSlides": [
+      101,
+      102,
+      103,
+      104
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "pageErrors": []
+  },
+  "publicReadback": {
+    "raw": [
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/cloud-installer/GUIDE.html",
+        "bytes": 19936,
+        "sha256": "3a3c78ad8d039ec373bc62f3c5d8010fdcebd0287c0954d6745b2890036ae341"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/cloud-installer/README.md",
+        "bytes": 14549,
+        "sha256": "42b541e74b8769810ae6a2d92c9b6d59c9fe9de7750d2077383fab6de9e52209"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/cloud-installer/VALIDATION.md",
+        "bytes": 55810,
+        "sha256": "01df28ec8251dbd2c03d08e09c6de1331387692fc80e11c8f30587ca8ef4439a"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/AI-ASSISTANT.md",
+        "bytes": 11379,
+        "sha256": "a14820c71c6653bbfd92079e9ce37851102ffaef05b07dc1f5810ab4bcb62b5f"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/ARCHITECTURE.md",
+        "bytes": 5890,
+        "sha256": "50abe6fd5298a80a92444f4ee16cc0a6725f0b1c83a7ef4801af5a6352f5fb1c"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/BACKGROUND-GALLERY.md",
+        "bytes": 2730,
+        "sha256": "ab5721554f68e1916074220712baa55a52b397881337f06990a4ce8a702fe5c9"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/BOARD-LAYOUTS.md",
+        "bytes": 3387,
+        "sha256": "300dfbf242605ef50ac283e32c955cd12befd5accd4759ca0503b1bace457759"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/cloud-installer/index.html",
+        "bytes": 19936,
+        "sha256": "3a3c78ad8d039ec373bc62f3c5d8010fdcebd0287c0954d6745b2890036ae341"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/DATA-MODEL.md",
+        "bytes": 5870,
+        "sha256": "7e92ccf12d9b32e3826d475b523dbc2d63d025006a1fa9e8ec81420932475b10"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/DEPLOYMENT.md",
+        "bytes": 20017,
+        "sha256": "2a568449bee41e9d965c4bfffb9940948c565e329eb5769a212979dbf34d3d5e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/DEVELOPMENT.md",
+        "bytes": 3794,
+        "sha256": "03f089f7ef39000f83c707418ad452e4c1055607684f215430a28bb97c453f85"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/FINAL-DELIVERY.md",
+        "bytes": 14770,
+        "sha256": "f417371fa794cf3946c746f003d15ea283c2118726bab5fb13d6e59979e22f8d"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/index.html",
+        "bytes": 43147,
+        "sha256": "4d92e6b94aabb481664b280920647ed99e61911fe17787deb9765ad36861f401"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/MAP.md",
+        "bytes": 7772,
+        "sha256": "4658e6c92bf771a8e235f339ea518a91a05ca1966416119d3591b06f54e3406a"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/ONLINE-UPDATES.md",
+        "bytes": 12232,
+        "sha256": "176927a38dac8826eff383f025433ff8955871a6ca6a1389be3bee8c468ff93c"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/POST-TIME.md",
+        "bytes": 1387,
+        "sha256": "6aac455c523942d125f6301487f0817707243cdb5832fad4efb34b8b6e558f24"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/cloud-installer-v0.1.20-acceptance.md",
+        "bytes": 3010,
+        "sha256": "f9eba26d702a3bd1c8eeed9869fc023dc052305ac0690b198d8e0ae2efbc9d71"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/cloud-installer-v0.1.20-validation.json",
+        "bytes": 894,
+        "sha256": "3af3e3c589fdfce448933d1a95a5c590582251c74a1c8d61d95f9ff990d6ecd5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/cloud-installer-v0.1.20.md",
+        "bytes": 5103,
+        "sha256": "dc34d571c36f64670f216b96822a02d6ffd36b1f412376ca118cc3b326a9e106"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/v0.2.89-docs-r1-publication.json",
+        "bytes": 13145,
+        "sha256": "c9cbc8a7736d445062683dcb3a015a8365cbd2e86d44b5d40ecbaa29a1ec4387"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/v0.2.89-validation.json",
+        "bytes": 1448,
+        "sha256": "28ce43f69c866faefbe2260d66337ec1d4753d0daa6346a7e74e6d9e0a08d5b5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/v0.2.89.md",
+        "bytes": 5066,
+        "sha256": "aa289648cab3c9f63509055934c3bf2855074c872b2c42fb0e45f466610e3b29"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/SECTION-VISIBILITY.md",
+        "bytes": 1624,
+        "sha256": "aa9946e6a86724dd627025d0a95e3cfa8c0865ba2b03cff487bb75b5487cd42d"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/TEACHER-GUIDE.md",
+        "bytes": 12941,
+        "sha256": "d45d3cbaa3f32b8dabf320638c6ce7cd6d95b561b27516b46d4350f0f5e4ddc1"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/TEACHER-HOME.md",
+        "bytes": 4018,
+        "sha256": "58a756bb68738d10a7baaeb0fa604a4dc1bb3f9bf81c904e28bb31dc5af7b1f9"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/updates/stable.json",
+        "bytes": 426,
+        "sha256": "747749bd4b47ab3fc61177c618855fbcb5d9de0e03b9a11d3c0cfb8ae2e7ca62"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/updates/tool-stable.json",
+        "bytes": 431,
+        "sha256": "5bd1ea9210e0fe4fb49edc89865fb96d5a9bceb3a74dddba150db055cfeffa60"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/VALIDATION.md",
+        "bytes": 30667,
+        "sha256": "761cddaa09e63962d7ce1ecf62d0ea85e1739879e505ee8ad3a96ea43fdccfbd"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/WORD-CLOUD-RELIABILITY.md",
+        "bytes": 5816,
+        "sha256": "1eb2e7af78c60f87d4033c8d4bcdbc95de9e9fe3f00f2294a1e6a9186b8460f7"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/WORKSHOP-PUBLISHING.md",
+        "bytes": 11183,
+        "sha256": "d0c314d1913585db887b2130109a5c628577e066c9662bbe2adc3c4037111d35"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/workshop/使用說明.txt",
+        "bytes": 8050,
+        "sha256": "90a72007cb43187af957f6d1e0444ba157b3bd0e3d304df968a835cdf67f0aaf"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/README.md",
+        "bytes": 30449,
+        "sha256": "b562aecc53c1ba7326acf3af3f2af7c084284344b166cdec329fdb35dfcaac84"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/tools/mypad-mcp.mjs",
+        "bytes": 8658,
+        "sha256": "93c902cddccc7873b6d33594bcae253e0fca2ba981eb50618ebaaae43904e1f0"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/workshop/deck.mjs",
+        "bytes": 54923,
+        "sha256": "6ec663dd0225589958704b06fff43a78f113255cb6ca4d65fd539f133551fa9e"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/workshop/documentation-release.json",
+        "bytes": 210,
+        "sha256": "55af3163c478d29cfee833dbee1cf1494f327acd3d537840232750dabfa090c1"
+      }
+    ],
+    "pages": [
+      {
+        "url": "https://coollinyoung.github.io/mypad/",
+        "bytes": 43147,
+        "sha256": "4d92e6b94aabb481664b280920647ed99e61911fe17787deb9765ad36861f401"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/cloud-installer/",
+        "bytes": 19936,
+        "sha256": "3a3c78ad8d039ec373bc62f3c5d8010fdcebd0287c0954d6745b2890036ae341"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip",
+        "bytes": 13609298,
+        "sha256": "6a4c3380342f55ff58be19a653490e81c9552a4a8c6819fd71163f2f595b9810"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip.sha256",
+        "bytes": 109,
+        "sha256": "e928dceab105e00e6f003648cbf58397d37a6b6dcc26610fcee368ab5ff4d95c"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Workshop-v0.2.89-docs-r2.zip",
+        "bytes": 13609298,
+        "sha256": "6a4c3380342f55ff58be19a653490e81c9552a4a8c6819fd71163f2f595b9810"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/downloads/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256",
+        "bytes": 101,
+        "sha256": "0094452fed8381f902e43a8a96c267940a73440259433ffe73f7f64d56bea47c"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/updates/stable.json",
+        "bytes": 426,
+        "sha256": "747749bd4b47ab3fc61177c618855fbcb5d9de0e03b9a11d3c0cfb8ae2e7ca62"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/updates/tool-stable.json",
+        "bytes": 431,
+        "sha256": "5bd1ea9210e0fe4fb49edc89865fb96d5a9bceb3a74dddba150db055cfeffa60"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/workshop/使用說明.txt",
+        "bytes": 8050,
+        "sha256": "90a72007cb43187af957f6d1e0444ba157b3bd0e3d304df968a835cdf67f0aaf"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html",
+        "bytes": 9851969,
+        "sha256": "bd2c0267026587ac66428caebd7a6aeeac4658bde999b6130fac3734fdaaf384"
+      },
+      {
+        "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html",
+        "bytes": 9834596,
+        "sha256": "d80ce4fff44b10a6a67779256c1c98b5867e1e5e9f01cf25627837b3e5ffea3d"
+      }
+    ]
+  },
+  "scope": {
+    "applicationCodeChanged": false,
+    "installerReissued": false,
+    "updatesChanged": false,
+    "productionDeployment": false,
+    "courseDataChanged": false,
+    "applicationTestsRerun": false,
+    "paidModelTest": false,
+    "externalChatSignIn": false,
+    "studentCrossDevice": "skipped",
+    "ilovecoollin": "stopped"
+  }
+}

@@ -25,7 +25,7 @@ async function addMarkdown(directory) {
   }
 }
 await addMarkdown('docs');
-for (const file of ['docs/delivery/index.html', ...['pdf','html','txt'].map(ext=>'docs/delivery/MyPad-20261214.'+ext)]) content[file]=await readFile(path.join(root,file));
+for (const file of ['docs/delivery/index.html', ...['pdf','html','txt','zip'].map(ext=>'docs/delivery/MyPad-20261214.'+ext)]) content[file]=await readFile(path.join(root,file));
 content['tools/mypad-mcp.mjs'] = await textBytes('tools/mypad-mcp.mjs');
 for(const file of ['README.md','COPYRIGHT.md','cloud-installer/README.md','cloud-installer/VALIDATION.md',
   'cloud-installer/GUIDE.html','docs/cloud-installer/index.html','docs/workshop/使用說明.txt',

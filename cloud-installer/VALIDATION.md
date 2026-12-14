@@ -1,6 +1,6 @@
 # Windows 雲端工具 驗收紀錄
 
-## MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 1 · 2026-12-14
+## MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 2 · 2026-12-14
 
 ### 留言網址與縮圖
 
@@ -12,7 +12,7 @@
 
 在「軟體更新」檢查並下載，下課後更新原看板，保留原部署網址、登入設定、課程與附件。
 
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 ### 本版驗收
 
@@ -21,6 +21,37 @@
 原 Google 看板已從 v0.2.90（第 29 版）原址更新至 v0.2.91（第 30 版）。更新前已核對加密備份。上傳回應中斷後，先確認雲端內容符合簽章再接續原工作。原網址回應 HTTP 200，前端程式、樣式與留言預覽功能均核對通過。原網址、權限、授權範圍與 9 個 Drive 項目的資訊及可用校驗碼均保留。
 
 使用雲端本機預覽與模擬服務，以虛構教師驗證留言、回覆、多網址、中文標點、重複連結、另開分頁、編輯後移除舊網址、重載、放大閱讀及 390 像素窄螢幕。未在正式課程張貼測試留言。未執行安裝精靈，EXE 未加 Windows 程式碼簽章，更新清單另有簽章。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+### 正式發布後公開下載驗收（2026-12-14）
+
+雲端看板與 Windows 工具各有 9 件及 10 件正式附件。合計 19 件公開下載的大小與 SHA-256 均相符，另核對 8 個 Pages 資源及 15 個 GitHub 原始檔。
+
+看板 782 項、工具 103 項自動測試通過。兩套簡報各 105 頁，教師部署包 34 項，文件修訂 1 的完整離線包 189 項，清單內 188 項校驗通過。
+
+已從舊版查到 v0.2.91 及工具 0.1.22，兩條線上更新通道的簽章、下載、快取重讀與最新版判定通過。Google 原看板另已原址更新至第 30 版，HTTP 200，網址、存取權限、授權範圍與 9 個 Drive 項目一致。
+
+兩個單機版的 releaseLabel 修正不適用於雲端版。看板為 0.2.91，Windows 工具為 0.1.22，首次設定協定維持 0.2.69。原發布為文件修訂 1，本次只將文件更新至修訂 2。
+
+GitHub 的驗收紀錄、置頂操作、留言連結與最終交付清單共 5 份文件均與離線包相符。
+
+Windows 安裝精靈未在使用者電腦執行。本次不包含學生真人跨裝置、ilovecoollin 或正式課程寫入測試。
+
+正式程式提交 9d0f86354075087db5e21eeec1b745e41881128d，更新通道提交 694aaf752146cc70dedc79126db4d93fecaecaf7，發布後驗收提交 bb58596af1b0bf12f1f7b54799e812a062411c5b。
+
+前端從 src/responses-client.js、src/link-preview.js、src/link-preview-client.js、src/client.js、src/styles.css 追查，並核對 src/link-preview.gs 和 src/bundle.js。留言與回覆的回歸測試在 test/comment-links.test.mjs。
+
+原發布的 MyPad-Workshop-v0.2.91-docs-r1.zip 僅供追溯，其 SHA-256 為 b831c03ddf1f7bcf9bed12f8705985774b2437677f15e8a197765ce48d5f973b。
+
+[程式驗收原始紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+
+### 文件修訂 2
+
+文件修訂 2 同步驗收紀錄、留言網址與縮圖、版號說明及正式發布後的公開下載驗收紀錄。這次只更新文件，保留原網址與資料，無須重新安裝或部署。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+完整離線包解壓後請開啟 START.html。原發布紀錄位於 docs/releases/v0.2.91-docs-r1-publication.json。新版 ZIP 請使用同名版本的獨立校驗檔，文件發布後的驗收紀錄另存於 GitHub。
+
+[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
+
 
 ## 歷史紀錄
 

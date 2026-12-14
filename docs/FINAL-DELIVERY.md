@@ -1,4 +1,4 @@
-# MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 1｜最終交付清單
+# MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 2｜最終交付清單
 
 2026-12-14
 
@@ -18,7 +18,7 @@
 
 欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
 
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 ## AI 助教建立欄位與貼文
 
@@ -30,7 +30,7 @@
 
 [AI 助教操作與 API 串接](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [藍色示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102) · [綠色示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102)
 
-[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip.sha256) · [發布後回讀紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
 
 在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
 
@@ -62,7 +62,7 @@
 
 若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
 
-[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.22-acceptance.md)
+[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.22-acceptance.md)
 
 2026-12-14 正式版。按右上角齒輪，選「看板外觀」→「版面配置」。點選版面即可預覽，等「已保存」出現，全班就會套用同一種版面。
 
@@ -109,9 +109,9 @@
 - [師生首頁操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md)
 - [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-47)
 - [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-49)
-- [完整離線說明包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip.sha256) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+- [完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
 - [工具校驗碼](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/SHA256SUMS.txt)
-- [教師部署包與完整離線包校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/SHA256SUMS.txt)
+- [教師部署包與初版離線包校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/SHA256SUMS.txt)
 - [測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)
 - [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
 - [Windows 工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.22-validation.json)
@@ -136,3 +136,11 @@
 MyPad-Cloud-Installer-0.1.22-x64.exe
 
 SHA-256 `a7cbf7754815a9725676d4c7dfb794320752a38e03f6cd296c2d954fff658272`
+
+## 文件修訂 2（2026-12-14）
+
+文件修訂 2 同步操作驗收紀錄、留言網址與縮圖、版號說明及正式發布後的公開下載驗收紀錄。這次只更新文件，保留原網址與資料，無須重新安裝或部署。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
+
+雲端看板與 Windows 工具各有 9 件及 10 件正式附件。合計 19 件公開下載的大小與 SHA-256 均相符，另核對 8 個 Pages 資源及 15 個 GitHub 原始檔。[程式發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json) · [測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)

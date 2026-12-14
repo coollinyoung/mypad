@@ -1,4 +1,4 @@
-# MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 1｜留言網址與縮圖
+# MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 2｜留言網址與縮圖
 
 2026-12-14
 
@@ -12,7 +12,7 @@
 
 在「軟體更新」檢查並下載，下課後更新原看板，保留原部署網址、登入設定、課程與附件。
 
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 ### 本版驗收
 
@@ -25,3 +25,11 @@
 MyPad-Cloud-Installer-0.1.22-x64.exe
 
 SHA-256 `a7cbf7754815a9725676d4c7dfb794320752a38e03f6cd296c2d954fff658272`
+
+## 文件修訂 2（2026-12-14）
+
+文件修訂 2 同步驗收紀錄、留言網址與縮圖、版號說明及正式發布後的公開下載驗收紀錄。這次只更新文件，保留原網址與資料，無須重新安裝或部署。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+[完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r2-publication.json)
+
+雲端看板與 Windows 工具各有 9 件及 10 件正式附件。合計 19 件公開下載的大小與 SHA-256 均相符，另核對 8 個 Pages 資源及 15 個 GitHub 原始檔。[程式發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)

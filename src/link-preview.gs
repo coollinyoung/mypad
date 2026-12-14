@@ -2,12 +2,12 @@
  * 公開網址與私人附件的縮圖服務。每次先驗證登入、看板資格及貼文可見性，
  * 再查快取；不把私人 Drive 改為公開，也不把教師 token 傳給外部網站。
  */
-function getLinkPreview(token, postId, url) {
+function getLinkPreview(token, postId, url, commentId) {
   return rpc_(() => {
     const identity = session_(token), b = readBoard_(), post = b.posts.find(p => p.id === postId);
-    if (!post || !MyPadCore.canReadPost(b, identity, post) || !MyPadCore.postPreviewLinks(post).includes(url))
+    if (!post || !MyPadCore.canReadPost(b, identity, post) || !MyPadCore.hasPreviewLink(post, url, commentId))
       MyPadCore.fail('FORBIDDEN', '目前無法預覽這個貼文連結。');
-    const key = 'link-preview-v1:' + hash_(url), cached = cache_().get(key);
+    const key = 'link-preview-v2:' + hash_(url), cached = cache_().get(key);
     if (cached) return JSON.parse(cached);
     let result = {};
     try {
@@ -15,14 +15,16 @@ function getLinkPreview(token, postId, url) {
       // 每次重新導向都重新驗證；不跟隨轉往 IP、內網或非 HTTP(S) 的網址。
       for (let hop = 0; current && hop < 4; hop++) {
         const r = UrlFetchApp.fetch(current, { followRedirects: false, muteHttpExceptions: true,
-          headers: { Range: 'bytes=0-511999', Accept: 'text/html,application/xhtml+xml' } });
+          headers: { Range: 'bytes=0-511999', Accept: 'text/html,application/xhtml+xml,image/png,image/jpeg,image/webp,image/gif' } });
         const status = r.getResponseCode(), headers = r.getAllHeaders();
         const header = name => String(headers[Object.keys(headers).find(k => k.toLowerCase() === name)] || '');
         if ([301, 302, 303, 307, 308].includes(status)) {
           current = MyPadCore.previewURL(header('location'), current);
           continue;
         }
-        if ([200, 206].includes(status) && /(?:text\/html|application\/xhtml\+xml)/i.test(header('content-type')))
+        if ([200, 206].includes(status) && /^image\/(?:png|jpeg|webp|gif)(?:;|$)/i.test(header('content-type')))
+          result = { image: current };
+        else if ([200, 206].includes(status) && /(?:text\/html|application\/xhtml\+xml)/i.test(header('content-type')))
           result = MyPadCore.parseLinkMetadata(r.getContentText().slice(0, 512000), current);
         break;
       }

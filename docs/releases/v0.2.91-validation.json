@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "version": "0.2.91",
+  "feature": "留言網址與縮圖",
+  "realStudentCrossDevice": false,
+  "ilovecoollin": "stopped",
+  "paidModelCalls": false,
+  "realModelAccounts": false,
+  "publicationReceipt": "v0.2.91-docs-r1-publication.json",
+  "tests": {
+    "passed": 782,
+    "failed": 0
+  },
+  "commentLinks": {
+    "id": 0,
+    "normal": true,
+    "reply": true,
+    "thumbnail": true,
+    "popup": true,
+    "fragment": true,
+    "duplicate": true,
+    "edit": true,
+    "reload": true,
+    "narrow": true,
+    "viewer": true,
+    "synthetic": true,
+    "narrowWidth": 390,
+    "privateBoardWrites": false,
+    "deniesDeletedOrEditedAway": true,
+    "placeholderOnFailure": true,
+    "thumbnailFixtures": true
+  },
+  "toolVersion": "0.1.22",
+  "documentationRevision": 1,
+  "deployment": {
+    "from": "0.2.90",
+    "originalVersion": 29,
+    "googleVersion": 30,
+    "verifiedBackup": true,
+    "resumedAfterUpload": true,
+    "sameUrl": true,
+    "sameAccess": true,
+    "sameScopes": true,
+    "sameCourseFiles": true,
+    "driveEntries": 9,
+    "status": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "commentLinks": true
+  }
+}

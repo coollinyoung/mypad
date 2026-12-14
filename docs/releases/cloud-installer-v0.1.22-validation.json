@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "version": "0.1.22",
+  "cloudVersion": "0.2.91",
+  "feature": "留言網址與縮圖",
+  "tests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "installer": {
+    "file": "MyPad-Cloud-Installer-0.1.22-x64.exe",
+    "bytes": 127597754,
+    "sha256": "a7cbf7754815a9725676d4c7dfb794320752a38e03f6cd296c2d954fff658272"
+  },
+  "authenticode": false,
+  "updateManifestSigned": true,
+  "packagedChecks": {
+    "sources": 26,
+    "cancel": true,
+    "timeout": true,
+    "close": true,
+    "extractedAsarMatch": true
+  },
+  "publicationReceipt": "v0.2.91-docs-r1-publication.json",
+  "realStudentCrossDevice": false,
+  "ilovecoollin": "stopped"
+}

@@ -1,6 +1,14 @@
-# MyPad 雲端版 v0.2.90 · Windows 雲端工具 0.1.21 · 文件修訂 1｜最終交付清單
+# MyPad 雲端版 v0.2.91 · Windows 雲端工具 0.1.22 · 文件修訂 1｜最終交付清單
 
 2026-12-14
+
+## 留言網址與縮圖
+
+在留言或回覆貼上以 https://、http:// 或 www. 開頭的網址。送出後，點網址或下方的預覽卡即可另開分頁。舊留言重新載入就會套用，無須重新張貼。
+
+展開留言並捲到連結時，系統才讀取公開網頁的封面、圖片或 YouTube 縮圖。同一則留言的相同目的網址只顯示一張卡片，最多顯示 8 張，其餘網址仍能點擊。網站未提供圖片、需要登入或讀取失敗時，保留網址與可用的網站資訊。
+
+[操作方式與隱私說明](https://github.com/coollinyoung/mypad/blob/main/docs/COMMENT-LINKS.md)
 
 ## 貼文一鍵置頂與移動
 
@@ -10,7 +18,7 @@
 
 欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
 
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 ## AI 助教建立欄位與貼文
 
@@ -22,7 +30,7 @@
 
 [AI 助教操作與 API 串接](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [藍色示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102) · [綠色示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102)
 
-[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.21/MyPad-Cloud-Installer-0.1.21-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-v0.2.90.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip.sha256) · [發布後回讀紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
+[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip.sha256) · [發布後回讀紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
 
@@ -48,13 +56,13 @@
 
 已登入時，主動點選課程、開啟指定連結或重新整理課程，會保留原目的地。清單讀取失敗可在首頁按「重新讀取」。嵌入展示頁不顯示私人課程清單。
 
-已有看板的老師請在「軟體更新」確認原看板升到 v0.2.90，無須重跑首次設定。原網址、Google 授權、課程與附件保留。
+已有看板的老師請在「軟體更新」確認原看板升到 v0.2.91，無須重跑首次設定。原網址、Google 授權、課程與附件保留。
 
 選錯帳號、關閉 Google 分頁或登入沒有回應時，回到工具按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，未完成時保留原帳號與看板設定。登入、檢查或下載期間可直接按右上角 ×。若已送出雲端部署變更，請選「保留進度並關閉」，下次先檢查更新。
 
 若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
 
-[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.21/MyPad-Cloud-Installer-0.1.21-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-v0.2.90.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.21-acceptance.md)
+[安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.22-acceptance.md)
 
 2026-12-14 正式版。按右上角齒輪，選「看板外觀」→「版面配置」。點選版面即可預覽，等「已保存」出現，全班就會套用同一種版面。
 
@@ -90,10 +98,10 @@
 - [五種版面教學](https://github.com/coollinyoung/mypad/blob/main/docs/BOARD-LAYOUTS.md)
 
 - [GitHub](https://github.com/coollinyoung/mypad)
-- [正式發布](https://github.com/coollinyoung/mypad/releases/tag/v0.2.90)
-- [Windows 工具發布](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.21)
-- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.21/MyPad-Cloud-Installer-0.1.21-x64.exe)
-- [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-v0.2.90.zip)
+- [正式發布](https://github.com/coollinyoung/mypad/releases/tag/v0.2.91)
+- [Windows 工具發布](https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.22)
+- [Windows x64 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/MyPad-Cloud-Installer-0.1.22-x64.exe)
+- [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-v0.2.91.zip)
 - [安裝教學](https://coollinyoung.github.io/mypad/cloud-installer/)
 - [110 款背景圖庫教學](https://github.com/coollinyoung/mypad/blob/main/docs/BACKGROUND-GALLERY.md)
 - [貼文排程與看板外觀](https://github.com/coollinyoung/mypad/blob/main/docs/POST-TIME.md)
@@ -101,29 +109,30 @@
 - [師生首頁操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-HOME.md)
 - [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-47)
 - [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-49)
-- [完整離線說明包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip.sha256) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
-- [工具校驗碼](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.21/SHA256SUMS.txt)
-- [教師部署包與完整離線包校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/SHA256SUMS.txt)
+- [完整離線說明包（文件修訂 1）](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r1.zip.sha256) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+- [工具校驗碼](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.22/SHA256SUMS.txt)
+- [教師部署包與完整離線包校驗碼](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/SHA256SUMS.txt)
 - [測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)
 - [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
-- [Windows 工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.21-validation.json)
-- [原看板驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-validation.json)
+- [Windows 工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.22-validation.json)
+- [原看板驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-validation.json)
 
 雙配色簡報各 105 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。第 96 頁說明隱藏欄位，第 97–98 頁介紹貼文排程與看板外觀，第 99 頁示範背景圖庫，第 100 頁介紹四種基本版面，第 101 頁示範地圖貼文，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。請先完整解壓縮離線包，再開啟 START.html。登入及外部下載仍需網路。
 
 ## 已經在使用 MyPad 的老師
 
-0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.90 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
+0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.91 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
 
 「開啟看板」沿用 MyPad 專用瀏覽器，避免多個 Google 帳號互相干擾。
 
 ## 本次確認範圍
 
-雲端看板 778 項、Windows 工具 103 項自動化測試通過，合計 881 項，零失敗。工具封裝內 26 個檔案核對一致。隔離驗證登入取消、逾時、關閉視窗與更新紀錄。
+雲端看板 782 項、Windows 工具 103 項自動化測試通過，合計 885 項，零失敗。工具封裝內 26 個檔案核對一致。隔離驗證登入取消、逾時、關閉視窗與更新紀錄。
 
-原 Google 看板已從 v0.2.89（第 28 版）原址更新至 v0.2.90（第 29 版）。更新前已核對加密備份。上傳回應中斷後，確認雲端內容符合簽章再接續原工作。原網址回應 HTTP 200，前端程式、樣式與圖釘均核對通過。原網址、存取權限、授權範圍與 9 個 Drive 項目的資訊及可用校驗碼均保留。
+原 Google 看板已從 v0.2.90（第 29 版）原址更新至 v0.2.91（第 30 版）。更新前已核對加密備份。上傳回應中斷後，先確認雲端內容符合簽章再接續原工作。原網址回應 HTTP 200，前端程式、樣式與留言預覽功能均核對通過。原網址、權限、授權範圍與 9 個 Drive 項目的資訊及可用校驗碼均保留。
 
-以本機預覽和虛構教師測試圖釘切換、多篇置頂排序、跨欄移動、重新載入及 390 像素窄螢幕，均通過。未在正式課程新增測試貼文。未執行 Windows 安裝精靈，EXE 未加 Windows 程式碼簽章，線上更新清單另有簽章。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+使用雲端本機預覽與模擬服務，以虛構教師驗證留言、回覆、多網址、中文標點、重複連結、另開分頁、編輯後移除舊網址、重載、放大閱讀及 390 像素窄螢幕。未在正式課程張貼測試留言。未執行安裝精靈，EXE 未加 Windows 程式碼簽章，更新清單另有簽章。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
 
-MyPad-Cloud-Installer-0.1.21-x64.exe
-SHA-256 `b063adbf071739bd4e42b4cec2bb294e689a94b7e0277249ca72a336802f6a1f`
+MyPad-Cloud-Installer-0.1.22-x64.exe
+
+SHA-256 `a7cbf7754815a9725676d4c7dfb794320752a38e03f6cd296c2d954fff658272`

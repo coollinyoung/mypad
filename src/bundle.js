@@ -27,4 +27,4 @@ export * from './classroom.js';
 export * from './groups.js';
 
 export * from './peer-review.js';
-export { previewURL, postPreviewLinks, parseLinkMetadata } from './link-preview.js';
+export { previewURL, hasPreviewLink, postPreviewLinks, parseLinkMetadata } from './link-preview.js';

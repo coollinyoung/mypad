@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.90",
+  "sourceVersion": "0.2.91",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.90. One-click teacher post pinning, unpinning and ordering.",
+  "note": "Release v0.2.91. Clickable comment links and thumbnail previews.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -101,8 +101,8 @@
     },
     {
       "path": "src/bundle.js",
-      "semanticSha256": "539c4c8722ec75d96d93f6586f6ec6487f76a8dcf3dbb908c386a204fd0ac613",
-      "annotatedBytes": 1247
+      "semanticSha256": "86b7f10a45def4770930eb91a840090652883fa8af2cfb0284cefa027432338b",
+      "annotatedBytes": 1263
     },
     {
       "path": "src/classroom-client.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "6e206b83f02f9ab81e906010c149d9ddc033908757e9e95e5af238aca3f29f26",
-      "annotatedBytes": 91524
+      "semanticSha256": "b3ee506ccf603c57e20d045292b164e915dd7a85c1e7b387fad1c9c20a27d406",
+      "annotatedBytes": 91561
     },
     {
       "path": "src/cloud-polling.js",
@@ -341,8 +341,8 @@
     },
     {
       "path": "src/responses-client.js",
-      "semanticSha256": "45284bd0ada463d5a3f150fb77dd021f5a5b6327392e98e4dc16a0059c744ed1",
-      "annotatedBytes": 22800
+      "semanticSha256": "27198c0ae015034472e78e7cbeabfa412d419a0bc1dd84641c9b43ab4350d2d0",
+      "annotatedBytes": 22922
     },
     {
       "path": "src/section-client.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "a9dc8a77ec1359db0d48bb13deea6668458b5d826d756b9da99bceebd28c2e2a",
+      "semanticSha256": "fcf46ef38e5717ce34fedcf3ea7503504161aa175fd847942eb41930ad1496a6",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "596c7337e73cbd2532f5fd3d345b05b1150b2c279efb8967c54167f18386a6d4",
+      "semanticSha256": "d0f32848b8f546a89b4de7d8ae25001129bbe4f8e5d29388a28ed2e3cd34ce88",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "4a8dbe421f9705fec4b0520dd0b85be2463ae7387e9919eb80d4c876a6e8d556",
+      "semanticSha256": "81db1a4a74c694b8bb4d9f2cd41f96881c0c7101ec06d168cec38ab561b8f90e",
       "annotatedBytes": 3952,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -563,18 +563,18 @@
     },
     {
       "path": "src/link-preview.js",
-      "semanticSha256": "0a5f4db11e45a486cc88c4059fca9c3aff4071120ae1b637b0d527e9f42922d8",
-      "annotatedBytes": 4032
+      "semanticSha256": "fb00732fb346140a6e305706f0ecadf4a1fce07b45862aad8cdcc8fd23ba42bf",
+      "annotatedBytes": 5880
     },
     {
       "path": "src/link-preview.gs",
-      "semanticSha256": "792cd0cc0ab898a3abfc3c61ad9ff339a950b2390b049aebb778d358d4cb9c56",
-      "annotatedBytes": 3490
+      "semanticSha256": "a9b9d57da48ffa8b9d96af3597834b9ba9c32a68b07d49b68cb3df8ecac93389",
+      "annotatedBytes": 3700
     },
     {
       "path": "src/link-preview-client.js",
-      "semanticSha256": "abfeebcaf8d5189046bc008bd1510b0a88799c975d89faf7cd53dce6a48e1b3b",
-      "annotatedBytes": 5805
+      "semanticSha256": "eaea77875d8f20f25aa4ee25c208cda62ac910ca634542957a7fc8200d6702d2",
+      "annotatedBytes": 7300
     },
     {
       "path": "src/post-time.js",
@@ -683,14 +683,15 @@
     }
   ],
   "changedFromPreviousBaseline": [
-    "src/post-highlights-client.js",
-    "src/post-move-client.js",
-    "src/post-viewer.js",
+    "src/bundle.js",
+    "src/client.js",
+    "src/responses-client.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/teacher-package.mjs",
-    "src/board-layout.js",
-    "src/map-client.js"
+    "src/link-preview.js",
+    "src/link-preview.gs",
+    "src/link-preview-client.js"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

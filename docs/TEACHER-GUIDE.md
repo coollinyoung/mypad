@@ -1,5 +1,16 @@
 > **v0.2.69 更新：** 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。 [最新安裝與轉換指引](GOOGLE-ONLY-ENTRY.md)。下方較早的實測與研究保留其歷史範圍；外部入口描述僅適用舊部署。
 
+## 貼文一鍵置頂與移動
+
+有管理權限的老師可按貼文右上角的圖釘置頂，再按一次即可解除。學生可看到置頂標記。
+
+在「欄位」版面拖曳貼文左上角的把手，可調整同一區內的順序或跨欄移動。也能聚焦把手後按上下鍵排序、左右鍵換欄，或在「⋯」選「移動貼文…」。移到另一欄時仍會置頂。若要排進一般貼文，請先解除置頂。
+
+欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
+
+[操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/POST-PINNING.md) · [本版驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
+
+
 ## 110 款看板背景
 
 按右上角齒輪，選「看板外觀」→「版面配置」。點選版面即可預覽，等「已保存」出現，全班就會套用同一種版面。
@@ -40,7 +51,7 @@
 
 [圖文說明](https://github.com/coollinyoung/mypad/blob/main/docs/SECTION-VISIBILITY.md) · [簡報示範](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-96) · [下載與交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
 
-> 雲端 v0.2.76 文件修訂 2：學生可從「我的看板」輸入六位班級代碼加入，成功後選課程卡片。操作與 2026-12-11 真人角色驗收見 [師生首頁](TEACHER-HOME.md)及[驗收報告](releases/v0.2.76-student-live.md)。
+> 雲端 v0.2.76 文件修訂 1：學生可從「我的看板」輸入六位班級代碼加入，成功後選課程卡片。操作與 2026-12-11 真人角色驗收見 [師生首頁](TEACHER-HOME.md)及[驗收報告](releases/v0.2.76-student-live.md)。
 
 # MyPad v0.2.67 教師操作手冊
 
@@ -117,7 +128,7 @@
 
 ## 時間、置頂與教師推薦
 
-貼文與留言顯示原始送出時間，修改後另列更新時間，精確到秒並固定臺北時區。教師在貼文選單設定「置頂」或「教師推薦」；兩者可以獨立使用。取消置頂後依原有順序顯示，學生不能改這兩個標記。
+貼文與留言顯示原始送出時間，修改後另列更新時間，精確到秒並固定臺北時區。老師可直接按圖釘切換置頂，也能從「⋯」選單分別設定「置頂」和「教師推薦」。取消置頂後依原有順序顯示，學生不能改這兩個標記。
 
 ## 指定同儕互評
 

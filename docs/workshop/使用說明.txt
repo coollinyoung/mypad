@@ -1,4 +1,10 @@
-MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 2｜2026-12-14
+MyPad 雲端版 v0.2.90 · Windows 雲端工具 0.1.21 · 文件修訂 1｜2026-12-14
+
+有管理權限的老師可按貼文右上角的圖釘置頂，再按一次即可解除。學生可看到置頂標記。
+
+在「欄位」版面拖曳貼文左上角的把手，可調整同一區內的順序或跨欄移動。也能聚焦把手後按上下鍵排序、左右鍵換欄，或在「⋯」選「移動貼文…」。移到另一欄時仍會置頂。若要排進一般貼文，請先解除置頂。
+
+欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
 
 第 102 頁示範 AI 建立欄位與貼文。免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
 
@@ -8,7 +14,7 @@ MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 2｜2026-
 
 手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.89 的看板只要重新整理頁面。
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.90 的看板只要重新整理頁面。
 
 藍白版第 103 頁
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
@@ -47,20 +53,20 @@ https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
 在欄位標題旁按「⋯」→「隱藏欄位」，即可暫時收起整欄。要逐欄開放或一次調整多欄，請選齒輪 →「看板工具」→「欄位顯示設定」，勾選要顯示的欄位，再按「套用設定」。
 教師投影與學生看板同步顯示已開放的欄位。隱藏會保留原來的貼文、留言、投票與附件。全部隱藏時，教師可從看板中央的「欄位顯示設定」重新開放，學生暫時無法投稿。
 
-0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.89 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
-雲端看板 774 項、Windows 工具 103 項自動化測試通過，合計 877 項，零失敗。工具封裝內 26 個檔案核對一致。隔離環境已驗證登入取消、逾時、關閉視窗及舊更新工作核對。
+0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.90 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
+雲端看板 778 項、Windows 工具 103 項自動化測試通過，合計 881 項，零失敗。工具封裝內 26 個檔案核對一致。隔離驗證登入取消、逾時、關閉視窗與更新紀錄。
 
 AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位。已驗證預覽與欄位分配、同名欄位沿用、隱藏欄位保護、送審與直接發布權限、批次操作與撤回保護。外部模型使用模擬回應。
 
 本次未用真人帳號重新授權登入。
 
-原 Google 看板已從 v0.2.88（第 27 版）原址更新至 v0.2.89（第 28 版）。更新前讀回並驗證加密備份。上傳回應中斷後，先核對雲端內容與目標一致，再接續原工作。原網址回應 HTTP 200，前端程式、樣式及 AI 新選項均核對通過。網址、存取權限、授權範圍及 9 個 Drive 項目的資訊與可用校驗碼均保留。
+原 Google 看板已從 v0.2.89（第 28 版）原址更新至 v0.2.90（第 29 版）。更新前已核對加密備份。上傳回應中斷後，確認雲端內容符合簽章再接續原工作。原網址回應 HTTP 200，前端程式、樣式與圖釘均核對通過。原網址、存取權限、授權範圍與 9 個 Drive 項目的資訊及可用校驗碼均保留。
 學生真人跨裝置測試依要求略過。ilovecoollin 測試維持停止。
 
 完整交付清單　https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
-下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.20/MyPad-Cloud-Installer-0.1.20-x64.exe
-教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-v0.2.89.zip
-完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip
+下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.21/MyPad-Cloud-Installer-0.1.21-x64.exe
+教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-v0.2.90.zip
+完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip
 
 MyPad由板橋國小 楊凱文製作
 Email:coollinyoung@gmail.com

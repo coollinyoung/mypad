@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.89",
+  "sourceVersion": "0.2.90",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.89. AI teaching assistant section and post planning.",
+  "note": "Release v0.2.90. One-click teacher post pinning, unpinning and ordering.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -301,8 +301,8 @@
     },
     {
       "path": "src/post-highlights-client.js",
-      "semanticSha256": "872e18a14ad9da557ccfd521a7bd3f9bf6423035974f2e1d40716530978a4b9e",
-      "annotatedBytes": 5346
+      "semanticSha256": "838437b8a814d3943f8bab91cd7ae1f88ca5a3ddcd50a181ab36736fe2d3123a",
+      "annotatedBytes": 7012
     },
     {
       "path": "src/post-highlights.js",
@@ -311,13 +311,13 @@
     },
     {
       "path": "src/post-move-client.js",
-      "semanticSha256": "031044e16bf4629df35c16fb84b95764bcbd65d88f2db9d891b32992fc522788",
-      "annotatedBytes": 14758
+      "semanticSha256": "6d6a138ef9d04b49f64c82d3965c885b18deba96a0491523295b91ca8aba5677",
+      "annotatedBytes": 14771
     },
     {
       "path": "src/post-viewer.js",
-      "semanticSha256": "55deca1fd05ef00c9056c1682dfb85b3a04093ec2ad848cf0c66346f236bf1f1",
-      "annotatedBytes": 11931
+      "semanticSha256": "b7077ed07771044d542866fc9245baf2019237e2a8008d12a8ce63f4edae49d4",
+      "annotatedBytes": 12089
     },
     {
       "path": "src/raster-pdf.js",
@@ -351,7 +351,7 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "5ce2a3dab75931a61269d0f9f0d977797abeaed337454a02b0de1a53493659b7",
+      "semanticSha256": "a9dc8a77ec1359db0d48bb13deea6668458b5d826d756b9da99bceebd28c2e2a",
       "annotatedBytes": 59624
     },
     {
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "02e9d3515dfa8858b640dda0b66abdebbc43ecc2a078cbf0669c69d1a27bf6c0",
+      "semanticSha256": "596c7337e73cbd2532f5fd3d345b05b1150b2c279efb8967c54167f18386a6d4",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,7 +537,7 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "fa7dbccc1ce73b6b2a63b98caf6f99f62d3e57fb70560dfe92d66b5299504114",
+      "semanticSha256": "4a8dbe421f9705fec4b0520dd0b85be2463ae7387e9919eb80d4c876a6e8d556",
       "annotatedBytes": 3952,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -593,8 +593,8 @@
     },
     {
       "path": "src/board-layout.js",
-      "semanticSha256": "645f27448cb5ae27d670e63753e8b8fda49ed2125418d2f05c5b126d88645c90",
-      "annotatedBytes": 3631
+      "semanticSha256": "197da07f336d29b27bc249fa080c327702bed273a744370fde26580cab0d77e8",
+      "annotatedBytes": 3975
     },
     {
       "path": "src/board-message.js",
@@ -628,8 +628,8 @@
     },
     {
       "path": "src/map-client.js",
-      "semanticSha256": "9c7a5533a50a2538901a341d2999cb24e76e0de395e486c00b96d0773397e5c6",
-      "annotatedBytes": 12169
+      "semanticSha256": "f61aa9ab8ffb354b8a862275332151faa059d3b4702516f5632a7113d959739a",
+      "annotatedBytes": 12250
     },
     {
       "path": "src/map-geo.js",
@@ -683,14 +683,14 @@
     }
   ],
   "changedFromPreviousBaseline": [
+    "src/post-highlights-client.js",
+    "src/post-move-client.js",
+    "src/post-viewer.js",
     "src/server.gs",
     "tools/build.mjs",
     "tools/teacher-package.mjs",
-    "src/ai-client.js",
-    "src/ai-format.js",
-    "src/ai-posts.js",
-    "src/ai-provider.js",
-    "tools/mypad-mcp.mjs"
+    "src/board-layout.js",
+    "src/map-client.js"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

@@ -1,5 +1,29 @@
 # MyPad 雲端版 驗收紀錄
 
+## MyPad 雲端版 v0.2.90 · Windows 雲端工具 0.1.21 · 文件修訂 1 · 2026-12-14
+
+有管理權限的老師可按貼文右上角的圖釘置頂，再按一次即可解除。學生可看到置頂標記。
+
+在「欄位」版面拖曳貼文左上角的把手，可調整同一區內的順序或跨欄移動。也能聚焦把手後按上下鍵排序、左右鍵換欄，或在「⋯」選「移動貼文…」。移到另一欄時仍會置頂。若要排進一般貼文，請先解除置頂。
+
+欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
+
+在「軟體更新」檢查並下載，下課後按「結束授課並更新」。保留原 Google 看板網址、登入設定、課程與附件。請沿用原部署，不要新建看板。
+
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
+
+### 本版驗收
+
+雲端看板 778 項、Windows 工具 103 項自動化測試通過，合計 881 項，零失敗。工具封裝內 26 個檔案核對一致。隔離驗證登入取消、逾時、關閉視窗與更新紀錄。
+
+原 Google 看板已從 v0.2.89（第 28 版）原址更新至 v0.2.90（第 29 版）。更新前已核對加密備份。上傳回應中斷後，確認雲端內容符合簽章再接續原工作。原網址回應 HTTP 200，前端程式、樣式與圖釘均核對通過。原網址、存取權限、授權範圍與 9 個 Drive 項目的資訊及可用校驗碼均保留。
+
+以本機預覽和虛構教師測試圖釘切換、多篇置頂排序、跨欄移動、重新載入及 390 像素窄螢幕，均通過。未在正式課程新增測試貼文。未執行 Windows 安裝精靈，EXE 未加 Windows 程式碼簽章，線上更新清單另有簽章。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+## 歷史紀錄
+
+以下紀錄僅適用於所列舊版本。
+
 ## MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 2｜2026-12-14
 
 在「設定」→「看板工具」→「AI 助教」選「欄位與貼文」，輸入欄位數、貼文總篇數及教學需求。也可選「只建欄位」或「只寫貼文」。
@@ -47,10 +71,6 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 [完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r2-publication.json)
 
 [看板驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-validation.json) · [工具驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.20-validation.json) · [工具實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.20-acceptance.md) · [公開下載紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r1-publication.json)
-
-## 歷史紀錄
-
-以下結果僅適用於各自的版本及日期。
 
 ## MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 4｜2026-12-13
 

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-14",
+  "version": "0.1.21",
+  "cloudVersion": "0.2.90",
+  "feature": "貼文一鍵置頂與移動",
+  "tests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "installer": {
+    "file": "MyPad-Cloud-Installer-0.1.21-x64.exe",
+    "bytes": 127596419,
+    "sha256": "b063adbf071739bd4e42b4cec2bb294e689a94b7e0277249ca72a336802f6a1f"
+  },
+  "authenticode": false,
+  "updateManifestSigned": true,
+  "packagedChecks": {
+    "sources": 26,
+    "cancel": true,
+    "timeout": true,
+    "close": true,
+    "extractedAsarMatch": true
+  },
+  "publicationReceipt": "v0.2.90-docs-r1-publication.json",
+  "realStudentCrossDevice": false,
+  "ilovecoollin": "stopped"
+}

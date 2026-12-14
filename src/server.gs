@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.92', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.93', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -512,7 +512,7 @@ function doGet(e) {
     );
     return callbackPage_(
       '開啟 MyPad',
-      '<p>請使用新的看板入口登入，支援一般 Chrome 的 Gmail 與學校帳號。</p><a href="' +
+      '<p>請使用新的看板入口，以 Gmail 或學校帳號登入。</p><a href="' +
         escape_(
           url +
             (q.wordcloud && /^[a-f0-9]{64}$/.test(q.wordcloud)

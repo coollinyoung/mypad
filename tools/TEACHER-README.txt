@@ -1,4 +1,14 @@
-MyPad v0.2.92（文件修訂 1）與 Windows 雲端工具 0.1.23
+MyPad v0.2.93（文件修訂 1）與 Windows 雲端工具 0.1.24
+
+iPad 與 MacBook 的 Safari 上課支援
+
+用 iPad 掃描班級 QR 碼或在 MacBook 開啟原連結，使用 Safari 登入 Google。若沒有跳出視窗，點「繼續前往 Google 登入」，保留原分頁。從「我的看板」選課，第一次加入時輸入老師的六位數代碼。
+
+輸入貼文後點一次「發布」即可送出。若無法預覽鏡頭，可用裝置相機或選取照片。裝置能讀取的 HEIC／HEIF 相片會先轉成 JPG，讀取失敗可重選 JPG 或 PNG。
+
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+
+https://github.com/coollinyoung/mypad/blob/main/docs/SAFARI.md
 
 教師刪除學生貼文、留言與回覆
 
@@ -29,7 +39,7 @@ https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md
 
 手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.92 的看板只要重新整理頁面。
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.93 的看板只要重新整理頁面。
 
 藍白版第 103 頁
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
@@ -44,7 +54,7 @@ https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
 
 教師、協同教師和學生每次登入雲端版都先到「我的看板」。從課程連結或班級 QR 碼登入也一樣。還沒加入課程時，請在首頁輸入六位班級代碼，再點選課程卡片。從文字雲登入時，請點選標示「文字雲活動」的卡片。
 
-0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.92 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
+0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.93 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
 選錯帳號、登入分頁關閉或連線沒有回應時，按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，期間可直接關閉。若已送出部署變更，請選「保留進度並關閉」，下次先檢查更新。
 https://coollinyoung.github.io/mypad/cloud-installer/
 

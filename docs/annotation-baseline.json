@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.92",
+  "sourceVersion": "0.2.93",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.92. Teachers can moderate student posts, comments and replies at the point of reading.",
+  "note": "Release v0.2.93. Safari classroom login, touch publishing and photo handling.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -36,8 +36,8 @@
     },
     {
       "path": "src/album-photo.js",
-      "semanticSha256": "a5a3aa400fc083e4d2c033f1512f8a30213dfb8484c6dee7eb872968de2c2920",
-      "annotatedBytes": 2000
+      "semanticSha256": "540c109851b7607526999f3f412d155eba4cb59362b74047be6e45b57de33fc9",
+      "annotatedBytes": 2763
     },
     {
       "path": "src/appearance-client.js",
@@ -121,8 +121,8 @@
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "da3457b883ab39fb789f3cdff4b466dbee300ac2e21266254fe50dfb469fc20c",
-      "annotatedBytes": 90854
+      "semanticSha256": "857de6fb8bf41a627dccb0edc1cc811e7bd708b3a4e092d64478f41028df2c97",
+      "annotatedBytes": 93274
     },
     {
       "path": "src/cloud-polling.js",
@@ -236,13 +236,13 @@
     },
     {
       "path": "src/login-client.js",
-      "semanticSha256": "aecd1d71a73efc6e687a66dcf82a40e3dbb8ff2934171e7bb7110b2929b3c252",
-      "annotatedBytes": 4734
+      "semanticSha256": "1f2093ef0f32ac3a8c3d9625fbc7d55c66a256178331e1fdfb4a5a481831e044",
+      "annotatedBytes": 4954
     },
     {
       "path": "src/login-navigation.js",
-      "semanticSha256": "8611ba7b05b469aa3b1844d483cecb8f88e4f786a71b16a46c2927c7f8726d1b",
-      "annotatedBytes": 2239
+      "semanticSha256": "957794a32adeca14ff558700e6308d1e55d067e8058dbba8033e7507910f66e6",
+      "annotatedBytes": 2530
     },
     {
       "path": "src/login-redirect.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "148bc27f952617b8673193c14bf3daf24ab3c89035bb6fe70f6cb6d4219e4e52",
-      "annotatedBytes": 59624
+      "semanticSha256": "cff507d83e8b7fa024b4cca16da9aab7e28b85f203fb310a9c04d69edb09bf70",
+      "annotatedBytes": 59604
     },
     {
       "path": "src/share-client.js",
@@ -416,8 +416,8 @@
     },
     {
       "path": "src/teacher-home-client.js",
-      "semanticSha256": "172078310e921b57510dbd0ad02129a5223cb011d01dda74f63ac1d18109d241",
-      "annotatedBytes": 14007
+      "semanticSha256": "d7ec6ef8446e98a415ade3c4db6dfdde937341c82c984aeba1ab28cb7e52cf28",
+      "annotatedBytes": 14493
     },
     {
       "path": "src/teacher-home.js",
@@ -466,8 +466,8 @@
     },
     {
       "path": "hosted-entry/app.js",
-      "semanticSha256": "c151984d2f99963fce88e5af95fe55026e10ba113977b518f4d1fc5a040d2b6c",
-      "annotatedBytes": 1670
+      "semanticSha256": "5ab846ccdc8249b1fdd38c6855b933f41bc0781fdf0c44b8154831639f4ee307",
+      "annotatedBytes": 1861
     },
     {
       "path": "hosted-entry/config.example.js",
@@ -486,8 +486,8 @@
     },
     {
       "path": "hosted-entry/oauth.js",
-      "semanticSha256": "bd27b231bb91c83fed169fe41113b0bd44a938dd688a1c7405388af22787ca17",
-      "annotatedBytes": 1171
+      "semanticSha256": "cb0f22716599f355e6674b9ab3967e31af3b26ccd90216aabbecd6d19bf7f0ee",
+      "annotatedBytes": 1186
     },
     {
       "path": "hosted-entry/routing.js",
@@ -511,7 +511,7 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "e9919403ea253c29c7ff11ff774875655cd005dc50bcb999f0c7aec383eb03e1",
+      "semanticSha256": "bde33737d8f9096162013e3c598634f208c703efbc41e9bcb4162dbbf5e64558",
       "annotatedBytes": 6237,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "d54a9320147aa5cbb8200b51054cb32119a8b70334ab9ed01134023c64b95261",
-      "annotatedBytes": 3952,
+      "semanticSha256": "e98ca3e3ea4e3956bc7bbfed34fdce2802d1503e31a3855ef2f8ac806b0278db",
+      "annotatedBytes": 3985,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -688,15 +688,16 @@
     }
   ],
   "changedFromPreviousBaseline": [
+    "src/album-photo.js",
     "src/client.js",
-    "src/core.js",
-    "src/responses-client.js",
+    "src/login-client.js",
+    "src/login-navigation.js",
     "src/server.gs",
+    "src/teacher-home-client.js",
+    "hosted-entry/app.js",
+    "hosted-entry/oauth.js",
     "tools/build.mjs",
-    "tools/teacher-package.mjs",
-    "src/post-time-client.js",
-    "src/board-layout.js",
-    "src/delete-client.js"
+    "tools/teacher-package.mjs"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

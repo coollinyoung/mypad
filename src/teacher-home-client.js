@@ -24,6 +24,7 @@ export function setupTeacherHome({
   photos = {},
   deletion: sharedDeletion,
   onVisibility,
+  openInPlace,
   onIdentity,
   onCreate,
   onLogout,
@@ -175,6 +176,16 @@ export function setupTeacherHome({
           link.href = url.href;
         }
         link.target = '_top';
+        // 保留卡片原網址與另開分頁的操作。一般點按才考慮留在已驗證的分頁。
+        if (openInPlace) {
+          const run = generation;
+          link.onclick = (event) => {
+            if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+              return;
+            if (!active || !authorized || run !== generation || openInPlace(b.id))
+              event.preventDefault();
+          };
+        }
         link.setAttribute('aria-label', (resume ? '開啟文字雲活動：' : '開啟看板：') + b.title);
       }
       const cover = node('div', 'home-card-cover');

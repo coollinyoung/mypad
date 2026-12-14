@@ -56,10 +56,11 @@ import { setupMenu } from './menu-client.js';
 import { setupJoinCode } from './join-code-client.js';
 import { setupSharing } from './share-client.js';
 import { isPhoto, movePhoto, attachmentProblem, MAX_ALBUM_ITEMS } from './photo-album.js';
-import { prepareAlbumPhoto } from './album-photo.js';
+import { isApplePhoto, prepareAlbumPhoto } from './album-photo.js';
 import { setupAlbums } from './album-client.js';
 const embedMode = document.body.dataset.embed || '';
-const boardId = document.body.dataset.board || '';
+const entryBoardId = document.body.dataset.board || '';
+let boardId = entryBoardId;
 const homeIntent = wantsTeacherHome({
   boardId,
   view: document.body.dataset.view,
@@ -72,7 +73,7 @@ const hostedStorage = createHostedStorage(
   document.body.dataset.entryNonce,
 );
 const scopedKey = (k) => (boardId && k !== 'mypad:session' ? k + ':board:' + boardId : k);
-const loginKey = 'mypad:pending-login' + (boardId ? ':board:' + boardId : '');
+const loginKey = 'mypad:pending-login' + (entryBoardId ? ':board:' + entryBoardId : '');
 // 主要頁面狀態集中在 state；切換帳號時需要一起清理，避免前一位使用者的草稿或權限殘留。
 const $ = (id) => document.getElementById(id),
   state = {
@@ -125,6 +126,8 @@ const store = {
 };
 const loginStore = {
   get() {
+    // 內嵌頁面有時能讀取空儲存區卻不能寫入。原分頁仍可使用本次的短期驗證資料。
+    if (state.pendingLogin) return state.pendingLogin;
     try {
       return JSON.parse(
         (hostedStorage ? hostedStorage.get('local', loginKey) : localStorage.getItem(loginKey)) ||
@@ -240,6 +243,13 @@ function syncAccount(identity = state.identity) {
 function remember() {
   store.set('mypad:session', JSON.stringify({ token: state.token, identity: state.identity }));
 }
+function sessionRestorable() {
+  try {
+    return JSON.parse(store.get('mypad:session') || 'null')?.token === state.token;
+  } catch {
+    return false;
+  }
+}
 /**
  * draftKey：依帳號與看板區分草稿的儲存鍵。
  */
@@ -314,7 +324,10 @@ function changed() {
  * publishState：計算發布按鈕狀態，避免不完整或重複送出。
  */
 function publishState() {
-  $('submitButton').textContent = postTime.submitLabel(state.editingPostId);
+  // WebKit 在文字欄失焦時先觸發 change。這時重建按鈕文字會讓第一次輕觸失去 click。
+  const button = $('submitButton'),
+    label = postTime.submitLabel(state.editingPostId);
+  if (button.textContent !== label) button.textContent = label;
   const options = state.pollDraft?.options,
     validPoll =
       !options ||
@@ -322,7 +335,7 @@ function publishState() {
         options.length <= 6 &&
         options.every((o) => o.label.trim()) &&
         new Set(options.map((o) => o.label.trim())).size === options.length);
-  $('submitButton').disabled =
+  button.disabled =
     state.busy ||
     !!attachmentProblem(state.attachments, state.photoLayout) ||
     (state.photoLayout === 'album' && !state.attachments.some(isPhoto)) ||
@@ -594,6 +607,8 @@ function resetLogin() {
   state.editorIdentity = null;
   state.editingPostId = null;
   state.board = null;
+  boardId = entryBoardId;
+  document.body.dataset.board = entryBoardId;
   $('deleteDialog').close();
   $('trashDialog').close();
   $('reloadDialog').close();
@@ -1607,9 +1622,22 @@ async function addAlbumFiles(files) {
 /**
  * addFiles：處理一般檔案選取與上傳，完成後加入草稿引用。
  */
-function addFiles(files, source = 'upload') {
+async function addFiles(files, source = 'upload') {
+  if (state.busy || !files.length) return;
+  const convert = files.some(isApplePhoto);
+  const token = state.token,
+    editor = state.editorIdentity,
+    current = () => token === state.token && editor === state.editorIdentity;
+  if (convert) setBusy(true);
   try {
-    for (const file of files) {
+    for (const original of files) {
+      let file = original;
+      if (isApplePhoto(original)) {
+        canAdd(0, 'image/jpeg');
+        hint('正在將 HEIC／HEIF 照片轉成 JPG…');
+        file = await prepareAlbumPhoto(original);
+        if (!current()) return;
+      }
       if (!file.size) throw { message: '不能加入空白檔案。' };
       canAdd(file.size, file.type);
       const a = {
@@ -1626,10 +1654,13 @@ function addFiles(files, source = 'upload') {
     }
     hint('附件已加入；發布成功後才會保存至老師 Drive。未上傳的檔案在重載頁面後須重新選取。');
   } catch (e) {
-    hint(e.message);
+    if (current()) hint(e.message);
   } finally {
-    changed();
-    renderAttachments();
+    if (current()) {
+      if (convert) setBusy(false);
+      changed();
+      renderAttachments();
+    }
   }
 }
 /**
@@ -1770,7 +1801,7 @@ async function startCamera() {
     $('cameraHint').textContent = '預覽中。按「拍照」才會加入附件。';
   } catch {
     $('cameraHint').textContent =
-      '目前瀏覽器無法直接使用相機。請按「手機相機／選取照片」，或允許相機權限後重試。';
+      '目前瀏覽器無法直接使用相機。請按「裝置相機／選取照片」，或允許相機權限後重試。';
     stopCamera();
   }
 }
@@ -1781,12 +1812,13 @@ async function capturePhoto() {
   try {
     const video = $('cameraVideo');
     if (!video.videoWidth) throw { message: '相機還沒準備好，請稍候。' };
-    const scale = Math.min(1, 1920 / video.videoWidth),
+    const scale = Math.min(1, 1920 / Math.max(video.videoWidth, video.videoHeight)),
       canvas = document.createElement('canvas');
     canvas.width = Math.round(video.videoWidth * scale);
     canvas.height = Math.round(video.videoHeight * scale);
     canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.88));
+    canvas.width = canvas.height = 0;
     if (!blob) throw { message: '拍照未完成，請重試。' };
     addFiles([new File([blob], '拍照-' + Date.now() + '.jpg', { type: 'image/jpeg' })], 'camera');
     stopCamera();
@@ -2132,7 +2164,15 @@ $('cameraInput').onchange = (e) => {
   e.target.value = '';
   panel(null);
 };
-$('cameraTool').onclick = () => panel('camera');
+$('cameraTool').onclick = () => {
+  // 瀏覽器未提供預覽時，在學生輕觸的當下開啟系統選擇器，保留操作授權。
+  if (!navigator.mediaDevices?.getUserMedia) {
+    panel(null);
+    $('cameraInput').click();
+    return;
+  }
+  panel('camera');
+};
 $('linkTool').onclick = () => {
   panel('link');
   $('linkInput').focus();
@@ -2525,6 +2565,21 @@ const boardCopyUI = setupBoardCopies({
 const homeUI = setupTeacherHome({
   api,
   context: () => state,
+  openInPlace(targetId) {
+    // Safari 限制分頁儲存時，重新導向會遺失登入。只從已授權的首頁開啟，
+    // 不把 token 放進網址。伺服器仍逐次核對該課程的身分及成員資格。
+    if (!state.token || window.MYPAD_DEMO || hostedStorage || sessionRestorable()) return false;
+    if (targetId !== '' && !/^[a-f0-9]{64}$/.test(targetId)) return false;
+    if (targetId !== boardId) {
+      // 不把已載入的課程、草稿或活動直接帶到另一個班級。
+      if (state.board || wordCloudUI.pendingTarget()) return false;
+      boardId = targetId;
+      document.body.dataset.board = targetId;
+    }
+    homeUI.reset();
+    refresh();
+    return true;
+  },
   activityTarget: () => wordCloudUI.pendingTarget(),
   id,
   photos: backgroundPhotos,
@@ -2556,7 +2611,7 @@ const homeUI = setupTeacherHome({
  */
 function goTeacherHome() {
   const url = document.body.dataset.homeUrl;
-  if (!url) return homeUI.open();
+  if (!url || (state.token && !hostedStorage && !sessionRestorable())) return homeUI.open();
   const link = document.createElement('a');
   link.href = url;
   link.target = '_top';
@@ -2659,7 +2714,11 @@ const boardPolling = createBoardPolling({
 const loginUI = setupLogin({
   document,
   api,
-  launch: () => createLoginDestination(window, hostedStorage),
+  launch: () => createLoginDestination(window, hostedStorage, (url) => {
+    $('loginPopupLink').href = url;
+    $('loginPopupHelp').hidden = false;
+    $('loginPopupLink').focus();
+  }),
   pending: loginStore,
   id,
   digest,

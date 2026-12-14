@@ -4,7 +4,7 @@
  * generation 防止舊登入請求在登出後重新接管畫面。PKCE verifier 先保存並確認寫入，再前往 Google 選帳號頁。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
-// A single click opens Google; there is no second continuation action.
+// Prefer a single click. A blocked popup gets a verified, user-activated link.
 // A delayed request must never reopen login after logout or a newer attempt.
 /**
  * setupLogin — 以注入的 api、pending、launch 等介面組成登入狀態機，便於測試而不必真的登入 Google。回傳控制方法供主程式處理既有 session、登出及回跳。
@@ -36,6 +36,10 @@ export function setupLogin({
   }
   function show(next) {
     phase = next;
+    if (next !== 'idle' && $('loginPopupHelp')) {
+      $('loginPopupHelp').hidden = true;
+      $('loginPopupLink').removeAttribute('href');
+    }
     const signedIn = next === 'signedIn',
       checking = next === 'checking';
     $('loginLoading').hidden = !checking;
@@ -92,7 +96,8 @@ export function setupLogin({
       if (request !== generation) return;
       destination = null;
       show('idle');
-      tell('已開啟 Google 登入頁，請選擇帳戶。', false, { needsAction: true });
+      if ($('loginPopupHelp')?.hidden === false) tell('');
+      else tell('已開啟 Google 登入頁，請選擇帳戶。', false, { needsAction: true });
     } catch (e) {
       if (request === generation) {
         cancel();

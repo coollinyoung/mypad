@@ -33,6 +33,15 @@ test('direct Apps Script reserves one tab immediately and navigates it later wit
  assert.equal(calls,1);assert.equal(tab.opener,null);assert.equal(tab.document.documentElement.lang,'zh-Hant');assert.equal(moves.length,0);
  launch.navigate(url);assert.deepEqual(moves,[url]);launch.cancel();assert.equal(tab.closed,undefined);
 });
+test('a blocked popup offers the verified Google URL for a direct tap',()=>{
+ for(const open of [()=>null,()=>{throw new Error('popup blocked');}]){
+  const links=[],launch=createLoginDestination({open},null,u=>links.push(u));
+  assert.throws(()=>launch.navigate('https://untrusted.example/'));
+  assert.equal(links.length,0);
+  launch.navigate(url);
+  assert.deepEqual(links,[url]);
+ }
+});
 test('blocked or closed login tabs report failure, and cancellation closes only the preparation tab',()=>{
  assert.throws(()=>createLoginDestination({open:()=>null}),/未開啟/);
  const tab={document:{documentElement:{},body:{}},location:{replace:()=>assert.fail('closed tab')},close(){this.closed=true;}},launch=createLoginDestination({open:()=>tab});launch.cancel();assert.equal(tab.closed,true);assert.throws(()=>launch.navigate(url),/已關閉/);

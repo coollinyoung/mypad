@@ -19,12 +19,22 @@ export function openGoogleAuthorization(win, url) {
 /**
  * createLoginDestination：準備可導向 Google 的視窗或可信外殼路徑。
  */
-export function createLoginDestination(win, host) {
+export function createLoginDestination(win, host, fallback) {
   if (host?.canNavigateLogin)
     return { navigate: (url) => host.navigateLogin(googleLoginURL(url)), cancel() {} };
   // Older/self-hosted shells and direct Apps Script links: reserve a tab inside
   // the click event, before any asynchronous API call consumes user activation.
-  const tab = win.open('about:blank', '_blank');
+  let tab;
+  try {
+    tab = win.open('about:blank', '_blank');
+  } catch (error) {
+    if (!fallback) throw error;
+  }
+  // 若 Safari 阻擋彈窗，改由學生直接點擊同一筆、已核對來源的授權連結。
+  if (!tab && fallback) return {
+    navigate(url) { fallback(googleLoginURL(url)); },
+    cancel() {},
+  };
   if (!tab)
     throw Error('瀏覽器未開啟登入視窗。請允許此看板開啟彈出式視窗，再按「使用 Google 登入」。');
   let navigated = false;

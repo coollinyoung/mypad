@@ -17,8 +17,8 @@ config.js 已支援從網址選擇部署，不必手動修改。config.example.j
 仍使用單一固定部署入口的維護者參考，不要將其覆蓋到共用入口。
 
 資料與相容性
-入口使用 credentialless iframe 隔離 Google 多帳號 Cookie，須使用新版
-Chrome 或 Edge；其他瀏覽器若不支援會顯示說明。Google 與學校政策仍適用。
+支援 credentialless 的瀏覽器會使用此模式隔離多帳號 Cookie。Safari 等瀏覽器
+使用一般內嵌頁面，受其網站資料、Google 與學校政策限制。請保留預設隱私設定。
 作品、附件、背景與設定仍由各老師的 Apps Script／私人 Drive 管理。
 每個部署使用獨立儲存前綴：分頁 sessionStorage 保存登入與草稿；
 localStorage 只保留最多 10 分鐘的登入驗證資訊，供返回分頁使用，

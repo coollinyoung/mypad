@@ -53,14 +53,35 @@ test('teachers and students always return to home, including legacy login reques
   assert.equal(list.value.boards.length,sub==='teacher'?1:0);
  }
 });
-function ui(activityTarget){
+function ui(activityTarget,openInPlace){
  const win=new Window();globalThis.document=win.document;document.body.innerHTML=readFileSync(new URL('../src/Index.html',import.meta.url),'utf8').split('<body>')[1].split('<script>')[0];
  const $=id=>document.getElementById(id);$('boardDeleteDialog').showModal=function(){this.open=true;};$('boardDeleteDialog').close=function(){this.open=false;};
  const state={token:'token',identity:{sub:'teacher',name:'老師',email:'teacher@example.test'},board:null},jobs=[],calls=[];
- const home=setupTeacherHome({activityTarget,api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));},context:()=>state,id:()=>hex(100),onVisibility(){},onIdentity(i){state.identity=i;},onCreate(){calls.push(['create']);},onLogout(){},handle(){}});
+ const home=setupTeacherHome({activityTarget,openInPlace,api:(...args)=>{calls.push(args);return new Promise((resolve,reject)=>jobs.push({resolve,reject}));},context:()=>state,id:()=>hex(100),onVisibility(){},onIdentity(i){state.identity=i;},onCreate(){calls.push(['create']);},onLogout(){},handle(){}});
  return{win,$,state,home,jobs,calls};
 }
 const cards={canCreate:true,boards:[{id:'',title:'<img src=x>自然',description:'探究課',sectionCount:3,postCount:4,isOwner:true,canManage:true,url:'https://example.test/?view=board'},{id:hex(2),title:'資訊',isOwner:false,canManage:true,url:'https://example.test/?board='+hex(2)}],deletedBoards:[]};
+test('student card can open in the current tab without losing its normal URL or accepting stale clicks',async()=>{
+ const opened=[],s=ui(undefined,id=>{opened.push(id);return true;});
+ const pending=s.home.open();
+ s.jobs.shift().resolve({boards:[{...cards.boards[1],canManage:false}],canCreate:false});
+ await pending;
+ const link=s.$('homeGrid').querySelector('a');
+ assert.equal(link.href,cards.boards[1].url);
+ const tap=()=>new s.win.MouseEvent('click',{cancelable:true});
+ const first=tap();
+ link.onclick(first);
+ assert.ok(first.defaultPrevented);
+ assert.deepEqual(opened,[hex(2)]);
+ const modified=new s.win.MouseEvent('click',{cancelable:true,metaKey:true});
+ link.onclick(modified);
+ assert.equal(modified.defaultPrevented,false);
+ s.home.reset();
+ const stale=tap();
+ link.onclick(stale);
+ assert.ok(stale.defaultPrevented);
+ assert.equal(opened.length,1);
+});
 test('only the authorized source card continues a word cloud after login, without auto-opening',async()=>{
  const s=ui(()=>hex(12));document.body.dataset.board=hex(2);
  const open=s.home.open();s.jobs.shift().resolve(cards);await open;

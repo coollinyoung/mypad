@@ -1,0 +1,13 @@
+{
+  "version": "0.1.24",
+  "passed": 103,
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.24-x64.exe",
+    "bytes": 127601469,
+    "sha256": "72e8793d5d8d1bab44ced89f7acb9ac8872b106bf16b588528f9552101c8ed03"
+  },
+  "cloud": "0.2.93",
+  "dpapi": true,
+  "packedSources": 26,
+  "limits": "WebKit 測試使用模擬身分。未用實體 iPad 或 MacBook 驗收真人登入、相機和原生 HEIC 解碼。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。"
+}

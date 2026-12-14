@@ -1,12 +1,12 @@
 # MyPad 雲端版 驗收紀錄
 
-## MyPad 雲端版 v0.2.95 · Windows 雲端工具 0.1.26 · 文件修訂 1｜2026-12-14
+## MyPad 雲端版 v0.2.95 · Windows 雲端工具 0.1.26 · 文件修訂 2｜2026-12-14
 
 
 
 ### 自訂帳號顯示名稱
 
-[Safari 上課說明](https://github.com/coollinyoung/mypad/blob/main/docs/SAFARI.md) · [安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.26/MyPad-Cloud-Installer-0.1.26-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r1.zip) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [公開下載與更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r1-publication.json)
+[Safari 上課說明](https://github.com/coollinyoung/mypad/blob/main/docs/SAFARI.md) · [安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.26/MyPad-Cloud-Installer-0.1.26-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r2.zip) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [公開下載與更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r1-publication.json)
 
 在「我的看板」或「功能表」→「我的帳號」選「更改顯示名稱」，輸入 1 至 20 個字後按「儲存」。選「恢復原名」可改回登入姓名。
 
@@ -14,7 +14,39 @@
 
 使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
-### 驗收範圍
+文件修訂 2 補齊顯示名稱操作、身分與權限規則，以及正式發布後的公開下載驗收結果。程式、安裝檔、部署包與更新通道維持原版，已更新的教師無須重新安裝。
+
+[完整離線包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r2.zip.sha256) · [正式程式發布後驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r1-publication.json) · [文件修訂 2 驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r2-publication.json)
+
+### 顯示名稱與身分核對
+
+登入後預設顯示帳號登記的姓名。教師和學生只能變更自己的名稱。拒絕空白、控制字元及不支援的符號，取消不寫入。重新整理或再次登入後，仍使用儲存的名稱。恢復原名只影響本人。
+
+用已驗證的帳號識別碼判斷身分，不能用顯示名稱或 Email 合併帳號。兩名學生使用相同名稱時，仍不得編輯或刪除彼此的作品。只在顯示作者時套用新名稱，不改寫原始課程、會員或歷史作品，也不把整份帳號對照表傳給前端。
+
+雲端版由 Apps Script 的 PropertiesService 保存每個帳號的設定。讀取看板時按作者識別碼取得顯示名稱，名稱改變也要觸發輪詢更新。
+
+保留原 Google Apps Script 專案、部署 ID、/exec 網址、存取設定、授權範圍、課程及附件。上傳中斷時先讀回雲端狀態，再接續原工作，勿建立替代部署。
+
+海山國小版 hsps-mypad-standalone 已保留修正，等待校方補齊 Google Drive 桌面 OAuth 所需權限，完成實際授權與備份還原驗收前暫不正式發布。不得代用其他版本的憑證或修改海山專案。
+
+學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+### 正式發布後公開下載與更新驗收
+
+2026-12-14 程式發布後，文件修訂 1 的 GitHub main 核對基準為 e4c2c10，程式標籤為 v0.2.95 與 cloud-installer-v0.1.26。接手時請先檢查有無更新版本，不可降版。後續變更須另外測試並記錄結果。
+
+正式發布時已從 GitHub 公開下載 19 個附件（看板 9 個、Windows 工具 10 個），檔案大小與 SHA-256 全部相符。另核對 43 項公開網頁、文件與原始碼。Release 標籤及發布說明與程式發布提交一致。
+
+看板及 Windows 工具兩個更新通道均通過簽章與快取重驗，最新版不重複提示。原部署已在第 34 版回讀，9 筆課程檔案與資料夾紀錄中，變更 0 筆、移除 0 筆。
+
+另用模擬 Google 服務與兩個同名學生帳號，核對改名前後的貼文、留言、回覆及恢復原名。沒有修改教師正式課程或真實帳號。
+
+本次只修訂文件。程式驗收採用 v0.2.95 發布時的測試結果，未在教師正式電腦執行安裝。原始文件修訂 1 的離線包有 217 個項目，驗收紀錄和三版本最終交付清單與當時 GitHub 的內容相符。當時的校驗碼只適用於該舊檔。
+
+文件修訂 2 的公開驗收紀錄與校驗檔另存於包外。離線閱讀時可查閱隨包收錄的[原始發布驗收](releases/v0.2.95-docs-r1-publication.json)。
+
+### 程式建置驗收範圍
 
 原 Google 看板從 v0.2.94 第 33 版更新至 v0.2.95 第 34 版。原網址、存取設定與授權範圍均保留，9 筆課程檔案及資料夾紀錄一致。原網址回應 HTTP 200，腳本及樣式與建置檔相符。
 

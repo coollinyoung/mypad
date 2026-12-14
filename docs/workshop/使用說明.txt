@@ -1,4 +1,11 @@
-MyPad 雲端版 v0.2.95 · Windows 雲端工具 0.1.26 · 文件修訂 1｜2026-12-14
+MyPad 雲端版 v0.2.95 · Windows 雲端工具 0.1.26 · 文件修訂 2｜2026-12-14
+
+文件修訂 2 補齊顯示名稱操作、身分與權限規則，以及正式發布後的公開下載驗收結果。程式、安裝檔、部署包與更新通道維持原版，已更新的教師無須重新安裝。
+
+正式發布時已從 GitHub 公開下載 19 個附件（看板 9 個、Windows 工具 10 個），檔案大小與 SHA-256 全部相符。另核對 43 項公開網頁、文件與原始碼。Release 標籤及發布說明與程式發布提交一致。
+
+文件修訂 2 驗收紀錄
+https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r2-publication.json
 
 自訂帳號顯示名稱
 
@@ -102,7 +109,7 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 完整交付清單　https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.26/MyPad-Cloud-Installer-0.1.26-x64.exe
 教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-v0.2.95.zip
-完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r1.zip
+完整離線包　https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r2.zip
 
 MyPad由板橋國小 楊凱文製作
 Email:coollinyoung@gmail.com
@@ -114,5 +121,5 @@ Email:coollinyoung@gmail.com
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102
-文件修訂 1 校驗碼　https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r1.zip.sha256
+文件修訂 2 校驗碼　https://github.com/coollinyoung/mypad/releases/download/v0.2.95/MyPad-Workshop-v0.2.95-docs-r2.zip.sha256
 程式下載驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.95-docs-r1-publication.json

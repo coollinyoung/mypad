@@ -1,4 +1,4 @@
-MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1
+MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 2
 
 按「測試學生」再選「測試學生分組」，或從「功能表」的「班級與資料」開啟「學生分組與欄位投稿權限」。選擇正式或測試名單。12 位測試學生可依序、亂數或手動分組，按「選擇測試學生」即可依組別試用，按「返回授課教師」結束。
 
@@ -6,7 +6,7 @@ MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1
 
 使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
-MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1
+MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 2
 
 開啟看板後按頁首「測試學生」，或從「功能表 → 班級與資料 → 測試學生名單」進入。點選任一位已登入的測試學生，即可體驗學生畫面。
 
@@ -14,9 +14,9 @@ MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1
 
 使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
-MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1｜2026-12-16
+MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 2｜2026-12-16
 
-Windows 雲端工具 0.1.31（文件修訂 1）修正安裝目錄內的「使用說明.md」版號，同步更新「使用說明.html」、離線包與下載連結。看板已是 v0.2.99 時只須更新工具，無須重新部署。原網址、授權、課程與附件保留。
+Windows 雲端工具 0.1.31（文件修訂 2）修正安裝目錄內的「使用說明.md」版號，同步更新「使用說明.html」、離線包與下載連結。看板已是 v0.2.99 時只須更新工具，無須重新部署。原網址、授權、課程與附件保留。
 
 本次雲端看板 801 項、Windows 工具 106 項測試通過。解開 x64 安裝檔後，resources 內的「使用說明.md」與「使用說明.html」分別與 cloud-installer/README.md 及 GUIDE.html 逐位元組相符。內附看板與原 v0.2.99 簽章清單的 SHA-256 相同。
 
@@ -133,7 +133,7 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 完整交付清單　https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Cloud-Installer-0.1.31-x64.exe
 教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-v0.2.99.zip
-完整離線包　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Workshop-v0.2.99-docs-r1.zip
+完整離線包　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Workshop-v0.2.99-docs-r2.zip
 
 MyPad由板橋國小 楊凱文製作
 Email:coollinyoung@gmail.com
@@ -145,5 +145,5 @@ Email:coollinyoung@gmail.com
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102
-文件修訂 1 校驗碼　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Workshop-v0.2.99-docs-r1.zip.sha256
+文件修訂 2 校驗碼　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Workshop-v0.2.99-docs-r2.zip.sha256
 程式下載驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r1-publication.json

@@ -1,4 +1,31 @@
-# MyPad 雲端版 驗收紀錄 · MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1
+# MyPad 雲端版 驗收紀錄 · MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 2
+
+## 雲端版文件修訂 2｜四版交接同步
+
+[完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r2.zip.sha256)
+
+[分組、移除與還原操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [原正式發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r1-publication.json) · [文件同步核對](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r2-handoff.json)
+
+按「測試學生」→「測試學生分組」，或開啟「功能表」→「班級與資料」→「學生分組與欄位投稿權限」，選擇正式學生或測試學生。12 位測試學生使用獨立名單，可手動、順序或亂數分組。用「選擇測試學生」依分組名單試用，按「返回授課教師」結束。練習僅留於目前分頁，與正式名冊及作品隔離。
+
+在學生總表按姓名旁的「移除」，核對身分與影響範圍後按「確認移除」。正式學生退出本看板及組別，不能以原班級代碼重加，帳號、作品與其他看板保留。測試學生只從本分頁練習名單移除，無法切換且不參與自動分組。展開「已移除的學生」或「已移除的測試學生」，按「還原」並確認，還原後為未分組，請重新指定組別。
+
+### 原正式發布與文件修訂分開核對
+
+919 項自動測試通過，52 項公開回讀相符，19 個 Release 附件下載、大小及 SHA-256 核對通過。看板 813 項、工具 106 項。附件分別為 9 及 10 個。原離線包 245 個檔案。Google Apps Script 第 37 版更新至第 38 版。上傳連線中斷後核對備份與雲端實況，接續同筆部署，網址、存取權限、授權範圍與 9 筆課程檔案核對一致。v0.2.98 至 v0.2.99、工具 0.1.30 至 0.1.31 的公開更新清單簽章、下載、快取重讀與最新版辨識通過。
+
+免啟用碼版 v1.0.9　自動測試 89 項，公開回讀 46 項，Release 附件 5 個。
+雲端版 v0.2.99（工具 0.1.31）　自動測試 919 項，公開回讀 52 項，Release 附件 19 個。
+本機版 v1.0.47　自動測試 275 項，公開回讀 46 項，Release 附件 7 個。
+板橋國小版 v1.0.29　自動測試 279 項，公開回讀 46 項，Release 附件 7 個。
+
+四版原正式發布合計 1,562 項自動測試通過，190 項公開回讀相符，38 個 Release 附件下載及 SHA-256 校驗通過。
+這些數字屬於 2026 年 12 月 16 日原正式發布。文件修訂追加的附件與回讀另計，不重複累加。Windows 升級測試使用隔離資料，未在教師現場電腦執行覆蓋安裝。安裝檔未作 Authenticode 簽章，請核對來源及 SHA-256，保留原有更新驗證機制。
+
+保留原網址與資料。海山版等待校方補齊權限，學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+本次僅更新交接文件及相關封裝，保留原標籤、下載網址、安裝檔及更新機制。新 ZIP 請使用同修訂號的獨立校驗檔，追加核對見包外紀錄。
+
 
 ## 測試學生獨立分組與移除、還原學生
 
@@ -8,7 +35,7 @@
 
 使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
-[測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r1.zip) · [校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r1.zip.sha256) · [三版本交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [雙配色簡報](https://coollinyoung.github.io/mypad/cloud-installer/)
+[測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r2.zip) · [校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r2.zip.sha256) · [三版本交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [雙配色簡報](https://coollinyoung.github.io/mypad/cloud-installer/)
 
 ## 驗收
 
@@ -26,8 +53,8 @@ ef2e71150e929206fc414f25ead0dcc44afbd58ec4246d42e5d34c67f7628962
 
 - [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Cloud-Installer-0.1.31-x64.exe)
 - [部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-v0.2.99.zip)
-- [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r1.zip)
-- [獨立 SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r1.zip.sha256)
+- [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r2.zip)
+- [獨立 SHA-256 校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r2.zip.sha256)
 - [安裝教學](https://coollinyoung.github.io/mypad/cloud-installer/)
 - [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html)
 - [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html)

@@ -1,0 +1,10 @@
+{
+  "version": "0.1.30",
+  "passed": 106,
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.30-x64.exe",
+    "bytes": 127626018,
+    "sha256": "8958731289259c055707e453d7f3863dec464dc54e140f455b40b6fe6caaf6ad"
+  },
+  "cloud": "0.2.98"
+}

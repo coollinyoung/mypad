@@ -1,0 +1,39 @@
+{
+  "version": "0.2.98",
+  "feature": "12 位測試學生與一鍵返回授課教師",
+  "documentationRevision": 1,
+  "date": "2026-12-16",
+  "automatedTestsPassed": 809,
+  "failed": 0,
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.30-x64.exe",
+    "bytes": 127626018,
+    "sha256": "8958731289259c055707e453d7f3863dec464dc54e140f455b40b6fe6caaf6ad"
+  },
+  "studentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "practice": {
+    "students": 12,
+    "separateRoster": true,
+    "tabOnly": true,
+    "teacherReturn": true
+  },
+  "deployment": {
+    "previous": 36,
+    "current": 37,
+    "unchangedItems": 9,
+    "urlPreserved": true,
+    "accessPreserved": true,
+    "scopesPreserved": true,
+    "uploadResumed": true
+  },
+  "tool": {
+    "version": "0.1.30",
+    "passed": 106,
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.30-x64.exe",
+      "bytes": 127626018,
+      "sha256": "8958731289259c055707e453d7f3863dec464dc54e140f455b40b6fe6caaf6ad"
+    }
+  }
+}

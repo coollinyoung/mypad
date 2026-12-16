@@ -1,0 +1,45 @@
+{
+  "version": "0.2.99",
+  "feature": "測試學生獨立分組與移除、還原學生",
+  "documentationRevision": 1,
+  "date": "2026-12-16",
+  "automatedTestsPassed": 813,
+  "failed": 0,
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.31-x64.exe",
+    "bytes": 127630793,
+    "sha256": "ef2e71150e929206fc414f25ead0dcc44afbd58ec4246d42e5d34c67f7628962"
+  },
+  "studentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "practice": {
+    "students": 12,
+    "separateRoster": true,
+    "tabOnly": true,
+    "teacherReturn": true,
+    "independentGroups": true,
+    "removeRestore": true
+  },
+  "boardRoster": {
+    "preserveWork": true,
+    "removeRestore": true
+  },
+  "deployment": {
+    "previous": 37,
+    "current": 38,
+    "unchangedItems": 9,
+    "urlPreserved": true,
+    "accessPreserved": true,
+    "scopesPreserved": true,
+    "uploadResumed": true
+  },
+  "tool": {
+    "version": "0.1.31",
+    "passed": 106,
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.31-x64.exe",
+      "bytes": 127630793,
+      "sha256": "ef2e71150e929206fc414f25ead0dcc44afbd58ec4246d42e5d34c67f7628962"
+    }
+  }
+}

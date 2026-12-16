@@ -1,4 +1,10 @@
-MyPad 雲端版 v0.2.98 · Windows 雲端工具 0.1.30 · 文件修訂 1
+MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 1
+
+測試學生獨立分組與移除、還原學生
+
+按「測試學生」再選「測試學生分組」，或從「功能表」的「班級與資料」開啟「學生分組與欄位投稿權限」。選擇正式或測試名單。12 位測試學生可依序、亂數或手動分組，按「選擇測試學生」即可依組別試用，按「返回授課教師」結束。
+
+在學生總表按姓名旁的「移除」，核對後再確認。移除正式學生會取消此看板資格及組別，保留帳號、作品與其他看板。在「已移除的學生」按「還原」後，請重新指定組別。
 
 12 位測試學生與一鍵返回授課教師
 
@@ -69,7 +75,7 @@ https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md
 
 手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.98 的看板只要重新整理頁面。
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.99 的看板只要重新整理頁面。
 
 藍白版第 103 頁
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
@@ -105,8 +111,8 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 原看板更新結果請見公開驗收紀錄。
 學生真人跨裝置測試略過。ilovecoollin 測試維持停止。
-工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.30-acceptance.md
-原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.98-validation.json
+工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.31-acceptance.md
+原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-validation.json
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102

@@ -673,7 +673,7 @@ function refresh() {
 /**
  * 教師的唯讀學生檢視與可操作的測試學生共用切換流程。
  */
-const labUI = setupStudentLab({ state, lab: studentLab, fetchView: token => sendAPI('getStudentBoard', token), switchView: toggleStudentView, handle });
+const labUI = setupStudentLab({ state, lab: studentLab, fetchView: token => sendAPI('getStudentBoard', token), switchView: toggleStudentView, handle, openGroups: () => groupsUI.openPractice() });
 function syncStudentView() {
   const button = $('studentViewButton'),
     active = viewAccess.active;
@@ -2571,6 +2571,7 @@ const peerReviewUI = setupPeerReview({
   openPost: (post) => postViewerUI.open(post),
 });
 const groupsUI = setupGroups({
+  lab: studentLab, showStudents: () => labUI.open(),
   api,
   id,
   context: () => ({ token: state.token, identity: state.identity, board: state.board }),

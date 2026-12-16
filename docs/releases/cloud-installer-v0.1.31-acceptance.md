@@ -1,0 +1,11 @@
+# MyPad 雲端工具 0.1.31
+
+## 驗收
+
+已通過看板自動測試 813 項。另通過雲端工具 106 項測試。Google 正式看板從第 37 版接續更新至第 38 版，原網址、存取、授權範圍及 9 筆課程項目皆一致。 本次未執行學生真人跨裝置測試，ilovecoollin 測試維持停止，海山版等待校方補齊權限。Windows 安裝檔未作 Authenticode 簽章，請核對下載來源與 SHA-256。
+
+Windows 安裝檔 SHA-256
+
+ef2e71150e929206fc414f25ead0dcc44afbd58ec4246d42e5d34c67f7628962
+
+[發布後公開下載與更新核對](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r1-publication.json)

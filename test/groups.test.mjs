@@ -101,3 +101,29 @@ test('雲端 RPC 自動分組一次寫入，舊分頁跨組發文失敗，老師
  assert.equal(h.ctx.submitPost(s,post(second.id)).error.code,'GROUP_POST_FORBIDDEN');
  assert.equal(h.ctx.getStudentGroups(s).error.code,'FORBIDDEN');
 });
+
+test('雲端移除學生後不能用原代碼加入，重送安全，還原後可繼續投稿', () => {
+  const h = harness();
+  h.init();
+  const as = sub => h.session(sub,sub+'@example.test');
+  const code = h.ctx.getBoard(as('teacher')).value.joinCode;
+  assert.ok(h.ctx.joinClass(as('member'),code).ok);
+  const token = as('teacher');
+  const data = h.ctx.getStudentGroups(token).value;
+  const row = data.students[0];
+  const input = {action:'removeStudent', operationId:id(), baseRevision:data.revision,
+    studentKey:row.key,studentStatus:row.status};
+  h.failAfterWrite();
+  assert.equal(h.ctx.manageStudentGroups(token,input).ok,false);
+  const result = h.ctx.manageStudentGroups(token,input).value.roster;
+  assert.equal(result.students.length,0);
+  assert.equal(result.removedStudents.length,1);
+  const removed = as('member');
+  assert.equal(h.ctx.submitPost(removed,post('share')).error.code,'JOIN_REQUIRED');
+  assert.equal(h.ctx.joinClass(removed,code).error.code,'MEMBER_REMOVED');
+  const restored = h.ctx.manageStudentGroups(as('teacher'),{action:'restoreStudent', operationId:id(),
+    baseRevision:result.revision,studentKey:row.key,studentStatus:'removed'}).value.roster;
+  assert.equal(restored.removedStudents.length,0);
+  assert.equal(restored.students[0].key,row.key);
+  assert.ok(h.ctx.submitPost(as('member'),post('share')).ok);
+});

@@ -1,32 +1,38 @@
 # Windows 雲端工具 驗收紀錄
 
-文件修訂 2 核對了簡報總頁數和分組教學所在位置。雲端版兩款簡報各 106 頁，第 104 頁示範分組。本機版和板橋國小版兩款簡報各 47 頁，第 46 頁示範分組。程式、安裝檔、更新通道和資料格式不變。
+Windows 雲端工具 0.1.29（文件修訂 3）修正安裝目錄內的「使用說明.md」版號，同步更新「使用說明.html」、離線包與下載連結。看板已是 v0.2.97 時只須更新工具，無須重新部署。原網址、授權、課程與附件保留。
 
-雲端版、本機版與板橋國小版的分組功能共通過 1,434 項自動測試（801、103、263、267 項，含雲端工具）。正式發布後核對 129 項公開網頁與檔案，下載 33 個 Release 附件，大小和 SHA-256 全數相符。舊版可下載新版並核對快取，新版可正確辨識版本。更新測試使用隔離環境，未在授課主機執行覆蓋安裝。保留原網址與資料。海山國小版等待校方補齊權限，學生真人跨裝置測試略過，ilovecoollin 測試維持停止。
+本次雲端看板 801 項、Windows 工具 106 項測試通過。解開 x64 安裝檔後，resources 內的「使用說明.md」與「使用說明.html」分別與 cloud-installer/README.md 及 GUIDE.html 逐位元組相符。內附看板與原 v0.2.97 簽章清單的 SHA-256 相同。
 
-## MyPad 雲端版 v0.2.97 · Windows 雲端工具 0.1.28 · 文件修訂 2｜2026-12-16
+本次公開下載與更新驗收請見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r3-publication.json 。
+
+分組操作見兩款雲端簡報第 104 頁，各 106 頁。前次分組版的文件驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r2-publication.json 。
+
+前次三版驗收摘要　雲端版、本機版與板橋國小版的分組功能共通過 1,434 項自動測試（801、103、263、267 項，含雲端工具）。正式發布後核對 129 項公開網頁與檔案，下載 33 個 Release 附件，大小和 SHA-256 全數相符。舊版可下載新版並核對快取，新版可正確辨識版本。更新測試使用隔離環境，未在授課主機執行覆蓋安裝。保留原網址與資料。海山國小版等待校方補齊權限，學生真人跨裝置測試略過，ilovecoollin 測試維持停止。
+
+## MyPad 雲端版 v0.2.97 · Windows 雲端工具 0.1.29 · 文件修訂 3｜2026-12-16
 
 在「功能表」的「班級與資料」中開啟「學生分組與欄位投稿權限」。等學生登入並加入看板，輸入組數，選「順序分組」或「亂數分組」，按「自動分組」。
 
 36 人分 6 組時，每組 6 人。順序分組依首次加入看板的先後排列。學生總表在姓名旁顯示組別，可手動調整。預設補齊各組專屬欄位。學生只能在自己組和全班共用欄位新增貼文，其他組看不到「＋」。教師仍可在各組投稿。
 
-使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
-[三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.28/MyPad-Cloud-Installer-0.1.28-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.97/MyPad-Workshop-v0.2.97-docs-r2.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.97/MyPad-Workshop-v0.2.97-docs-r2.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r1-publication.json)
+[三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Cloud-Installer-0.1.29-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r3-publication.json)
 
 [AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
 
 每次修改介面與發布前執行 node --test test/account-layout-ui.test.mjs，並執行完整 npm test。使用 Chrome 實測首頁帳號區、目前帳號、更名視窗與看板工具在 320、375、680、681、820、1440 像素的排版，含長姓名、長信箱及放大字級。可見按鈕間距不足 8 像素、互相重疊或超出邊界時須先修正。新增按鈕時一併擴充檢查。
 
-看板自動測試 801 項通過。雲端工具另有 103 項通過。教師部署 ZIP 已核對 35 個檔案。分組測試涵蓋首次加入順序、亂數分配、總表標記及跨組投稿限制。
+看板自動測試 801 項通過，工具另有 106 項通過。前次看板發布時，教師部署 ZIP 已核對 35 個檔案。分組測試涵蓋首次加入順序、亂數分配、總表標記及跨組投稿限制。
 
-原 Google 看板從 v0.2.96 第 35 版更新至 v0.2.97 第 36 版。上傳回應中斷後比對已上傳內容並接續原工作。原網址、存取設定、授權範圍與 9 筆課程檔案及資料夾紀錄均一致。原網址回應 HTTP 200，腳本與樣式符合建置檔。
+上次看板發布紀錄　原 Google 看板從 v0.2.96 第 35 版更新至 v0.2.97 第 36 版。上傳回應中斷後比對已上傳內容並接續原工作。原網址、存取設定、授權範圍與 9 筆課程檔案及資料夾紀錄均一致。原網址回應 HTTP 200，腳本與樣式符合建置檔。
 
 瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
 
 Windows 安裝程式 SHA-256
 
-39310544790508f61b2ce0e4fd63b9ff81006c592a0bf9999737ee6cb55e3cc8
+60f78f00168aef290945d1ccac664ea4248e6a28539c897b3a08aef40067fa72
 
 更新清單已簽章。安裝程式未加 Windows Authenticode 簽章。
 
@@ -38,7 +44,7 @@ Windows 安裝程式 SHA-256
 
 帳號資料與操作按鈕分行排列，按鈕之間保留 14 像素。長姓名及信箱可換行，登入資料、名冊與原有權限不變。雲端首頁的更名與登出按鈕也已分開。
 
-使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
 [三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.27/MyPad-Cloud-Installer-0.1.27-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r1.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r1-publication.json)
 
@@ -72,7 +78,7 @@ Windows 安裝程式 SHA-256
 
 名稱跟著登入帳號保存在這個 MyPad 站台。所有看板的新舊貼文、留言和回覆會使用新名稱。登入姓名、教師名冊、作品歸屬與權限維持原樣。
 
-使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
 文件修訂 5 收錄文件修訂 4 正式發布後的 221 項公開回讀及 8 個 Release 附件下載驗收結果。原網址、資料、安裝程式、部署包與更新通道均保留，教師無須重新安裝。
 
@@ -266,7 +272,7 @@ c184cd91ac60b4b5f3773c8e11ab6806ea9f18dd82eb1e098d1370e6521bccde
 
 「指定同儕互評」切換為「我的互評與回饋」，或「欄位顯示設定」更新隱藏數量時，圖示仍保留。長文字換行從文字起點接續。按鈕依原權限顯示。
 
-使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
 ### 驗收範圍
 
@@ -296,7 +302,7 @@ Windows 安裝檔 SHA-256
 
 輸入貼文後點一次「發布」即可送出。若無法預覽鏡頭，可用裝置相機或選取照片。裝置能讀取的 HEIC／HEIF 相片會先轉成 JPG，讀取失敗可重選 JPG 或 PNG。
 
-使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
 ### 驗收範圍
 

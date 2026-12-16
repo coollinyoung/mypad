@@ -5,6 +5,8 @@ import {createHash,sign} from 'node:crypto';
 import {UPDATE_KEY} from '../cloud-installer/lib/update-key.mjs';
 import {verifyToolManifest} from '../cloud-installer/lib/tool-updates.mjs';
 const root=path.resolve(import.meta.dirname,'..'),{version}=JSON.parse(await fs.readFile(path.join(root,'cloud-installer/package.json'),'utf8'));
+import {checkGuides} from '../cloud-installer/tools/check-guides.mjs';
+checkGuides(path.join(root,'cloud-installer/release/win-unpacked/resources'));
 const name=`MyPad-Cloud-Installer-${version}-x64.exe`,bytes=await fs.readFile(path.join(root,'cloud-installer/release',name));
 const manifest={schema:1,product:'mypad-cloud-installer',version,url:`https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v${version}/${name}`,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
 const key=await fs.readFile(process.env.MYPAD_CLOUD_SIGNING_KEY||path.join(root,'artifacts/cloud-update-signing-key.pem'),'utf8'),payload=JSON.stringify(manifest),envelope={payload,signature:sign(null,Buffer.from(payload),key).toString('base64')};

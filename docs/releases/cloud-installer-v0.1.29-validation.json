@@ -1,0 +1,34 @@
+{
+  "version": "0.1.29",
+  "cloudVersion": "0.2.97",
+  "documentationRevision": 3,
+  "installer": {
+    "schema": 1,
+    "product": "mypad-cloud-installer",
+    "version": "0.1.29",
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Cloud-Installer-0.1.29-x64.exe",
+    "bytes": 127607490,
+    "sha256": "60f78f00168aef290945d1ccac664ea4248e6a28539c897b3a08aef40067fa72"
+  },
+  "authenticode": false,
+  "signedToolManifest": true,
+  "tests": {
+    "cloud": 801,
+    "tool": 106,
+    "failures": 0
+  },
+  "windows": {
+    "dpapi": true,
+    "loginCancelTimeoutAndClose": true,
+    "updateReconciliation": true,
+    "packagedSources": 26
+  },
+  "verifiedResources": {
+    "使用說明.md": "b303c9f6a726b91bf42de8b228862d1aecab0d52f82c8240320b8c39da6a0313",
+    "使用說明.html": "4ed8cd78599c5580d2faa5b679312c4a18c709bef120f6144f297bc227c2dd2f",
+    "app.asar": "6d233ac3729eed68f7ca1b732738f0fda6379828d4bfef047e299931e4c6fbe6"
+  },
+  "unchangedBundle": "74ed03dabfa523b02d91d63778a9dcb693ea4f0c5cddcf0395557c373a93bfaa",
+  "redeployed": false,
+  "publication": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r3-publication.json"
+}

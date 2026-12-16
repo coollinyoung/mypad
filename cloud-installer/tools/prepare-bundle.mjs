@@ -2,6 +2,8 @@
 import { readFile,writeFile,mkdir,copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import {checkGuides} from './check-guides.mjs';
+checkGuides();
 const root=path.resolve(import.meta.dirname,'../..'), out=path.resolve(import.meta.dirname,'../payload');
 await mkdir(out,{recursive:true});
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;

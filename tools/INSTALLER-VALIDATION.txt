@@ -1,4 +1,4 @@
-MyPad 雲端版 v0.2.97 · Windows 雲端工具 0.1.28 · 文件修訂 1
+MyPad 雲端版 v0.2.97 · Windows 雲端工具 0.1.29 · 文件修訂 3
 
 自動分組、學生總表與欄位投稿權限
 
@@ -30,7 +30,7 @@ iPad 與 MacBook 的 Safari 上課支援
 
 輸入貼文後點一次「發布」即可送出。若無法預覽鏡頭，可用裝置相機或選取照片。裝置能讀取的 HEIC／HEIF 相片會先轉成 JPG，讀取失敗可重選 JPG 或 PNG。
 
-使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
 https://github.com/coollinyoung/mypad/blob/main/docs/SAFARI.md
 
@@ -99,7 +99,7 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 原看板更新結果請見公開驗收紀錄。
 學生真人跨裝置測試略過。ilovecoollin 測試維持停止。
-工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.28-acceptance.md
+工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.29-acceptance.md
 原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-validation.json
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102

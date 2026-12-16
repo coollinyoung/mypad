@@ -1,0 +1,258 @@
+{
+  "version": "0.2.97",
+  "cloudInstallerVersion": "0.1.29",
+  "documentationRevision": 3,
+  "type": "cloud-handoff-supplement",
+  "verifiedAt": "2026-12-16T05:31:27.312Z",
+  "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.29",
+  "documentationCommit": "3268ddbeec3c337d6d3a6d86ad54321b2c137355",
+  "originalPublication": {
+    "url": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r3-publication.json",
+    "sourceCommit": "2fa96b46ada7169f3ab8d7158575715fa50865a9",
+    "publicReadbacks": 66,
+    "anonymousDownloads": 13,
+    "originalAssetsPreservedByIdNameAndDigest": 13,
+    "originalDeploymentAndChecksumDownloaded": true,
+    "originalDeploymentSha256": "7c830e1ff598a04553b3701d5244745ce5eb8797fd171902e12e942ae7ebc0dc"
+  },
+  "handoff": {
+    "sections": 28,
+    "requiredFilesReadBack": 34,
+    "unchangedUpdateFeeds": [
+      "docs/updates/stable.json",
+      "docs/updates/tool-stable.json"
+    ],
+    "publicReleasePageVerified": true,
+    "anonymousSupplementDownloads": 4,
+    "assets": [
+      {
+        "name": "MyPad-Workshop-v0.2.97-docs-r3-handoff.zip",
+        "bytes": 14273380,
+        "sha256": "b85774dd707f443a060ecd0a85aabb50fa26e59de39ee200d596cdbcbcfa3f9c",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3-handoff.zip"
+      },
+      {
+        "name": "MyPad-Workshop-v0.2.97-docs-r3-handoff.zip.sha256",
+        "bytes": 109,
+        "sha256": "596d98d4d46d81a5fa0816b59cdee5a6e58355d258c927a69ffc670bc3bdd322",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3-handoff.zip.sha256"
+      },
+      {
+        "name": "MyPad-Cloud-Offline-0.2.97-Tool-0.1.29-r3-handoff.zip",
+        "bytes": 160603859,
+        "sha256": "1e0056ef4f05ab38bf06372f4b1dd5374760bfab7417cd56ec08964f080e3252",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Cloud-Offline-0.2.97-Tool-0.1.29-r3-handoff.zip"
+      },
+      {
+        "name": "MyPad-Cloud-Offline-0.2.97-Tool-0.1.29-r3-handoff.zip.sha256",
+        "bytes": 120,
+        "sha256": "81b34327c4aa4dfaf1a2f48fcd0fcebc3db6f99200cb73de6a3a39dbedd716ea",
+        "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Cloud-Offline-0.2.97-Tool-0.1.29-r3-handoff.zip.sha256"
+      }
+    ],
+    "manifest": {
+      "archive": "MyPad-Workshop-v0.2.97-docs-r3-handoff.zip",
+      "entries": 237,
+      "verifiedFiles": 236
+    },
+    "matchesGitHub": [
+      "docs/releases/v0.2.97-docs-r3-publication.json"
+    ],
+    "unchangedFromOriginal": [
+      "MyPad-Cloud-Installer-0.1.29-x64.exe",
+      "MyPad-v0.2.97-docs-r3.zip",
+      "使用說明.md",
+      "使用說明.html",
+      "tool-stable.json"
+    ],
+    "installerSHA256": "60f78f00168aef290945d1ccac664ea4248e6a28539c897b3a08aef40067fa72",
+    "manualDeploymentSHA256": "cb0ee085a877c2bc078cfa92e555fe57874b8754456904d131a977d85c85dc8c"
+  },
+  "regression": {
+    "testFiles": [
+      "test/auto-groups.test.mjs",
+      "test/groups.test.mjs",
+      "cloud-installer/test/packaged-guides.test.mjs"
+    ],
+    "passed": 17,
+    "failed": 0
+  },
+  "cloudDeploymentChanged": false,
+  "teacherDataChanged": false,
+  "otherEditionsChanged": false,
+  "realStudentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "hsps": "on hold",
+  "publicGitHubFiles": [
+    {
+      "path": "README.md",
+      "bytes": 40210,
+      "sha256": "f6d6b023d41d83816178d45f17bd6003943dabbff91dbdb8343bb61d9480c4b2"
+    },
+    {
+      "path": "docs/FINAL-DELIVERY.md",
+      "bytes": 7098,
+      "sha256": "df9e6e000e144efdec68d90a38f0423b95e9aed26581e239434ca74b52fe8591"
+    },
+    {
+      "path": "docs/FINAL-DELIVERY-ALL.md",
+      "bytes": 16979,
+      "sha256": "7959ec7fef1813afa7cbfd85ff432965bef381fc7b59cd3936297a77f85aea32"
+    },
+    {
+      "path": "cloud-installer/README.md",
+      "bytes": 20772,
+      "sha256": "b303c9f6a726b91bf42de8b228862d1aecab0d52f82c8240320b8c39da6a0313"
+    },
+    {
+      "path": "cloud-installer/VALIDATION.md",
+      "bytes": 101430,
+      "sha256": "d6d57ef01be3063fa4d54038ce9a0879b2764b14a5c57d9d90d838f41dc6cf20"
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "bytes": 20762,
+      "sha256": "5bfa06e3eb02656abdfdd80d6299cff3fd2d2ee5972141ac375d60e403b22e1d"
+    },
+    {
+      "path": "docs/TEACHER-GUIDE.md",
+      "bytes": 15210,
+      "sha256": "7453e6d35c5df684279155de5023d85c9d098bcd0994057ee40b6849b0fd40dd"
+    },
+    {
+      "path": "docs/ONLINE-UPDATES.md",
+      "bytes": 12232,
+      "sha256": "8f75d3bfec0763f9ea7121ed252bf7c36602aebc79588b3f9956881287cef4c9"
+    },
+    {
+      "path": "docs/TEACHER-HOME.md",
+      "bytes": 4018,
+      "sha256": "58a756bb68738d10a7baaeb0fa604a4dc1bb3f9bf81c904e28bb31dc5af7b1f9"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 5890,
+      "sha256": "50abe6fd5298a80a92444f4ee16cc0a6725f0b1c83a7ef4801af5a6352f5fb1c"
+    },
+    {
+      "path": "docs/DATA-MODEL.md",
+      "bytes": 5870,
+      "sha256": "7e92ccf12d9b32e3826d475b523dbc2d63d025006a1fa9e8ec81420932475b10"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "bytes": 3794,
+      "sha256": "03f089f7ef39000f83c707418ad452e4c1055607684f215430a28bb97c453f85"
+    },
+    {
+      "path": "docs/WORKSHOP-PUBLISHING.md",
+      "bytes": 11554,
+      "sha256": "dd89e7fa15a43af36ce8d64f1b9041a3b0cbf037437c9a572e036d89095a9096"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 76548,
+      "sha256": "399b0c6a3e477db5ce701e1bf20e14a7827668f78e27dc84ab7e406acbf68c6f"
+    },
+    {
+      "path": "docs/releases/v0.2.97.md",
+      "bytes": 4475,
+      "sha256": "8847905e8aa1caaefd71d3ce074ea487b741cfd15e7787169a496fd68473d15f"
+    },
+    {
+      "path": "docs/TEACHER-DELETION.md",
+      "bytes": 1464,
+      "sha256": "88136ff0c7b2427967fa0165a4988a465d59641ac340bfaa9bc44beef08e1012"
+    },
+    {
+      "path": "docs/COMMENT-LINKS.md",
+      "bytes": 1027,
+      "sha256": "f2ee5cc5fe1eb8cdddee15d6d031c919c8f90f166c86900ed436c111285d9c61"
+    },
+    {
+      "path": "docs/POST-PINNING.md",
+      "bytes": 916,
+      "sha256": "41eeaea812d05202f7e339f0f76ff1d0545bc48a5e16e761dc6e0c30f817281d"
+    },
+    {
+      "path": "docs/AI-ASSISTANT.md",
+      "bytes": 11379,
+      "sha256": "a14820c71c6653bbfd92079e9ce37851102ffaef05b07dc1f5810ab4bcb62b5f"
+    },
+    {
+      "path": "tools/mypad-mcp.mjs",
+      "bytes": 8658,
+      "sha256": "93c902cddccc7873b6d33594bcae253e0fca2ba981eb50618ebaaae43904e1f0"
+    },
+    {
+      "path": "docs/BOARD-LAYOUTS.md",
+      "bytes": 4310,
+      "sha256": "bf687f52d391fe9fcd3df3732b1ac7406d2e98b7d7ca344e5ec76a6a350e79b8"
+    },
+    {
+      "path": "docs/MAP.md",
+      "bytes": 7772,
+      "sha256": "4658e6c92bf771a8e235f339ea518a91a05ca1966416119d3591b06f54e3406a"
+    },
+    {
+      "path": "docs/BACKGROUND-GALLERY.md",
+      "bytes": 2730,
+      "sha256": "963df9c2c9317c17bb0cf5e8d237329d7ab071f15fc0cc9291072eaf5366730e"
+    },
+    {
+      "path": "docs/POST-TIME.md",
+      "bytes": 1387,
+      "sha256": "6aac455c523942d125f6301487f0817707243cdb5832fad4efb34b8b6e558f24"
+    },
+    {
+      "path": "docs/SECTION-VISIBILITY.md",
+      "bytes": 1624,
+      "sha256": "aa9946e6a86724dd627025d0a95e3cfa8c0865ba2b03cff487bb75b5487cd42d"
+    },
+    {
+      "path": "docs/SAFARI.md",
+      "bytes": 2571,
+      "sha256": "ed50458c597e114ff39357f571241ff20d34bfd48d71cf21bc15796e90a4c93a"
+    },
+    {
+      "path": "docs/WORD-CLOUD-RELIABILITY.md",
+      "bytes": 5816,
+      "sha256": "1eb2e7af78c60f87d4033c8d4bcdbc95de9e9fe3f00f2294a1e6a9186b8460f7"
+    },
+    {
+      "path": "docs/releases/v0.2.97-validation.json",
+      "bytes": 1471,
+      "sha256": "9c09ef7c30163f50d262e10c295fc502e2138b1232650dc8fd4dab015c535fc0"
+    },
+    {
+      "path": "docs/releases/cloud-installer-v0.1.29.md",
+      "bytes": 1627,
+      "sha256": "77f3dfd13d93e9d5951c781c5dca89b1f53dade7597973e47a7564c7ae03363d"
+    },
+    {
+      "path": "docs/releases/cloud-installer-v0.1.29-validation.json",
+      "bytes": 1213,
+      "sha256": "3d88d0868b2fcf5dec39c3ff14bd1614fe222c8813428d60a101e4dc3debe047"
+    },
+    {
+      "path": "docs/releases/cloud-installer-v0.1.29-acceptance.md",
+      "bytes": 1574,
+      "sha256": "24f0486038cc4eca63bc157bf95221092a634654112b9d43da293f4bdb9ac161"
+    },
+    {
+      "path": "docs/releases/v0.2.97-docs-r3-publication.json",
+      "bytes": 21680,
+      "sha256": "92841001cebc842e249884ee15f3e2451cd5afee80014c8584e338084be6b3b6"
+    },
+    {
+      "path": "docs/updates/stable.json",
+      "bytes": 426,
+      "sha256": "a02ca480dbe3d5aaa329a3e6b811563a80af377c9917429e6d709ada4798963e"
+    },
+    {
+      "path": "docs/updates/tool-stable.json",
+      "bytes": 431,
+      "sha256": "e7272f84aef3d54f303c8dbd186ac1282d045e9c72f125341016d7c64ba89082"
+    }
+  ]
+}

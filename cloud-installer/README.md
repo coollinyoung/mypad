@@ -1,5 +1,7 @@
 # MyPad 雲端工具 0.1.31｜使用說明
 
+**[四版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md)**　[PDF 列印版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.pdf) · [HTML 網頁版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.html) · [TXT 純文字版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.txt) · [ZIP 三檔合集](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.zip) · [測試學生分組、移除與還原學生](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)
+
 ## 測試學生獨立分組與移除、還原學生
 
 按「測試學生」再選「測試學生分組」，或從「功能表」的「班級與資料」開啟「學生分組與欄位投稿權限」。選擇正式或測試名單。12 位測試學生可依序、亂數或手動分組，按「選擇測試學生」即可依組別試用，按「返回授課教師」結束。在學生總表按姓名旁的「移除」，核對後再確認。移除正式學生會取消此看板資格及組別，保留帳號、作品與其他看板。在「已移除的學生」按「還原」後，請重新指定組別。測試名單的分組、欄位及移除只影響目前分頁。重新整理、清除練習或正式看板更新後再次進入即重設。
@@ -40,7 +42,7 @@
 
 ## 教師管理學生貼文與討論
 
-[三版本最終交付清單](https://coollinyoung.github.io/mypad/delivery/) · [PDF 列印版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.pdf) · [HTML 網頁版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.html) · [TXT 純文字版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.txt) · [ZIP 三檔合集](https://coollinyoung.github.io/mypad/delivery/MyPad-20261214.zip) · [更改顯示名稱操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99.md) · [教師刪除與還原說明](https://github.com/coollinyoung/mypad/blob/0a6aa9520016ba31f92215d7203b724c86571df8/docs/TEACHER-DELETION.md)
+[更改顯示名稱操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99.md) · [教師刪除與還原說明](https://github.com/coollinyoung/mypad/blob/0a6aa9520016ba31f92215d7203b724c86571df8/docs/TEACHER-DELETION.md)
 
 授課教師與協同教師可按學生貼文上方的垃圾桶，或展開留言，按姓名旁的「刪除留言」或「刪除回覆」。請先核對作者和內容，再按確認視窗中的刪除按鈕。
 

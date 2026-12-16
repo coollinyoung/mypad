@@ -1,6 +1,34 @@
 # MyPad 雲端版 驗收紀錄
 
-## MyPad 雲端版 v0.2.96 · Windows 雲端工具 0.1.27 · 文件修訂 3｜2026-12-15
+## MyPad 雲端版 v0.2.97 · Windows 雲端工具 0.1.28 · 文件修訂 1｜2026-12-16
+
+在「功能表」的「班級與資料」中開啟「學生分組與欄位投稿權限」。等學生登入並加入看板，輸入組數，選「順序分組」或「亂數分組」，按「自動分組」。
+
+36 人分 6 組時，每組 6 人。順序分組依首次加入看板的先後排列。學生總表在姓名旁顯示組別，可手動調整。預設補齊各組專屬欄位。學生只能在自己組和全班共用欄位新增貼文，其他組看不到「＋」。教師仍可在各組投稿。
+
+使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
+
+[三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.28/MyPad-Cloud-Installer-0.1.28-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.97/MyPad-Workshop-v0.2.97-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.97/MyPad-Workshop-v0.2.97-docs-r1.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r1-publication.json)
+
+[AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
+
+每次修改介面與發布前執行 node --test test/account-layout-ui.test.mjs，並執行完整 npm test。使用 Chrome 實測首頁帳號區、目前帳號、更名視窗與看板工具在 320、375、680、681、820、1440 像素的排版，含長姓名、長信箱及放大字級。可見按鈕間距不足 8 像素、互相重疊或超出邊界時須先修正。新增按鈕時一併擴充檢查。
+
+看板自動測試 801 項通過。雲端工具另有 103 項通過。教師部署 ZIP 已核對 35 個檔案。分組測試涵蓋首次加入順序、亂數分配、總表標記及跨組投稿限制。
+
+原 Google 看板從 v0.2.96 第 35 版更新至 v0.2.97 第 36 版。上傳回應中斷後比對已上傳內容並接續原工作。原網址、存取設定、授權範圍與 9 筆課程檔案及資料夾紀錄均一致。原網址回應 HTTP 200，腳本與樣式符合建置檔。
+
+瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+
+Windows 安裝程式 SHA-256
+
+39310544790508f61b2ce0e4fd63b9ff81006c592a0bf9999737ee6cb55e3cc8
+
+更新清單已簽章。安裝程式未加 Windows Authenticode 簽章。
+
+## 歷史紀錄
+
+## MyPad 雲端版 v0.2.96 · Windows 雲端工具 0.1.27 · 文件修訂 1｜2026-12-15
 
 在「我的看板」或「功能表」→「我的帳號」按「更改顯示名稱」，輸入 1 至 20 個字後儲存，也可恢復原名。
 
@@ -8,7 +36,7 @@
 
 使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認原看板也已更新。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
 
-[三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.27/MyPad-Cloud-Installer-0.1.27-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r3.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r3.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r1-publication.json)
+[三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.27/MyPad-Cloud-Installer-0.1.27-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r1.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r1-publication.json)
 
 [AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
 
@@ -25,84 +53,6 @@ Windows 安裝程式 SHA-256
 3819e8c074c0eb7cbce52ea03a43d5494303a3adf9edbae0e54a525749ec40df
 
 更新清單已簽章。安裝程式未加 Windows Authenticode 簽章。
-
-### 文件修訂 3
-
-文件修訂 3 補入文件修訂 2 的 216 項公開回讀與 8 個 Release 附件下載驗收結果。保留帳號按鈕防重疊檢查、PDF、HTML、TXT、ZIP 四種交付清單及程式正式發布時的 132 項公開回讀與 33 個 Release 附件下載紀錄。原程式、安裝檔、部署包、更新通道、網址及資料均保留，教師無須重新安裝。
-
-### 文件修訂 2 公開驗收明細（2026-12-15）
-
-三版文件修訂 2 通過 216 項公開回讀與 8 個 Release 附件下載驗收。216 項包含 180 個 GitHub 檔案及 36 個 GitHub Pages 網址。三站共 12 個 PDF、HTML、TXT、ZIP 清單下載已計入回讀。8 個附件均驗證檔案大小及 SHA-256，原程式的 132 項公開回讀與 33 個附件另外記錄。
-
-#### MyPad 雲端版 v0.2.96 · Windows 雲端工具 0.1.27
-
-- 公開回讀 80 項（GitHub 檔案 64 項、GitHub Pages 16 項），Release 附件下載 4 個。
-- 離線包共 224 個項目，SHA-256 為 053b320cebdf5d59f9dfe0a7e2e7cc8ad9a86ef0dab1f1be6a03f4daeba36f92
-- 文件提交 49f81368abf87c4eaee15a1e94e20e8e1119d334
-- 驗收紀錄提交 8ca2d80d90cd3393f572c5df5d1d59bab7aaac48
-
-- [文件修訂 2 公開驗收 JSON](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r2-publication.json)
-- [MyPad-Workshop-v0.2.96-docs-r2.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r2.zip)
-- [MyPad-Workshop-v0.2.96-docs-r2.zip.sha256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r2.zip.sha256)
-- [工具 Release · MyPad-Workshop-v0.2.96-docs-r2.zip](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.27/MyPad-Workshop-v0.2.96-docs-r2.zip)
-- [工具 Release · MyPad-Workshop-v0.2.96-docs-r2.zip.sha256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.27/MyPad-Workshop-v0.2.96-docs-r2.zip.sha256)
-
-#### MyPad Windows 本機版 v1.0.44
-
-- 公開回讀 68 項（GitHub 檔案 58 項、GitHub Pages 10 項），Release 附件下載 2 個。
-- 離線包共 251 個項目，SHA-256 為 d460af6c972fb924441e23cbca2e6140154a16cadc8d50853ac635abdee975f2
-- 文件提交 df8054faea0d476045cbc14b45bac1a92fca9312
-- 驗收紀錄提交 a3d48e4fa546af7e2b68b650b6ab16c9d2dd029c
-
-- [文件修訂 2 公開驗收 JSON](https://github.com/coollinyoung/mypad-standalone/blob/main/docs/releases/v1.0.44-docs-2-publication.json)
-- [MyPad-Standalone-Guide-1.0.44.docs.2.zip](https://github.com/coollinyoung/mypad-standalone/releases/download/v1.0.44/MyPad-Standalone-Guide-1.0.44.docs.2.zip)
-- [MyPad-Standalone-Guide-1.0.44.docs.2.sha256.txt](https://github.com/coollinyoung/mypad-standalone/releases/download/v1.0.44/MyPad-Standalone-Guide-1.0.44.docs.2.sha256.txt)
-
-#### 板橋國小 MyPad v1.0.26
-
-- 公開回讀 68 項（GitHub 檔案 58 項、GitHub Pages 10 項），Release 附件下載 2 個。
-- 離線包共 208 個項目，SHA-256 為 428529adef648794e544e5873fefdb02b41e971ceb0879e62abd8bc99703370e
-- 文件提交 4d00b389493f93c49d6119b0c03d88f2c3441ca5
-- 驗收紀錄提交 02721b2bffe06d09517fee6327e57b327929f7d7
-
-- [文件修訂 2 公開驗收 JSON](https://github.com/coollinyoung/pcps-mypad-standalone/blob/main/docs/releases/v1.0.26-docs-2-publication.json)
-- [MyPad-PCPS-Guide-1.0.26.docs.2.zip](https://github.com/coollinyoung/pcps-mypad-standalone/releases/download/v1.0.26/MyPad-PCPS-Guide-1.0.26.docs.2.zip)
-- [MyPad-PCPS-Guide-1.0.26.docs.2.sha256.txt](https://github.com/coollinyoung/pcps-mypad-standalone/releases/download/v1.0.26/MyPad-PCPS-Guide-1.0.26.docs.2.sha256.txt)
-
-雲端看板和 Windows 工具兩個 Release 各提供同一份雲端離線包及其校驗檔，兩個單機版各提供自己的一組，共 8 個下載網址。三份不同的完整離線包共 683 個項目。各包內的提示詞、交接手冊、交付清單及原正式驗收 JSON 均與對應 GitHub 文件提交相符。三站同格式清單內容相同，清單 ZIP 內三個檔案與單獨下載的 PDF、HTML、TXT 相符。
-
-三版在 Chromium 與 WebKit 檢查教學首頁、安裝教學及交付清單，寬度為 320、375、680、681、820、1440 像素，亦已驗證複製及剪貼簿不可用時的替代操作。
-
-本節取自封裝後的三份公開驗收紀錄。後續請分開查閱程式發布和文件修訂的證據，無須為補入同一包的最終驗收數字重複封裝。保留原網址及資料，不重裝、不重複部署。海山版等待校方補齊權限，學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
-
-[本版隨包收錄的修訂 2 驗收紀錄](releases/v0.2.96-docs-r2-publication.json)
-
-### 程式發布及本次文件修訂的核對方式
-
-
-### 三版本正式發布後驗收
-
-三版程式於 2026-12-15 正式發布。文件修訂 1 的三份公開驗收紀錄合計 132 項公開回讀（GitHub 檔案 98 項、GitHub Pages 34 項）及 33 個 Release 附件下載，全部通過。三站的 12 個交付清單下載已計入公開回讀。附件依各 Release 的下載網址計數，檔案大小和 SHA-256 均相符。
-
-MyPad 雲端版 v0.2.96 · Windows 雲端工具 0.1.27　50 項公開回讀、19 個 Release 附件（看板 9 個、Windows 工具 10 個）。修訂 1 離線包有 223 個項目。程式提交 5d83748，驗收紀錄提交 656c752。 [正式發布驗收 JSON](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r1-publication.json)
-
-MyPad Windows 本機版 v1.0.44　41 項公開回讀、7 個 Release 附件。修訂 1 離線包有 250 個項目。程式提交 9729b12，驗收紀錄提交 533ed0f。 [正式發布驗收 JSON](https://github.com/coollinyoung/mypad-standalone/blob/main/docs/releases/v1.0.44-publication.json)
-
-板橋國小 MyPad v1.0.26　41 項公開回讀、7 個 Release 附件。修訂 1 離線包有 207 個項目。程式提交 90e2393，驗收紀錄提交 0d6abb4。 [正式發布驗收 JSON](https://github.com/coollinyoung/pcps-mypad-standalone/blob/main/docs/releases/v1.0.26-publication.json)
-
-自動測試共 1,419 項通過（雲端看板 796、雲端工具 103、本機版 258、板橋國小版 262）。三版在 Chrome 與 WebKit 各驗證六種畫面寬度，36 組排版檢查通過。兩個單機版的更名與登入資訊按鈕同寬且上下相隔 14 像素，能分別開啟正確視窗。雲端版的更名與登出按鈕分開顯示。
-
-雲端版以看板 v0.2.95、工具 0.1.26 的版本號查詢正式通道，能取得 v0.2.96 及 0.1.27。下載、簽章、看板快取重驗及最新版辨識通過。原 Google 看板由第 34 版原址更新至第 35 版，HTTP 200，原權限與 9 筆課程檔案及資料夾紀錄均未變動。
-
-本機版 v1.0.43 → v1.0.44、板橋國小版 v1.0.25 → v1.0.26 均以隔離封裝程式驗證。舊版能從正式網址下載，校驗後安裝按鈕可用，重開後可重新驗證快取，新版不重複提示。沒有在教師電腦覆蓋安裝。更新清單已簽章，Windows 安裝程式未加 Authenticode 簽章。
-
-保留原網址與資料。海山國小版等待校方補齊權限，暫不修改、部署或發布。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。未執行實體 iPad 或 Mac 驗收。
-
-以上為正式程式發布時的結果。文件修訂 3 保留原驗收紀錄及修訂 1、2 的下載網址。新離線包與校驗檔另行計數，請查閱下列修訂 3 公開驗收紀錄。比對封裝內容時使用該紀錄中的 documentationCommit。包外校驗碼和驗收紀錄在封裝完成後產生。
-
-[MyPad 雲端版 v0.2.96 · Windows 雲端工具 0.1.27 文件修訂 3 公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r3-publication.json) · [MyPad Windows 本機版 v1.0.44 文件修訂 3 公開驗收](https://github.com/coollinyoung/mypad-standalone/blob/main/docs/releases/v1.0.44-docs-3-publication.json) · [板橋國小 MyPad v1.0.26 文件修訂 3 公開驗收](https://github.com/coollinyoung/pcps-mypad-standalone/blob/main/docs/releases/v1.0.26-docs-3-publication.json)
-
-[本版正式發布驗收 JSON（隨包收錄）](releases/v0.2.96-docs-r1-publication.json)
 
 ## 歷史紀錄
 

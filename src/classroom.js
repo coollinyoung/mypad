@@ -4,6 +4,7 @@
  * 這是名單快照，不會自動授予學生登入資格或回寫 Classroom。
  * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
  */
+import { studentGroupName } from './group-access.js';
 import { requireTeacher, teacherEmail, isTeacher, fail } from './core.js';
 
 export const CLASSROOM_SCOPES = [
@@ -78,6 +79,7 @@ export function classroomRoster(board, identity) {
       const m = board.members.find((m) => teacherEmail(m) === s.email);
       return {
         ...s,
+        ...(board.studentGroups ? { groupName: studentGroupName(board, m || s) } : {}),
         status: m?.status === 'active' ? 'joined' : m?.status === 'removed' ? 'removed' : 'pending',
       };
     }),

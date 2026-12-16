@@ -54,7 +54,7 @@ export function setupClassroom({ api, context, id, digest, launch, handle }) {
       const info = document.createElement('div'),
         name = document.createElement('strong'),
         email = document.createElement('small');
-      name.textContent = student.name;
+      name.textContent = student.name + (saved && student.groupName ? '（' + student.groupName + '）' : '');
       email.textContent = student.email;
       info.append(name, email);
       row.append(info);

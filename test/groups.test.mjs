@@ -78,3 +78,26 @@ test('RPC isolation, lost acknowledgement retry, persistence and student denials
  for(const boardId of ['',blank.boardId]){const call=(method,...args)=>boardId?h.ctx.boardRpc(boardId,method,[token,...args]):h.ctx[method](token,...args),r=call('getStudentGroups');assert.equal(r.ok,true);const create={action:'create',name:'第一組',operationId:id(),baseRevision:r.value.revision};h.failAfterWrite();assert.equal(call('manageStudentGroups',create).ok,false);assert.equal(call('manageStudentGroups',create).value.saved,true);assert.equal(call('getStudentGroups').value.groups.length,1);}
  h.session('student');for(const boardId of ['',blank.boardId])for(const method of ['getStudentGroups','manageStudentGroups']){const result=boardId?h.ctx.boardRpc(boardId,method,[token,{}]):h.ctx[method](token,{});assert.equal(result.error.code,'FORBIDDEN');}
 });
+
+test('雲端 RPC 自動分組一次寫入，舊分頁跨組發文失敗，老師可重新載入總表', () => {
+ const h=harness();h.init();
+ const as=(sub)=>h.session(sub,sub+'@example.test');
+ const owner=as('teacher'), code=h.ctx.getBoard(owner).value.joinCode;
+ for(let i=1;i<=36;i++)assert.ok(h.ctx.joinClass(as('member'+i),code).ok);
+ const token=as('teacher'), before=h.ctx.getStudentGroups(token).value;
+ assert.equal(before.students.length,36);
+ const request={action:'auto',operationId:id(),baseRevision:before.revision,sectionsRevision:before.sectionsRevision,
+   count:6,method:'sequential',joinedCount:36,createSections:true};
+ h.failAfterWrite();
+ assert.equal(h.ctx.manageStudentGroups(token,request).ok,false);
+ const data=h.ctx.manageStudentGroups(token,request);
+ assert.equal(data.ok,true,JSON.stringify(data.error));
+ const saved=h.ctx.getStudentGroups(token).value;
+ assert.equal(saved.groups.length,6);
+ assert.equal(saved.students[0].groupName,'第1組');
+ const second=saved.sections.find(s=>s.groupId===saved.groups[1].id);
+ const s=as('member1');
+ assert.equal(h.ctx.getBoard(s).value.sections.find(a=>a.id===second.id).canPost,false);
+ assert.equal(h.ctx.submitPost(s,post(second.id)).error.code,'GROUP_POST_FORBIDDEN');
+ assert.equal(h.ctx.getStudentGroups(s).error.code,'FORBIDDEN');
+});

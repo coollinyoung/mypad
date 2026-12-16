@@ -1,0 +1,52 @@
+{
+  "version": "0.2.97",
+  "feature": "自動分組、學生總表與欄位投稿權限",
+  "documentationRevision": 1,
+  "date": "2026-12-16",
+  "automatedTestsPassed": 801,
+  "failed": 0,
+  "studentGrouping": {
+    "firstJoinOrder": true,
+    "randomBalanced": true,
+    "groupBadges": true,
+    "serverEnforced": true,
+    "students": 36,
+    "groups": 6
+  },
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.28-x64.exe",
+    "bytes": 127607471,
+    "sha256": "39310544790508f61b2ce0e4fd63b9ff81006c592a0bf9999737ee6cb55e3cc8"
+  },
+  "studentCrossDevice": "skipped",
+  "ilovecoollin": "stopped",
+  "limits": "瀏覽器尺寸測試不代表實體 iPad 或 Mac 驗收。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。",
+  "deployment": {
+    "previous": 35,
+    "current": 36,
+    "unchangedItems": 9,
+    "urlPreserved": true,
+    "accessPreserved": true,
+    "scopesPreserved": true,
+    "http": 200,
+    "browserScriptsMatch": true,
+    "stylesMatch": true,
+    "uploadResumed": true
+  },
+  "teacherPackage": {
+    "version": "0.2.97",
+    "files": 35,
+    "bytes": 18673230,
+    "sha256": "d012534d7aae6f7c7afad1cfffdda05b28cdf8143c08754848cba9ad4e47d4b9",
+    "passed": 801
+  },
+  "tool": {
+    "version": "0.1.28",
+    "passed": 103,
+    "installer": {
+      "name": "MyPad-Cloud-Installer-0.1.28-x64.exe",
+      "bytes": 127607471,
+      "sha256": "39310544790508f61b2ce0e4fd63b9ff81006c592a0bf9999737ee6cb55e3cc8"
+    }
+  }
+}

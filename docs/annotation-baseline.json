@@ -1,8 +1,8 @@
 {
   "edition": "zh-TW-annotated",
-  "sourceVersion": "0.2.96",
+  "sourceVersion": "0.2.100",
   "algorithm": "SHA-256 of Babel program AST without locations/comments/extra",
-  "note": "Release v0.2.96. Account button spacing and delivery ZIP inclusion.",
+  "note": "Group restrictions, student roster, practice sessions, collaborative notes and workshop packaging. Checked against the previous v0.2.96 AST baseline and v0.2.99 sources.",
   "files": [
     {
       "path": "src/account-identity-client.js",
@@ -71,8 +71,8 @@
     },
     {
       "path": "src/board-copy.js",
-      "semanticSha256": "51b9797f576ced95298c42e881d7f5b2244c249b22b4f876a05f6c98602e1cc0",
-      "annotatedBytes": 7236
+      "semanticSha256": "51377cffec8f024f7bfd3353d0c9c2786c31ccc7468442d514c9dc28fc959474",
+      "annotatedBytes": 7250
     },
     {
       "path": "src/board-create-client.js",
@@ -106,8 +106,8 @@
     },
     {
       "path": "src/classroom-client.js",
-      "semanticSha256": "bfd8c0f3c404dc3feb1c592345d21218dc92e8ec95c9f04f29879c0d90a477dd",
-      "annotatedBytes": 10197
+      "semanticSha256": "729f18f197ed726ef933a55afefe2596adf53f7a3fb7a2d60a290d6c5a0ba3a5",
+      "annotatedBytes": 10269
     },
     {
       "path": "src/classroom.gs",
@@ -116,13 +116,13 @@
     },
     {
       "path": "src/classroom.js",
-      "semanticSha256": "2b755e1212b8645085d54b49a1747652fded90b157fc5020a3d378d2a5d986f9",
-      "annotatedBytes": 6021
+      "semanticSha256": "b449baae0cc52ff0ef2877c15c25b02f92174c3af6873f3a5a5e131dbd2842ad",
+      "annotatedBytes": 6163
     },
     {
       "path": "src/client.js",
-      "semanticSha256": "55fed13b7aed36ed8b3710364a6066da5ae25aae9eb902e3672a62fa5ffe1d58",
-      "annotatedBytes": 94146
+      "semanticSha256": "0409581dc7d9901d2062563a2c0eb79f63785ce98e105de69ded34a14db7a045",
+      "annotatedBytes": 96345
     },
     {
       "path": "src/cloud-polling.js",
@@ -151,13 +151,13 @@
     },
     {
       "path": "src/copying.js",
-      "semanticSha256": "23594e01d50b5c840e269f5021bec5caa13546fd92da4cee20b08d1caba6dc52",
-      "annotatedBytes": 9555
+      "semanticSha256": "68acd05298ee4bfe8162a99f8d94a6f451e4d02f8bc0eb60a88e7f34ef246329",
+      "annotatedBytes": 9656
     },
     {
       "path": "src/core.js",
-      "semanticSha256": "93b03f203b2052f4e26bc19c86d5510f6e14c615355e8c8c9578a402e0d6bfcb",
-      "annotatedBytes": 69069
+      "semanticSha256": "25e2b779ff05a0ff9ff417f9dd52967d88504e154c8f9ffce6608fb4c0254309",
+      "annotatedBytes": 71270
     },
     {
       "path": "src/course-archive.js",
@@ -176,8 +176,8 @@
     },
     {
       "path": "src/course-package.js",
-      "semanticSha256": "60d68c01b4846afc8e8236def51f6e713a7bcb372505fbb24dfd7ac0fe03aba9",
-      "annotatedBytes": 13747
+      "semanticSha256": "09767df3004c68760d1cb575c702bc6e62343db1cb57ab5f6d87a57da3b37397",
+      "annotatedBytes": 14035
     },
     {
       "path": "src/crypto.js",
@@ -186,8 +186,8 @@
     },
     {
       "path": "src/feature-settings.js",
-      "semanticSha256": "4fdbdeddc249fbde7b5193db051b996046d9d69c85e6885369af5270bec045c3",
-      "annotatedBytes": 3405
+      "semanticSha256": "f72c14c36eea8ed0e6ab840e72a8bf3f8ace712c2978c4c5b96b512034dbc91d",
+      "annotatedBytes": 3667
     },
     {
       "path": "src/fullscreen.js",
@@ -196,13 +196,13 @@
     },
     {
       "path": "src/group-access.js",
-      "semanticSha256": "ea30147a75a1ba14b7a1c69d1e93b61a0272eb0d65b6ad64f05dbe2b8c34777f",
-      "annotatedBytes": 2072
+      "semanticSha256": "d78f3de0de7950daa08c26eda8c739445e602535c0040661bb576f7334695463",
+      "annotatedBytes": 3576
     },
     {
       "path": "src/groups-client.js",
-      "semanticSha256": "d2f6873707453e565b5b6b85ba3e25565fcc811cc15f6fe1b78f2a17a84b93ad",
-      "annotatedBytes": 10587
+      "semanticSha256": "c6297087900782049435e516e98a4761cf9508130d60b202540f10a4824fc676",
+      "annotatedBytes": 21304
     },
     {
       "path": "src/groups.gs",
@@ -211,8 +211,8 @@
     },
     {
       "path": "src/groups.js",
-      "semanticSha256": "118c46f8124196dd0d18223d99f7910fe6dad1a62b82927b1e710864035c5f73",
-      "annotatedBytes": 7013
+      "semanticSha256": "426c359922c881404043e4ffda2bb6a3449a50d9e2c995b9a0c13aa35ca1ea0c",
+      "annotatedBytes": 13772
     },
     {
       "path": "src/hosted-entry.gs",
@@ -251,8 +251,8 @@
     },
     {
       "path": "src/lottery-client.js",
-      "semanticSha256": "52bd213b4c2acb351fd8837987df0b8794e35d1e2b1085f3b52350d63e88e600",
-      "annotatedBytes": 20709
+      "semanticSha256": "56fcd07a04f8be864d320d728bf14e7a2fefdc231651a29316a3166b69fc5668",
+      "annotatedBytes": 20243
     },
     {
       "path": "src/lottery-view.js",
@@ -261,13 +261,13 @@
     },
     {
       "path": "src/lottery.js",
-      "semanticSha256": "6b412e99f1eae517b03ba693900eb086676d961704889d62d5d8ff5cfaf12bfe",
-      "annotatedBytes": 8446
+      "semanticSha256": "748eb468f081dddde41a4b1abe73234b0eb81de981799083c8756b677634eb1d",
+      "annotatedBytes": 8609
     },
     {
       "path": "src/menu-client.js",
-      "semanticSha256": "f998f34ca39bab7accc4e7e7d807ef5ee32af1167972bb6c20e8701766f949af",
-      "annotatedBytes": 9903
+      "semanticSha256": "73cbba33af483c473f04ebf8f25975489f6e61ee8578b412a9e295656668fc98",
+      "annotatedBytes": 10012
     },
     {
       "path": "src/pdf-reader.js",
@@ -281,8 +281,8 @@
     },
     {
       "path": "src/peer-review-client.js",
-      "semanticSha256": "6a5ec0473d5a2241ef161621b29fcabc12f13b8ca364d35b3546ec8094a6b23a",
-      "annotatedBytes": 21085
+      "semanticSha256": "867027cbef5916fa0ea7706a2cc730f63632cef9e7fe28b9149a0e77fa42fbeb",
+      "annotatedBytes": 21136
     },
     {
       "path": "src/peer-review.gs",
@@ -311,8 +311,8 @@
     },
     {
       "path": "src/post-move-client.js",
-      "semanticSha256": "6d6a138ef9d04b49f64c82d3965c885b18deba96a0491523295b91ca8aba5677",
-      "annotatedBytes": 14771
+      "semanticSha256": "93ad925e1dc575057d0176ea5a331fa493e192655576f11cf55a37fe1a312c59",
+      "annotatedBytes": 14810
     },
     {
       "path": "src/post-viewer.js",
@@ -351,8 +351,8 @@
     },
     {
       "path": "src/server.gs",
-      "semanticSha256": "17a44daf4be26471521932bc9d4d771d3ca226322ff9f28c2948297551bc4033",
-      "annotatedBytes": 60788
+      "semanticSha256": "cabbc27e0a2ce8a353f084a11b97e2403c769ce517277ab60cfa0335f0f6c94c",
+      "annotatedBytes": 60789
     },
     {
       "path": "src/share-client.js",
@@ -386,13 +386,13 @@
     },
     {
       "path": "src/sticky-board.js",
-      "semanticSha256": "cc7c368422d4f7f756b87ff227b1f2688dba4a2084a1b6d9b2965afadca73c4f",
-      "annotatedBytes": 7367
+      "semanticSha256": "ff02d7f03b17cd724ff6f2bf95e9210c91ecfe63a36eb763701b9c68e5b10e3f",
+      "annotatedBytes": 10830
     },
     {
       "path": "src/sticky-client.js",
-      "semanticSha256": "8824efa9c4ae01ea9513df2cb8984871148600fff58422ad9e8f9fc0c5184ab9",
-      "annotatedBytes": 22277
+      "semanticSha256": "3889ce647f63874b15d681179f65819b50ea41695028817765d906df6856bad3",
+      "annotatedBytes": 25622
     },
     {
       "path": "src/sticky-layout.js",
@@ -436,8 +436,8 @@
     },
     {
       "path": "src/word-cloud-client.js",
-      "semanticSha256": "74b5d3f70aa8e71adbe20355199610b85fc21dbaf80662b6a455ad9856be4349",
-      "annotatedBytes": 24667
+      "semanticSha256": "a56aabf715bacc01735c79b001592a8655ba78ebea2310087acda5bb4973d905",
+      "annotatedBytes": 24736
     },
     {
       "path": "src/word-cloud-layout.js",
@@ -511,8 +511,8 @@
     },
     {
       "path": "tools/build.mjs",
-      "semanticSha256": "41921fe6d34d2fbd78b19345194502f480d7b02719a968c9b181b87d42612fb8",
-      "annotatedBytes": 6237,
+      "semanticSha256": "c71abcd84d6d3c9b03c0b9cd2595e4959bbd4b46dd08de4f3bd6ecccd66674c7",
+      "annotatedBytes": 6238,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -522,8 +522,8 @@
     },
     {
       "path": "tools/package-workshop.mjs",
-      "semanticSha256": "6184f3f0f9e605a42fc78d44b8250f7dc47c608eef92696c5ef9770988e1c812",
-      "annotatedBytes": 9174
+      "semanticSha256": "2c79044875b98fb457359843243775e85108ca237399a34ae507b4976212ac4b",
+      "annotatedBytes": 10153
     },
     {
       "path": "tools/package.mjs",
@@ -537,8 +537,8 @@
     },
     {
       "path": "tools/teacher-package.mjs",
-      "semanticSha256": "47f119889dc277013fd00cb5d450fbe81e120e7b97508c31102c4a116c7f7dd6",
-      "annotatedBytes": 3985,
+      "semanticSha256": "84ff0845f72c12eed78ae0815bdd52c9f8ae7060d8f962f86912515afc9be345",
+      "annotatedBytes": 3986,
       "releaseMetadataChange": "Version references 0.2.65 to 0.2.66 only"
     },
     {
@@ -685,13 +685,44 @@
       "path": "src/delete-client.js",
       "semanticSha256": "48f114d852da046dee4b3a7f2360c61c2e31ad5dd36536df58663e86fc9b97b9",
       "annotatedBytes": 3350
+    },
+    {
+      "path": "src/student-lab.js",
+      "semanticSha256": "231d39ce96f91f254e44dfe7044b846096e1e2b6daed034edd1c009e1b8eeda6",
+      "annotatedBytes": 13203
+    },
+    {
+      "path": "src/student-lab-client.js",
+      "semanticSha256": "3c9c6eca854f9841ccbc0e01656c70164850c8931f22a23d4bb3a811153ce7da",
+      "annotatedBytes": 5609
     }
   ],
   "changedFromPreviousBaseline": [
+    "src/board-copy.js",
+    "src/classroom-client.js",
+    "src/classroom.js",
+    "src/client.js",
+    "src/copying.js",
+    "src/core.js",
+    "src/course-package.js",
+    "src/feature-settings.js",
+    "src/group-access.js",
+    "src/groups-client.js",
+    "src/groups.js",
+    "src/lottery-client.js",
+    "src/lottery.js",
+    "src/menu-client.js",
+    "src/peer-review-client.js",
+    "src/post-move-client.js",
     "src/server.gs",
+    "src/sticky-board.js",
+    "src/sticky-client.js",
+    "src/word-cloud-client.js",
     "tools/build.mjs",
     "tools/package-workshop.mjs",
-    "tools/teacher-package.mjs"
+    "tools/teacher-package.mjs",
+    "src/student-lab.js",
+    "src/student-lab-client.js"
   ],
   "reviewedFunctionalChanges": [
     "src/boards.gs",

@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.100",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "便利貼多人共貼與分組權限",
+  "cloudInstallerVersion": "0.1.32",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.32-validation.json",
+  "validationReport": "releases/v0.2.100-validation.json",
+  "automatedTests": {
+    "passed": 819,
+    "failed": 0,
+    "executedAt": "2026-12-17T08:23:46.307Z",
+    "googleServices": "mocked"
+  }
+}

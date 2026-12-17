@@ -1,0 +1,37 @@
+{
+  "product": "雲端版",
+  "version": "0.1.32",
+  "toolVersion": "0.1.32",
+  "date": "2026-12-17",
+  "revision": 1,
+  "feature": "便利貼多人共貼與分組權限",
+  "tests": {
+    "Windows": 106
+  },
+  "failed": 0,
+  "installer": {
+    "name": "MyPad-Cloud-Installer-0.1.32-x64.exe",
+    "bytes": 127634770,
+    "sha256": "5779129645753ae0716b302c8c24afd782b871184f1e104287116d5dd2a078c7",
+    "extractedAsarMatched": true,
+    "nsisExecutedOnUserHost": false
+  },
+  "sessions": {
+    "browsers": [
+      "Chrome",
+      "WebKit"
+    ],
+    "roles": [
+      "teacher",
+      "same-group-1",
+      "same-group-2",
+      "other-group"
+    ],
+    "sameGroupConcurrentNotes": true,
+    "permissionChecks": true,
+    "liveStudent": false
+  },
+  "limits": "保留原網址與資料。海山版等待校方補齊權限，學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。",
+  "publication": "https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.100-docs-r1-publication.json",
+  "cloudVersion": "0.2.100"
+}

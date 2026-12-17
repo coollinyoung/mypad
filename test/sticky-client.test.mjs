@@ -75,3 +75,49 @@ test('return after failed save preserves text and keeps whiteboard open',async()
  const s=fixture();await s.ui.open(s.post);s.$('stickyPalette').querySelector('button').click();await tick();s.$('stickyText').value='Do not lose this';s.api=async name=>{if(name==='getStickyBoard')return s.data;throw Error('Offline');};
  s.$('stickyClose').click();await tick();assert.equal(s.$('stickyDialog').open,true);assert.equal(s.$('stickyText').value,'Do not lose this');assert.equal(s.$('stickyForm').hidden,false);
 });
+
+test('教師草稿預設開放，單篇關閉可保存，學生預覽不能操作開關', async () => {
+  const s = fixture(), toggle = s.$('stickyPostSharing');
+  let choice;
+  s.ui.openDraft({ title:'測試', onChange(){}, onSharing(value){choice=value;} });
+  assert.equal(toggle.checked,true);
+  toggle.click();
+  await tick();
+  assert.equal(choice,false);
+  s.ui.reset();
+  s.ui.openDraft({ title:'測試', collaboration:choice, onChange(){} });
+  assert.equal(toggle.checked,false);
+  s.ui.reset();
+  s.board.role='student';
+  s.board.studentView=true;
+  s.data={...s.data,canWrite:false,canConfigure:false};
+  await s.ui.open(s.post);
+  assert.equal(toggle.closest('label').hidden,true);
+  assert.equal(s.$('stickyPalette').hidden,true);
+  toggle.click();
+  await tick();
+  assert.equal(s.calls.filter(x=>x.name==='saveStickyNote').length,0);
+});
+
+test('教師切換共貼時保留選取狀態，關閉後仍可編輯自己的想法', async () => {
+  const s=fixture();
+  s.data={...s.data,canConfigure:true,stickyCollaboration:true,sharingRevision:0};
+  await s.ui.open(s.post);
+  let done;
+  s.api=(name,token,input)=>{
+    assert.equal(name,'saveStickyNote');
+    assert.equal(input.kind,'sharing');
+    assert.equal(input.enabled,false);
+    return new Promise(resolve=>{done=resolve;});
+  };
+  const toggle=s.$('stickyPostSharing');
+  toggle.click();
+  await tick();
+  assert.equal(toggle.checked,false);
+  assert.equal(toggle.disabled,true);
+  done({saved:true,whiteboard:{...s.data,stickyCollaboration:false,revision:2,sharingRevision:1}});
+  await tick();
+  assert.equal(toggle.checked,false);
+  assert.equal(toggle.disabled,false);
+  assert.equal(s.$('stickyPalette').hidden,false);
+});

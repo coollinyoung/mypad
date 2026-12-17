@@ -7,6 +7,7 @@ checkGuides();
 const root=path.resolve(import.meta.dirname,'../..'), out=path.resolve(import.meta.dirname,'../payload');
 await mkdir(out,{recursive:true});
 const version=JSON.parse(await readFile(path.join(root,'package.json'),'utf8')).version;
+// 檔名、類型與原始內容會一起寫入更新檔。後續簽署的是序列化後的確切位元組，重新排版就會改變雜湊。
 const files=[];
 for (const [name,type,file] of [['Code','SERVER_JS','Code.gs'],['Index','HTML','Index.html'],['appsscript','JSON','appsscript.json']]) {
   const source=await readFile(path.join(root,'dist',file),'utf8');

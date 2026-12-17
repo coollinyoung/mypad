@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分享視窗的總控制器
  * 整合連結、班級碼、QR、嵌入、圖片、PDF、CSV、Excel 與附件下載入口。
  * 分享網址以伺服器設定的公開入口為準，不從當前沙盒 iframe 位址拼接，避免多帳號回跳問題。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { createHighlightBadges } from './post-highlights-client.js';
 import { createContentTimestamps } from './content-time.js';
@@ -263,6 +263,7 @@ export function setupSharing({ api, context, handle }) {
     }
   }
   function syncQR() {
+    // 已產生的圖片可能仍帶著上一次的班級代碼。代碼或分享目標改變後，要讓舊下載失效並提示教師重取。
     projection.sync();
     const c = context(),
       embed = !!document.body.dataset.embed,
@@ -340,6 +341,7 @@ export function setupSharing({ api, context, handle }) {
     }[format];
   }
   async function generate() {
+    // 匯出前固定看板快照與格式，避免分批讀取附件時，畫面更新使檔名和貼文資料分屬不同版本。
     const b = snapshot(),
       opts = options(),
       format = $('exportFormat').value,
@@ -591,6 +593,7 @@ export function setupSharing({ api, context, handle }) {
       posts = orderedPosts(b),
       target = $('embedContent');
     const draw = () => {
+      // 嵌入頁面等圖片進入可見範圍才讀取。重繪時須斷開舊的觀察器，也要避免前一次讀取完成後覆蓋新卡片。
       clearEmbed();
       const gen = embedGeneration,
         token = context().token;

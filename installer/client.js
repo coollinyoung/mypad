@@ -2,7 +2,7 @@
  * 【繁體中文註解版】安裝精靈的畫面控制
  * 將 Google 必要手動步驟連到對應頁面，其餘由預設值、JSON 匯入與設定產生器處理。
  * localStorage 保存可恢復的非密鑰進度；刷新後要求重新匯入密鑰是刻意的安全設計。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import {
   VERSION,
@@ -66,6 +66,7 @@ export function startWizard(doc = globalThis.document, win = globalThis.window) 
     win.setTimeout(() => win.URL.revokeObjectURL(url), 1000);
   }
   function clearSecrets() {
+    // 匯入檔案可能仍在非同步讀取。清空畫面時也遞增 importGeneration，避免舊檔案稍後把已清除的密鑰填回來。
     secrets = { clientSecret: '', pickerKey: '' };
     $('clientSecret').value = '';
     $('pickerKey').value = '';
@@ -102,6 +103,7 @@ export function startWizard(doc = globalThis.document, win = globalThis.window) 
     }
   }
   function prepare() {
+    // 設定程式可能包含密鑰，產生前先移除上一次的內容。即使這次驗證失敗，也不能讓使用者誤貼其他專案的程式。
     setup = '';
     $('setupCode').value = '';
     $('setupDetails').hidden = true;

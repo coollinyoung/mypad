@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分享邀請內容的格式化
  * 將看板網址與目前六位數代碼組成可複製文字及 QR 說明。
  * 換碼時重新取用當前資料，不把舊碼永久寫死在按鈕或下載圖片。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { canonicalURL } from './share-data.js';
 
@@ -32,6 +32,7 @@ export function setupShareInvitation({ context, getURL }) {
     button.disabled = true;
   }
   function sync() {
+    // 邀請卡可能含班級代碼，切換帳號、離開教師畫面或進入嵌入模式時先清掉上一張卡片。
     const { board, identity } = context();
     if (board?.role !== 'teacher' || !identity || document.body.dataset.embed) {
       reset();

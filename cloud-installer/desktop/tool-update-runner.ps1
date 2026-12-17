@@ -1,3 +1,4 @@
+# ReadyFile 用於交接程序，ResultFile 記錄安裝進度。兩者分開，避免把工具成功啟動誤判成已安裝新版。
 # 由獨立程序等待原工具正常結束。僅覆蓋安裝，不刪除教師資料或終止其他程序。
 param([int]$ParentId,[string]$Installer,[string]$ExpectedHash,[long]$ExpectedSize,[string]$Executable,[string]$Version,[ValidateSet('currentuser','allusers')][string]$Scope,[string]$ResultFile,[string]$ReadyFile,[string]$Profile='')
 $ErrorActionPreference='Stop'

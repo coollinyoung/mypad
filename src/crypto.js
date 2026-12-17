@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Google ID token 的簽章驗證
  * 先以 Google 公開金鑰驗證 JWT 的 RSA 簽章，再由核心規則核對 audience、issuer、nonce 與有效期限。
  * 只有解開 JWT 的 Base64 並不能證明內容可信；不可省略簽章步驟或把瀏覽器自報的 email 當作權限依據。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Load the RS256 verifier's modules, not unrelated TLS/PKCS/SSH algorithms on every RPC.
 import forge from 'node-forge/lib/forge.js';
@@ -22,6 +22,7 @@ function decode(part) {
  * verifyGoogleJwt：以 Google 公開金鑰驗證 JWT 簽章，拒絕偽造的身分內容。
  */
 export function verifyGoogleJwt(token, jwks, options) {
+  // 驗證簽章和判斷身分聲明是兩個步驟。只有核對了預期的用戶端、時效等條件，才能用於登入。
   if (typeof token !== 'string' || token.length > 16000) fail('LOGIN_INVALID', '登入資料不正確。');
   const parts = token.split('.');
   if (parts.length !== 3) fail('LOGIN_INVALID', '登入格式不正確。');

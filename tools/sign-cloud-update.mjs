@@ -6,6 +6,7 @@ import {UPDATE_KEY} from '../cloud-installer/lib/update-key.mjs';
 import {verifyManifest,verifyBundle} from '../cloud-installer/lib/online-bundles.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const {version}=JSON.parse(await fs.readFile(path.join(root,'package.json'),'utf8'));
+// 這裡取用的是看板負載，版號來自根目錄。Windows 工具另由 sign-tool-update.mjs 依自己的版號簽署。
 const bytes=await fs.readFile(path.join(root,'cloud-installer/payload/bundle.json'));
 const m={schema:1,product:'mypad-cloud',version,minToolVersion:'0.1.3',url:`https://github.com/coollinyoung/mypad/releases/download/v${version}/MyPad-Cloud-Bundle-${version}.json`,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};
 verifyBundle(bytes,m);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 連接與班級選擇畫面
  * 處理額外唯讀授權、分頁班級清單、學生預覽與匯入結果。
  * API 授權失效時重新連接；匯入前顯示目標班級與人數，避免選錯班級。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /**
  * setupClassroom — 處理額外唯讀授權、分頁班級清單、學生預覽與匯入結果。
@@ -177,6 +177,7 @@ export function setupClassroom({ api, context, id, digest, launch, handle }) {
     }
   }
   async function commit() {
+    // 確認前顯示來源班級與預覽人數。切換來源課程後，原先的預覽不能再用於提交。
     if (!pending || !allowed()) return;
     await work(async (token, current) => {
       try {

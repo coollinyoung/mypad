@@ -2,7 +2,7 @@
  * 【繁體中文註解版】YouTube 網址辨識與預覽
  * 接受支援的 YouTube 網址形式並解析影片 ID，產生縮圖與放大播放內容。
  * 只從驗證後的 ID 組合嵌入網址；不可直接把使用者貼上的任意 iframe HTML 放入頁面。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 const HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com']);
@@ -26,6 +26,7 @@ function startSeconds(value) {
  * parseYouTube：辨識支援的 YouTube 網址與影片識別碼，拒絕偽裝網域。
  */
 export function parseYouTube(value) {
+  // 不同分享網址會指向相同影片。先取出受支援的識別碼與開始時間，再獨立產生嵌入網址。
   if (typeof value !== 'string' || value.length > 2048) return null;
   try {
     const raw = value.trim(),

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】大型附件的可續傳上傳與分塊下載
  * 單檔上限由共用規則決定。瀏覽器將資料分塊交給 Apps Script，伺服器再寫入 Drive resumable upload，不將整個 100 MB 檔案塞進一次 RPC。
  * 傳輸進度、擁有者與目的檔案綁定；上傳完成後查核大小與摘要才把附件標為 ready。遇到重試先查詢 Drive 已接受的位移。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /* Private resumable Drive transfer. Session URLs and teacher credentials stay on the server. */
 const MP_CHUNK_BYTES = 4 * 1024 * 1024,
@@ -110,6 +110,7 @@ function acceptTransferResponse_(b, a, r) {
  * probeTransfer_ — 詢問 Drive resumable session 實際收到的位元組範圍，解決網路中斷後不知道上一塊是否成功的情況。
  */
 function probeTransfer_(b, a) {
+  // 連線失敗時 Google 可能已收下這段資料。先查對方確認的進度，才能判斷下一次從哪個位元組開始。
   return acceptTransferResponse_(
     b,
     a,
@@ -226,6 +227,7 @@ function beginAttachmentUpload(token, input) {
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
  */
 function sendTransferChunk_(b, a, offset, bytes) {
+  // 本機已送出的長度不等於遠端已保存的長度。確認回覆後才可更新傳輸紀錄。
   const expected = Math.min(MP_CHUNK_BYTES, a.size - offset);
   if (bytes.length !== expected) MyPadCore.fail('INVALID_FILE', '分段檔案大小不正確。');
   const r = transferFetch_(a.transfer.url, {
@@ -378,6 +380,7 @@ function importDriveAttachmentChunk(token, input) {
  * readableAttachment_：核對附件所屬貼文的可見性與下載資格。
  */
 function readableAttachment_(identity, postId, assetId) {
+  // 分段下載也必須檢查當下是否能閱讀原貼文，不能把知道附件 ID 視為持有下載權。
   const b = readBoard_(),
     post = b.posts.find((p) => p.id === postId);
   if (

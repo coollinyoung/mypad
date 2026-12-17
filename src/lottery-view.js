@@ -2,9 +2,10 @@
  * 【繁體中文註解版】抽籤圓盤與外圈方塊動畫
  * 根據已決定的中籤者計算旋轉或亮框停靠位置。
  * 此模組負責視覺回饋，不存取 Drive，也不授予學生抽籤管理權限。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 export function wheelTarget(rotation, index, count) {
+  // 畫面轉動角度來自抽中項目在候選清單的位置。調整繪製起始角度時須同步校正指針。
   const target = (360 - ((index + 0.5) * 360) / count) % 360;
   return rotation + 5 * 360 + ((target - (rotation % 360) + 360) % 360);
 }

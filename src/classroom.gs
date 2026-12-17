@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 唯讀 OAuth 與班級讀取
  * 使用目前教師的授權列出授課班級，重新驗證該教師是選定班級的教師後才讀取名單。
  * 短期授權及匯入快照綁定 session、帳號與看板；不向前端傳回 token。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /* Optional, read-only Classroom integration. OAuth tokens stay in expiring
  * server cache; the browser receives only teacher-authorized course/roster data. */
@@ -122,6 +122,7 @@ function listClassroomCourses(token, pageToken) {
  * previewClassroomRoster：載入選定班級的學生供確認，尚不寫入 MyPad 名單。
  */
 function previewClassroomRoster(token, courseId) {
+  // 先讓教師預覽來源班級與名單。預覽成功不代表已匯入，也不會讓學生直接取得看板投稿權。
   return rpc_(() => {
     const identity = classroomTeacher_(token),
       grant = classroomGrant_(token, identity);
@@ -191,6 +192,7 @@ function previewClassroomRoster(token, courseId) {
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
  */
 function importClassroomRoster(token, input) {
+  // 匯入名單與實際加入的成員有不同生命週期。只修改 MyPad 端資料，不回寫來源班級名單。
   return rpc_(() => {
     const identity = session_(token);
     return locked_(() => {

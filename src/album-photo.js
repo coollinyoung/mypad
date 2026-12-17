@@ -2,7 +2,7 @@
  * 【繁體中文註解版】相片加入前的方向與大小處理
  * 使用瀏覽器圖片能力處理相片，轉成可上傳的 Blob，供相片集顯示與保存。
  * 記憶體中的預覽 URL 是暫時資源，不是已保存到 Drive 的證明。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // iPad 可能只給副檔名。判斷結果只用來選擇轉檔流程，真正的內容必須通過解碼。
 export function isApplePhoto(file) {
@@ -10,6 +10,7 @@ export function isApplePhoto(file) {
 }
 
 export async function prepareAlbumPhoto(file) {
+  // 上傳前處理照片時須保留方向及比例。若改動輸出尺寸，要一起測試相簿和單張附件的顯示。
   const apple = isApplePhoto(file);
   if ((!apple && !/^image\/(jpeg|png|webp)$/.test(file.type)) || !file.size || file.size > 100 * 1024 * 1024)
     throw Error('請選擇 100 MB 以內的 JPG、PNG、WebP 或 HEIC／HEIF 照片。');

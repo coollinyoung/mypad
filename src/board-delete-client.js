@@ -2,7 +2,7 @@
  * 【繁體中文註解版】看板刪除與還原的確認介面
  * 顯示刪除後無法進入的影響，使用者確認後才送出管理請求；取消不送出刪除。
  * 看板軟刪除仍保留資料供還原，服務端會檢查管理權限與管理版號。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /**
  * setupBoardDeletion — 顯示刪除後無法進入的影響，使用者確認後才送出管理請求；取消不送出刪除。
@@ -41,6 +41,7 @@ export function setupBoardDeletion({ api, context, id, canManage, onDone, handle
     if (reload) onDone(null);
   }
   async function remove() {
+    // 移入回收區和還原都會使首頁卡片的狀態改變。使用者確認時看到的版本要一併送交服務端核對。
     if (!canManage() || !target || busy) return;
     pending ??= {
       boardId: target.id,

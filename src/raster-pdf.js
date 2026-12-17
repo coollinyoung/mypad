@@ -2,7 +2,7 @@
  * 【繁體中文註解版】把已繪製頁面包裝為 PDF
  * 將點陣頁面與紙張尺寸組成 PDF 結構，供 QR 與看板匯出共用。
  * 畫布像素與 PDF 點數是不同單位，換算要保持長寬比；點陣 PDF 的文字不等同可搜尋文字。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Small PDF 1.4 writer for browser-rendered JPEG pages. No HTML parser or remote fonts.
 export class RasterPDF {
@@ -20,6 +20,7 @@ export class RasterPDF {
     });
   }
   bytes() {
+    // PDF 交叉參照表使用實際位元組偏移。混合文字與影像資料時不能用 JavaScript 字串長度代替。
     if (!this.pages.length) throw Error('PDF 沒有頁面。');
     const chunks = [],
       offsets = [0],

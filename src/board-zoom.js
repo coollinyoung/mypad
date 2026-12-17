@@ -9,6 +9,7 @@ export function zoomPercent(value) {
 export function setupBoardZoom({ board, slider, output, minus, plus, reset, store, refresh }) {
   let percent = zoomPercent(store.get('mypad:board-zoom'));
   function apply(value, save = true) {
+    // 這是看板顯示比例。地圖另有地理縮放層級，不能用這個百分比直接計算圖釘經緯度。
     percent = zoomPercent(value);
     board.style.setProperty('--board-zoom', String(percent / 100));
     slider.value = String(percent);

@@ -3,7 +3,7 @@ import { validMapPin } from './map-pin.js';
  * 【繁體中文註解版】跨教師課程分享資料格式
  * 白名單輸出教學內容及附件描述，排除留言、表情、學生、組別、投票紀錄與文字雲答案。
  * 匯入時重新建立識別碼、作者與班級代碼；不直接採用不可信 JSON 的權限欄位。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Portable teaching content: an allowlist, never a copy of the private board JSON.
 // Account IDs, class membership, comments, likes and activity responses stay behind.
@@ -51,6 +51,7 @@ const bool = (v) => {
  * courseSnapshot — 從教師可讀的看板建立教材白名單；互動與身分欄位不進入可攜格式。
  */
 export function courseSnapshot(board, identity) {
+  // 教材包只帶出允許分享的課程欄位。新增看板屬性時先決定是否可攜，再同步更新驗證與重建流程。
   requireTeacher(board, identity);
   const files = [],
     references = [],
@@ -271,6 +272,7 @@ export function validateCourse(raw) {
  * buildCourseBoard — 將驗證後教材放入新看板骨架，重新編號並歸接收教師管理；附件尚待服務端實際建立。
  */
 export function buildCourseBoard(manifest, source, identity, operationId, title, now) {
+  // 載入後需以目的看板的識別碼重建關聯。新功能若引用其他貼文或附件，需加入對應轉換。
   requireTeacher(source, identity);
   const m = validateCourse(manifest);
   if (!/^[a-f0-9]{64}$/.test(operationId || '')) bad();

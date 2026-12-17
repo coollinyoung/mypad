@@ -2,7 +2,7 @@
  * 【繁體中文註解版】QR 碼圖像與班級代碼的合成
  * 在本機產生 QR，不把班級網址送往第三方 QR 服務；下載時把代碼一併放進圖像。
  * QR 的可掃描邊界與對比須保留；放大外觀不代表可以任意裁切空白邊。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Teacher code is plain text next to the QR; the QR itself only contains the board URL.
 export function qrJoinCode({ board, identity }, embedded = false) {
@@ -20,6 +20,7 @@ export function qrDownloadStamp(context, url, embedded = false) {
  * drawQRPoster：把 QR 與六位數字班級碼繪到同一張下載圖片。
  */
 export function drawQRPoster(qr, code = '') {
+  // 看板網址用於掃碼，班級代碼供現場核對。調整海報排版時要一併檢查有代碼和無代碼兩種輸出。
   if (code && !/^\d{6}$/.test(code)) throw Error('班級代碼尚未載入，請稍後再下載。');
   const canvas = document.createElement('canvas');
   canvas.width = 960;

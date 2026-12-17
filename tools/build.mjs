@@ -70,6 +70,7 @@ const html = (await readFile(path.join(root, 'src/Index.html'), 'utf8'))
       client.outputFiles[0].text
     ).replace(/<\/script/gi, '<\\/script'),
   );
+// Apps Script 的後端檔案依這裡列出的順序合併。增加 .gs 檔案後，要核對 dist/Code.gs 確實包含新的公開入口。
 const server =
   (await readFile(path.join(root, 'src/link-preview.gs'), 'utf8')) + '\n' +
   (await readFile(path.join(root, 'src/hosted-entry.gs'), 'utf8')) +

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器檔案分塊傳輸
  * 將 File 切片、呼叫上傳／匯入 RPC 並顯示進度；下載時合併分塊為 Blob。
  * 重試不能盲目重送整檔，須依服務端已確認的 offset 接續；保留完整性核對及單檔限制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import md5 from 'node-forge/lib/md5.js';
 export const CHUNK_BYTES = 4 * 1024 * 1024;
@@ -34,6 +34,7 @@ export async function fileChecksum(file, check = () => {}) {
  * retry：辨識同一操作的重送，或在允許的傳輸錯誤下重試。
  */
 async function retry(work, check) {
+  // 網路中斷時可能已完成上一段。重送需保留傳輸識別與起始位置，不宜在迴圈內重新建立附件。
   for (let attempt = 0; ; attempt++) {
     check();
     try {
@@ -130,6 +131,7 @@ export async function attachmentBlob(
   assetId,
   { check = () => {}, progress = () => {} } = {},
 ) {
+  // 分段讀取要維持原始順序與長度。只在所有片段到齊後提供完整預覽或下載。
   const info = await retry(() => api('getAttachment', token, postId, assetId), check);
   if (!info.chunked) return new Blob([decode(info.base64)], { type: info.mime });
   if (!Number.isInteger(info.size) || info.size < 1 || info.size > 100 * 1024 * 1024)

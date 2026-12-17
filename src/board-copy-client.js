@@ -2,7 +2,7 @@
  * 【繁體中文註解版】我的看板及整板複製介面
  * 讓老師選擇看板、輸入副本名稱並追蹤分段複製進度。大型附件可能需要多次請求才能完成。
  * 操作重試保留 operationId；畫面不能在伺服器確認所有附件完成之前宣稱副本已可使用。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { setupBoardDeletion } from './board-delete-client.js';
 /**
@@ -79,6 +79,7 @@ export function setupBoardCopies({
     (pending ? $('boardCopyCreate') : $('boardCopyTitleInput')).focus();
   }
   async function copy() {
+    // 複製可能需要等候附件處理。失去回應時要接續同一筆工作，以免多產生一份看板。
     if (!canCopy() || busy) return;
     if (!pending) {
       const title = $('boardCopyTitleInput').value.trim();

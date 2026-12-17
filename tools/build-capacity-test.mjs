@@ -2,7 +2,7 @@
  * 【繁體中文註解版】選用的容量測試工具建置
  * 為開發者組合虛擬使用者測試頁與測試服務；一般 build/package 不會把它當正式入口發布。
  * 僅能在明確安排的測試環境使用，完成後移除測試入口；不要在正式班級執行。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const out = new URL('../artifacts/capacity-reliability-250/', import.meta.url);

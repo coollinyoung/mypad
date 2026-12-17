@@ -2,7 +2,7 @@
  * 【繁體中文註解版】六類背景選項的互動選擇器
  * 將 backgrounds.js 的資料規則轉為按鈕、色票與預覽；回傳選擇值給外觀控制器。
  * 選取後由外觀控制器即時套用並排程自動儲存。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import {
   BACKGROUND_CATEGORIES,
@@ -115,6 +115,7 @@ export function setupBackgroundPicker({ photos, choose }) {
   $('backgroundColor').oninput = () => choose({ type: 'solid', color: $('backgroundColor').value });
   return {
     sync(theme) {
+      // 切換分類只改瀏覽範圍。已選取的背景以實際主題識別碼判斷，不能用縮圖在列表中的位置。
       if (!category) show(theme.type === 'default' ? 'solid' : theme.type);
       const next = options.get(optionKey(theme));
       if (selected !== next) {

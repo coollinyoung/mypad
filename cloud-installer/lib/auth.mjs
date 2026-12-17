@@ -19,6 +19,7 @@ export async function identity(token,fetcher=fetch) {
   if(!r.ok||!value.sub||!value.email||value.email_verified!==true) throw Error('無法確認 Google 已驗證教師帳號。');
   return {sub:value.sub,email:value.email.toLowerCase(),name:value.name || value.email};
 }
+// 一次授權對應一個本機回呼接收器。成功、取消與逾時均須走收尾流程，避免舊回呼影響下一次登入。
 export function authorize(client,open,{fetcher=fetch,timeoutMs=120000,signal}={}) {
   return new Promise((resolve,reject)=>{
     const state=randomBytes(32).toString('hex'), verifier=randomBytes(48).toString('base64url');

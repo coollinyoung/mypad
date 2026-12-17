@@ -8,6 +8,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 import { checkGuides } from '../cloud-installer/tools/check-guides.mjs';
 checkGuides();
+// 教材修訂可獨立於程式版號。核對下載網址時要同時確認教材修訂、目標 Release 及其附件名稱。
 const documentation = JSON.parse(await readFile(path.join(root, 'workshop/documentation-release.json'), 'utf8'));
 const version = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8')).version;
 if (documentation.cloudVersion !== version || !Number.isInteger(documentation.revision) || documentation.revision < 1 ||

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】PDF 翻頁與縮放控制
  * 接收 PDF 載入器並管理頁碼、縮放、畫布與讀取狀態。
  * 快速換頁可能產生交錯繪製，舊的渲染工作必須取消或忽略；關閉時清理文件與畫布。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // One canvas/render task at a time; generation guards discard work after closing
 // or choosing another attachment. The surrounding post viewer owns its Blob URL.
@@ -33,6 +33,7 @@ export function createPdfReader({
     controls.zoom.disabled = !doc;
   }
   async function dispose() {
+    // 翻頁和關閉都可能發生在頁面繪製中。收尾時應處理未完成的工作，防止舊畫面蓋到新文件。
     epoch++;
     renderEpoch++;
     renderTask?.cancel();

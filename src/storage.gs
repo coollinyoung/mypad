@@ -2,7 +2,7 @@
  * 【繁體中文註解版】每個看板獨立 Drive 資料夾、附件複製與舊資料遷移
  * Drive 檔案 ID 才是檔案身分；資料夾名稱只是方便老師辨識的顯示名稱。Script Properties 保存看板對應的資料夾與 board.json ID。
  * 大型複製分段完成並保存進度；新檔案驗證完成才切換引用。遷移失敗時保留原資料，不以刪除來源換取成功。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Board-owned storage v2. Legacy files are retained; active pointers change only after verification.
 const MP_STORAGE_PREFIX = 'MYPAD_STORAGE_V2_';
@@ -165,6 +165,7 @@ function storageWrite_(id, board) {
  * storagePrepare_ — 建立可恢復的複製／遷移計畫，記錄來源與目標檔案 ID。附件必須已完成上傳；尚未完成的傳輸不能當作可複製教材。
  */
 function storagePrepare_(id, state, board) {
+  // 移轉前保留原資料位置與進度。複製期間仍可能中斷，不能提早改變正式看板的讀取來源。
   storageCreate_({
     id: state.targetDataId,
     name: 'board.json',
@@ -234,6 +235,7 @@ function storageCopyFile_(item, folderId) {
  * storageAdvance_ — 在每次執行的時間與件數上限內前進一段，並保存已完成進度。Apps Script 執行時間有限，呼叫端可用相同操作再續跑。
  */
 function storageAdvance_(id, state) {
+  // 一次只推進部分工作。重新接續要先檢查已處理的附件，避免超時後再建立一份相同檔案。
   const location = storageMeta_(state.targetDataId);
   if (!(location.parents || []).includes(state.folderId))
     MyPadCore.fail('STORAGE_CONFLICT', '新看板資料檔不在指定資料夾，未切換。');
@@ -303,6 +305,7 @@ function storageAdvance_(id, state) {
  * storageFinishMigration_ — 完成前再次確認原資料摘要未變；只有新附件與資料全部驗證後才切換看板指標，避免遷移期間的新作品遺失。
  */
 function storageFinishMigration_(id, state, board) {
+  // 核對完成才切換資料來源。若恢復原工作，要區分尚在複製和已切換但回應遺失的狀態。
   const p = PropertiesService.getScriptProperties(),
     current = id
       ? JSON.parse(p.getProperty(MP_BOARD_META_PREFIX + id)).dataId
@@ -491,6 +494,7 @@ function storageCanonical_(value) {
  * verifyMyPadFolders — 檢查各看板資料夾與附件歸屬，確認獨立看板不共用同一份實體附件。這是檢核工具，不是刪除工具。
  */
 function verifyMyPadFolders() {
+  // 資料夾名稱可以改動或重複。確認移轉結果時要核對檔案內容與實際引用，不能只比較名稱。
   const active = Session.getActiveUser().getEmail();
   if (!active || active !== Session.getEffectiveUser().getEmail())
     throw Error('請由專案擁有者在 Apps Script 編輯器執行。');

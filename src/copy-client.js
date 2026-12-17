@@ -2,7 +2,7 @@
  * 【繁體中文註解版】欄位及貼文複製按鈕的介面流程
  * 以原資料版號及 operationId 呼叫 copyItem，保存後重新讀取看板。
  * 確認可操作角色與忙碌狀態只是使用體驗，最終仍由服務端規則把關。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { mayPostToSection } from './group-access.js';
 /**
@@ -62,6 +62,7 @@ export function setupCopying({ context, api, id, apply, refresh, tell, handle, s
     sync();
   }
   async function commit() {
+    // 複製操作使用來源與目標兩組識別碼。若目標欄位在確認期間發生變動，仍須以最新權限為準。
     if (busy || !pending) return;
     const { token, identity: person } = context(),
       input = pending,

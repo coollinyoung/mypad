@@ -3,6 +3,7 @@
  * 再查快取；不把私人 Drive 改為公開，也不把教師 token 傳給外部網站。
  */
 function getLinkPreview(token, postId, url, commentId) {
+  // 預覽只處理已獲准閱讀的貼文或留言所含網址。新增網址來源時也要沿用可見性檢查。
   return rpc_(() => {
     const identity = session_(token), b = readBoard_(), post = b.posts.find(p => p.id === postId);
     if (!post || !MyPadCore.canReadPost(b, identity, post) || !MyPadCore.hasPreviewLink(post, url, commentId))

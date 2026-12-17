@@ -23,6 +23,7 @@ export function createCloudPolling({
     }
   }
   function schedule() {
+    // 文字雲有自己的更新節奏。重排計時器時須避免與看板輪詢一起堆積請求。
     clear();
     if (!enabled()) {
       stopped = true;

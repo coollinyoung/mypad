@@ -24,6 +24,7 @@ async function launch(exe,args,spawnProcess=spawn,graceMs=1200){
     }catch(error){finish(error);}
   });
 }
+// 部署已完成但瀏覽器可能無法啟動。此處的錯誤應允許重試開啟原網址，無須再跑一遍更新。
 async function openBoard({url,accountId,userData,env=process.env,io=fs,spawnProcess=spawn,graceMs=1200}){
   const href=boardUrl(url);
   if(typeof accountId!=='string'||!accountId.trim()||!path.isAbsolute(userData))throw Error('請先連接原教師 Google 帳號。');

@@ -40,6 +40,7 @@ function requireAccount(){if(!session?.account)throw Error('請先登入 Google�
 const targetKey=()=> 'target-'+createHash('sha256').update(requireAccount().sub).digest('hex');
 // 只讀取正式部署對應的不可變版本；本機負載版本不代表老師的看板已更新。
 async function inspectTarget(target,reconcile=false){
+  // 檢查更新時同時核對專案與部署。已下載的版本只代表可用來源，不能用來推定教師目前的正式版本。
   const meta=await engine.owned(target.scriptId,requireAccount());
   const deployment=await google.deployment(target.scriptId,target.deploymentId),web=model.entry(deployment);
   if(!deployment.deploymentConfig.versionNumber)throw Error('請選擇正式 /exec 看板。');
@@ -57,6 +58,7 @@ async function targetPending(target){
 }
 // 接續舊工作時使用該工作原先核對的版本，避免新下載改變進行中的安裝。
 async function selectJobBundle(job){
+  // 接續舊工作時依工作記錄選擇程式包，避免把新版內容誤套到先前的部署階段。
   try{engine.bundle=job.bundleVersion===packagedBundle.version?packagedBundle:await online.load(job.bundleVersion);return;}catch{}
   // 覆蓋安裝新工具後，舊 EXE 的內附負載可能已不存在；一般更新已有 DPAPI 保護的完整原稿與目標稿。
   // 只從完整且指紋相符的原工作恢復，不能改用新版本替換未完成工作。
@@ -100,6 +102,7 @@ const actions={
   async contactMaker(){await operations.launch(shell.openExternal('mailto:coollinyoung@gmail.com'));},
   state,
   async checkOnline(){
+    // Windows 工具與雲端看板各有自己的版本線。兩者的下載狀態和正式部署狀態需分開顯示。
     if(engine.busy||authBusy)throw Error('請等待目前工作完成。');downloadProgress=null;inspection=null;available=null;toolAvailable=null;toolReady=null;updateNotice='正在檢查更新…';
     try{
       if(toolUpdates){toolAvailable=await toolUpdates.check();if(toolAvailable.newer)try{toolReady=await toolUpdates.verifyCached(toolAvailable.envelope);}catch{}}
@@ -147,6 +150,7 @@ const actions={
     await vault.put(targetKey(),target);inspection=null;updateNotice='已記住原看板。請按「檢查更新」；此步驟沒有更新或重建看板。';return state();
   },
   async quickUpdate(){
+    // 先處理啟動工具，再考慮切換看板。使用者按確認後重讀雲端狀態，避免沿用對話框打開前的結果。
     if(toolAvailable?.newer)return actions.installToolUpdate();
     const target=await vault.get(targetKey());if(!target)throw Error('請先選擇一次原看板。');
     if(!inspection||inspection.scriptId!==target.scriptId||inspection.deploymentId!==target.deploymentId)throw Error('請先按「檢查更新」，確認原看板版本。');
@@ -166,6 +170,7 @@ const actions={
     return actions.update(target);
   },
   async installToolUpdate(){
+    // 升級 Windows 工具不應建立新看板。交給外部更新程序前要核對快取檔並保留目前的本機設定。
     if(!app.isPackaged||!toolAvailable?.newer||!toolReady)throw Error('請先下載並驗證新版 Windows 工具。');
     if(engine.busy||authBusy)throw Error('請等待目前工作完成。');
     const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新 Windows 雲端工具',message:'安裝工具 '+toolAvailable.manifest.version+' 並重新開啟？',detail:'先備份本機加密授權與工作紀錄，再覆蓋安裝。原 Google 看板、網址與課程不變；重新開啟後會自動檢查雲端看板是否也需要更新。'});

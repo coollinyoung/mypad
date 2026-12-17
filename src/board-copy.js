@@ -2,7 +2,7 @@
  * 【繁體中文註解版】新空白牆與整板複製的資料轉換
  * 先在記憶體建立新看板結構、重編欄位與貼文 ID，之後交給 storage.gs 複製真正檔案。
  * 只複製教學內容與設定；學生名單、投票紀錄、文字雲答案及抽籤歷史不沿用。這裡暫留的來源 fileId 不得直接對外發布。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { normalizeBoardLayout, normalizeBoardFont } from './backgrounds.js';
 import { cloneStickyNotes } from './sticky-board.js';
@@ -39,6 +39,7 @@ export function boardCopyInput(input) {
  * cloneTeachingBoard — 建立副本的教學資料骨架，重新編號並清除班級互動紀錄；這一步還沒有複製 Drive 二進位檔，storage.gs 驗證實體副本後才能發布。
  */
 export function cloneTeachingBoard(source, identity, raw, now) {
+  // 複製後須重新建立物件之間的引用。增加新資源類型時同時檢查欄位、貼文、附件及便利貼的識別碼。
   checkBoard(source);
   requireTeacher(source, identity);
   const input = boardCopyInput(raw);
@@ -174,6 +175,7 @@ export function cloneTeachingBoard(source, identity, raw, now) {
  * createBlankTeachingBoard — 沿用資料擁有者建立全新結構，再清空說明並留下單一新欄位。若由協同教師建立，僅將這位建立者帶入新板教師名單。
  */
 export function createBlankTeachingBoard(source, identity, raw, now) {
+  // 空白看板與複製看板的資料來源不同。新增預設值時，請檢查是否會意外帶入來源班級的學生或作品。
   requireTeacher(source, identity);
   const input = boardCopyInput({ ...raw, baseVersion: 1 });
   const next = createBoard({ sub: source.ownerSub, email: source.ownerEmail }, now);

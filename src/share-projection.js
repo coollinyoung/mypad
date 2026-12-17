@@ -2,7 +2,7 @@
  * 【繁體中文註解版】QR 中央視窗與滿版投影
  * 放大 QR 和六位數代碼，並管理全螢幕、視窗關閉與焦點還原。
  * 投影只是分享方式，進入看板後仍須完成 Google 登入及班級資格檢查。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { qrJoinCode } from './share-qr.js';
 
@@ -54,6 +54,7 @@ export function setupQRProjection({ context, ready }) {
     if ($('qrProjectionCode').textContent !== current) $('qrProjectionCode').textContent = current;
   }
   async function open() {
+    // 投影前先更新可用狀態，避免沿用開啟分享面板當時的權限或班級代碼。
     sync();
     if (launch.hidden || launch.disabled || dialog.open) return;
     const source = $('qrCanvas');

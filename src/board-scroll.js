@@ -2,7 +2,7 @@
  * 【繁體中文註解版】向右延伸的欄位與橫向捲軸
  * 同步看板寬度與下方捲動控制，讓增加欄位後仍能移到最右側。
  * 這裡處理的是捲動位置與畫面尺寸，不會改變伺服器的欄位排序。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // A native scrollbar stays at the bottom of the window, even with tall posts.
 // Both scroll surfaces use the same pixel range, so dragging never drifts.
@@ -10,6 +10,7 @@ export function setupBoardScroll({ board, dock, track, spacer, previous, next })
   const maximum = () => Math.max(0, board.scrollWidth - board.clientWidth);
   let programmaticTrackPosition = null;
   function followBoard() {
+    // 水平捲動的目標可能隨版面切換而替換，重新綁定時須避免舊容器再控制左右按鈕。
     if (Math.abs(track.scrollLeft - board.scrollLeft) > 0.5) {
       track.scrollLeft = board.scrollLeft;
       programmaticTrackPosition = track.scrollLeft;

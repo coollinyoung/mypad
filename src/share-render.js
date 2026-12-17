@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分享圖片與 PDF 的畫面排版
  * 依紙張、方向與講義／投影片選項產生可下載的視覺內容。
  * 大量內容需要分頁，輸出前要等需要的圖片載入；純資料匯出請看 share-data.js。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { highlightLabels } from './post-highlights.js';
 import { formatContentTime } from './content-time.js';
@@ -115,6 +115,7 @@ async function loadImage(blob) {
 /**
  * renderPages：依頁面大小與方向將內容排成匯出頁。
  */
+// 分頁由內容實際占用的高度決定。調整字級或附件尺寸時，量測和繪製要一起修改，避免頁尾內容被裁切。
 export async function* renderPages(b, opts = {}, getAsset = async () => null, check = () => {}) {
   await document.fonts.ready;
   const [pw, ph] = paperSize(opts.paper, opts.landscape),

@@ -47,6 +47,7 @@ function configureHostedEntry_(expectedWebAppUrl, appUrl, callbackUrl) {
  * 保留舊入口屬性供復原，但 google 模式不使用它們。重跑亦不會建立新看板。
  */
 function configureGoogleOnlyEntry_(expectedWebAppUrl) {
+  // 目前正式雲端入口沿用教師自己的部署。調整舊版外部入口設定時，要保留這條直接登入路徑。
   const active = Session.getActiveUser().getEmail(),
     effective = Session.getEffectiveUser().getEmail(),
     p = PropertiesService.getScriptProperties();

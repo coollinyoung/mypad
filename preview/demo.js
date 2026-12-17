@@ -255,6 +255,7 @@ window.MYPAD_DEMO = {
     return identity;
   },
   async dispatch(name, args) {
+    // 新增看板操作時，先對照正式端同名 API 的參數和回傳格式。這裡只模擬互動，涉及授權和持久化的行為另行驗證。
     await new Promise((r) => setTimeout(r, 120));
     if (
       demoBoards.get(demoBoardId)?.deleted &&

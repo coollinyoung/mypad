@@ -16,6 +16,7 @@ async function matchingUpdates(vault,account,target){
 const unfinished=j=>!['complete','rolled-back'].includes(j.phase);
 const conflict='原部署與工作紀錄不符。已停止更新，保留原看板及備份。請先核對「工作與版本復原」。';
 
+// 本機紀錄可能比已發布版本落後。依部署設定、實際內容摘要與已知工作交叉核對，不能只看版號就結案。
 async function reconcileUpdates({vault,account,target,deployment,files,model,google,bundle}){
   const jobs=await matchingUpdates(vault,account,target);
   const pending=jobs.filter(unfinished);

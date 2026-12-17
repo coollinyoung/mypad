@@ -5,6 +5,7 @@
  */
 import {clone,withWeb} from './model.mjs';
 export function bootstrapFiles(bundle,job,envelope=null) {
+  // 首次安裝要先取得可回跳的部署位置。暫時的啟動內容與最後交付教師的完整程式包分開組裝。
   const files=withWeb(bundle,'MYSELF'), code=files.find(f=>f.name==='Code');
   const target='function doGet(e) {';
   if(code.source.split(target).length!==2) throw Error('無法辨識 MyPad 啟動函式，停止產生安裝頁。');

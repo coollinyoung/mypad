@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文置頂與教師推薦標記
  * 置頂是穩定分組，維持原本相對順序；取消置頂即可回到保存的排序。
  * 標記版號與貼文編輯版號分開，避免教師推薦干擾作者修改內容。權限寫入在核心規則再次檢查。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Stable partition: pins float above ordinary posts without overwriting their
 // saved order. Unpinning therefore restores the post to its original position.
@@ -19,6 +19,7 @@ export function highlightRevision(post) {
  * highlightLabels：把置頂與推薦狀態轉成顯示名稱。
  */
 export function highlightLabels(post) {
+  // 徽章是貼文狀態的顯示結果。增加標示時仍須讓排序規則只依適用的置頂狀態運作。
   return [post.pinned === true ? '置頂' : '', post.recommended === true ? '教師推薦' : ''].filter(
     Boolean,
   );

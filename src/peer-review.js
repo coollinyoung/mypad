@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同儕互評的任務與回饋規則
  * 教師指定個人或小組及受評作品，略過自己或組員作品；回饋可見範圍限定教師、受派者與設定允許的作品作者。
  * 小組成員在派發時保存快照。服務端檢查參與資格、活動開關與時間；操作憑據避免重送重複寫入，課程分享及複製不帶走私人互評。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { postVisibleAt } from './post-time.js';
 import { activityWindow, requireActivityTime } from './activity-time.js';
@@ -146,6 +146,7 @@ export function peerReviewState(board, identity) {
  * studentPeerReviewState：建立學生可見的互評狀態，依受派資格與作者可見設定過濾。
  */
 export function studentPeerReviewState(board, identity) {
+  // 教師切換到學生預覽時只需要活動開關及看板版本，勿將教師可見的任務明細帶進預覽畫面。
   requireStudentPreview(board, identity);
   return {
     role: 'student',
@@ -282,6 +283,8 @@ export function setPeerReviewOpen(board, identity, input) {
  * submitPeerReview — 先核對學生是任務成員，再核對重送憑據、開關、時間及版號，只有有效的新送出才更新回饋。
  */
 export function submitPeerReview(board, identity, input, now) {
+  // 同一任務可能由組員在不同裝置作答。先核對受派身分，再用操作紀錄辨認重送，
+  // 新回饋才需要比對任務版本，避免後送出的舊表單覆蓋同組已完成的內容。
   requireMember(board, identity);
   operation(input);
   const a = locate(board, input),

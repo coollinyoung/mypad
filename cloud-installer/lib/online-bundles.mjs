@@ -26,6 +26,7 @@ export function verifyManifest(envelope,key,toolVersion){
 }
 
 export function verifyBundle(bytes,m){
+  // 簽章驗證清單來源，雜湊驗證實際下載內容。讀取舊快取也必須重新檢查兩者的對應。
   if(bytes.length!==m.bytes||createHash('sha256').update(bytes).digest('hex')!==m.sha256)throw Error('更新檔案不完整或內容已變更。');
   const b=JSON.parse(bytes.toString('utf8'));
   const expected={Code:'SERVER_JS',Index:'HTML',appsscript:'JSON'};

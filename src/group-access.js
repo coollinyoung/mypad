@@ -2,7 +2,7 @@
  * 【繁體中文註解版】學生分組與欄位投稿資格
  * 可信身分以正規化 Email 或 sub 對應分組。未指定組別的欄位開放全班；受限欄位只允許指定組員，教師另由呼叫者判定。
  * 公開 canPost 僅輔助介面；服務端每次寫入仍重查資格。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { clientWindow } from './activity-time.js';
 // Shared permission primitives. Assignments are private; clients receive only
@@ -44,6 +44,7 @@ export function matchingGroup(groups, name) {
   return matches.length === 1 ? matches[0] : null;
 }
 export function postingGroup(board, section) {
+  // 既有看板可能透過欄名對應組別。調整比對順序前須測試明確指定、全班共用及舊欄名三種情況。
   if (section.postingGroupId !== undefined) return section.postingGroupId;
   return matchingGroup(board.studentGroups?.groups || [], section.name)?.id || null;
 }
@@ -52,6 +53,7 @@ export function studentGroupName(board, person) {
   return (board.studentGroups?.groups || []).find(g => g.id === id)?.name || '';
 }
 export function sectionGroupAllowed(board, identity, sectionId, teacher = false) {
+  // 找不到目標欄位時直接拒絕。限制欄位還要確認組別仍存在，避免已刪除的舊識別碼繼續生效。
   const section = board.sections.find((s) => s.id === sectionId);
   if (!section) return false;
   const groupId = postingGroup(board, section);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】相片集選取、預覽與排序介面
  * 把多張圖片加入同一篇貼文，處理拖曳順序、刪除草稿圖片與張數提示。
  * 此處修改的是編輯草稿，發布成功後才成為所有學生可見的正式內容。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { albumPhotos } from './photo-album.js';
 
@@ -145,6 +145,7 @@ export function setupAlbums({ context, fileURL, download, handle, onOpen }) {
       selected.set(post.id, photos[index].id);
     }
     async function load() {
+      // 相簿載入可能比切換貼文慢。套用影像前須確認仍是同一項目，離開後釋放不再使用的預覽。
       const seq = ++request,
         token = context().token;
       labels();
@@ -200,6 +201,7 @@ export function setupAlbums({ context, fileURL, download, handle, onOpen }) {
     return wrap;
   }
   function sync() {
+    // 點開的相簿也會隨看板更新。貼文被移除或權限改變時，舊的照片索引可能已無效。
     const posts = context().board?.posts || [],
       ids = new Set(posts.filter((p) => albumPhotos(p).length).map((p) => p.id));
     for (const key of selected.keys()) if (!ids.has(key)) selected.delete(key);

@@ -1,5 +1,6 @@
 // 只有已驗證的教師可以使用站內助教。生成不持有 Drive 寫入鎖。
 function aiAssistant(token, input) {
+  // 模型呼叫可能耗時。等待生成時不持有看板鎖，回應後須再次確認原教師仍有管理權。
   return rpc_(() => {
     const who = session_(token);
     if (input?.action === 'generate') {
@@ -46,6 +47,7 @@ function aiAssistant(token, input) {
 
 // /exec 的 JSON 入口只接受專用金鑰。先驗證再取得鎖，在鎖內重新檢查撤銷狀態。
 function doPost(e) {
+  // 外部請求依專用金鑰限制看板及動作。請保持與一般瀏覽器的教師 RPC 分開，避免外部工具讀取班級資料。
   const previous = MP_BOARD_CONTEXT;
   const response = rpc_(() => {
     const text = e?.postData?.contents;

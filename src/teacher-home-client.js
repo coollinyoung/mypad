@@ -2,7 +2,7 @@
  * 【繁體中文註解版】師生多課程看板首頁
  * 呈現看板總數、課程卡片、搜尋、分類、新增及刪除還原入口。帳號資訊與課程名稱以文字節點輸出。
  * 身分切換會遞增操作代次，拒絕舊請求回寫；私人背景只在卡片接近可見區時經教師授權讀取，不公開 Drive 檔案。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { filterTeacherBoards } from './teacher-home.js';
 import { backgroundStyle } from './backgrounds.js';
@@ -67,6 +67,7 @@ export function setupTeacherHome({
     queued = [];
   }
   function pump() {
+    // 多個看板封面分批載入。離開首頁後的舊回應不能覆蓋新開啟的課程或其他帳號的首頁。
     while (loading < 2 && queued.length) {
       const { cover, b, run, token } = queued.shift();
       if (!current(run, token) || !cover.isConnected) continue;

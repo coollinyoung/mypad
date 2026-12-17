@@ -2,7 +2,7 @@
  * 【繁體中文註解版】私人課程附件匯出與獨立匯入
  * 教師才能讀取課程快照及分塊附件；匯入建立 preparing 看板，完成所有檔案驗證才設為可用。
  * 傳輸工作與教師及目標板綁定，失敗可接續；不覆寫或刪除目前看板。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Course sharing uses a separate, private staging board. Only the initiating
 // teacher can upload into it; ordinary boardRpc cannot open a preparing board.
@@ -47,6 +47,7 @@ function getCourseFile(token, assetId, offset) {
  * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
  */
 function beginCourseImport(token, input) {
+  // 課程清單先通過驗證，再建立暫存匯入工作。沿用工作識別才能在中斷後接著傳送原教材。
   return rpc_(() => {
     const identity = session_(token),
       source = readBoard_();
@@ -303,6 +304,7 @@ function uploadCourseFile(token, id, key, input) {
  * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
  */
 function finishCourseImport(token, id) {
+  // 最後才將新看板交給授課教師。新增附件類型時要確認完成條件會涵蓋它，避免匯入後出現空白引用。
   return rpc_(() => {
     const identity = session_(token);
     return storageLock_(() => {

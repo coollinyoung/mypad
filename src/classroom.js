@@ -2,7 +2,7 @@
  * 【繁體中文註解版】Classroom 名單的驗證與匯入規則
  * 正規化姓名與 Email，以 Email 去重且限制最多 250 名；保留既有學生及作品。
  * 這是名單快照，不會自動授予學生登入資格或回寫 Classroom。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { studentGroupName } from './group-access.js';
 import { requireTeacher, teacherEmail, isTeacher, fail } from './core.js';
@@ -90,6 +90,7 @@ export function classroomRoster(board, identity) {
  * mergeClassroomRoster：依學生識別資訊合併快照，保留既有作品與未被新快照涵蓋的學生。
  */
 export function mergeClassroomRoster(board, identity, snapshot, input, now) {
+  // 匯入名單是邀請與核對的來源。學生實際進入看板後的身分及加入順序另由成員紀錄管理。
   requireTeacher(board, identity);
   if (
     !input ||

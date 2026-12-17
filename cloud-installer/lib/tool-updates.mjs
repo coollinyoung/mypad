@@ -25,6 +25,7 @@ export class ToolUpdates {
   return{envelope,manifest,newer:compare(manifest.version,this.current)>0};
  }
  async verifyCached(envelope){
+  // 核對的是 Windows 工具安裝檔。雲端教材 ZIP 的檢查屬於 online-bundles.mjs，兩者不可共用驗證結果。
   const m=verifyToolManifest(envelope,this.key),file=path.join(this.directory,m.version,'MyPad-Cloud-Setup.exe');
   if(compare(m.version,this.current)<=0)throw Error('目前已是相同或更新的工具版本。');
   if((await stat(file)).size!==m.bytes||await fileHash(file)!==m.sha256)throw Error('工具安裝檔不完整，請重新下載。');

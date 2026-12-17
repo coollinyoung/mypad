@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文放大閱讀器
  * 將主內容與側邊資訊放在近滿版視窗，支援貼文切換、相片、PDF、影片及留言。
  * 關閉時釋放媒體資源、還原焦點與捲動；在全螢幕看板內開啟時保留外層狀態。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { pinnedFirst } from './post-highlights.js';
 import { sectionPosts } from './board-layout.js';
@@ -208,6 +208,7 @@ export function setupPostViewer({ context, fileURL, download, createPdf, handle 
     }
   }
   function mountCard() {
+    // 放大檢視須保留卡片原有的互動狀態。改動容器時要同步檢查 restoreCard 的還原位置。
     const next = [...$('board').querySelectorAll('.card[data-post-id]')].find(
       (n) => n.dataset.postId === selected,
     );
@@ -222,6 +223,7 @@ export function setupPostViewer({ context, fileURL, download, createPdf, handle 
     content.scrollTop = top;
   }
   function sync() {
+    // 目前貼文可能剛被刪除或到期。切換前後篇應依最新可見清單，不能只沿用舊索引。
     if (!selected) return;
     const p = current();
     if (!p) {

@@ -2,10 +2,11 @@
  * 【繁體中文註解版】文字雲詞頻轉為排版位置
  * 輸入詞彙與出現次數，依權重計算文字大小，再尋找不重疊的位置。
  * 這是呈現層，不能改寫原始答案或參與人數；同詞合併由服務端規則處理。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Deterministic placement with measured text bounds; the full counts remain available in a table.
 export function layoutCloud(terms, measure, width = 1000, height = 560) {
+  // 先放高頻詞，再沿螺旋尋找不重疊的位置。放不下才縮小，仍然放不下的詞計入 omitted，原始統計保留。
   const placed = [],
     ordered = terms
       .slice()

@@ -6,6 +6,7 @@ class Operations {
   get signal(){return this.current?.controller.signal;}
   constructor(request=fetch){this.request=request;}
   async run(action,fn,timeoutMs){
+    // 同一項操作共用取消訊號與完成通知。finally 必須釋放占用並喚醒關閉流程，包含登入逾時的路徑。
     if(this.current)throw Error('目前操作仍在進行，請稍候。');
     const task={action,controller:new AbortController(),writing:false,committing:false};
     let finish;
@@ -22,6 +23,7 @@ class Operations {
     }finally{clearTimeout(timer);this.current=null;finish();}
   }
   stop(message){
+    // 取消停止本機等待，已送出的雲端修改仍可能生效。下次從保存的階段重新核對，不能假設修改已撤回。
     const task=this.current;
     if(!task||task.committing)return false;
     const text=task.action==='login'?'已取消登入，原帳號與看板設定保留。':
@@ -57,6 +59,7 @@ class Operations {
 }
 
 function allowClose(win,dialog,operations){
+  // 關閉要求可能出現在登入、網路寫入或本機提交階段。等待結束時還要確認沒有換成另一項操作。
   let asking=false;
   // 寫入前已保存工作。留短暫時間收尾，再依使用者選擇退出，避免關閉鍵失效。
   const closeAfterSave=async task=>{

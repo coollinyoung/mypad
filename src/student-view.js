@@ -2,7 +2,7 @@
  * 【繁體中文註解版】老師的唯讀學生檢視
  * 切換後讀取專用的學生資料投影，並阻擋寫入 RPC；並沒有登入成某一位真實學生。
  * 切換前後的非同步回應以代次隔離，避免老師畫面較晚回來的資料混入學生檢視。伺服器也會重新核對權限。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // The Google session stays unchanged. Preview reads use a teacher-authorized
 // projection, and all non-read RPCs are blocked until the teacher returns.
@@ -50,6 +50,7 @@ export function createStudentViewAccess(send) {
       generation++;
     },
     async call(name, ...args) {
+      // 唯讀預覽只轉送允許的讀取方法。新增 API 時要確認切換身分前發出的回覆不會套用到新畫面。
       const read = reads.has(name),
         epoch = generation;
       if (active && !read && name !== 'logout')

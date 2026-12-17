@@ -2,7 +2,7 @@
  * 【繁體中文註解版】附件、背景圖片與 Google Picker 的服務端橋接
  * 瀏覽器使用附件的公開 id；真正的 Drive fileId 留在伺服器完整資料內。每次讀檔仍要確認目前身分能讀取對應貼文。
  * 本檔保留小檔／既有匯入路徑；大檔分塊傳輸請接著閱讀 transfers.gs。選取學生自己的 Drive 檔案時使用學生另行授權的 token。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /* Attachments are private teacher-owned files. Every download rechecks post visibility. */
 function uploadBoardBackground(token, input) {
@@ -29,6 +29,7 @@ function uploadBoardBackground(token, input) {
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
  */
 function setBoardAppearance(token, input) {
+  // 外觀和背景檔分開傳送。先確認背景檔可供本看板使用，再以外觀版本處理不同分頁同時修改。
   return rpc_(() => {
     const identity = session_(token);
     return locked_(() => {
@@ -117,6 +118,7 @@ function assetFingerprint_(meta, bytes) {
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
  */
 function saveAsset_(identity, input, bytes, source) {
+  // 檔案可能已寫入 Drive 但瀏覽器未收到回覆。重試時先辨識同一個上傳，再處理新增檔案。
   const meta = MyPadCore.fileMetadata(Object.assign({}, input, { size: bytes.length })),
     fingerprint = assetFingerprint_(meta, bytes);
   return locked_(() => {
@@ -236,6 +238,7 @@ function userDrive_(grant, path) {
  * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
  */
 function importDriveAttachment(token, input) {
+  // 教師看板的儲存空間與登入者挑選的來源檔案可能屬於不同帳號，讀取及保存不能混用授權。
   return rpc_(() => {
     const identity = session_(token),
       b = readBoard_();

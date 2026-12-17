@@ -2,7 +2,7 @@
  * 【繁體中文註解版】教師活動時間管理規則
  * 列出可設定的全班功能、欄位與個別活動，驗證起訖順序、教師資格及獨立版號。
  * 以操作憑據處理斷線重送；學生資料投影不暴露未發布作品或私有互評任務。截止不會刪除作品，也不需要定時寫入 Drive。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { requireTeacher, requireMember, isTeacher, boardSettings, fail } from './core.js';
 import { TIMED_FEATURES, activityWindow } from './activity-time.js';
@@ -55,6 +55,7 @@ export function scheduleTargets(board) {
  * publicSchedules — 只投影此身分可見的時間設定，去除內部操作憑據與不可讀活動識別。
  */
 export function publicSchedules(board, teacher = false) {
+  // 輸出給學生前要保留對應活動的開放狀態，同時留意目標是否屬於目前可見內容。
   const allowed = new Set(Object.keys(TIMED_FEATURES).filter((k) => teacher || k !== 'lottery'));
   for (const s of board.sections) allowed.add('section:' + s.id);
   for (const p of board.posts.filter(

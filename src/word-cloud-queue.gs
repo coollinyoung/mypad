@@ -67,6 +67,7 @@ function cloudJobReply_(job, activity) {
  * 尚未安裝背景工作時沿用原同步寫入，更新舊部署不會悄悄留下無人處理的收件。
  */
 function queueWordCloud(token, rawInput) {
+  // 排隊成功只代表收到答案。瀏覽器應以同一操作識別追蹤收據，直到保存或明確拒絕。
   if (PropertiesService.getScriptProperties().getProperty(CLOUD_WORKER_KEY) !== '1')
     return submitWordCloud(token, rawInput);
   return rpc_(() => {
@@ -116,6 +117,7 @@ function queueWordCloud(token, rawInput) {
 
 /** 呼叫者已持有 Script Lock；單次讀取、最多 250 筆套用、單次 Drive 保存。 */
 function drainCloudBoardLocked_(config, props, values) {
+  // 一批只取同一份資料檔的工作，依收件時間套用。先寫 Drive 再更新收據，才能在部分失敗後安全重試。
   const jobs = Object.entries(values).filter(([k]) => k.startsWith(CLOUD_QUEUE_PREFIX))
     .map(([key, raw]) => ({key, job: JSON.parse(raw)}))
     .filter(({job}) => job.status === 'queued' && job.dataId === config.MYPAD_DATA_ID)

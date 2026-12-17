@@ -2,7 +2,7 @@
  * 【繁體中文註解版】安裝精靈在教師 Apps Script 執行的設定端
  * 只允許教師在自己的編輯器執行。精靈產生的暫存 Setup.gs 呼叫這裡，把設定寫入 Script Properties 並核對私人 Drive 資料夾。
  * 驗證結果只輸出可核對的報告，不能把 client secret 或存取 token 放入紀錄。暫存 Setup.gs 用完須刪除。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Editor-only installer. Trailing underscores prevent google.script.run exposure.
 // Never accept an owner identity, Drive ID or arbitrary property map from a web caller.
@@ -181,6 +181,7 @@ function installerServiceUrl_() {
  * verifyInstallerDeployment_：檢查安裝網址確實對應此程式部署，避免設定到其他看板。
  */
 function verifyInstallerDeployment_(url) {
+  // 核對目標部署屬於本次安裝工作。部署網址可開啟只表示路徑存在，仍須確認回應的部署身分。
   const message =
     '無法確認正式部署屬於這個專案。請先將最新版 Code.gs 儲存並更新原部署，確認使用其 /exec 網址後重試；部署版本不得包含暫存 Setup.gs 的密鑰。';
   if (!validWebUrl_(url)) throw Error(message);

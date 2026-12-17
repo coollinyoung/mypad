@@ -2,7 +2,7 @@
  * 【繁體中文註解版】貼文拖曳排序與跨欄移動
  * 將指標位置轉成目標欄位與插入錨點，再提交貼文版號與全板排序版號。
  * 拖曳期間避免輪詢重建 DOM 破壞操作；學生只取得自己貼文的移動控制。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { pinnedFirst } from './post-highlights.js';
 import { mayPostToSection, groupAllowsPosting } from './group-access.js';
@@ -34,6 +34,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
         (p) => p.sectionId === sectionId && (p.pinned === true) === (pin === true),
       ),
     );
+  // 畫面可能隱藏部分欄位或貼文。目的位置要以識別碼表示，不能直接當成原始陣列索引。
   const plan = (p, targetSectionId, beforePostId = null) => ({
     operationId: id(),
     postId: p.id,
@@ -280,6 +281,7 @@ export function setupPostMovement({ context, api, id, apply, refresh, render, te
     frame = requestAnimationFrame(tick);
   }
   function start(e, card, p) {
+    // 拖曳時記住原始卡片與指標，放開後才提交。取消手勢時要清除標記，避免下一次點擊被當成移動。
     if (
       card.closest('#postViewer') ||
       busy ||

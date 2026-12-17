@@ -2,7 +2,7 @@
  * 【繁體中文註解版】瀏覽器端課程 ZIP 編寫與驗證
  * 以未壓縮條目建立 ZIP，逐片讀取大附件並計算 MD5；匯入先檢查目錄再讀內容。
  * 拒絕未知路徑、重複條目、加密、壓縮及重疊範圍，避免路徑穿越與解壓縮炸彈。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { Zip, ZipPassThrough, strToU8, strFromU8 } from 'fflate';
 import md5 from 'node-forge/lib/md5.js';
@@ -70,6 +70,7 @@ export async function createCourseArchive(
 /**
  * openCourseArchive — 先限制整體容量及 ZIP 條目，再讀 manifest 並對每個檔案比對摘要；只回傳經驗證的 Blob 切片。
  */
+// 清單和附件須視為同一批輸入。檔名能被解析不代表內容完整，每個被引用的檔案都要再核對。
 export async function openCourseArchive(file, { check = () => {}, progress = () => {} } = {}) {
   const invalid = () => {
     throw Error('這不是有效的 MyPad 課程分享包，請選擇原始 .mypad.zip 檔，不要解壓縮後重新壓縮。');

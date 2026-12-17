@@ -1,8 +1,8 @@
 /**
  * 檢查註解與排版是否改變 JavaScript 程式結構。
  * AST（抽象語法樹）會忽略註解、行號與引號排版，仍保留運算子、字串值及控制流程。
- * 基準是 v0.2.67 已審閱的功能發行；舊版的純註解比對結果保留在歷史發布報告。
- * 這次包含可靠保存功能修改，不把本版基準通過說成與 v0.2.66 行為相同。
+ * 比對基準與適用版號由 docs/annotation-baseline.json 提供，實際比對範圍以其中的 files 為準。
+ * 若出現差異，先檢查原始碼是否有意更動，勿為了讓純註解檢查通過而重建基準。
  * 這不是形式化證明，也不涵蓋 HTML/CSS 或 Google 線上行為，仍須搭配 npm test。
  */
 import { readFile } from 'node:fs/promises';
@@ -27,6 +27,7 @@ const omitted = new Set([
  * normalize：移除 AST 的註解與位置資料，留下可比較的程式結構。
  */
 function normalize(value) {
+  // 排除位置與註解時仍保留節點種類和子節點順序，讓條件反轉、漏掉參數或更改運算子的差異能反映在雜湊中。
   if (Array.isArray(value)) return value.map(normalize);
   if (value && typeof value === 'object') {
     return Object.fromEntries(

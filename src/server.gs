@@ -103,6 +103,7 @@ function numericJoinCode_() {
  * regenerateJoinCode — 教師更換班級碼，將新碼與操作憑據一起保存。相同請求重送不能產生第二個新碼，使先前看到的碼立即失效。
  */
 function regenerateJoinCode(token, input) {
+  // 確認視窗開啟後可能已有其他教師換碼。鎖內要核對當時看到的版號，並辨認前次成功但回覆遺失的操作。
   return rpc_(() => {
     const identity = session_(token);
     return locked_(() => {
@@ -154,6 +155,7 @@ function regenerateJoinCode(token, input) {
  * checkJoinCode_ — 檢查班級代碼並限制同一身分短時間內的錯誤嘗試。代碼是加入資格，不是可用來取代 Google 登入的密碼。
  */
 function checkJoinCode_(identity, expected, input) {
+  // 錯誤計數依登入者區分。同一間教室共用網路出口，若以 IP 累計，一人輸錯就可能使全班暫時無法加入。
   const key = 'join-attempts:' + hash_(identity.sub),
     now = now_(),
     previous = jsonCache_(key),
@@ -232,6 +234,7 @@ function authConfig_() {
  * locked_ — 對修改流程取得 Script Lock，將「讀取 → 驗證 → 修改 → 保存」放在同一個臨界區。無論成功或失敗都在 finally 釋放，避免後續課堂操作卡住。
  */
 function locked_(fn) {
+  // 鎖的範圍必須包含讀取、權限檢查與回寫。若把讀取移到鎖外，兩位同學會各自從過期副本寫回。
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1500)) MyPadCore.fail('BUSY', '目前有人正在保存，請稍後重試。');
   try {
@@ -331,6 +334,7 @@ function invalidateSyncCache_(board, config, activityId) {
  * readBoardForSync_ — 輪詢讀取優先使用短期快取，缺失或失效時讀 Drive。快取不是永久資料庫，也不能當作學生取得權限的依據。
  */
 function readBoardForSync_(config) {
+  // epoch 代表這一輪快取。從 Drive 讀取期間若有人寫入，舊讀取結果不能再放進新一輪快取。
   assertBoardActive_();
   const prefix = syncCachePrefix_(config);
   let epoch = null;
@@ -357,6 +361,7 @@ function readBoardForSync_(config) {
  * writeBoard_ — 將修改後的完整看板寫回 Drive，依呼叫選項處理驗證及快取更新。只有寫入確認後才可向使用者回報 saved。
  */
 function writeBoard_(board, config, activityId, timing) {
+  // 這是整份看板的保存點。增加新型態的寫入時，需連同同步快照及相關活動快取一起處理。
   assertBoardActive_();
   const body = JSON.stringify(board);
   if (body.length > MP.MAX_JSON) MyPadCore.fail('PROTOTYPE_LIMIT', '資料超過原型限制，請先匯出。');
@@ -760,6 +765,7 @@ function beginDriveConnect(token, verifierHash) {
  * beginOAuth_ — 為一次登入／Drive 額外授權建立短期 state、nonce 與挑戰資料，組合 Google 授權網址。完成時必須回到相同請求。
  */
 function beginOAuth_(verifierHash, driveSession, grantKind) {
+  // 一般登入、Drive 選檔及 Classroom 授權共用入口。追加授權要先確認現有身分，再依用途檢查教師或成員資格。
   return rpc_(() => {
     const p = authConfig_();
     let driveIdentity = null;
@@ -873,6 +879,7 @@ function callbackPage_(title, body) {
  * loginCallback_ — 接收 Google 授權結果，核對短期 state、交換授權碼並驗證 Google JWT。成功後只產生短期交接碼，不能把教師服務端憑證送到網址列。
  */
 function loginCallback_(q) {
+  // 回呼負責認證，原看板分頁才負責兌換登入結果。重整回呼頁面時不能再次替其他分頁建立登入。
   try {
     const p = authConfig_();
     if (!/^[a-f0-9]{64}$/.test(q.state)) MyPadCore.fail('LOGIN_INVALID', '登入請求不正確。');
@@ -1012,6 +1019,7 @@ function loginCallback_(q) {
  * finishLogin — 以交接碼與原瀏覽器保存的 verifier 完成登入。交接碼有期限且僅供本次流程使用，成功後發出 MyPad 自己的 session。
  */
 function finishLogin(code, verifier) {
+  // 回呼頁帶回交接碼，原分頁保留 verifier。驗證兩者後在鎖內取走一次性紀錄，避免多個分頁各自建立工作階段。
   return rpc_(() =>
     locked_(() => {
       if (!/^[a-f0-9]{64}$/.test(code || '') || !/^[a-f0-9]{64}$/.test(verifier || ''))
@@ -1056,6 +1064,7 @@ function displayIdentity_(identity) {
 }
 
 function setDisplayName(token, value) {
+  // 只變更顯示層，不修改 Google 身分。更新後要讓不同看板的輪詢都能察覺名稱變動。
   return rpc_(() => locked_(() => {
     const identity = session_(token), name = MyPadCore.normalizeDisplayName(value);
     const props = PropertiesService.getScriptProperties();
@@ -1085,6 +1094,7 @@ function logout(token) {
  * getBoard — 讀取此身分可見的看板。knownVersion 相同時可以回傳 notModified，省去重複傳輸與重畫，但仍須維持身分及班級碼狀態正確。
  */
 function getBoard(token, knownVersion) {
+  // 可見內容也會受排程與改名影響。只比較資料檔內的 version 可能使已到期貼文留在學生畫面。
   return rpc_(() => {
     const identity = session_(token);
     if (currentBoardDeleted_()) return deletedBoardView_(identity);
@@ -1193,6 +1203,7 @@ function submitPost(token, input) {
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
  */
 function mutatePost_(kind, token, input) {
+  // 由共用規則檢查原作者、教師代刪與內容版號，再決定是否回寫。重送既有操作不應重做副作用。
   return rpc_(() => {
     const identity = session_(token);
     return locked_(() => {
@@ -1408,6 +1419,7 @@ function copyItem(token, input) {
  * responseMutation_ — 留言與按讚共用的保存管線；具體作者、版號及回覆規則由 MyPadCore 決定。
  */
 function responseMutation_(kind, token, input) {
+  // 留言及回覆使用同一條寫入路徑。新增互動類型時，須在讀取最新貼文後重新確認可見性與操作權限。
   return rpc_(() => {
     const identity = session_(token);
     return locked_(() => {
@@ -1547,6 +1559,8 @@ function getStudentStickyBoard(token, postId) {
  * saveStickyNote — 保存一張便利貼的新增、修改、移動、縮放或刪除，經過身分與板內權限檢查再回寫。
  */
 function saveStickyNote(token, input) {
+  // 白板採增量指令，Drive 卻儲存整個看板。鎖內重讀才能保留先到的便利貼，重送則回傳現況。
+  // 測試請同時開兩個同組身分，確認回傳的 whiteboard 都依各自的權限產生。
   return rpc_(() => {
     const identity = session_(token);
     return locked_(() => {

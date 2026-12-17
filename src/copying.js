@@ -2,7 +2,7 @@
  * 【繁體中文註解版】同一看板內複製欄位與貼文的規則
  * 複製教學內容並產生新的貼文／欄位 ID，插入原項目附近，避免重新建置。
  * 同牆內容複製與跨看板的實體檔案複製不同；跨板需走 board-copy.js 與 storage.gs。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { postingGroup } from './group-access.js';
 import { cloneStickyNotes } from './sticky-board.js';
@@ -43,6 +43,7 @@ export function copyName(name, used, max) {
  * copyItem：驗證欄位或貼文複製的權限、版本與重送憑據後建立副本。
  */
 export function copyItem(b, identity, input, now) {
+  // 原件和副本後續都能獨立編輯，不能沿用原件的修改憑據。新增巢狀欄位時要檢查是否會共用物件。
   checkBoard(b);
   requireMember(b, identity);
   if (

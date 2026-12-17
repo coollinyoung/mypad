@@ -2,7 +2,7 @@
  * 【繁體中文註解版】快速安裝精靈的純資料規則
  * 建立四步驟狀態、正規化 Apps Script 網址、推導新入口與 OAuth callback，並產生暫存設定程式。
  * safeState 採白名單保存進度；密鑰獨立放在 secrets，只能存在記憶體及老師主動產生的暫存設定中。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版以 v0.2.66 發行；純註解不改動執行行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 
 // 安裝進度只保存在目前裝置；只有白名單內、不含密鑰的欄位能寫入儲存空間。
@@ -195,6 +195,7 @@ export function setupSource(s, secrets) {
  */
 
 export function reportMatches(r, s) {
+  // 教師可能同時開著數個專案。確認回報屬於這次安裝、同一組網址與帳號後，才可把進度標為完成。
   try {
     const e = entryFor(s);
     return (
@@ -271,6 +272,7 @@ function cleanReport(r) {
  */
 
 export function safeState(s) {
+  // 只保留可攜帶的欄位，並把保存紀錄縮減為已核對的內容。增加表單欄位時先判斷它能否寫入進度檔。
   const out = newState('');
   for (const k of strings) out[k] = typeof s[k] === 'string' ? s[k].slice(0, 2000) : '';
   out.step = Number.isInteger(s.step) ? Math.max(0, Math.min(3, s.step)) : 0;

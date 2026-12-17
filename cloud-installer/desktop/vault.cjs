@@ -17,6 +17,7 @@ class Vault {
   async list(){try{return(await fs.readdir(this.directory)).filter(f=>/^[a-f0-9]{32}\.bin$/.test(f)).map(f=>f.slice(0,-4));}catch(e){if(e.code==='ENOENT')return[];throw e;}}
   // 畫面刷新只需要工作摘要，避免每次重讀和解密所有大型備份。部署前仍讀取完整加密檔核對。
   async jobInfo(key){
+    // 完整更新工作含原始碼及備份。列出工作摘要時不要順帶把原始內容或登入憑證送往介面。
     if(!/^(archived-)?[a-f0-9]{32}$/.test(key))throw Error('無效的工作編號。');
     const stat=await fs.stat(this.file(key),{bigint:true});
     const revision=[stat.ino,stat.mtimeNs,stat.ctimeNs,stat.size].join('/');

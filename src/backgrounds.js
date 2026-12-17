@@ -2,7 +2,7 @@
  * 【繁體中文註解版】背景主題資料驗證與 CSS 表示
  * 只接受程式定義的背景類型與參數，將資料轉成可重現的色彩、圖樣或漸層。
  * 自訂照片在資料中以附件引用表示；背景資料不能成為注入任意 CSS 或網址的通道。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { ART_BACKGROUNDS } from './background-art.js';
 
@@ -317,6 +317,7 @@ export const BACKGROUND_PRESETS = {
  * normalizeBackgroundTheme：檢查背景類型、色碼與參數，拒絕未支援的外觀資料。
  */
 export function normalizeBackgroundTheme(value) {
+  // 主題識別碼已保存到舊看板。調整圖庫順序不應改變既有選擇，淘汰款式時需提供相容處理。
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   if (value.type === 'default' || value.type === 'upload') return { type: value.type };
   if (

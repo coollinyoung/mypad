@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'..');
+// 看板與 Windows 工具有不同標籤和附件目錄。切換發布目標時必須一起切換版號來源，不能根據最新檔案推算。
 const kind=process.argv[2];
 if(!['cloud','tool'].includes(kind))throw Error('Usage: node tools/publish-release.mjs cloud|tool');
 const version=JSON.parse(fs.readFileSync(path.join(root,kind==='cloud'?'package.json':'cloud-installer/package.json'),'utf8')).version;

@@ -55,6 +55,7 @@ export const TEACHER_FILES = {
  * teacherArchive：依白名單封裝教師 ZIP，重新解開比對每個檔案並附上 SHA-256。
  */
 export function teacherArchive(version, files) {
+  // 先比對輸入檔案集合，再檢查產出的壓縮檔。新增教師教材時，檔案清單和實際供應檔案的封裝流程必須一起更新。
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Invalid release version');
   const expected = Object.keys(TEACHER_FILES).sort(),
     actual = Object.keys(files).sort();

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】看板全螢幕按鈕及 Esc 狀態同步
  * 使用瀏覽器 Fullscreen API，在 fullscreenchange 時更新按鈕，而非只假設點擊後一定成功。
  * 內層貼文／PDF 對話框關閉時，應回到原本的全螢幕看板，不任意退出外層全螢幕。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Presentation is local to this browser and never changes board permissions/data.
 export function setupFullscreen({ doc = document, tell }) {
@@ -12,6 +12,7 @@ export function setupFullscreen({ doc = document, tell }) {
   let busy = false;
   const current = () => doc.fullscreenElement || doc.webkitFullscreenElement;
   function sync() {
+    // 使用者可以從系統按鍵離開全螢幕。按鈕狀態應跟隨實際畫面，不能只在按鈕點擊時切換。
     const active = current() === root;
     label.textContent = active ? '縮回正常' : '全螢幕';
     button.setAttribute('aria-pressed', String(active));

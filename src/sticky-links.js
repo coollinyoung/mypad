@@ -2,10 +2,11 @@
  * 【繁體中文註解版】便利貼中的安全超連結
  * 將文字內可接受的連結拆成文字與連結節點，點擊時開新分頁。
  * 不得把整段便利貼文字設成 innerHTML；連結另開視窗時需隔離 opener。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Render as text first. Only explicit web URLs become links; never interpret HTML.
 export function appendStickyText(node, text) {
+  // 便利貼內容來自使用者。只為辨認出的網址建立連結，其餘字元保留為文字。
   const doc = node.ownerDocument;
   let offset = 0;
   for (const m of String(text).matchAll(/https?:\/\/[^\s<>"'`\\]+/gi)) {

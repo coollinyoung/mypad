@@ -2,7 +2,7 @@
  * 【繁體中文註解版】協同教師管理對話框
  * 顯示原教師與協同教師名單，收集 Google Email 並處理新增／移除的保存狀態。
  * 這是 MyPad 內的看板權限，不會直接把私人 Drive 資料夾共用給該 Email。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /**
  * setupCoTeachers — 顯示原教師與協同教師名單，收集 Google Email 並處理新增／移除的保存狀態。
@@ -145,6 +145,7 @@ export function setupCoTeachers({ api, context, id, store, apply, handle }) {
   // 斷線時沿用同一筆 operationId 重試；收到伺服器 saved 後才清除待確認操作。
   // 權限、版號或輸入錯誤不應重送，須重新讀取名單後再操作。
   async function commit() {
+    // 教師選擇的是特定看板的協同權限。提交時須保留當時名單版本，避免兩個管理視窗相互覆蓋。
     if (!allowed() || busy || !pending) return;
     const run = ++generation,
       token = context().token;

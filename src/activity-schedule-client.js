@@ -2,7 +2,7 @@
  * 【繁體中文註解版】齒輪中的活動時間面板
  * 提供全班及個別活動選擇、臺北時間輸入、5／10／20／40 分鐘預設與截止後討論選項。
  * 未保存的草稿不等於活動設定；非同步載入與身分切換隔離，衝突時保留草稿並要求重新載入。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import {
   activityWindow,
@@ -222,6 +222,7 @@ export function setupActivitySchedules({
     if (timer === null && context().board && !context().board.deleted) tick();
   }
   function tick() {
+    // 時間跨過邊界時按鈕狀態可能改變，即使看板內容及版本都沒有更新。
     timer = null;
     const board = context().board;
     if (!board || board.deleted) return;

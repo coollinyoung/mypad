@@ -2,7 +2,7 @@
  * 【繁體中文註解版】四種表情的摘要與相容規則
  * 將舊版按讚映射為讚，彙總讚、暖心、加油、大笑與目前使用者的選擇。
  * 每人每則內容保留一種表情；真正寫入與權限檢查由核心模組執行。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Stable stored keys; labels may change without rewriting classroom data.
 export const REACTIONS = [
@@ -21,6 +21,7 @@ export const storedReaction = (record) =>
  * reactionView：整理表情統計與本人選擇，供卡片或留言呈現。
  */
 export function reactionView(records = [], identity) {
+  // 畫面只需各種反應的統計與目前使用者的選擇。擴充反應類型時同時核對舊資料的顯示。
   const reactionCounts = Object.fromEntries(REACTIONS.map((r) => [r.key, 0]));
   for (const record of records) {
     const key = storedReaction(record);

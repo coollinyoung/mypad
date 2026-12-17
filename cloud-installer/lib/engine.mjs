@@ -20,6 +20,7 @@ export class Engine {
     await this.save(job);return job;
   }
   async newUpdate(account,scriptId,deploymentId) {
+    // 取出專案草稿與目前正式版本，先確認內容一致。備份必須在第一個外部寫入前落盤。
     const meta=await this.owned(scriptId,account), original=cleanFiles((await this.api.content(scriptId)).files);
     const current=identify(original).code.source.match(/VERSION:\s*'([^']+)'/)?.[1];
     if(validVersion(current)&&compare(current,this.bundle.version)>0)throw Error('正式看板版本較新，請先檢查並下載新版；版本復原請使用原工作紀錄。');
@@ -34,6 +35,7 @@ export class Engine {
     await this.save(job);return job;
   }
   async sameDeployment(job,allowNew=true) {
+    // 版本可變，原網址、執行身分及存取範圍不可跟著變。只接受這筆工作能解釋的版本轉換。
     const d=await this.api.deployment(job.scriptId,job.deploymentId),w=entry(d);
     if(w.url!==job.webUrl||(![job.oldVersion,...(allowNew?[job.newVersion]:[])].filter(Boolean).includes(d.deploymentConfig.versionNumber))) throw Error('雲端部署已被其他操作變更，工具已停止，避免覆蓋他人的更新。');
     if(job.mode==='update'&&['access','executeAs'].some(k=>w.entryPointConfig[k]!==job.webConfig[k])) throw Error('原部署的存取設定已變更，停止更新。');
@@ -54,6 +56,7 @@ export class Engine {
     throw Error('Google 仍在同步部署狀態。工作進度已保存，請稍後按「繼續／重新核對」；工具不會重建專案或網址。');
   }
   async upload(job,files,allowedDigests) {
+    // 先比對內容摘要。目標已存在代表上次可能成功但回應遺失，來源不在允許清單則停止覆寫。
     const current=cleanFiles((await this.api.content(job.scriptId)).files),target=digest(files);
     if(digest(current)===target)return;
     if(!allowedDigests.includes(digest(current))) throw Error('雲端程式已被其他視窗修改，停止覆蓋；原備份仍保留。');
@@ -67,6 +70,7 @@ export class Engine {
     throw Error('Google 仍在同步程式內容。原部署尚未切換，請稍後按「繼續／重新核對」。');
   }
   async version(job,key,files) {
+    // description 含工作 ID 與階段，供中斷後查找。建立前先保存 pendingVersion，避免回應遺失後連續建立版本。
     const description='MyPad '+this.bundle.version+' / '+job.id+' / '+key;
     const matches=(await this.api.versions(job.scriptId)).filter(v=>v.description===description);
     let version=matches[0];
@@ -80,6 +84,7 @@ export class Engine {
     job.pendingVersion=null;await this.save(job);return version.versionNumber;
   }
   async run(job,account) {
+    // 續作必須使用原帳號與原程式包。只有首次進入完成狀態才自動開啟瀏覽器，重試開啟不需要再部署。
     if(this.busy)throw Error('正在處理另一項操作，請稍候。');
     if(job.account.sub!==account.sub)throw Error('請使用建立這項工作的原教師帳號。');
     if(job.bundleVersion!==this.bundle.version)throw Error('此工作使用不同的雲端版本，請以原安裝工具完成或復原。');
@@ -101,6 +106,7 @@ export class Engine {
     return publicJob(job);
   }
   async update(job) {
+    // 各階段可在同次執行依序完成，也可能從中間恢復。上傳專案、建立版本、切換正式部署是三次獨立操作。
     await this.owned(job.scriptId,job.account);
     if(job.phase==='upload'){
       await this.sameDeployment(job,false);
@@ -128,6 +134,7 @@ export class Engine {
     job.configuredBootstrap=bootstrapFiles(this.bundle.files,job,sealed.envelope);job.phase='upload-settings';await this.save(job);
   }
   async install(job) {
+    // 新專案尚無可用的正式網址。首次設定與既有看板更新的檢查不同，續作應沿用已取得的專案識別。
     if(job.phase==='create-project'){
       const found=(await this.api.projects()).filter(x=>x.name===job.title);
       if(found.length>1)throw Error('找到重複名稱的專案，請先確認要接續的專案。');
@@ -205,6 +212,7 @@ export class Engine {
     }
   }
   async rollback(job,account) {
+    // 還原使用這筆工作保存的原始內容與原部署。先核對目前狀態，避免回復時覆蓋之後的其他修訂。
     if(this.busy)throw Error('仍有工作進行中。');
     if(job.mode!=='update'||job.account.sub!==account.sub||!job.original)throw Error('只能由原老師復原更新工作。');
     this.busy=true;

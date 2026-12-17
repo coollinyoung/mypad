@@ -8,6 +8,7 @@ export class GoogleError extends Error {
 }
 export class Google {
   constructor(token, fetcher=fetch) { this.token=token; this.fetcher=fetcher; }
+  // 讀取失敗和寫入結果未知需要不同處理。需要判斷遠端結果的操作交由 engine.mjs 按階段核對。
   async request(base,route,{method='GET',body}={}) {
     if (!['script','drive'].includes(base)) throw Error('不允許的 API。');
     const address = new URL((base==='script' ? 'https://script.googleapis.com/v1/' : 'https://www.googleapis.com/drive/v3/') + route);

@@ -2,7 +2,7 @@
  * 【繁體中文註解版】登入時如何跳到 Google 頁面
  * 優先透過可信外殼頁作頂層導向；直接開啟 Apps Script 的情況則準備新視窗備援。
  * 需要彈出視窗時必須在使用者點擊事件內、第一次 await 之前建立，否則可能被瀏覽器擋下。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 import { googleLoginURL } from '../hosted-entry/core.js';
 
@@ -20,6 +20,7 @@ export function openGoogleAuthorization(win, url) {
  * createLoginDestination：準備可導向 Google 的視窗或可信外殼路徑。
  */
 export function createLoginDestination(win, host, fallback) {
+  // 在點擊事件中先取得可導向的位置。授權網址可能稍後才回傳，平板瀏覽器可能攔截非使用者觸發的視窗。
   if (host?.canNavigateLogin)
     return { navigate: (url) => host.navigateLogin(googleLoginURL(url)), cancel() {} };
   // Older/self-hosted shells and direct Apps Script links: reserve a tab inside

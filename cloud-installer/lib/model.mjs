@@ -44,6 +44,7 @@ export function identify(files) {
   return {code:code[0],html:html[0]};
 }
 export function mergeUpdate(original, bundle, web) {
+  // 合併時區分 MyPad 管理的檔案與教師原有檔案。存取設定沿用部署，不能由下載範本決定。
   const old = identify(original), oldManifest = manifest(original), nextManifest = manifest(bundle);
   const supported = new Set(nextManifest.oauthScopes || []);
   if ((oldManifest.oauthScopes || []).some(s => !supported.has(s))) {

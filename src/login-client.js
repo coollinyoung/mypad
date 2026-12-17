@@ -2,7 +2,7 @@
  * 【繁體中文註解版】單一登入按鈕與登入狀態機
  * checking、idle、preparing、redirecting、finishing、signedIn 控制按鈕文字與可見性；登入成功後整個登入區隱藏。
  * generation 防止舊登入請求在登出後重新接管畫面。PKCE verifier 先保存並確認寫入，再前往 Google 選帳號頁。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 // Prefer a single click. A blocked popup gets a verified, user-activated link.
 // A delayed request must never reopen login after logout or a newer attempt.
@@ -110,6 +110,7 @@ export function setupLogin({
    * finish — 使用短期交接碼及原 verifier 交換 MyPad session，清除待登入資料後載入看板。不能只因回到頁面就假設已登入。
    */
   async function finish(code) {
+    // 回跳後要找回這一次登入的分頁資料。重整或已取消的流程不能覆蓋另一個帳號的新工作階段。
     if (phase === 'finishing') return;
     const request = ++generation;
     cancel();

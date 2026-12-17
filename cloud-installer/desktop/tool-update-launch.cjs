@@ -8,6 +8,7 @@ async function backupVault(profile){
  for(const entry of entries){if(!entry.isFile()||!entry.name.endsWith('.bin'))throw Error('授權備份目錄包含無法辨識的項目，已停止更新。');const bytes=await fs.readFile(path.join(source,entry.name));await fs.writeFile(path.join(destination,entry.name),bytes,{flag:'wx'});const hash=b=>createHash('sha256').update(b).digest('hex');if(hash(bytes)!==hash(await fs.readFile(path.join(destination,entry.name))))throw Error('授權備份校驗失敗。');records.push({name:entry.name,sha256:hash(bytes)});}
  await fs.writeFile(path.join(destination,'manifest.json'),JSON.stringify({schema:1,files:records},null,2));return destination;
 }
+// 新安裝程式會替換目前工具。先準備可獨立執行的交接程序，保留原本的安裝範圍與設定。
 async function launchToolUpdate({profile,installer,manifest,executable,runner,parentId=process.pid,scope='currentuser',testProfile=false}){
  if(process.platform!=='win32')throw Error('工具安裝更新僅適用 Windows。');
  if(!['currentuser','allusers'].includes(scope)||!path.isAbsolute(profile)||!path.isAbsolute(executable))throw Error('更新安裝位置不正確。');

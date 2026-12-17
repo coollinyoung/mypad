@@ -2,7 +2,7 @@
  * 【繁體中文註解版】六位數班級代碼重新產生介面
  * 老師按下按鈕後先確認舊碼失效，再以重送識別請求伺服器產生新碼。
  * 班級代碼應視為六字元字串，保留前導零；輪替後通知分享、QR 與投影畫面更新。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /**
  * setupJoinCode — 老師按下按鈕後先確認舊碼失效，再以重送識別請求伺服器產生新碼。
@@ -45,6 +45,7 @@ export function setupJoinCode({ context, api, id, store, apply, refresh, handle 
     if (!teacher) dialog.close();
   }
   async function commit() {
+    // 更新後舊代碼可能仍顯示在已開啟的分享視窗。代碼文字與 QR 碼要取自同一份最新資料。
     const { board, token } = context();
     if (busy || board?.role !== 'teacher' || document.body.dataset.embed) return;
     if (!pending) {

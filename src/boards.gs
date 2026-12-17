@@ -12,6 +12,7 @@ const MP_BOARD_META_PREFIX = 'MYPAD_BOARD_META_',
  * scopedProps_：依目前看板上下文讀取專屬設定，讓同一部署中的多個看板相互隔離。
  */
 function scopedProps_() {
+  // 多個看板共用同一 Apps Script 專案。新增屬性時先區分全站登入設定與個別看板的儲存鍵。
   const base = PropertiesService.getScriptProperties(),
     entry = MP_BOARD_CONTEXT;
   if (!entry) return base;
@@ -166,6 +167,7 @@ function finishBoardCopy_(entry) {
  * copyBoard — 啟動或接續整板複製，先複製資料結構，再實際複製附件與背景；全部驗證完成後才提供可使用的新板。
  */
 function copyBoard(token, raw) {
+  // 複製跨越多次 Drive 操作。處理重試時要沿用原複製工作，保留新舊看板及附件的對應。
   return rpc_(() => {
     const identity = session_(token),
       input = MyPadCore.boardCopyInput(raw),
@@ -330,6 +332,7 @@ function joinMyBoardByCode(token, input) {
  * Drive 位置或管理版號；貼文數只計算學生有權看到的內容，不透露教師未發布教材。
  */
 function listBoardCards_(token, includeJoined) {
+  // 首頁同時列出多門課，每張卡片的角色必須依該看板計算。管理甲班不會自動取得乙班權限。
   return rpc_(() => {
     const identity = session_(token),
       p = PropertiesService.getScriptProperties(),
@@ -551,6 +554,7 @@ function setCoTeacher(token, input) {
  * boardRpc — 多看板 RPC 路由只接受白名單內的方法，暫時切到指定看板後呼叫，最後復原上下文。不允許使用者傳任意函式名稱執行伺服器程式。
  */
 function boardRpc(boardId, name, args) {
+  // 用明確的方法清單分派請求。切換看板時暫存原執行環境，錯誤路徑也必須還原，避免讀錯資料檔。
   const previous = MP_BOARD_CONTEXT;
   try {
     return rpc_(() => {
@@ -730,6 +734,7 @@ function deletedBoardView_(identity) {
  * 資料變更在伺服器鎖定內處理，避免同時寫入造成資料遺失。
  */
 function changeBoardState_(token, input, deleting) {
+  // 切換刪除狀態時要同時顧及首頁清單、舊分頁與還原入口。不可只從首頁移除卡片。
   return rpc_(() => {
     const identity = session_(token),
       p = PropertiesService.getScriptProperties();

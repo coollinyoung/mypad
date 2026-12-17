@@ -2,7 +2,7 @@
  * 【繁體中文註解版】分組與欄位權限設定畫面
  * 搜尋、勾選學生後批次套用組別，再指定每個欄位可投稿組別。
  * 切換登入或學生檢視時清除私人名單；畫面權限不是服務端授權的替代。
- * 閱讀索引：README.md、docs/READING-GUIDE.md；本版保留 v0.2.66 的應用程式行為。
+ * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
 /**
  * setupGroups — 搜尋、勾選學生後批次套用組別，再指定每個欄位可投稿組別。
@@ -53,6 +53,7 @@ export function setupGroups({ api, context, id, apply, handle, lab, showStudents
       : '每組 ' + size + ' 人。') + (existing ? '沿用前 ' + Math.min(existing, count) + ' 個組別，保留原組名和欄位。' : '');
   }
   function autoAssign() {
+    // 搜尋和勾選只影響畫面或手動分配。自動分組的母數由目前名單內所有有效學生決定。
     if (!roster || $('groupAuto').disabled) return;
     mutate({
       action: 'auto', count: $('groupCount').valueAsNumber, method: $('groupMethod').value,
@@ -91,6 +92,7 @@ export function setupGroups({ api, context, id, apply, handle, lab, showStudents
     );
   }
   function confirmStudent(person, restore) {
+    // 移除和還原會改變參與資格。確認內容要標明目前名單來源，避免將練習操作套到正式學生。
     if (!allowed() || busy || pending || !roster) return;
     const dialog = $('groupMemberDialog');
     const target = person.name + (person.email ? '（' + person.email + '）' : '');
@@ -295,6 +297,7 @@ export function setupGroups({ api, context, id, apply, handle, lab, showStudents
     'OPERATION_CONFLICT',
   ]);
   async function commit() {
+    // 練習名單的修改只留在目前分頁，正式名單則交給服務端。兩條路徑都要重畫組別與可選欄位。
     if (busy || !pending || !allowed()) return;
     const run = ++generation,
       token = context().token;
@@ -341,6 +344,7 @@ export function setupGroups({ api, context, id, apply, handle, lab, showStudents
     commit();
   }
   async function selectSource(testing) {
+    // 來源切換時，勾選、搜尋與尚未送出的操作都要留意所屬名單，不能只替換標題。
     if (busy || pending || !allowed()) return;
     practice = testing;
     roster = null;

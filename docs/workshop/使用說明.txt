@@ -3,7 +3,7 @@ v0.2.100　便利貼多人共貼與分組權限
 指定組別的欄位只讓該組參與。共用欄位中，教師發的白板可供全班共貼，分組學生發的白板限本人和同組同學。已分組的看板上，未分組學生發的白板只限本人及教師操作。學生只能修改、移動、縮放或刪除自己的便利貼，教師可管理全部。
 關閉單篇共貼後，僅教師和仍有投稿權的原作者可貼。關閉看板的「多人共貼便利貼」會套用到所有貼文。兩項預設開啟，仍受便利貼白板總開關、活動時間、欄位與投稿權限限制。
 
-MyPad 雲端版 v0.2.100 · Windows 雲端工具 0.1.32 · 文件修訂 1
+MyPad 雲端版 v0.2.100 · Windows 雲端工具 0.1.32 · 文件修訂 2
 
 研習簡報與下載
 研習首頁　https://coollinyoung.github.io/mypad/
@@ -11,8 +11,8 @@ MyPad 雲端版 v0.2.100 · Windows 雲端工具 0.1.32 · 文件修訂 1
 墨綠版　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html
 下載 Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.32/MyPad-Cloud-Installer-0.1.32-x64.exe
 操作說明　https://coollinyoung.github.io/mypad/cloud-installer/
-完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.100/MyPad-Workshop-v0.2.100-docs-r1.zip
-獨立 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.100/MyPad-Workshop-v0.2.100-docs-r1.zip.sha256
+完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.100/MyPad-Workshop-v0.2.100-docs-r2.zip
+獨立 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.100/MyPad-Workshop-v0.2.100-docs-r2.zip.sha256
 公開下載及 QR 碼驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.100-docs-r1-publication.json
 
 兩種配色各 109 頁，教學內容相同。從封面下載 Windows 11 x64 安裝程式，或在第 6 頁選擇手動部署。跟著第 86–93 頁完成首次設定與更新練習。已安裝的老師可以直接開啟教材。
@@ -155,7 +155,7 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 完整交付清單　https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md
 下載 Windows 工具　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.32/MyPad-Cloud-Installer-0.1.32-x64.exe
 教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.100/MyPad-v0.2.100.zip
-完整離線包　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.32/MyPad-Workshop-v0.2.100-docs-r1.zip
+完整離線包　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.32/MyPad-Workshop-v0.2.100-docs-r2.zip
 
 MyPad由板橋國小 楊凱文製作
 Email:coollinyoung@gmail.com
@@ -167,5 +167,5 @@ Email:coollinyoung@gmail.com
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102
-文件修訂 1 校驗碼　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.32/MyPad-Workshop-v0.2.100-docs-r1.zip.sha256
+文件修訂 2 校驗碼　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.32/MyPad-Workshop-v0.2.100-docs-r2.zip.sha256
 程式下載驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.100-docs-r1-publication.json

@@ -20,6 +20,7 @@
   let ownsFullscreen = false;
   let hadFullscreen = false;
   let openingId = 0;
+  let installLink = false;
 
   function closeProjection(exitFullscreen = true) {
     if (!dialog.open) return;
@@ -41,6 +42,11 @@
     const publicLink = trigger.closest('.workshop-join')?.querySelector('a.workshop-url');
     if (!source || !publicLink) return;
     opener = trigger;
+    installLink = trigger.closest('.workshop-join').dataset.qrKind === 'install';
+    dialog.querySelector('#workshopQrProjectorTitle').textContent = installLink ? 'MyPad 雲端版程式下載' : '研習公開網址';
+    dialog.querySelector('#workshopQrProjectorHelp').textContent = installLink ? '掃碼開啟下載頁，請在 Windows 電腦安裝' : '掃碼觀看簡報與下載離線包，免登入';
+    copyButton.lastChild.textContent = installLink ? '複製下載頁網址' : '複製研習網址';
+    manualCopy.setAttribute('aria-label', installLink ? '下載頁網址，可手動複製' : '研習網址，可手動複製');
     scrollPosition = {left: scrollX, top: scrollY};
     hadFullscreen = !!document.fullscreenElement;
     ownsFullscreen = false;
@@ -74,21 +80,22 @@
   async function createQrPng() {
     const source = code.querySelector('svg,img');
     if (!source) throw new Error('QR 尚未載入');
+    // 依 SVG 實際格數整數倍放大，讓兩種網址的 QR 都能清楚列印。
+    const size = (source.viewBox?.baseVal.width || 37) * 40;
     let image = source, svgURL = null;
     try {
       if (source.tagName.toLowerCase() === 'svg') {
         const svg = source.cloneNode(true);
         svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-        svg.setAttribute('width', '1480');
-        svg.setAttribute('height', '1480');
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
         svgURL = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'}));
         image = new Image();
         image.src = svgURL;
       }
       await image.decode();
       const canvas = document.createElement('canvas');
-      // 37 個模組（含白邊）× 40 像素，輸出清晰正方形，適合分享與列印。
-      canvas.width = canvas.height = 1480;
+      canvas.width = canvas.height = size;
       const context = canvas.getContext('2d');
       if (!context) throw new Error('無法產生圖片');
       context.fillStyle = '#ffffff';
@@ -111,7 +118,7 @@
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = 'MyPad-研習公開網址-QR.png';
+      anchor.download = installLink ? 'MyPad-雲端程式下載-QR.png' : 'MyPad-研習公開網址-QR.png';
       anchor.hidden = true;
       dialog.append(anchor);
       anchor.click();
@@ -153,7 +160,7 @@
     copyButton.disabled = false;
     if (copied) {
       manualCopy.hidden = true;
-      status.textContent = '已複製研習網址。';
+      status.textContent = installLink ? '已複製下載頁網址。' : '已複製研習網址。';
       copyButton.focus({preventScroll: true});
     } else {
       status.textContent = '請選取下方網址，手動複製。';
@@ -193,7 +200,15 @@
   // 瀏覽器可能先攔截 Esc 退出原生全螢幕，因此也監聽 fullscreenchange。
   document.addEventListener('fullscreenchange', () => {
     if (!dialog.open) return;
-    if (document.fullscreenElement) hadFullscreen = true;
+    if (document.fullscreenElement) {
+      hadFullscreen = true;
+      // WebKit 有時把全螢幕文件蓋到對話框上。只在遮住投影時重新置頂。
+      if (!dialog.contains(document.elementFromPoint(innerWidth / 2, innerHeight / 2))) {
+        dialog.close();
+        dialog.showModal();
+        closeButton.focus({preventScroll: true});
+      }
+    }
     else if (hadFullscreen) closeProjection(false);
   });
 })();

@@ -1,3 +1,4 @@
+import {toolDownloadURL,versions} from './workshop-share.mjs';
 // 維護教材：協同教師使用本機實際畫面；自動安裝明確標示版本與驗收範圍。
 const source = 'https://github.com/coollinyoung/mypad/blob/main/docs/';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
@@ -16,7 +17,7 @@ export const coTeacherSlides = [{
 export const installationRoadmapSlides = [{
   chapter: 3, type: 'split installation-roadmap', kicker: '安裝簡化 / Windows 工具已提供',
   title: '首次設定一次，日後一鍵更新。',
-  lead: '0.1.0 正式版已提供下載；內附 MyPad 雲端 0.2.71。',
+  lead: versions,
   body: `<div><h3>教師親自完成</h3>${steps([
     ['首次 Google 必要設定', '啟用 API，建立電腦版用戶端，匯入 JSON 並授權。'],
     ['新看板登入設定', '依工具給的 URI 建立網頁用戶端，完成私人安裝頁授權。'],
@@ -27,5 +28,5 @@ export const installationRoadmapSlides = [{
     ['原資料與設定沿用', '保留網址、登入設定與課程；程式備份不是課程備份。']
   ])}<button class="text-button" data-go="85">前往第 86 頁：工具安裝帶做 →</button></div>`,
   notes: '原手動安裝圖解19–46頁保留。Windows工具逐步教學在86–93頁，兩條安裝路線擇一。獨立專案已驗證0.2.70↔0.2.71更新、復原及兩個成人帳號分任師生角色的投稿與刷新。實測限該版本組合與一個文字附件，不宣稱免除Google必要設定。',
-  sources: [['Windows 工具下載', 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0'], ['實測紀錄', 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md']]
+  sources: [['Windows 工具下載', toolDownloadURL], ['實測紀錄', 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md']]
 }];

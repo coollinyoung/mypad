@@ -1,4 +1,30 @@
-# MyPad 雲端版 驗收紀錄 · MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 3
+# MyPad 雲端版 驗收紀錄 · MyPad 雲端版 v0.2.99 · Windows 雲端工具 0.1.31 · 文件修訂 4
+
+## 雲端教師研習 · 文件修訂 4
+
+[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+
+[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Cloud-Installer-0.1.31-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-workshop-blue.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r4.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r4.zip.sha256)
+
+兩種配色各 109 頁，教學內容相同。從封面下載 Windows 11 x64 安裝程式，或在[第 6 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-6)選擇手動部署。跟著[第 86–93 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)完成首次設定與更新練習。已安裝的老師可以直接開啟教材。
+
+點選封面的 QR 碼可放大投影、複製網址或另存 PNG。封面碼開啟研習首頁，安裝教學中的下載碼開啟[程式下載區](https://coollinyoung.github.io/mypad/#cloud-tool)。手機和平板可查看教學，請在 Windows 電腦安裝。
+
+離線上課請先下載 ZIP 與同名校驗檔，核對 SHA-256 後完整解壓，開啟 START.html。簡報可離線播放，Windows 安裝程式與[教師手動部署 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-v0.2.99.zip)另行下載。登入、Google 設定及雲端部署需要連線。
+
+本次僅更新雲端研習教材及說明。看板 v0.2.99、Windows 工具 0.1.31、原網址、授權、課程和附件均沿用。工具 Release 中原先隨程式發行的同名 HTML 與校驗表保留。請由上方連結下載這次的教材。
+
+[公開下載與 QR 碼驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r4-publication.json)　　
+
+## 研習教材維護與驗收
+
+僅在 coollinyoung/mypad 維護雲端教材。從 workshop/documentation-release.json 讀取文件修訂，以 docs/updates/tool-stable.json 的正式下載位置為準。執行 npm run workshop 後檢查兩色 HTML、安裝教學首頁、離線包 START.html 與逐檔校驗清單。保留原下載路徑和歷次附件。
+
+公開回讀時，比對兩色 HTML、各下載入口、ZIP、獨立 SHA-256、操作說明與交接文件。解碼首頁和簡報內的 QR 碼，核對投影及下載的 PNG，並開啟目標頁確認能找到安裝檔。檢查桌面與窄螢幕的按鈕間距。整包校驗與發布後驗收另存包外，不為回填結果反覆封裝。歷次四版驗收數字沿用當時的版本與測試範圍。
+
+---
+
+## 歷次驗收與維護紀錄
 
 ## 四版本最終交付清單與 75 項公開回讀
 
@@ -16,7 +42,7 @@
 
 [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r3.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r3.zip.sha256)
 
-[四版完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [分組、移除與還原操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [原正式發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r1-publication.json) · [文件同步核對](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r3-handoff.json)
+[分組、移除與還原操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [原正式發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r1-publication.json) · [文件同步核對](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r3-handoff.json)
 
 按「測試學生」→「測試學生分組」，或開啟「功能表」→「班級與資料」→「學生分組與欄位投稿權限」，選擇正式學生或測試學生。12 位測試學生使用獨立名單，可手動、順序或亂數分組。用「選擇測試學生」依分組名單試用，按「返回授課教師」結束。練習僅留於目前分頁，與正式名冊及作品隔離。
 
@@ -77,8 +103,8 @@ ef2e71150e929206fc414f25ead0dcc44afbd58ec4246d42e5d34c67f7628962
 - [API 串接](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md#%E6%88%91%E8%A6%81%E8%AE%93%E5%A4%96%E9%83%A8%E5%B7%A5%E5%85%B7%E7%9B%B4%E6%8E%A5%E9%80%81%E7%A8%BF)
 - [教師刪除操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md)
 - [Safari](https://github.com/coollinyoung/mypad/blob/main/docs/SAFARI.md)
-- [測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)
-- [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
+
+
 - [GitHub](https://github.com/coollinyoung/mypad)
 - [發布後公開下載核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r1-publication.json)
 
@@ -124,8 +150,8 @@ Windows 安裝檔 SHA-256
 - [API 串接](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md#%E6%88%91%E8%A6%81%E8%AE%93%E5%A4%96%E9%83%A8%E5%B7%A5%E5%85%B7%E7%9B%B4%E6%8E%A5%E9%80%81%E7%A8%BF)
 - [教師刪除操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md)
 - [Safari](https://github.com/coollinyoung/mypad/blob/main/docs/SAFARI.md)
-- [測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)
-- [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
+
+
 - [GitHub](https://github.com/coollinyoung/mypad)
 - [發布後公開下載核對紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.98-docs-r1-publication.json)
 
@@ -153,7 +179,7 @@ Windows 雲端工具 0.1.29（文件修訂 3）修正安裝目錄內的「使用
 
 [三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Cloud-Installer-0.1.29-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r3-publication.json)
 
-[測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
+[AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
 
 每次修改介面與發布前執行 node --test test/account-layout-ui.test.mjs，並執行完整 npm test。使用 Chrome 實測首頁帳號區、目前帳號、更名視窗與看板工具在 320、375、680、681、820、1440 像素的排版，含長姓名、長信箱及放大字級。可見按鈕間距不足 8 像素、互相重疊或超出邊界時須先修正。新增按鈕時一併擴充檢查。
 
@@ -181,7 +207,7 @@ Windows 安裝程式 SHA-256
 
 [三版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md) · [安裝與教學](https://coollinyoung.github.io/mypad/) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.27/MyPad-Cloud-Installer-0.1.27-x64.exe) · [完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.96/MyPad-Workshop-v0.2.96-docs-r1.zip.sha256) · [本版交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.96-docs-r1-publication.json)
 
-[測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
+[AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [四種格式交付清單](https://coollinyoung.github.io/mypad/delivery/)
 
 每次修改介面與發布前執行 node --test test/account-layout-ui.test.mjs，並執行完整 npm test。使用 Chrome 實測首頁帳號區、目前帳號、更名視窗與看板工具在 320、375、680、681、820、1440 像素的排版，含長姓名、長信箱及放大字級。可見按鈕間距不足 8 像素、互相重疊或超出邊界時須先修正。新增按鈕時一併擴充檢查。
 
@@ -201,7 +227,7 @@ Windows 安裝程式 SHA-256
 
 ## MyPad 雲端版 v0.2.95 · Windows 雲端工具 0.1.26 · 文件修訂 5｜2026-12-14
 
-[完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
+
 
 ### 自訂帳號顯示名稱
 
@@ -273,7 +299,7 @@ Windows 安裝程式 SHA-256
 
 修訂 4 完整離線包 SHA-256 `6943eae3cb29a9e7735a9c1709eef553aeccfe68ecc6708bdaeddc48707de7a5`
 
-三份修訂 4 離線包內的 測試學生操作、操作驗收紀錄及最終交付清單與各自發布時的 GitHub 檔案相符。三站的 README 與安裝教學首頁均有交付清單連結。同格式檔案的 SHA-256 一致，清單 ZIP 內的 PDF、HTML、TXT 與分開下載的檔案相符。網站在 Chromium 和 WebKit 的 360、414、820、1280 像素寬度下通過顯示、複製及剪貼簿不可用時的替代操作檢查。
+三份修訂 4 離線包內的驗收紀錄及最終交付清單與各自發布時的 GitHub 檔案相符。三站的 README 與安裝教學首頁均有交付清單連結。同格式檔案的 SHA-256 一致，清單 ZIP 內的 PDF、HTML、TXT 與分開下載的檔案相符。網站在 Chromium 和 WebKit 的 360、414、820、1280 像素寬度下通過顯示、複製及剪貼簿不可用時的替代操作檢查。
 
 修訂 4 比修訂 3 的 216 項多了三份修訂 3 驗收 JSON，以及雲端修訂 4 離線包和校驗檔的兩個網站網址。三包共 668 個項目。雲端 ZIP 的 221 個項目與三站的 221 項公開回讀各自計算。以上僅為文件驗收，原程式測試另列。未在教師電腦重裝，未進行學生真人跨裝置測試。
 
@@ -325,7 +351,7 @@ Windows 安裝程式 SHA-256
 
 修訂 3 完整離線包 SHA-256 `7961b8960f813393352b2c126e4d1316620ad04c945463ed9b99fa3ccbc6e55b`
 
-三份離線包的 測試學生操作、操作驗收紀錄和交付清單均與修訂 3 發布時的 GitHub 檔案相符。三站同格式清單的 SHA-256 相同，ZIP 內 PDF、HTML 和 TXT 也與單獨下載的檔案一致。網站已用 Chromium、WebKit 在 360、414、820、1280 像素寬度檢查，包含複製及無法使用剪貼簿時的替代操作。
+三份離線包的驗收紀錄和交付清單均與修訂 3 發布時的 GitHub 檔案相符。三站同格式清單的 SHA-256 相同，ZIP 內 PDF、HTML 和 TXT 也與單獨下載的檔案一致。網站已用 Chromium、WebKit 在 360、414、820、1280 像素寬度檢查，包含複製及無法使用剪貼簿時的替代操作。
 
 這些數字屬於文件修訂 3 的公開下載與檔案核對。原程式功能測試另列，未在教師電腦重裝，也未執行學生真人跨裝置測試。
 
@@ -373,7 +399,7 @@ Windows 安裝程式 SHA-256
 
 另用模擬 Google 服務與兩個同名學生帳號，核對改名前後的貼文、留言、回覆及恢復原名。沒有修改教師正式課程或真實帳號。
 
-本次只修訂文件。程式驗收採用 v0.2.95 發布時的測試結果，未在教師正式電腦執行安裝。原始文件修訂 1 的離線包有 217 個項目，操作驗收紀錄和三版本最終交付清單與當時 GitHub 的內容相符。當時的校驗碼只適用於該舊檔。
+本次只修訂文件。程式驗收採用 v0.2.95 發布時的測試結果，未在教師正式電腦執行安裝。原始文件修訂 1 的離線包有 217 個項目，驗收紀錄和三版本最終交付清單與當時 GitHub 的內容相符。當時的校驗碼只適用於該舊檔。
 
 文件修訂 5 的公開驗收紀錄與校驗檔另存於包外。離線閱讀時可查閱隨包收錄的[原始發布驗收](releases/v0.2.95-docs-r1-publication.json)。
 
@@ -395,7 +421,7 @@ c184cd91ac60b4b5f3773c8e11ab6806ea9f18dd82eb1e098d1370e6521bccde
 
 ## MyPad 雲端版 v0.2.94 · Windows 雲端工具 0.1.25 · 文件修訂 1｜2026-12-14
 
-[完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
+
 
 ### 看板工具的圖示與文字對齊
 
@@ -425,7 +451,7 @@ Windows 安裝檔 SHA-256
 
 ## MyPad 雲端版 v0.2.93 · Windows 雲端工具 0.1.24 · 文件修訂 1｜2026-12-14
 
-[完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md)
+
 
 ### iPad 與 MacBook 的 Safari 上課支援
 
@@ -495,7 +521,7 @@ Windows 安裝檔 SHA-256
 
 前版檔案 [MyPad-Workshop-v0.2.92-docs-r2.zip](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r2.zip) 的 SHA-256 為 `f5f9c6fa895f5d94c0c5597e13f138bb07b9eeb19104637f497bc50aa025f676`。請用下方獨立校驗檔核對本次修訂。
 
-文件修訂 3 補齊教師刪除與還原規則、完整 測試學生操作及前次公開下載驗收結果。程式、安裝檔及更新通道不變，已更新程式的老師無須重新安裝。
+文件修訂 3 補齊教師刪除與還原規則、前次公開下載驗收結果。程式、安裝檔及更新通道不變，已更新程式的老師無須重新安裝。
 
 [程式公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r3.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.92/MyPad-Workshop-v0.2.92-docs-r3.zip.sha256) · [文件回讀](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r3-publication.json)
 
@@ -515,7 +541,7 @@ Windows 安裝檔 SHA-256
 
 在「軟體更新」檢查並下載，下課後更新原看板，保留原部署網址、登入設定、課程與附件。
 
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.91/MyPad-Workshop-v0.2.91-docs-r2.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.91-docs-r1-publication.json)
 
 ### 本版驗收
 
@@ -535,7 +561,7 @@ Windows 安裝檔 SHA-256
 
 兩個單機版的 releaseLabel 修正不適用於雲端版。看板為 0.2.91，Windows 工具為 0.1.22，首次設定協定維持 0.2.69。原發布為文件修訂 1，本次只將文件更新至修訂 2。
 
-GitHub 的 測試學生操作、操作驗收紀錄、置頂操作、留言連結與最終交付清單共 5 份文件均與離線包相符。
+GitHub 的驗收紀錄、置頂操作、留言連結與最終交付清單共 5 份文件均與離線包相符。
 
 Windows 安裝精靈未在使用者電腦執行。本次不包含學生真人跨裝置、ilovecoollin 或正式課程寫入測試。
 
@@ -549,7 +575,7 @@ Windows 安裝精靈未在使用者電腦執行。本次不包含學生真人跨
 
 ### 文件修訂 2
 
-文件修訂 2 同步操作驗收紀錄、留言網址與縮圖、版號說明及正式發布後的公開下載驗收紀錄。這次只更新文件，保留原網址與資料，無須重新安裝或部署。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
+文件修訂 2 同步驗收紀錄、留言網址與縮圖、版號說明及正式發布後的公開下載驗收紀錄。這次只更新文件，保留原網址與資料，無須重新安裝或部署。學生真人跨裝置測試維持略過，ilovecoollin 測試維持停止。
 
 完整離線包解壓後請開啟 START.html。原發布紀錄位於 docs/releases/v0.2.91-docs-r1-publication.json。新版 ZIP 請使用同名版本的獨立校驗檔，文件發布後的驗收紀錄另存於 GitHub。
 
@@ -569,7 +595,7 @@ Windows 安裝精靈未在使用者電腦執行。本次不包含學生真人跨
 
 在「軟體更新」檢查並下載，下課後按「結束授課並更新」。保留原 Google 看板網址、登入設定、課程與附件。請沿用原部署，不要新建看板。
 
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
+[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/v0.2.90/MyPad-Workshop-v0.2.90-docs-r1.zip) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md) · [發布後公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.90-docs-r1-publication.json)
 
 ### 本版驗收
 
@@ -595,7 +621,7 @@ Windows 安裝精靈未在使用者電腦執行。本次不包含學生真人跨
 
 在「軟體更新」檢查並下載，下課後按「結束授課並更新」。工具升級後再確認原看板版本。已是 v0.2.89 的看板重新整理即可。0.1.4 或更舊的工具請用原 Windows 帳號覆蓋安裝。沿用原部署與資料，免重新設定。
 
-[完整 測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [交接手冊](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
+[最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
 
 ### 本版驗收
 
@@ -621,7 +647,7 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 ### 文件修訂 2（2026-12-14）
 
-文件修訂 2 收錄完整 測試學生操作、操作驗收紀錄及程式正式發布後的公開下載驗收紀錄。保留原網址與資料，無須重新安裝或部署。解壓後開啟 START.html。本次文件包的公開下載驗收另存於 GitHub，方便獨立核對 ZIP 的 SHA-256。
+文件修訂 2 收錄驗收紀錄及程式正式發布後的公開下載驗收紀錄。保留原網址與資料，無須重新安裝或部署。解壓後開啟 START.html。本次文件包的公開下載驗收另存於 GitHub，方便獨立核對 ZIP 的 SHA-256。
 
 [完整離線說明包（文件修訂 2）](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.89/MyPad-Workshop-v0.2.89-docs-r2.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.89-docs-r2-publication.json)
 
@@ -629,7 +655,7 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 ## MyPad 雲端版 v0.2.88 · Windows 雲端工具 0.1.19 · 文件修訂 4｜2026-12-13
 
-文件修訂 4 將修訂 3 發布後的 44 項公開回讀、兩筆提交、附件與交接文件校驗碼補入 12 章提示詞及操作驗收紀錄。保留 26 份必讀文件連結。看板仍為 v0.2.88，Windows 工具仍為 0.1.19。無須重裝或重新部署，原網址、登入設定、權限、課程與附件維持不變。
+文件修訂 4 將修訂 3 發布後的 44 項公開回讀、兩筆提交、附件與交接文件校驗碼補入 版本驗收紀錄。保留 26 份必讀文件連結。看板仍為 v0.2.88，Windows 工具仍為 0.1.19。無須重裝或重新部署，原網址、登入設定、權限、課程與附件維持不變。
 
 [完整離線說明包（文件修訂 4）](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r4.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r4.zip.sha256) · [修訂 4 公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r4-publication.json)
 
@@ -649,7 +675,7 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 藍白版與墨綠版簡報各 105 頁。第 92 頁介紹線上更新，第 101 頁示範地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表和班級 QR 碼。
 
-[測試學生操作](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md) · [操作驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/VALIDATION.md) · [最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
+[最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY.md)
 
 ### 功能表維護
 
@@ -666,13 +692,11 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 修訂 3 發布後有 44 項公開回讀通過，其中 GitHub 原始檔案 35 項、GitHub Pages 9 項，失敗 0 項，使用額外避開快取參數 0 項。修訂 4 封裝前已重新比對這 44 項，結果與修訂 3 交接時的檔案大小及 SHA-256 全部相同。
 
-修訂 3 的 MyPad-Workshop-v0.2.88-docs-r3.zip 為 13596767 bytes，共 171 個檔案，170 筆清單校驗通過，169 個對應 Git 檔案一致。START.html 的內部連結與 OFFLINE-MANIFEST.json 均經核對。原包的 測試學生操作、操作驗收紀錄、版面和地圖教學均與封裝提交逐位元組相同。
+修訂 3 的 MyPad-Workshop-v0.2.88-docs-r3.zip 為 13596767 bytes，共 171 個檔案，170 筆清單校驗通過，169 個對應 Git 檔案一致。START.html 的內部連結與 OFFLINE-MANIFEST.json 均經核對。原包的驗收紀錄、版面和地圖教學均與封裝提交逐位元組相同。
 
 | 修訂 3 封裝原檔 | SHA-256 |
 |---|---|
 | 完整離線 ZIP | 3c103dbe3a81ee32e0482c857f32849e62be2b436f7c7e3c6fcd3ab36e5ff6e4 |
-| TEST-STUDENTS.md | c5570f438e9913156ee1fbdb46229fe8d9f2dc478f9ccade4ba2f22c36682139 |
-| VALIDATION.md | 9fc04eeaacf6c0d06bf22b6f005fa8ebbae3960087c0b6e82b71bc97569ebc2c |
 | BOARD-LAYOUTS.md | 3b35acf6c5430392e0f70943b1e624daa95526227bfbdd1f17b68375573118e9 |
 | MAP.md | 4658e6c92bf771a8e235f339ea518a91a05ca1966416119d3591b06f54e3406a |
 | FINAL-DELIVERY.md | 683d03665fadfc46ed3fe9aa0dba81c0fd118c12f4970a8885e64a140b501696 |
@@ -696,8 +720,6 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 | 修訂 2 原檔 | SHA-256 |
 |---|---|
 | 完整離線 ZIP | c75c7573396ebbcdbe570f36f6ac6784bcccd51dc3fd18b9dcc23512a898b685 |
-| TEST-STUDENTS.md | 3304f6310d74d0b0b61a869cb2377323b8ce68e3ea50e0e23648010029fe24ae |
-| VALIDATION.md | 6792de1822b2db5f7067882cfd1fbe64dabb3097ecba2073d08bf8833b8de2b9 |
 
 上述校驗碼只用於修訂 2 的封裝原檔。修訂 3 收錄發布後的前兩次驗收回執，並保留所有舊包。核對修訂 3 時請使用上一節的修訂 3 校驗檔及回執。
 

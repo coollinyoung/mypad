@@ -1,4 +1,28 @@
-> 雲端 v0.2.97 · Windows 工具 0.1.29 · 文件修訂 3｜登入選課與更新教學。
+# MyPad 雲端版研習教材發布
+
+## 雲端教師研習 · 文件修訂 4
+
+[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+
+[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Cloud-Installer-0.1.31-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-workshop-blue.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r4.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-Workshop-v0.2.99-docs-r4.zip.sha256)
+
+兩種配色各 109 頁，教學內容相同。從封面下載 Windows 11 x64 安裝程式，或在[第 6 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-6)選擇手動部署。跟著[第 86–93 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)完成首次設定與更新練習。已安裝的老師可以直接開啟教材。
+
+點選封面的 QR 碼可放大投影、複製網址或另存 PNG。封面碼開啟研習首頁，安裝教學中的下載碼開啟[程式下載區](https://coollinyoung.github.io/mypad/#cloud-tool)。手機和平板可查看教學，請在 Windows 電腦安裝。
+
+離線上課請先下載 ZIP 與同名校驗檔，核對 SHA-256 後完整解壓，開啟 START.html。簡報可離線播放，Windows 安裝程式與[教師手動部署 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.99/MyPad-v0.2.99.zip)另行下載。登入、Google 設定及雲端部署需要連線。
+
+本次僅更新雲端研習教材及說明。看板 v0.2.99、Windows 工具 0.1.31、原網址、授權、課程和附件均沿用。工具 Release 中原先隨程式發行的同名 HTML 與校驗表保留。請由上方連結下載這次的教材。
+
+[公開下載與 QR 碼驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r4-publication.json)　　
+
+## 研習教材維護與驗收
+
+僅在 coollinyoung/mypad 維護雲端教材。從 workshop/documentation-release.json 讀取文件修訂，以 docs/updates/tool-stable.json 的正式下載位置為準。執行 npm run workshop 後檢查兩色 HTML、安裝教學首頁、離線包 START.html 與逐檔校驗清單。保留原下載路徑和歷次附件。
+
+公開回讀時，比對兩色 HTML、各下載入口、ZIP、獨立 SHA-256、操作說明與交接文件。解碼首頁和簡報內的 QR 碼，核對投影及下載的 PNG，並開啟目標頁確認能找到安裝檔。檢查桌面與窄螢幕的按鈕間距。整包校驗與發布後驗收另存包外，不為回填結果反覆封裝。歷次四版驗收數字沿用當時的版本與測試範圍。
+
+> 雲端 v0.2.99 · Windows 工具 0.1.31 · 文件修訂 4｜登入選課與更新教學。
 
 # MyPad 教師研習網站
 
@@ -23,7 +47,7 @@
 | 路徑 | 用途 |
 | --- | --- |
 | `docs/index.html` | 藍白風格的公開研習首頁 |
-| `docs/workshop/MyPad-workshop-blue.html` | 106 頁藍白版單檔簡報 |
+| `docs/workshop/MyPad-workshop-blue.html` | 109 頁藍白版單檔簡報 |
 | `docs/workshop/MyPad-workshop-green.html` | 相同內容的墨綠版 |
 | `docs/workshop/使用說明.txt` | 操作方式、教學安排、實際截圖來源與版本差異 |
 | `docs/downloads/MyPad-Teacher-Workshop-RealScreenshots.zip` | 兩版簡報及使用說明的離線包 |
@@ -32,13 +56,13 @@
 | `docs/workshop-qr.svg` | 指向公開研習首頁的 QR 碼，保留完整白色留邊 |
 | `docs/.nojekyll` | 讓 GitHub Pages 直接發布靜態檔案 |
 
-## 目前文件修訂 3
+## 目前文件修訂 4
 
-本次工具 0.1.29 的說明檔和離線包共用來源。請取用 cloud-installer-v0.1.29 正式發布頁的 ZIP 與獨立 SHA-256。較早的工具 0.1.28 有同名相容下載，內容仍是修訂 2，舊連結保持可用。
+本次工具 0.1.31 的說明檔和離線包共用來源。請取用 cloud-installer-v0.1.31 正式發布頁的 ZIP 與獨立 SHA-256。較早的工具 0.1.28 有同名相容下載，內容仍是修訂 2，舊連結保持可用。
 
-第 104 頁示範學生分組。第 60 頁說明授課教師與協同教師的刪除權限。離線包收錄驗收紀錄、顯示名稱與刪除操作說明、建置驗收及程式發布後的公開下載紀錄。文件修訂 3 的公開下載結果與校驗檔另存於 GitHub。
+第 104 頁示範學生分組。第 60 頁說明授課教師與協同教師的刪除權限。離線包收錄驗收紀錄、顯示名稱與刪除操作說明、建置驗收及程式發布後的公開下載紀錄。文件修訂 4 的公開下載結果與校驗檔另存於 GitHub。
 
-[完整離線說明包（文件修訂 3）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.29/MyPad-Workshop-v0.2.97-docs-r3.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.97-docs-r3-publication.json)
+[完整離線說明包（文件修訂 4）](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Workshop-v0.2.99-docs-r4.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Workshop-v0.2.99-docs-r4.zip.sha256) · [文件下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.99-docs-r4-publication.json)
 
 第 102 頁示範 AI 建立欄位與貼文。免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
 
@@ -48,7 +72,7 @@
 
 [藍白版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103) · [墨綠版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103)
 
-雙配色簡報各 106 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。教師包採 MyPad-v0.2.97.zip，原始附件繼續保留。第 101 頁介紹地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。固定離線檔名為 MyPad-Workshop-v0.2.97-docs-r3.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.97.md)。
+雙配色簡報各 109 頁。第 47 頁說明登入後選課，第 49 頁示範加入課程。第 89 頁說明登入異常與取消，第 92 頁說明線上更新與關閉。教師包採 MyPad-v0.2.99.zip，原始附件繼續保留。第 101 頁介紹地圖，第 102 頁示範 AI 助教，第 103 頁介紹功能表與班級 QR 碼。固定離線檔名為 MyPad-Workshop-v0.2.99-docs-r4.zip。見[交付清單](FINAL-DELIVERY.md)及[正式版說明](releases/v0.2.99.md)。
 
 文件版次由 `workshop/documentation-release.json` 管理；`publicationReceipt` 指定本包自身的公開回讀檔名，封裝時排除該檔，已完成的舊版工具回執可以納入。公開文件統一 LF，ZIP 內的 `OFFLINE-MANIFEST.json` 與來源 Git blob 逐檔核對。
 
@@ -78,7 +102,7 @@
 
 ## 教材版本與來源
 
-文件更新日期為 2026-12-16，雲端 MyPad 0.2.97、工具 0.1.29（文件修訂 3）。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94 頁為縮圖／縮放／QR，第 95 頁為透明標題與底列，第 96 頁為欄位顯示，第 97–98 頁介紹貼文排程與外觀，第 99 頁為背景圖庫與原色預覽，第 100 頁為四種基本版面，第 101 頁為地圖貼文，第 102 頁為 AI 助教，第 103 頁為功能表，第 104–106 頁為結語與資源。Google 操作使用先前實測截圖，不代表本版重新驗收；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `docs/workshop/使用說明.txt`。
+文件更新日期為 2026-12-17，雲端 MyPad 0.2.99、工具 0.1.31（文件修訂 4）。第 1–18 頁為研習導覽，第 19–46 頁為手動安裝帶做，第 47–85 頁為功能與排錯附錄，第 86–93 頁為 Windows 工具教學，第 94 頁為縮圖／縮放／QR，第 95 頁為透明標題與底列，第 96 頁為欄位顯示，第 97–98 頁介紹貼文排程與外觀，第 99 頁為背景圖庫與原色預覽，第 100 頁為四種基本版面，第 101 頁為地圖貼文，第 102 頁為 AI 助教，第 103 頁為功能表，第 104–109 頁為結語與資源。Google 操作使用先前實測截圖，不代表本版重新驗收；初次設定的補充圖取自 Google Codelabs、Nylas、Make 與 Capgo 文件。來源及版本差異列於各頁講師提示與 `docs/workshop/使用說明.txt`。
 
 簡報中的互動是單人教學示範，不連線至正式班級看板。只有目前頁碼與研習勾選狀態保存在使用者自己的瀏覽器中。
 
@@ -89,7 +113,7 @@
 第83–85頁為v0.2.70新增的安裝排錯補充；來源在 workshop/install-troubleshooting-slides.mjs。訊息卡明示為文字重現。原精靈實圖仍是v0.2.69，不能把圖片中的版本號修成新版本冒充新截圖。
 
 2026-12-09 Windows 工具教材更新
-第 77 頁改為已提供的工具概覽；第 86–93 頁為下載、首次 API／電腦版 OAuth、匯入授權、新看板 Web OAuth、私人初始化、日後一鍵更新與實測界線。第 99 頁為背景圖庫與原色預覽，第 100 頁為四種版面配置，第 101–103 頁為地圖、AI 助教與功能表，第 104–106 頁為結語與資源。原第 19–46 頁手動安裝實圖仍保留，兩條路線擇一；不把舊 Google 圖片改字冒充新截圖。
+第 77 頁改為已提供的工具概覽；第 86–93 頁為下載、首次 API／電腦版 OAuth、匯入授權、新看板 Web OAuth、私人初始化、日後一鍵更新與實測界線。第 99 頁為背景圖庫與原色預覽，第 100 頁為四種版面配置，第 101–103 頁為地圖、AI 助教與功能表，第 104–109 頁為結語與資源。原第 19–46 頁手動安裝實圖仍保留，兩條路線擇一；不把舊 Google 圖片改字冒充新截圖。
 工具 0.1.0 正式版：已通過 0.2.70↔0.2.71 跨版本更新與復原、師生角色加入／投稿／重整、原網址、課程及文字附件保留。學生角色使用成人帳號；沒有擴大至其他版本或所有附件類型。
 工具下載：https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.0
 HTML 安裝說明：https://coollinyoung.github.io/mypad/cloud-installer/

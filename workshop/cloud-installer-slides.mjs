@@ -1,7 +1,6 @@
 // Windows 雲端工具的教學附錄；沿用兩版簡報樣式，與手動安裝路線分開。
-export const toolReleaseURL = 'https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.31';
-export const toolDownloadURL = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.31/MyPad-Cloud-Installer-0.1.31-x64.exe';
-export const toolGuideURL = 'https://coollinyoung.github.io/mypad/cloud-installer/';
+import {toolDownloadURL,toolReleaseURL,toolGuideURL,toolName,download,qrPanel,versions} from './workshop-share.mjs';
+export {toolReleaseURL,toolDownloadURL,toolGuideURL};
 const validation = 'https://github.com/coollinyoung/mypad/blob/main/cloud-installer/VALIDATION.md';
 const steps = items => items.map(([title, text], i) => `<div class="instruction"><span class="step-no">${i + 1}</span><div><h3>${title}</h3><p>${text}</p></div></div>`).join('');
 const panel = (title, text, link, label) => `<div><h3>${title}</h3><p class="body-large">${text}</p>${link ? `<a class="text-button" href="${link}" target="_blank" rel="noopener noreferrer">${label}</a>` : ''}</div>`;
@@ -11,12 +10,17 @@ const slide = (number, title, lead, items, aside, notes) => ({
   sources: [['工具安裝說明', toolGuideURL], ['實測範圍與結果', validation]]
 });
 export const cloudInstallerSlides = [
-  slide('01', '下載 MyPad 雲端工具', 'Windows 11 x64 適用，工具 0.1.31 內附看板 v0.2.99', [
-    ['下載 Windows 安裝程式', '在 Release 的 Assets 選 MyPad-Cloud-Installer，不必下載原始碼或自行建置。'],
-    ['安裝並開啟桌面捷徑', '名稱是「MyPad 雲端安裝與更新」。先用獨立測試專案熟悉流程。'],
-    ['這八頁是另一條安裝路線', '使用工具便不必再跟著第 19–46 頁手動貼三個檔案。']
-  ], panel('課程繼續在 Google 運作', '這是管理雲端的 Windows 工具。完成後可以關閉電腦；學生仍由老師的 Apps Script 網址進入。', toolDownloadURL, '下載 Windows 安裝程式'),
-  '安裝檔尚未簽署 Windows 程式碼簽章，請從本專案 Release 取得並核對 SHA-256。這不是 mypad-standalone 單機教學版。Google 必要設定不會因安裝 EXE 自動免除。'),
+  {
+    chapter:4, type:'split cloud-tool-lesson windows-start', kicker:'Windows 雲端工具 / 01 OF 8',
+    title:'安裝 MyPad 雲端工具', lead:`Windows 11 x64　·　${versions}`,
+    body:`<div>${download}<small>${toolName}</small>${steps([
+      ['開啟下載的安裝檔', '在「下載」資料夾找到上方的檔案，確認檔名與版本後執行。'],
+      ['從桌面開啟工具', '安裝完成後，開啟「MyPad 雲端安裝與更新」。'],
+      ['準備教師的 Google 帳號', '依下一頁的步驟啟用 API。部署完成後，學生用瀏覽器開啟看板即可。']
+    ])}<div class="lesson-links"><a href="${toolGuideURL}" target="_blank" rel="noopener noreferrer">首次設定說明</a><a href="${toolReleaseURL}" target="_blank" rel="noopener noreferrer">版本與 SHA-256</a></div></div>${qrPanel(true)}`,
+    notes:'請從本專案 Release 下載並核對 SHA-256。安裝檔未簽署 Windows 程式碼簽章。請先用獨立測試專案熟悉流程。採用雲端工具可跳過第 19 至 46 頁的手動部署，仍需完成 Google 設定。部署後可關閉教師電腦，學生仍能從 Apps Script 網址進入。',
+    sources:[['工具安裝說明',toolGuideURL],['實測範圍與結果',validation]]
+  },
   slide('02', '先開通兩個 API 與個人存取。', '第一次連接工具時完成；不同 Google Cloud 專案須各自設定。', [
     ['Apps Script 個人設定', '開啟 Google Apps Script API 存取；這是帳號層級的開關。'],
     ['Google Cloud 啟用 API', '在自己可管理的專案啟用 Apps Script API 與 Google Drive API。'],

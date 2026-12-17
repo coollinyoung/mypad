@@ -1,21 +1,247 @@
-/* QR 保持靜止，保留完整白邊；不跟著示意看板的漂浮動畫移動。 */
-.cover .cover-visual:after{display:none}
-.cover .hero-board{translate:0 -90px}
-.cover .workshop-join{position:absolute;bottom:2px;left:0;width:100%;display:grid;grid-template-columns:220px 1fr;align-items:center;gap:12px;padding:14px;background:#fff;color:#183454;border:1px solid #d4e1ee;border-radius:14px;box-shadow:0 20px 45px #10284326;text-decoration:none;z-index:3}
-.workshop-qr{display:block;width:220px;height:220px;background:#fff;flex-shrink:0}
-.workshop-qr svg{display:block;width:100%;height:100%}
-.workshop-join-copy{display:flex;flex-direction:column;gap:10px;min-width:0}
-.workshop-join-copy small{font-size:12px;letter-spacing:2px;color:#607b9c}
-.workshop-join-copy strong{font-size:22px;line-height:1.5;font-weight:700}
-.workshop-join-copy>span{font-size:16px;line-height:1.8;color:#56708e}
-.workshop-join-copy .workshop-url{font-size:12px;letter-spacing:0;overflow-wrap:anywhere;color:#285ab0}
-.cover .workshop-join:focus-visible{outline:3px solid #4a83ed;outline-offset:5px}
-@media(max-width:760px){
-  .cover .cover-visual{flex-direction:column;gap:32px;padding:0}
-  .cover .hero-board{translate:none;order:2}
-  .cover .workshop-join{position:static;width:100%;grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:16px}
-  .cover .workshop-qr{width:220px;height:220px}
-  .cover .workshop-join-copy{gap:6px}
-  .cover .workshop-join-copy strong{font-size:21px}
+/* 兩套研習簡報共用同一版面。投影時以左右兩區區分電腦操作和掃碼。 */
+body {
+  --accent:#13634f; --strong:#103f34; --copy:#415f55; --subtle:#526f65;
+  --divider:#d2e2da; --pale:#e7f2eb; --page:#fbfcf8;
+  --panel:#0b4b3d; --panel-text:#dbf2e3; --lit:#c4ef80;
+  background:#eaf0eb;
 }
-@media print{.cover .hero-board{translate:0 -90px!important}.cover .workshop-join{box-shadow:none}}
+body[data-edition="blue"] {
+  --accent:#165bc8; --strong:#102c54; --copy:#3f5779; --subtle:#516987;
+  --divider:#d5e1ef; --pale:#edf4ff; --page:#fff;
+  --panel:#123d80; --panel-text:#e0efff; --lit:#94deff;
+  background:#edf2f8;
+}
+.site-header,.site-footer {
+  padding-inline:clamp(16px,2.7vw,64px); gap:18px; color:var(--strong);
+  border-color:var(--divider); background:var(--page);
+}
+.site-header {height:70px}
+.wordmark {gap:9px; font-size:25px; color:var(--strong); letter-spacing:-1px}
+.header-caption {font-size:14px; letter-spacing:.08em; color:var(--copy); padding-left:16px; border-color:var(--divider); white-space:nowrap}
+.header-tools {align-items:center; gap:6px}
+.header-tools .icon-button {border:0; border-radius:7px; width:38px; height:38px; color:var(--copy)}
+.header-tools .icon-button:hover {background:var(--pale); color:var(--strong)}
+.chapter-nav {gap:clamp(14px,1.65vw,30px); align-items:center}
+.chapter-nav button {padding:0; height:69px; color:var(--copy)}
+.chapter-nav button[aria-current=true] {color:var(--accent); border-color:currentColor}
+#downloadButton,.slide a.exe-link,#downloadDialog a.exe-link,.slide a.zip-link {
+  display:inline-flex; gap:12px; align-items:center; justify-content:center;
+  background:var(--accent); color:#fff; border:1px solid transparent; border-radius:8px;
+  padding:16px 23px; font-size:19px; line-height:1.45; font-weight:700; text-decoration:none;
+  transition:background .18s; box-shadow:none; transform:none; white-space:nowrap;
+}
+#downloadButton {gap:7px; font-size:14px; padding:9px 14px; margin-right:6px; background:var(--pale); color:var(--accent)}
+.download-icon {width:1.2em; height:1.2em; flex:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; fill:none}
+.slide a.zip-link {color:var(--accent); border-color:currentColor; background:transparent}
+#downloadButton:hover,.slide a.exe-link:hover,#downloadDialog a.exe-link:hover,.slide a.zip-link:hover {color:white; background:var(--strong); transform:none; box-shadow:none}
+.stage-area {background:transparent}
+.stage-shell {box-shadow:0 8px 28px #152c4910,0 1px 3px #152c490a; border-radius:8px}
+.slide:not(.cover):not(.closing):before,.slide:not(.cover):not(.closing):after {content:none}
+.slide-head .kicker {color:var(--accent); letter-spacing:.11em; font-weight:700}
+.slide-head .kicker:before {background:currentColor; height:3px; width:27px}
+.slide-head h2 {color:var(--strong); text-wrap:balance}
+.slide .lead,.slide .instruction p,.slide .body-large,.outcome p,.check-item small {color:var(--copy)}
+.slide-footer {color:var(--subtle); border-color:var(--divider); align-items:center}
+.slide-footer .footer-right {font-size:13px; letter-spacing:.05em; align-items:center}
+.slide-footer .footer-right span:last-child {color:var(--accent); font-size:16px; font-weight:700}
+@media(min-width:761px) {
+  .slide-footer .maker-credit {display:flex; align-items:center; gap:18px; font-size:12px}
+  .slide-footer {margin-top:18px; padding-top:13px}
+  .site-footer .page-progress {max-width:850px; gap:1px; min-width:0; align-items:center}
+  .site-footer .page-progress button {flex:1 1 0; width:0; min-width:0; height:30px; padding:0; display:grid; align-items:center}
+  .site-footer .page-progress button:after {width:100%; border-radius:0; background:var(--divider); height:4px}
+  .site-footer .page-progress .done:after {background:var(--accent); opacity:.55}
+  .site-footer .page-progress button[aria-current=true]:after,.site-footer .page-progress button:hover:after {background:var(--accent); height:12px; border-radius:2px; transform:none}
+}
+.site-footer .current-label,.site-footer .page-count {color:var(--copy); font-variant-numeric:tabular-nums}
+.nav-actions button {border-color:var(--divider); border-radius:7px; color:var(--copy); background:transparent}
+.nav-actions #nextSlide {background:var(--accent); color:white; border-color:var(--accent)}
+.nav-actions button:hover:not(:disabled),.nav-actions #nextSlide:hover:not(:disabled) {background:var(--strong); color:white}
+
+/* 封面與結尾保留整塊深色投影區，不在 QR 後墊其他圖文。 */
+.slide.cover,.slide.closing {
+  padding:0; gap:0; grid-template-columns:57% 43%; color:var(--strong); background:var(--page);
+}
+.slide.cover:before,.slide.closing:before,.slide .cover-label:before,.slide .cover-visual:after {content:none}
+.slide .cover-content {padding:60px 48px 60px 76px; position:relative; min-width:0}
+.slide.cover .cover-label,.slide.closing .cover-label {letter-spacing:.16em; font-size:19px; color:var(--accent); margin:0 0 20px}
+.cover h1 {font-size:80px; letter-spacing:-.045em; line-height:1.22; font-weight:750; color:var(--strong)}
+.cover h1 em {font-style:normal; color:var(--accent)}
+.cover h1 em:after {content:none}
+.slide.cover .cover-copy,.slide.closing .lead {font-size:24px; letter-spacing:.015em; line-height:1.75; color:var(--copy); margin:25px 0 40px}
+.start-actions,.lesson-links,.closing-links,.route>div,.download-tools {display:flex; align-items:center; gap:24px; flex-wrap:wrap}
+.start-lesson {padding:14px 5px; font-size:19px; font-weight:700; color:var(--strong)}
+.start-lesson span,.lesson-link span {display:inline-block; margin-left:3px; font-family:Arial,sans-serif}
+.download-meta,.download-options small,.windows-start small,.route small {display:block; color:var(--subtle); font-size:16px; line-height:1.6; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.start-actions {display:grid; grid-template-columns:auto auto; gap:0 22px; justify-items:start}
+.download-meta {grid-column:1 / -1; grid-row:2; margin-top:12px}
+.source-exe {font-weight:700; color:var(--accent); display:inline-block}
+.resource-grid a>span {font-size:13px; color:var(--accent); letter-spacing:.06em; font-weight:600}
+.resource-grid a>p,.resources .fine {color:var(--copy)}
+.resource-grid h3 {color:var(--strong)}
+.lesson-links {margin-top:30px}
+.lesson-link,.lesson-links a,.download-tools a,.download-tools button {padding:5px 0; color:var(--accent); font-size:17px; font-weight:600; text-decoration:underline; text-underline-offset:5px; line-height:1.55; text-align:left}
+.lesson-link:hover,.lesson-links a:hover,.download-tools a:hover,.download-tools button:hover,.start-lesson:hover {color:var(--strong); text-decoration:underline}
+.cover-content>.maker-credit {position:absolute; bottom:35px; font-size:13px; color:var(--subtle)}
+.slide .cover-visual {display:grid; place-items:center; padding:0; background:var(--panel); color:white; min-width:0}
+.workshop-join {display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; text-align:center; color:var(--strong); gap:9px}
+.workshop-join strong {font-size:24px; letter-spacing:.02em; margin-bottom:10px}
+.workshop-join p {font-size:17px; line-height:1.55; margin-top:9px}
+.workshop-join .workshop-url {font-size:15px; line-height:1.45; overflow-wrap:anywhere; max-width:100%; color:var(--accent)}
+.workshop-join .workshop-qr-trigger {border-radius:12px; overflow:hidden}
+.workshop-qr,.workshop-qr svg {display:block; width:100%; height:100%; background:#fff}
+.workshop-qr {width:245px; height:245px}
+.cover-visual .workshop-join {color:white; gap:11px; max-width:100%; padding:30px}
+.cover-visual .workshop-join strong {font-size:29px; margin-bottom:17px}
+.cover-visual .workshop-qr {width:333px; height:333px}
+.cover-visual .workshop-join p {color:var(--panel-text); font-size:19px; margin-top:16px}
+.cover-visual .workshop-url {font-size:17px; color:#fff; text-underline-offset:5px}
+.cover-visual .workshop-join .qr-action-hint {margin-top:11px; color:var(--lit); font-size:15px}
+.cover-visual .workshop-qr-trigger:focus-visible {outline-color:var(--lit)}
+.slide.closing h2 {font-size:53px; color:var(--strong); letter-spacing:-.035em}
+.slide.closing .lead {font-size:22px; margin:20px 0 28px; max-width:540px; text-wrap:pretty}
+.closing .closing-links {gap:15px}
+.closing .closing-links .quiet {background:transparent; border-radius:8px; color:var(--accent); border-color:var(--divider)}
+.closing .lesson-links {margin-top:16px}
+.slide.closing .closing-reminders {margin-top:28px; gap:10px; font-size:18px; color:var(--copy)}
+.closing-reminders span:before {color:var(--accent)}
+.slide.closing .closing-note {font-size:15px; color:var(--subtle); margin-top:18px}
+
+/* 兩條安裝路線的按鈕共用基準線。 */
+.download .slide-body {display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:stretch; margin:15px 0 23px}
+.route {display:flex; flex-direction:column; padding:18px 46px 18px 0; min-width:0}
+.route+.route {padding-inline:46px 0; border-left:1px solid var(--divider)}
+.route-label {font-size:18px; font-weight:700; color:var(--accent)}
+.slide .route h3 {font-size:32px; color:var(--strong); margin:10px 0 15px}
+.route p {font-size:21px; color:var(--copy); line-height:1.8; text-wrap:pretty}
+.route small {margin:auto 0 16px}
+.route>div {gap:22px}
+.windows-start .slide-body {grid-template-columns:1.45fr 1fr; align-items:center}
+.windows-start small {margin:9px 0 21px}
+.windows-start .instruction {margin-bottom:14px; gap:15px}
+.windows-start .instruction p {margin-top:1px}
+.windows-start .lesson-links {margin-top:10px}
+.windows-start .workshop-join {background:var(--pale); height:100%; padding:10px 24px; border-radius:10px}
+.windows-start .workshop-join strong {font-size:22px; margin-bottom:5px}
+.windows-start .workshop-join .qr-action-hint,#downloadDialog .qr-action-hint {font-size:14px; color:var(--subtle)}
+.windows-start .workshop-join p {margin-top:4px}
+
+/* 圖解和課堂活動在投影時保留完整的頁尾。 */
+@media(min-width:761px) {
+  .classroom-install .slide-body {grid-template-columns:1.16fr 1fr}
+  .classroom-install .install-actions li {padding-block:7px}
+  .classroom-install .install-actions p {font-size:17px}
+  .classroom-install .classroom-scopes {font:14px/1.7 Consolas,monospace}
+  .schedule-figure {padding:20px 26px}
+  .schedule-figure h3 {margin:12px 0 15px}
+  .schedule-example {gap:12px; padding-bottom:19px}
+  .troubleshooting .slide-body {overflow-y:auto}
+}
+.faq-list details:not([open]) p {display:none}
+.faq-list summary {overflow-wrap:anywhere}
+.faq-list summary span {flex:none}
+/* 下載選單不離開目前頁，直接下載或跳到指定教學。 */
+#downloadDialog {width:min(850px,94vw); max-height:92svh; background:var(--page); border:0; color:var(--strong); overflow:auto; overscroll-behavior:contain}
+#downloadDialog .dialog-head {border-color:var(--divider); padding:18px 30px; gap:10px}
+#downloadDialog .close-dialog {background:var(--pale); flex:none}
+.download-options {display:grid; grid-template-columns:1.2fr 1fr; align-items:stretch}
+.downloads-main {padding:30px; min-width:0}
+.downloads-main h3 {font-size:20px; margin-bottom:5px}
+.downloads-main p {font-size:16px; margin-bottom:22px; color:var(--copy)}
+.downloads-main small {font-size:14px; margin:10px 0 15px}
+.download-tools {gap:8px 20px}
+.download-tools button,.download-tools a,.downloads-main>.lesson-link {font-size:16px; padding-block:7px}
+.downloads-main hr {border:0; border-top:1px solid var(--divider); margin:24px 0 20px}
+#manualInstaller {width:100%; margin-block:8px; padding:7px; background:white; border:1px solid var(--divider); border-radius:4px}
+#copyStatus {display:block; font-size:14px; color:var(--copy)}
+#downloadDialog .workshop-join {background:var(--pale); padding:25px 15px}
+#downloadDialog .workshop-join strong {font-size:21px}
+@media(min-width:761px) and (max-width:1050px) {
+  .site-header {gap:10px; padding-inline:16px}
+  .chapter-nav {gap:10px}
+  .header-tools {gap:2px}
+}
+@media(max-width:920px) {
+  .chapter-nav {display:none}
+  .header-tools {margin-left:auto}
+}
+@media(max-width:760px) {
+  .site-header {position:sticky; top:0; z-index:5; height:60px; padding:0 14px; gap:6px}
+  .wordmark {font-size:21px; gap:6px}
+  .wordmark img {width:26px; height:26px}
+  .header-tools {gap:2px}
+  #downloadButton {margin-right:2px; padding:9px 10px; gap:6px}
+  .site-footer {position:static; padding:8px 14px; gap:10px; min-height:60px}
+  .stage-shell {border-radius:0}
+  .slide-body>div,.slide .instruction>div {min-width:0; overflow-wrap:anywhere}
+  .json-document {max-width:90%; padding:24px}
+  .role-head,.role-row {grid-template-columns:1.5fr 1fr 1fr; width:100%; gap:8px; padding:13px 4px; line-height:1.6}
+  .release-reactions {grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; padding:14px 6px}
+  .release-reactions span {font-size:clamp(30px,9vw,46px)}
+  .release-reactions b {font-size:16px}
+  .raffle .slide-body {grid-template-columns:minmax(0,1fr)}
+  .raffle-wheel {margin:0; grid-area:1 / 1}
+  .raffle-visual {grid-template-columns:minmax(0,1fr)}
+  .slide.cover,.slide.closing {display:flex; flex-direction:column}
+  .slide .cover-content {padding:clamp(28px,7vw,52px) clamp(20px,6vw,46px)}
+  .slide.cover .cover-label,.slide.closing .cover-label {font-size:15px; margin:0 0 12px}
+  .cover h1 {font-size:clamp(37px,11.4vw,66px)}
+  .slide.closing h2 {font-size:clamp(28px,7.6vw,44px)}
+  .slide.cover .cover-copy,.slide.closing .lead {margin:14px 0 22px; font-size:clamp(16px,4vw,20px)}
+  .slide.cover .cover-copy br {display:none}
+  .start-actions,.lesson-links,.closing-links,.route>div {gap:10px 16px}
+  .start-lesson {padding:8px 0; font-size:16px}
+  .slide a.exe-link,#downloadDialog a.exe-link,.slide a.zip-link {font-size:16px; padding:13px 14px; gap:8px}
+  .download-meta,.route small,.windows-start small {font-size:14px}
+  .lesson-link,.lesson-links a {font-size:15px}
+  .lesson-links {margin-top:14px}
+  .cover-content>.maker-credit {position:static; font-size:12px}
+  .cover-visual .workshop-join {width:100%; padding:30px 16px; gap:8px}
+  .cover-visual .workshop-join strong {font-size:23px; margin-bottom:10px}
+  .cover-visual .workshop-qr {width:min(262px,72vw); height:min(262px,72vw)}
+  .cover-visual .workshop-join p {font-size:16px; margin-top:10px}
+  .cover-visual .workshop-url {font-size:15px}
+  .slide .slide-footer {align-items:flex-start; flex-wrap:wrap; gap:12px}
+  .slide-footer .footer-right {font-size:12px}
+  .download .slide-body,.windows-start .slide-body,.download-options {grid-template-columns:minmax(0,1fr)}
+  .download .slide-body {margin:0; gap:20px}
+  .route,.route+.route {padding:4px 0; border-left:0}
+  .route+.route {padding-top:22px; border-top:1px solid var(--divider)}
+  .route-label {font-size:16px}
+  .slide .route h3 {font-size:24px; margin:5px 0 10px}
+  .route p {font-size:17px}
+  .route small {margin:14px 0}
+  .windows-start .workshop-join {padding:24px 8px; height:auto}
+  .workshop-qr {width:min(231px,68vw); height:min(231px,68vw)}
+  #downloadDialog .dialog-head {padding:13px 18px}
+  #downloadDialog .dialog-head h2 {font-size:19px}
+  .downloads-main {padding:20px 18px}
+  .downloads-main p {font-size:14px}
+  .download-tools {gap:6px 14px}
+  .download-tools button,.download-tools a,.downloads-main>.lesson-link {font-size:15px}
+}
+@media(max-width:460px) {
+  .start-actions {grid-template-columns:1fr; gap:0; width:100%}
+  .start-actions .exe-link {width:100%}
+  .start-actions .download-meta {margin-top:8px; font-size:clamp(12px,3.5vw,14px)}
+  .start-lesson {margin-top:10px}
+  .cover-content .lesson-links {margin-top:4px}
+  .route>div {gap:8px}
+}
+@media(max-width:405px) {
+  .site-header {padding-inline:10px}
+  .header-tools .icon-button {width:34px; height:36px}
+  #downloadButton .download-icon {display:none}
+  .lesson-links {gap:6px 12px}
+  .lesson-links .lesson-link {font-size:14px}
+}
+@media(max-width:347px) {
+  .raffle-wheel {transform:scale(.84)}
+  .wordmark {font-size:0; gap:0}
+  .site-header {padding-inline:8px}
+}
+@media print {
+  .slide.cover,.slide.closing {display:grid!important}
+  .slide .cover-visual {background:var(--panel)!important}
+  .cover-visual .workshop-join .qr-action-hint,.workshop-join .qr-action-hint {display:none}
+}

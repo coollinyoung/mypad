@@ -25,7 +25,7 @@
   function updateNotes() {
     $('notesTitle').textContent = plain(data.slides[current].title);
     $('notesText').textContent = data.slides[current].notes;
-    const sources = data.slides[current].sources || [['MyPad v0.2.58 說明', 'https://github.com/coollinyoung/mypad#readme']];
+    const sources = data.slides[current].sources || [['MyPad 雲端版說明', 'https://github.com/coollinyoung/mypad#readme']];
     $('notesSources').replaceChildren(...sources.map(([label, href]) => {
       const a = document.createElement('a'); a.textContent = label; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
     }));
@@ -49,7 +49,8 @@
   }
   function openDialog(id) { if (!$(id).open) $(id).showModal(); }
   document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => {
-    go(+button.dataset.go); if ($('overviewDialog').open) $('overviewDialog').close();
+    button.closest('dialog[open]')?.close();
+    go(+button.dataset.go);
   }));
   document.querySelectorAll('[data-chapter]').forEach(button => button.addEventListener('click', () => go(data.slides.findIndex(s => s.chapter === +button.dataset.chapter))));
   document.querySelectorAll('[data-progress]').forEach(button => button.addEventListener('click', () => go(+button.dataset.progress)));
@@ -59,6 +60,32 @@
   $('overviewButton').addEventListener('click', () => { openDialog('overviewDialog'); $('overviewFilter').focus(); });
   $('notesButton').addEventListener('click', () => openDialog('notesDialog'));
   $('helpButton').addEventListener('click', () => openDialog('helpDialog'));
+  const manual = $('manualInstaller');
+  $('downloadButton').addEventListener('click', () => {
+    manual.hidden = true;
+    $('copyStatus').textContent = '';
+    openDialog('downloadDialog');
+    $('downloadDialog').scrollTop = 0;
+  });
+  $('copyInstaller').addEventListener('click', async () => {
+    const url = $('downloadDialog').querySelector('.exe-link').href;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    } catch {
+      // 以 file:// 開啟或瀏覽器拒絕剪貼簿時，仍能選取原始網址。
+      manual.value = url;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
+      manual.setSelectionRange(0, url.length);
+      try { copied = document.execCommand('copy'); } catch {}
+    }
+    manual.hidden = copied;
+    if (copied) $('copyInstaller').focus({preventScroll:true});
+    $('copyStatus').textContent = copied ? '已複製安裝檔連結。' : '請手動複製上方網址。';
+  });
   // 教學圖面放大：保留頁碼，關閉後回到原來的操作步驟。
   const diagramDialog=document.createElement('dialog');diagramDialog.id='diagramDialog';diagramDialog.className='diagram-dialog';diagramDialog.setAttribute('aria-labelledby','diagramTitle');
   diagramDialog.innerHTML='<div class="dialog-head"><h2 id="diagramTitle"></h2><button class="close-dialog" data-close="diagramDialog" aria-label="關閉圖解">×</button></div><div class="zoom-content" id="diagramContent"></div>';document.body.append(diagramDialog);

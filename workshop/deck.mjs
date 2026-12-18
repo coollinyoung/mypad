@@ -98,7 +98,7 @@ const timeAndStyleSlides = [
     "title": "依教材調整欄寬和字型",
     "lead": "在「看板外觀」點選選項，畫面立即套用，系統自動儲存。",
     "type": "split",
-    "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>想多看幾組作品</h3><p>選「標準」，每欄 230 像素，方便同時比較各組的想法。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>想看清楚圖片</h3><p>選「寬」，每欄 340 像素。窄螢幕會配合可用空間調整。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>配合教室投影</h3><p>切換佈景，試用黑體、明體或楷體。實際字型依裝置而定。</p></div></div></div><div style=\"background:#eef4f9;color:#193d50;padding:22px;border-radius:18px;font-size:18px\"><strong style=\"font-size:23px\">貼文寬度</strong><div style=\"padding:16px 0\">標準　230 px</div><div style=\"height:48px;width:67.65%;background:#8abdb6;border-radius:9px\"></div><div style=\"padding:16px 0\">寬　340 px</div><div style=\"height:48px;background:#196b72;border-radius:9px\"></div><div style=\"margin-top:18px\">字型　預設　黑體　明體　楷體</div></div>",
+    "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>想多看幾組作品</h3><p>選「標準」，基本欄寬 230 像素。長欄名會自動加寬。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>想看清楚圖片</h3><p>選「寬」，基本欄寬 340 像素。改短欄名就恢復原寬。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>配合教室投影</h3><p>切換佈景，試用黑體、明體或楷體。實際字型依裝置而定。</p></div></div></div><div style=\"background:#eef4f9;color:#193d50;padding:22px;border-radius:18px;font-size:18px\"><strong style=\"font-size:23px\">貼文基本寬度</strong><div style=\"padding:16px 0\">標準　230 px</div><div style=\"height:48px;width:67.65%;background:#8abdb6;border-radius:9px\"></div><div style=\"padding:16px 0\">寬　340 px</div><div style=\"height:48px;background:#196b72;border-radius:9px\"></div><div style=\"margin-top:18px\">字型　預設　黑體　明體　楷體</div></div>",
     "notes": "在「看板外觀」點選選項，畫面立即套用，系統自動儲存。",
     "sources": [
       [
@@ -131,7 +131,7 @@ const boardLayoutsSlide = {
   "title": "用四種版面帶動課堂討論",
   "lead": "齒輪 → 看板外觀 → 版面配置。點選後自動儲存，全班同步。",
   "type": "split",
-  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>整理教材或瀏覽作品</h3><p>選「欄位」拖曳排序，或切到「電子牆」一次看各組貼文。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>比對作業或回顧進度</h3><p>用「表格」看作者、附件與留言。「時間軸」按各欄發文時間從左到右排列。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>邀請學生加入</h3><p>設定集中在右側，點「班級代碼與 QR 碼」即可顯示。手機可左右滑動上方分類。</p></div></div></div><img data-tutorial-asset=\"board-layouts.png\" alt=\"看板外觀中的四種版面，已選取電子牆\" style=\"display:block;width:100%;height:100%;max-height:390px;object-fit:contain\">",
+  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>欄寬隨欄名自動調整</h3><p>在「欄位」點「⋯」修改名稱。短欄維持原寬，長欄名自動加寬。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>比對作業或回顧進度</h3><p>用「表格」看作者、附件與留言。「時間軸」按各欄發文時間從左到右排列。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>邀請學生加入</h3><p>設定集中在右側，點「班級代碼與 QR 碼」即可顯示。手機可左右滑動上方分類。</p></div></div></div><img data-tutorial-asset=\"board-layouts.png\" alt=\"看板外觀中的四種版面，已選取電子牆\" style=\"display:block;width:100%;height:100%;max-height:390px;object-fit:contain\">",
   "notes": "原有看板預設沿用欄位版面。切換版面不會改寫貼文順序，也不會公開隱藏欄位或未到發布時間的貼文。",
   "sources": [
     [

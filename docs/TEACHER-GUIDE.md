@@ -1,6 +1,14 @@
-> **MyPad 雲端版 v0.2.101 · 工具 0.1.33 · 文件修訂 1**　[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+> **MyPad 雲端版 v0.2.102 · 工具 0.1.34 · 文件修訂 1**　[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
-[完整離線部署包（含 Windows 安裝程式）](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Cloud-Offline-v0.2.101.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Cloud-Offline-v0.2.101.zip.sha256) · [協同教師與 Google 授權說明](https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md)
+[完整離線部署包（含 Windows 安裝程式）](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Cloud-Offline-v0.2.102.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Cloud-Offline-v0.2.102.zip.sha256) · [協同教師與 Google 授權說明](https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md)
+
+## 欄寬隨欄名自動調整
+
+在「欄位」版面，開啟「看板外觀」，選「標準」（230 px）或「寬」（340 px）作為基本欄寬。短欄名維持設定的寬度。
+
+在欄名旁按「⋯」選「修改名稱」。試把「提問」改成「結構化提示詞」。只有放不下文字的欄位會加寬，標題、貼文數與選單維持一行。改短後會回復原寬。
+
+左右滑動、按底部箭頭或使用 Page Up 和 Page Down。放大看板後仍依各欄實際位置移動，超過畫面寬度的欄位會分段捲動。長貼文和分組提示不會撐寬欄位。
 
 ## 核對協同看板與 Google 部署專案
 
@@ -18,12 +26,12 @@
 
 關閉單篇共貼後，僅教師和仍有投稿權的原作者可貼。關閉看板的「多人共貼便利貼」會套用到所有貼文。兩項預設開啟，仍受便利貼白板總開關、活動時間、欄位與投稿權限限制。
 
-[專案](https://github.com/coollinyoung/mypad) · [正式版](https://github.com/coollinyoung/mypad/releases/tag/v0.2.101) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Installer-0.1.33-x64.exe) · [安裝檔校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/SHA256SUMS.txt) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-v0.2.101.zip) · [部署包校驗](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-v0.2.101.zip.sha256) · [離線教學包](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Workshop-v0.2.101-docs-r1.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Workshop-v0.2.101-docs-r1.zip.sha256) · [研習網站](https://coollinyoung.github.io/mypad/) · [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [雙配色 HTML 下載](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Workshop-HTML-docs-r1.zip) · [簡報校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256) · [操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md) · [共貼教學](https://github.com/coollinyoung/mypad/blob/main/docs/STICKY-SHARING.md) · [公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.101-docs-r1-publication.json)
+[專案](https://github.com/coollinyoung/mypad) · [正式版](https://github.com/coollinyoung/mypad/releases/tag/v0.2.102) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Installer-0.1.34-x64.exe) · [安裝檔校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/SHA256SUMS.txt) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-v0.2.102.zip) · [部署包校驗](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-v0.2.102.zip.sha256) · [離線教學包](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Workshop-v0.2.102-docs-r1.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Workshop-v0.2.102-docs-r1.zip.sha256) · [研習網站](https://coollinyoung.github.io/mypad/) · [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [雙配色 HTML 下載](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Workshop-HTML-docs-r1.zip) · [簡報校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256) · [操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md) · [共貼教學](https://github.com/coollinyoung/mypad/blob/main/docs/STICKY-SHARING.md) · [公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.102-docs-r1-publication.json)
 
-[本版驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.101.md) · [前一版原文](https://github.com/coollinyoung/mypad/blob/c7384b7/docs/TEACHER-GUIDE.md)
+[本版驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.102.md) · [前一版原文](https://github.com/coollinyoung/mypad/blob/c7384b7/docs/TEACHER-GUIDE.md)
 
 
-> [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Installer-0.1.33-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-workshop-blue.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Workshop-v0.2.101-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Workshop-v0.2.101-docs-r1.zip.sha256)
+> [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Installer-0.1.34-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-workshop-blue.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Workshop-v0.2.102-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Workshop-v0.2.102-docs-r1.zip.sha256)
 
 > **v0.2.69 更新：** 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。 [最新安裝與轉換指引](GOOGLE-ONLY-ENTRY.md)。下方較早的實測與研究保留其歷史範圍；外部入口描述僅適用舊部署。
 

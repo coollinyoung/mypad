@@ -1,0 +1,23 @@
+{
+  "release": "v0.2.102",
+  "edition": "雲端版",
+  "date": "2026-12-18",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 821,
+    "installer": 106
+  },
+  "passed": 927,
+  "failed": 0,
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "本版為欄寬更新，僅做離線與模擬回歸，不進行帳號授權或還原。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Installer-0.1.34-x64.exe",
+    "sha256": "090acca867cb36d84aba327c89ff2ad24653d92b6d23d2d2951cee12be980c5a"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

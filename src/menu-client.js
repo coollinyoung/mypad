@@ -92,6 +92,8 @@ export function setupMenu({
     launcher.hidden = !identity;
     showAccountIdentity($('drawerAccountName'), $('drawerAccountEmail'), identity);
     $('drawerDisplayName').hidden = !identity || embed || !!board?.studentView;
+    $('drawerCloudUpdate').hidden = !teacher || !identity || !board.isBoardOwner || !!board.studentView;
+    if ($('drawerCloudUpdate').hidden && $('teacherHome').hidden) $('cloudUpdateDialog').close();
     $('drawerBoardActions').hidden = !board || embed;
     $('menuSettings').hidden = !teacher;
     $('ownerBar').hidden = !teacher;
@@ -255,6 +257,8 @@ export function setupMenu({
   return {
     sync,
     reset() {
+      $('drawerCloudUpdate').hidden = true;
+      $('cloudUpdateDialog').close();
       assistant.reset();
       generation++;
       busy = false;

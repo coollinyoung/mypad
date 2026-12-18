@@ -1,6 +1,6 @@
 {
   "name": "mypad-cloud-installer",
-  "version": "0.1.36",
+  "version": "0.1.37",
   "private": true,
   "description": "MyPad 雲端安裝與更新工具：首次設定、原網址更新與版本復原",
   "author": "coollinyoung",
@@ -52,7 +52,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "shortcutName": "MyPad 雲端安裝與更新",
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "include": "resources/board-updates.nsh"
     },
     "publish": null
   }

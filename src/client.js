@@ -2618,6 +2618,21 @@ const boardCopyUI = setupBoardCopies({
   refresh,
   onList: () => (homeUI.active ? homeUI.open() : goTeacherHome()),
 });
+// 只送出「開啟並檢查」請求，沒有登入資訊、安裝指令或任意下載網址。
+for (const entry of ['homeCloudUpdate', 'drawerCloudUpdate']) {
+  $(entry).onclick = () => {
+    const b = state.board;
+    if (!state.token || $(entry).hidden || embedMode || b?.studentView || document.body.classList.contains('testing-student')) return;
+    if (entry === 'drawerCloudUpdate' && (b?.role !== 'teacher' || !b.isBoardOwner)) return;
+    const target = document.body.dataset.updateDeployment || '';
+    $('cloudUpdateLaunch').href = 'mypad-cloud://updates/check' +
+      (/^[a-zA-Z0-9_-]{8,256}$/.test(target) ? '/' + target : '');
+    $('cloudUpdateDialog').showModal();
+  };
+}
+$('cloudUpdateClose').onclick = () => $('cloudUpdateDialog').close();
+$('cloudUpdateDialog').addEventListener('close', () => $('cloudUpdateLaunch').removeAttribute('href'));
+
 const homeUI = setupTeacherHome({
   api,
   context: () => state,
@@ -2630,7 +2645,7 @@ const homeUI = setupTeacherHome({
       // 不把已載入的課程、草稿或活動直接帶到另一個班級。
       if (state.board || wordCloudUI.pendingTarget()) return false;
       labUI.reset();
- write(p+'client.js',s);
+      boardId = targetId;
       document.body.dataset.board = targetId;
     }
     homeUI.reset();

@@ -149,4 +149,22 @@ setInterval(async()=>{
  catch(e){receiptWatch.paused=true;notice(e.message);}
  finally{polling=false;disableActions(false);await refresh();}
 },5000);
-void refresh().then(()=>{if(state?.afterToolUpdate){tab('updates');void act(()=>call('checkOnline'));}});
+// 看板只能要求檢查。選部署、下載與確認安裝仍由教師操作。
+async function receiveBoardCheck(){
+ const request=await call('takeBoardCheck');
+ if(!request)return false;
+ if(localBusy||polling||state?.busy){
+   notice('正在處理其他工作。完成後請按「軟體更新」檢查新版。');
+   return true;
+ }
+ tab('updates');
+ await act(()=>call('checkOnline',request));
+ return true;
+}
+void refresh().then(async()=>{
+ if(window.myPadCloud.onBoardCheck){
+   window.myPadCloud.onBoardCheck(()=>void receiveBoardCheck().catch(e=>notice(e.message)));
+   if(await receiveBoardCheck())return;
+ }
+ if(state?.afterToolUpdate){tab('updates');void act(()=>call('checkOnline'));}
+});

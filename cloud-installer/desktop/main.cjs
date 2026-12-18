@@ -6,6 +6,9 @@ const {matchingUpdates,unfinished,reconcileUpdates}=require('./update-history.cj
 const {openBoard}=require('./board-browser.cjs');
 const {Operations,allowClose}=require('./operations.cjs');
 const operations=new Operations();
+const {boardRequest,checkTarget}=require('./board-updates.cjs');
+// 等前端註冊完成才取走請求，冷啟動和第二次開啟使用相同流程。
+let pendingBoardCheck=null;
 // 驗收可指定獨立本機資料目錄；省略時完全沿用既有教師的加密設定。
 const testProfile=app.commandLine.getSwitchValue('mypad-profile');
 if(testProfile){if(!path.isAbsolute(testProfile))throw Error('驗收目錄必須是絕對路徑。');require('node:fs').mkdirSync(testProfile,{recursive:true});app.setPath('userData',testProfile);}
@@ -101,10 +104,11 @@ const actions={
   // 僅允許固定聯絡信箱，不讓 renderer 傳入任意外部網址。
   async contactMaker(){await operations.launch(shell.openExternal('mailto:coollinyoung@gmail.com'));},
   state,
-  async checkOnline(){
+  async checkOnline(request){
     // Windows 工具與雲端看板各有自己的版本線。兩者的下載狀態和正式部署狀態需分開顯示。
     if(engine.busy||authBusy)throw Error('請等待目前工作完成。');downloadProgress=null;inspection=null;available=null;toolAvailable=null;toolReady=null;updateNotice='正在檢查更新…';
     try{
+      if(request)checkTarget(request,session?.account?await vault.get(targetKey()):null);
       if(toolUpdates){toolAvailable=await toolUpdates.check();if(toolAvailable.newer)try{toolReady=await toolUpdates.verifyCached(toolAvailable.envelope);}catch{}}
       // 先升級工具，避免舊工具嘗試解讀要求新版工具的雲端負載。
       if(!toolAvailable?.newer)available=await online.check(bundle.version);
@@ -206,7 +210,15 @@ function createWindow(){
 }
 if(!app.requestSingleInstanceLock())app.quit();
 else{
- app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus();}});
+ pendingBoardCheck=boardRequest(process.argv);
+ app.on('second-instance',(_event,argv)=>{
+  const request=boardRequest(argv);
+  if(request) pendingBoardCheck=request;
+  if(!win||win.isDestroyed())return;
+  if(win.isMinimized())win.restore();
+  win.show();win.focus();
+  if(request)win.webContents.send('cloud:board-check');
+ });
  app.whenReady().then(async()=>{
   try{
    model=await import('../lib/model.mjs');auth=await import('../lib/auth.mjs');const {Google}=await import('../lib/google.mjs'),{Engine}=await import('../lib/engine.mjs');
@@ -232,6 +244,7 @@ else{
    google=new Google(token,operations.fetch);engine=new Engine({api:google,store:vault,bundle,open,onChange:notify,wait:operations.wait});
    ipcMain.handle('cloud:action',async(event,{action,value}={})=>{
     if(event.sender!==win?.webContents||event.senderFrame!==win.webContents.mainFrame||event.senderFrame.url!==pageUrl)throw Error('不允許的操作來源。');
+    if(action==='takeBoardCheck'){const value=pendingBoardCheck;pendingBoardCheck=null;return{ok:true,value};}
     if(action==='cancel')return{ok:true,value:operations.stop()};
     if(!Object.hasOwn(actions,action))return{ok:false,error:'未知操作。'};
     // 一次只允許一項具狀態的操作；避免連點、背景核對或切帳號彼此交錯。

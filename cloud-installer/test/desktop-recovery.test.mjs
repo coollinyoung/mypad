@@ -163,3 +163,14 @@ for(const [scenario,change] of [
  const state=await h.actions.state();assert.equal(state.inspection,null);assert.equal(state.targetPending.id,h.old.id);
  assert.equal(h.saved.has('archived-'+h.old.id),false);
 });
+
+test('授課教師從原看板啟動檢查，不符時清除先前核對結果並禁止快速更新',async()=>{
+ const h=desktop();
+ await h.actions.selectTarget(h.target);
+ const state=await h.actions.checkOnline({deployment:h.target.deploymentId});
+ assert.equal(state.inspection.version,'0.2.75');
+ await assert.rejects(h.actions.checkOnline({deployment:'another-board'}),/相同的看板/);
+ assert.equal((await h.actions.state()).inspection,null);
+ await assert.rejects(h.actions.quickUpdate(),/檢查更新/);
+ assert.equal((await h.actions.state()).target.deploymentId,h.target.deploymentId);
+});

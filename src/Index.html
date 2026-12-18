@@ -9,6 +9,7 @@
  <nav class="home-navigation" aria-label="我的看板分類"><button data-home-filter="all" type="button" aria-pressed="true">▦ 全部看板 <span>0</span></button><button data-home-filter="owned" type="button" aria-pressed="false">▤ 我的課程 <span>0</span></button><button data-home-filter="shared" type="button" aria-pressed="false">♧ 協同教學 <span>0</span></button><button data-home-filter="joined" type="button" aria-pressed="false">▧ 我參加的 <span>0</span></button><button data-home-filter="trash" type="button" aria-pressed="false">♲ 已刪除看板 <span>0</span></button></nav>
  <div class="home-sidebar-note"><strong>一個課程，一面共學牆。</strong><p>教材、作品與背景，保存在老師自己的 Google Drive。</p></div>
  <div class="home-account-actions">
+<button id="homeCloudUpdate" type="button" class="secondary" aria-haspopup="dialog" aria-controls="cloudUpdateDialog" hidden>軟體更新</button>
    <button id="homeDisplayName" class="secondary" type="button">更改顯示名稱</button>
    <button id="homeLogout" class="secondary" type="button">登出帳號</button>
  </div>
@@ -28,6 +29,17 @@
 <div id="boardScrollDock" class="board-scroll-dock" role="group" aria-label="看板橫向移動" hidden><button id="boardScrollLeft" type="button" aria-label="向左移動欄位" title="向左移動欄位">←</button><div id="boardScrollTrack" class="board-scroll-track" role="region" aria-label="水平捲動條，可拖曳或使用左右方向鍵" tabindex="0"><div id="boardScrollSpacer" aria-hidden="true"></div></div><button id="boardScrollRight" type="button" aria-label="向右移動欄位" title="向右移動欄位">→</button><div class="board-zoom" role="group" aria-label="看板縮放"><button id="boardZoomOut" type="button" aria-label="縮小看板 5%">−</button><input id="boardZoomSlider" type="range" min="50" max="150" step="5" value="100" aria-label="看板顯示比例"><button id="boardZoomIn" type="button" aria-label="放大看板 5%">＋</button><button id="boardZoomReset" type="button" title="恢復 100%" aria-label="恢復看板原始比例"><output id="boardZoomValue" for="boardZoomSlider">100%</output></button></div></div>
 <footer class="footer">MyPad · 老師的資料，保存在老師的 Google Drive。</footer>
 <button id="newPostButton" class="floating-add" aria-label="新增貼文" hidden><span aria-hidden="true">＋</span>貼文</button>
+<dialog id="cloudUpdateDialog" class="share-dialog" aria-labelledby="cloudUpdateTitle">
+  <header class="drawer-header"><h2 id="cloudUpdateTitle">軟體更新</h2>
+    <button id="cloudUpdateClose" class="icon-button" type="button" aria-label="關閉軟體更新">×</button>
+  </header>
+  <div class="share-body">
+    <p>在授課電腦允許開啟 MyPad 雲端工具，核對原看板和 Google 帳號。檢查新版時可以繼續上課。</p>
+    <a id="cloudUpdateLaunch" target="_blank" rel="noopener noreferrer">開啟工具並檢查更新 ↗</a>
+    <p>若有新版，請先下載，等下課後再按「結束授課並更新」。沿用原部署可保留網址與課程。</p>
+    <p class="hint" id="cloudUpdateHint" role="status">若正在使用 iPad 或未能開啟工具，請回到 Windows 的「MyPad 雲端安裝與更新」，選「軟體更新」並檢查更新。從看板開啟需工具 0.1.37 以上版本。</p>
+  </div>
+</dialog>
 <dialog id="displayNameDialog" aria-labelledby="displayNameTitle">
   <form id="displayNameForm">
     <h2 id="displayNameTitle">更改顯示名稱</h2>
@@ -54,6 +66,7 @@
 <button type="button" data-settings-page="appearance" data-teacher-page><span aria-hidden="true">◐</span>看板外觀</button>
 <button type="button" data-settings-page="classroom" data-teacher-page><span aria-hidden="true">♙</span>班級與資料</button>
 <button type="button" data-settings-page="account"><span aria-hidden="true">◎</span>我的帳號</button>
+<button id="drawerCloudUpdate" type="button" aria-haspopup="dialog" aria-controls="cloudUpdateDialog" hidden><span aria-hidden="true">↻</span>軟體更新</button>
 <p class="settings-nav-note">功能開關自動保存<br>看板外觀自動儲存</p><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></nav><div class="drawer-body" tabindex="0" aria-label="可捲動的功能面板">
 <div id="boardTools" class="drawer-status" hidden><span id="moderationStatus" class="review-status" role="status"></span><span id="interactionStatus" class="status"></span></div>
 <div data-settings-panel="tools"><section id="drawerBoardActions" hidden><h3>看板工具</h3><div class="drawer-action-grid">

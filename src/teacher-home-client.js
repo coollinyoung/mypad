@@ -247,6 +247,8 @@ export function setupTeacherHome({
     const token = context().token,
       run = ++generation;
     authorized = false;
+    $('homeCloudUpdate').hidden = true;
+    $('cloudUpdateDialog').close();
     canCreate = false;
     joining = false;
     $('homeJoinCode').disabled = true;
@@ -275,6 +277,9 @@ export function setupTeacherHome({
       $('homeJoinCode').disabled = false;
       $('homeJoinSubmit').disabled = false;
       canCreate = r.canCreate === true;
+      // 可協同教學不代表自己是授課教師，僅依伺服器回傳的擁有權顯示。
+      $('homeCloudUpdate').hidden = !canCreate || !boards.some(b => b.isOwner === true)
+        || !!context().board?.studentView || !!document.body.dataset.embed;
       if (!canCreate && !['all', 'joined'].includes(filter)) filter = 'all';
       sourceBoardId = boards.find((b) => b.canManage)?.id ?? '';
       if (r.identity) onIdentity(r.identity);
@@ -302,6 +307,8 @@ export function setupTeacherHome({
   function reset() {
     generation++;
     authorized = false;
+    $('homeCloudUpdate').hidden = true;
+    $('cloudUpdateDialog').close();
     canCreate = false;
     joining = false;
     $('homeJoinCode').value = '';

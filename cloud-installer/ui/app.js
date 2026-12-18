@@ -53,6 +53,15 @@ async function act(fn){
  finally{localBusy=false;disableActions(false);await refresh();}
 }
 async function refresh(){try{state=await call('state');render();}catch(e){notice(e.message);}}
+// 安裝時為專案名稱附加工作碼，只在同一專案的安裝紀錄能核對時省略。
+function targetDisplayName(target,jobs){
+ const title=target?.title||'';
+ if(!target?.scriptId)return title;
+ const install=jobs.find(j=>j.mode==='install'&&j.scriptId===target.scriptId&&j.title===title&&/^[a-f0-9]{32}$/.test(j.id));
+ if(!install)return title;
+ const suffix=' · '+install.id.slice(0,8);
+ return title.endsWith(suffix)?title.slice(0,-suffix.length):title;
+}
 function jobHTML(j){
  if(j.phase==='archived')return `<article class="card job"><span class="job-tag">已封存 · v${escape(j.version)}</span><h3>${escape(j.title)}</h3><p>原看板已套用後續版本，這筆舊工作不需接續。原加密備份已保留。</p></article>`;
  const done=j.phase==='complete',canResume=!['complete','rolled-back','google-settings'].includes(j.phase);
@@ -75,8 +84,9 @@ function render(){
  $('account').innerHTML=state.account?`<strong>${escape(state.account.name)}</strong><br>${escape(state.account.email)}<br><button id="logout" class="text-button">中斷本機登入</button>`:'尚未連接 Google';
  $('login').textContent=state.account?'重新連接／切換帳號 ↗':'連接 Google 帳號 ↗';
  $('clientStatus').textContent=state.clientConfigured?'已匯入電腦版用戶端：'+state.clientProject:'尚未匯入電腦版 OAuth JSON。';
- $('quickTarget').hidden=!state.target;$('targetTitle').textContent=state.target?.title||'';$('targetUrl').textContent=state.target?.webUrl||'';
- $('homeTarget').hidden=!state.target;$('homeTargetTitle').textContent=state.target?.title||'';$('homeTargetUrl').textContent=state.target?.webUrl||'';
+ const targetName=targetDisplayName(state.target,state.jobs);
+ $('quickTarget').hidden=!state.target;$('targetTitle').textContent=targetName;$('targetUrl').textContent=state.target?.webUrl||'';
+ $('homeTarget').hidden=!state.target;$('homeTargetTitle').textContent=targetName;$('homeTargetUrl').textContent=state.target?.webUrl||'';
  $('chooseTarget').hidden=!!state.target;$('targetDetails').hidden=!state.target;
  $('deployedVersion').textContent=verified?'v'+state.inspection.version:state.target?.version?'上次記錄 v'+state.target.version+'（待核對）':'尚未核對';
  $('preparedVersion').textContent='v'+state.cloudVersion;

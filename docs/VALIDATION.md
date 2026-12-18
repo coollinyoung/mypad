@@ -1,3 +1,11 @@
+# MyPad 雲端版 v0.2.101（工具 0.1.33） · 文件修訂 1
+
+926 項自動測試通過。以原擁有者既有 Google 授權讀取指定驗收部署及 Drive 資料，確認更新前加密備份可讀。雲端工具使用部署授權，課程仍由原專案管理。 本次未安排真人學生跨裝置測試。
+
+[公開下載和線上更新驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.101-docs-r1-publication.json)
+
+## 歷次驗收紀錄
+
 # MyPad 雲端版 驗收紀錄 · MyPad 雲端版 v0.2.100 · Windows 雲端工具 0.1.32 · 文件修訂 3
 
 ## 便利貼多人共貼與分組權限

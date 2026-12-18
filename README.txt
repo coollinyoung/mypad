@@ -1,71 +1,26 @@
-MyPad 雲端版 v0.2.89 · Windows 雲端工具 0.1.20 · 文件修訂 1
+MyPad 雲端版 v0.2.101（工具 0.1.33） · 文件修訂 1
 
-在「設定」→「看板工具」→「AI 助教」選「欄位與貼文」，輸入欄位數、貼文總篇數及教學需求。也可選「只建欄位」或「只寫貼文」。
-免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
+核對協同看板與 Google 部署專案
 
-功能表圖示對齊
+在「我的看板」開啟課程，進入「班級與資料 → 協同教師」。新增或移除前，請在名單和確認視窗核對「目前看板」及教師信箱。
 
-在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
+在雲端工具按「連接 Google 帳號」或「重新連接／切換帳號」，以原專案擁有者授權。首頁和軟體更新頁只會隱藏經原安裝紀錄核對的工作碼。部署專案可有多個看板，請用原網址開啟，進入課程核對名稱。
 
-手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
+若取消登入，回到工具重新連接。更新既有課程請選「軟體更新」並核對原網址，勿重建專案。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.89 的看板只要重新整理頁面。
-
-藍白版第 103 頁
-https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
-墨綠版第 103 頁
-https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103
-
-在「設定」→「看板工具」→「AI 助教」選「欄位與貼文」，輸入欄位數、貼文總篇數及教學需求。也可選「只建欄位」或「只寫貼文」。免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
-使用 ChatGPT 或 Gemini 網頁可先複製提示詞，再匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。
-https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md
-
-變更設定、發布貼文、留言或按讚時，看板上方不再出現白色長條，貼文位置也不會被往下推。一般結果仍可用螢幕閱讀器聽取。操作失敗或需要手動處理時，請查看左下角的提示。按「×」即可關閉。
-
-教師、協同教師和學生每次登入雲端版都先到「我的看板」。從課程連結或班級 QR 碼登入也一樣。還沒加入課程時，請在首頁輸入六位班級代碼，再點選課程卡片。從文字雲登入時，請點選標示「文字雲活動」的卡片。
-
-按右上角齒輪，選「看板外觀」→「版面配置」。點選版面即可預覽，等「已保存」出現，全班就會套用同一種版面。
-
-「欄位」可拖曳整理貼文。「電子牆」把各欄貼文排在一起，卡片會標示欄名。「表格」依欄位分組，每篇貼文一列。「時間軸」依欄位展開，各欄按建立時間從左向右排列。
-
-「班級代碼與 QR 碼」維持單行。電腦上的設定面板固定在右側，手機小螢幕改用全螢幕，可左右滑動上方分類。
-
-原有看板預設沿用欄位版面。切換版面不會改寫貼文順序，也不會公開隱藏欄位或未到發布時間的貼文。
-
-在「看板外觀」點選背景時，設定視窗不再用遮罩或陰影壓暗看板。視窗旁看到的顏色和亮度，關閉後保持一致。
-
-開啟看板右上角的齒輪，選「看板外觀」，往下捲到「背景設定」。先選分類，再點縮圖。勾號表示目前選用的背景，等「已保存」出現後即可關閉。
-
-內建 42 個純色、18 個漸層、18 個紋理、20 張照片與 12 幅插畫。照片包含留白較多的海面、雲朵與霧山。舊看板會沿用原背景。
-
-切換分類只會瀏覽，點選縮圖才會套用並自動儲存，全班同步。滑鼠停留可看名稱。也可在「純色」自訂顏色、在「自訂」上傳圖片，或按「恢復預設背景」。
-
-貼文排程與看板外觀
-
-老師新增或編輯自己的貼文時，展開主題下方的「顯示時間」，依臺北時間設定「開始顯示」和「停止顯示」。開始留白就立即顯示，停止留白就持續顯示。
-
-設定未來的開始時間後按「排程發布」。貼文到期會自動隱藏，原文、留言與附件都會保留。在原欄展開「排程與已到期」，按「編輯貼文」修改或清除時間，再按「儲存變更」。
-
-在「看板外觀」點選佈景、字型或貼文寬度，畫面立即套用並自動儲存。可選黑體、明體、楷體或預設字型。標準欄寬為 230 像素，寬版為 340 像素。舊看板未設定時保留寬版。
-
-在欄位標題旁按「⋯」→「隱藏欄位」，即可暫時收起整欄。要逐欄開放或一次調整多欄，請選齒輪 →「看板工具」→「欄位顯示設定」，勾選要顯示的欄位，再按「套用設定」。
-教師投影與學生看板同步顯示已開放的欄位。隱藏會保留原來的貼文、留言、投票與附件。全部隱藏時，教師可從看板中央的「欄位顯示設定」重新開放，學生暫時無法投稿。
-
-底列修正見 BOARD-HEADER-BACKGROUND.md；學生首頁操作見 TEACHER-HOME.md；教師可更新原部署啟用，不需重建課程。
-
-新功能與操作見 PREVIEWS-ZOOM-QR.md。已使用 Google 直接入口的看板，只需替換正式程式並更新原部署，不需再次執行 Setup 或修改 OAuth 設定。
-
-本版沿用 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。
-
-下載解壓縮後開啟 START.html；詳細操作見 INSTALL.html。
-
-僅限仍使用舊外部入口、並要改用 Google 直接入口的看板：先更新原專案三個正式檔案並更新原部署，再於 Google OAuth 新增原 /exec 為重新導向 URI。從新版 START.html 第一步產生入口轉換程式，由部署擁有者執行 runMyPadGoogleOnlyUpgrade，刪除暫存檔並更新原部署。保留原 Drive、Script Properties 與部署 ID；不重跑新安裝。重新登入後再分享新連結與 QR。
-
-師生從一般入口登入後先到「我的看板」，學生選已加入的課程；特定課程連結保留原目的地。自動測試使用模擬 Google 服務，線上結果見本版驗證紀錄。未切換既有 PCPS 外部入口。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
-
-詳見 GOOGLE-ONLY-ENTRY.md、VALIDATION.txt、TEST-REPORT.txt。課程分享與既有功能仍保留；其他功能操作見 https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
-
-安裝排錯見 INSTALL.html 與 INSTALL-TROUBLESHOOTING.md：同包取用、Index 大寫及更新原部署。Google 藍色來源提示列可按 × 暫時關閉，並非安裝錯誤。
-https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
-https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
-https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102
+正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.101
+Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Installer-0.1.33-x64.exe
+完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Cloud-Offline-v0.2.101.zip
+離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Cloud-Offline-v0.2.101.zip.sha256
+教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-v0.2.101.zip
+教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-v0.2.101.zip.sha256
+離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Workshop-v0.2.101-docs-r1.zip
+教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.101/MyPad-Workshop-v0.2.101-docs-r1.zip.sha256
+研習網站　https://coollinyoung.github.io/mypad/
+藍色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html
+綠色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html
+雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Workshop-HTML-docs-r1.zip
+簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
+操作說明　https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
+協同教師與授權　https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md
+發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.101-docs-r1-publication.json

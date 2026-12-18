@@ -1,0 +1,24 @@
+{
+  "release": "cloud-installer-v0.1.33",
+  "edition": "雲端版",
+  "date": "2026-12-18",
+  "documentationRevision": 1,
+  "tests": {
+    "installer": 106
+  },
+  "passed": 106,
+  "failed": 0,
+  "drive": {
+    "existingGoogleAuthorization": true,
+    "driveRead": true,
+    "backupVerified": true
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.33/MyPad-Cloud-Installer-0.1.33-x64.exe",
+    "sha256": "ec553d8ab4c33ccc856b578ea8e2898a44013a0f57d3954d3212ef3e99a23b3a"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "cloud": "v0.2.101"
+}

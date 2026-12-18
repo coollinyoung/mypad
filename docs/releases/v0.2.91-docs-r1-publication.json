@@ -54,14 +54,14 @@
   "cloudVersion": "0.2.91",
   "windowsTool": "0.1.22",
   "documentationRevision": 1,
-  "materialsCommit": "9d0f86354075087db5e21eeec1b745e41881128d",
+  "materialsCommit": "abc07568d95253fbec2abd41a9c7eb9cf11c0637",
   "feedsCommit": "694aaf752146cc70dedc79126db4d93fecaecaf7",
   "notes": "原 Google 看板原址從第 29 版升至第 30 版。上傳回應中斷時先確認內容吻合再接續原工作。兩條更新通道於公開附件核對後才啟用。",
   "latest": "cloud-installer-v0.1.22",
   "releaseBodiesMatchGit": true,
   "releases": [
     {
-      "commit": "9d0f86354075087db5e21eeec1b745e41881128d",
+      "commit": "abc07568d95253fbec2abd41a9c7eb9cf11c0637",
       "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.91",
       "tag": "v0.2.91",
       "draft": false,
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "commit": "9d0f86354075087db5e21eeec1b745e41881128d",
+      "commit": "abc07568d95253fbec2abd41a9c7eb9cf11c0637",
       "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.22",
       "tag": "cloud-installer-v0.1.22",
       "draft": false,
@@ -237,67 +237,67 @@
   ],
   "raw": [
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/COMMENT-LINKS.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/COMMENT-LINKS.md",
       "bytes": 1027,
       "sha256": "f2ee5cc5fe1eb8cdddee15d6d031c919c8f90f166c86900ed436c111285d9c61"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/src/link-preview-client.js",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/src/link-preview-client.js",
       "bytes": 7300,
       "sha256": "b8f30a3c70cd1b35e649d6d6fa5824a41ac289908867e4d9e798db5da92b2820"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/src/link-preview.js",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/src/link-preview.js",
       "bytes": 5880,
       "sha256": "0ace8ef3c3edb576ffca02d500c3106fab869124df2bc6102557cca9f9ddcc05"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/src/responses-client.js",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/src/responses-client.js",
       "bytes": 22922,
       "sha256": "f3f502ec00e9ab44533cf6ee63725cd095dce9851f456f64d33c3f21c73b9a36"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/src/link-preview.gs",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/src/link-preview.gs",
       "bytes": 3700,
       "sha256": "8b36f66aa7c5ab46265805da9d9c204af4a4c0c9b8cc3f12999ca27c687db1e8"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/test/comment-links.test.mjs",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/test/comment-links.test.mjs",
       "bytes": 4829,
       "sha256": "e6cc8bcbc1cbc26786823caf4b0a807f55fd811d3ba85e2d285ac4dc53620081"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/AI-ASSISTANT.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/AI-ASSISTANT.md",
       "bytes": 11379,
       "sha256": "a14820c71c6653bbfd92079e9ce37851102ffaef05b07dc1f5810ab4bcb62b5f"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/TEACHER-HOME.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/TEACHER-HOME.md",
       "bytes": 4018,
       "sha256": "58a756bb68738d10a7baaeb0fa604a4dc1bb3f9bf81c904e28bb31dc5af7b1f9"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/releases/v0.2.91-validation.json",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/releases/v0.2.91-validation.json",
       "bytes": 1184,
       "sha256": "43e51fab039c1d86eac9cc25b230e4d3a926997436512431c7674543839a907c"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/README.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/README.md",
       "bytes": 31929,
       "sha256": "697ccc8e66c1f2333ab68f761109e30911ee61c9c056709012b21dae74170cde"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/FINAL-DELIVERY.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/FINAL-DELIVERY.md",
       "bytes": 15299,
       "sha256": "e97101995547f535f04b71bb9dcf7f95b72cd8d347d281e19600c0ce93116b0b"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/releases/cloud-installer-v0.1.22-acceptance.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/releases/cloud-installer-v0.1.22-acceptance.md",
       "bytes": 2545,
       "sha256": "1fec685a0fd5ff06b9b84b308aa2bc60fc809f5203fee835a5948eb6bdcbc145"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/9d0f86354075087db5e21eeec1b745e41881128d/docs/releases/cloud-installer-v0.1.22-validation.json",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/abc07568d95253fbec2abd41a9c7eb9cf11c0637/docs/releases/cloud-installer-v0.1.22-validation.json",
       "bytes": 666,
       "sha256": "f6fe493719a590faa47d8ac7511708601b7ae7c4ff73838fb4023c2921bea1a3"
     }

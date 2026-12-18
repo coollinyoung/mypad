@@ -4,7 +4,7 @@
   "cloudVersion": "0.2.82",
   "windowsTool": "0.1.13",
   "documentationRevision": 2,
-  "materialsCommit": "13b4e73cd86bfbd24c9e6894526afbd8f48f3f69",
+  "materialsCommit": "6c84e464b6d8dcdfae63cb294b619f8447406d41",
   "notes": "Public assets downloaded and checked by SHA-256. This receipt is generated after publication and excluded from the archive.",
   "latest": "cloud-installer-v0.1.13",
   "releaseBodiesMatchGit": true,
@@ -49,7 +49,7 @@
   },
   "publicAdditions": [
     {
-      "commit": "13b4e73cd86bfbd24c9e6894526afbd8f48f3f69",
+      "commit": "6c84e464b6d8dcdfae63cb294b619f8447406d41",
       "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.82",
       "tag": "v0.2.82",
       "draft": false,
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "commit": "13b4e73cd86bfbd24c9e6894526afbd8f48f3f69",
+      "commit": "6c84e464b6d8dcdfae63cb294b619f8447406d41",
       "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.13",
       "tag": "cloud-installer-v0.1.13",
       "draft": false,
@@ -207,22 +207,22 @@
   ],
   "raw": [
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/README.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/6c84e464b6d8dcdfae63cb294b619f8447406d41/README.md",
       "bytes": 25105,
       "sha256": "27386e97eb7b611f53d46006d6b48578036b98fffedd8d0f046afecad698c7cd"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/FINAL-DELIVERY.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/6c84e464b6d8dcdfae63cb294b619f8447406d41/docs/FINAL-DELIVERY.md",
       "bytes": 8772,
       "sha256": "442df42607b8f7afa288c2da1d9eb9b4e37924add9a003032592beae46dca5cc"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/releases/cloud-installer-v0.1.13-acceptance.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/6c84e464b6d8dcdfae63cb294b619f8447406d41/docs/releases/cloud-installer-v0.1.13-acceptance.md",
       "bytes": 2119,
       "sha256": "d00a4ed3da26792a0d52bcee27ef438112ca60c449e3148a580edeb74affdb24"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/13b4e73cd86bfbd24c9e6894526afbd8f48f3f69/docs/releases/cloud-installer-v0.1.13-installed.json",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/6c84e464b6d8dcdfae63cb294b619f8447406d41/docs/releases/cloud-installer-v0.1.13-installed.json",
       "bytes": 1243,
       "sha256": "572221105a4e0915466cb5589a68a5cb7b75606f0c33bb90b00cfca9c611bc07"
     }

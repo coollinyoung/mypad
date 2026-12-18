@@ -699,8 +699,8 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 [44 項公開回讀明細](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r3-readback.json) · [修訂 3 附件回執](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r3-publication.json) · [修訂 3 原包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r3.zip) · [修訂 3 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r3.zip.sha256)
 
-- [修訂 3 文件與離線包提交 8387fa77ba42cf84895c9ce762137c44e5760e71](https://github.com/coollinyoung/mypad/commit/8387fa77ba42cf84895c9ce762137c44e5760e71)
-- [修訂 3 公開下載驗收提交 cfc59dce3e8253efc515851da0835c41c078bef2](https://github.com/coollinyoung/mypad/commit/cfc59dce3e8253efc515851da0835c41c078bef2)
+- [修訂 3 文件與離線包提交 93ed4654274785362058d8801e154bbf26835745](https://github.com/coollinyoung/mypad/commit/93ed4654274785362058d8801e154bbf26835745)
+- [修訂 3 公開下載驗收提交 5a12c98060359e7eff436eeb0ea86c7c8e30b5ae](https://github.com/coollinyoung/mypad/commit/5a12c98060359e7eff436eeb0ea86c7c8e30b5ae)
 
 修訂 3 的兩個發布頁各新增完整離線 ZIP 與校驗檔。原有 23 個附件全部保留，當時看板共 13 個、工具共 14 個，合計 27 個附件。新增 4 個附件都通過匿名下載、檔案大小與 SHA-256 驗證，兩份 ZIP 內容相同。
 
@@ -724,8 +724,8 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 [修訂 2 原包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r2.zip.sha256) · [修訂 2 公開下載驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.88-docs-r2-publication.json)
 
-- [文件與離線包提交 50ad2e64c327308d4eabf088b61613c346d74546](https://github.com/coollinyoung/mypad/commit/50ad2e64c327308d4eabf088b61613c346d74546)
-- [公開下載驗收提交 23c05b8192b4942d71652862dbc3301cbd1d6fda](https://github.com/coollinyoung/mypad/commit/23c05b8192b4942d71652862dbc3301cbd1d6fda)
+- [文件與離線包提交 077b28821067a89cd43b6bf6c4e682e780f7b166](https://github.com/coollinyoung/mypad/commit/077b28821067a89cd43b6bf6c4e682e780f7b166)
+- [公開下載驗收提交 745062c5deede5fdda8514b5a2d53ef9d98ebc2c](https://github.com/coollinyoung/mypad/commit/745062c5deede5fdda8514b5a2d53ef9d98ebc2c)
 
 修訂 2 在兩個正式發布頁各新增 ZIP 和校驗檔。原有 19 個附件均保留，當時看板 11 個、工具 12 個，合計 23 個附件。新增 4 個附件均通過匿名下載、大小與 SHA-256 驗證。兩份 ZIP 相同，40 項公開網址及檔案回讀全數通過，零失敗，無須加上避開快取的查詢參數。
 
@@ -751,9 +751,9 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 | 修訂 1 發布步驟 | GitHub 提交 |
 |---|---|
-| 程式與交付內容 | [1a3955f314ff02734f65dea8c3618a6278610e4b](https://github.com/coollinyoung/mypad/commit/1a3955f314ff02734f65dea8c3618a6278610e4b) |
-| 啟用更新通道 | [7e7a1d2c324acbe82eac774ce449a8f0e64034cb](https://github.com/coollinyoung/mypad/commit/7e7a1d2c324acbe82eac774ce449a8f0e64034cb) |
-| 公開下載驗收 | [1f469aa8ea691e1b18b774d60b544f6ac564c970](https://github.com/coollinyoung/mypad/commit/1f469aa8ea691e1b18b774d60b544f6ac564c970) |
+| 程式與交付內容 | [b5d6d198b00a9e7ccc29d16583fb1aed05111779](https://github.com/coollinyoung/mypad/commit/b5d6d198b00a9e7ccc29d16583fb1aed05111779) |
+| 啟用更新通道 | [d7b92da92d944a91e843fd3e4690c81ad71bfd4f](https://github.com/coollinyoung/mypad/commit/d7b92da92d944a91e843fd3e4690c81ad71bfd4f) |
+| 公開下載驗收 | [2fed4ee9590397c974d92b8015c19cb292a10543](https://github.com/coollinyoung/mypad/commit/2fed4ee9590397c974d92b8015c19cb292a10543) |
 
 | 修訂 1 檔案 | 位元組 | SHA-256 |
 |---|---:|---|

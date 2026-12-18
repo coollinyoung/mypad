@@ -4,14 +4,14 @@
   "cloudVersion": "0.2.88",
   "windowsTool": "0.1.19",
   "documentationRevision": 1,
-  "materialsCommit": "1a3955f314ff02734f65dea8c3618a6278610e4b",
+  "materialsCommit": "b5d6d198b00a9e7ccc29d16583fb1aed05111779",
   "feedsCommit": "7e7a1d2c324acbe82eac774ce449a8f0e64034cb",
   "notes": "19 release assets were downloaded without authentication and verified by SHA-256. This receipt is generated after publication and excluded from the offline archive.",
   "latest": "cloud-installer-v0.1.19",
   "releaseBodiesMatchGit": true,
   "releases": [
     {
-      "commit": "1a3955f314ff02734f65dea8c3618a6278610e4b",
+      "commit": "b5d6d198b00a9e7ccc29d16583fb1aed05111779",
       "release": "https://github.com/coollinyoung/mypad/releases/tag/v0.2.88",
       "tag": "v0.2.88",
       "draft": false,
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "commit": "1a3955f314ff02734f65dea8c3618a6278610e4b",
+      "commit": "b5d6d198b00a9e7ccc29d16583fb1aed05111779",
       "release": "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.19",
       "tag": "cloud-installer-v0.1.19",
       "draft": false,
@@ -187,37 +187,37 @@
   ],
   "raw": [
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/docs/AI-ASSISTANT.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/docs/AI-ASSISTANT.md",
       "bytes": 8896,
       "sha256": "3b562cc6870919f3a4271827cc0338cf50c8391b942ebefe4ee3a523b419a245"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/docs/TEACHER-HOME.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/docs/TEACHER-HOME.md",
       "bytes": 4018,
       "sha256": "58a756bb68738d10a7baaeb0fa604a4dc1bb3f9bf81c904e28bb31dc5af7b1f9"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/docs/releases/v0.2.88-validation.json",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/docs/releases/v0.2.88-validation.json",
       "bytes": 4262,
       "sha256": "53d1b080a40c1d8528f47ae254a5a81a1956a696a269a12801b29c348df1818e"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/README.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/README.md",
       "bytes": 29108,
       "sha256": "7e600126c51259208e6d00867e5a56f82b13bc24c74cb957d38ae1f56ca1a2e1"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/docs/FINAL-DELIVERY.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/docs/FINAL-DELIVERY.md",
       "bytes": 11721,
       "sha256": "1040ede8c7c07a255be33fbd60118a70dd12b11fdcf8f3bd23008ebb8a041f2c"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/docs/releases/cloud-installer-v0.1.19-acceptance.md",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/docs/releases/cloud-installer-v0.1.19-acceptance.md",
       "bytes": 2955,
       "sha256": "489ce229c6b4cdac4b1dc4af7bce6d5d6e1374929e1d9907bb31f434c953376d"
     },
     {
-      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/1a3955f314ff02734f65dea8c3618a6278610e4b/docs/releases/cloud-installer-v0.1.19-validation.json",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/b5d6d198b00a9e7ccc29d16583fb1aed05111779/docs/releases/cloud-installer-v0.1.19-validation.json",
       "bytes": 918,
       "sha256": "7a52b5f5d7e9ffa300bca57f5ea05a6bef53161db520ca7b9a4e563c667f2455"
     }

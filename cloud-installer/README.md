@@ -66,7 +66,7 @@
 
 ## 教師管理學生貼文與討論
 
-[更改顯示名稱操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.100.md) · [教師刪除與還原說明](https://github.com/coollinyoung/mypad/blob/0a6aa9520016ba31f92215d7203b724c86571df8/docs/TEACHER-DELETION.md)
+[更改顯示名稱操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.100.md) · [教師刪除與還原說明](https://github.com/coollinyoung/mypad/blob/16ad97d951bf5500bf51b0cd057ea8f93ec3b83a/docs/TEACHER-DELETION.md)
 
 授課教師與協同教師可按學生貼文上方的垃圾桶，或展開留言，按姓名旁的「刪除留言」或「刪除回覆」。請先核對作者和內容，再按確認視窗中的刪除按鈕。
 

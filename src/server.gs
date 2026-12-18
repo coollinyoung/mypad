@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.102', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.103', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -752,8 +752,9 @@ function getEmbedBoard(token, knownVersion) {
 /**
  * beginLogin：建立包含 state、nonce 與 PKCE 的 Google 登入流程。
  */
-function beginLogin(verifierHash) {
-  return beginOAuth_(verifierHash);
+function beginLogin(verifierHash, landing) {
+  // 只記錄兩種目的地，回跳的主機與課程仍由部署設定和原看板決定。
+  return beginOAuth_(verifierHash, null, null, landing === 'board' ? 'board' : 'home');
 }
 /**
  * beginDriveConnect：建立額外 Drive 授權流程，讓使用者選取自己的檔案。
@@ -764,7 +765,7 @@ function beginDriveConnect(token, verifierHash) {
 /**
  * beginOAuth_ — 為一次登入／Drive 額外授權建立短期 state、nonce 與挑戰資料，組合 Google 授權網址。完成時必須回到相同請求。
  */
-function beginOAuth_(verifierHash, driveSession, grantKind) {
+function beginOAuth_(verifierHash, driveSession, grantKind, landing) {
   // 一般登入、Drive 選檔及 Classroom 授權共用入口。追加授權要先確認現有身分，再依用途檢查教師或成員資格。
   return rpc_(() => {
     const p = authConfig_();
@@ -794,6 +795,7 @@ function beginOAuth_(verifierHash, driveSession, grantKind) {
         'oauth:' + hash_(state),
         JSON.stringify({
           boardId: MP_BOARD_CONTEXT?.id || '',
+          landing,
           redirectUri,
           nonce,
           pkce,
@@ -999,8 +1001,8 @@ function loginCallback_(q) {
         escape_(identity.email) +
         '</p><p>請回到剛才的看板完成登入。驗證碼僅能在開始登入的瀏覽器使用，請勿提供給其他人。</p><a rel="noreferrer" href="' +
         escape_(
-          // 課程識別碼用於找到原瀏覽器的登入驗證資料。選課一律由「我的看板」開始。
-          boardURL_(entry.boardId || '', 'home') + '#login=' + code,
+          // 用原看板識別碼找回登入驗證資料。未指定課程的舊登入流程仍回首頁。
+          boardURL_(entry.boardId || '', entry.landing === 'board' ? 'board' : 'home') + '#login=' + code,
         ) +
         '">回到 MyPad</a><p>若看板沒有自動接續，請複製下方驗證碼，貼回原看板：</p><input aria-label="一次性登入驗證碼" readonly value="' +
         escape_(code) +

@@ -186,9 +186,9 @@ const settingsMenuSlide = {
   "chapter": 3,
   "kicker": "課堂操作 / 功能與設定",
   "title": "從功能表開啟班級 QR 碼",
-  "lead": "電腦版的圖示和文字分別對齊，手機版可左右滑動分類列",
+  "lead": "iPad 用 Safari 登入 Google，直接開啟這堂課",
   "type": "split",
-  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>開啟設定</h3><p>按看板右上角的齒輪，在右側面板找到「功能與設定」。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>顯示班級代碼</h3><p>按「班級代碼與 QR 碼」，向全班展示六位數代碼和 QR 碼。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>在手機上切換分類</h3><p>左右滑動分類列。學生可按「看板 QR 碼」查看分享碼。</p></div></div></div><img data-tutorial-asset=\"settings-menu.png\" alt=\"雲端版教師功能表，左側七個圖示垂直對齊，班級代碼與 QR 碼排在第一項\" style=\"display:block;width:100%;height:100%;max-height:390px;object-fit:contain\">",
+  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>開啟設定</h3><p>按看板右上角的齒輪，在右側面板找到「功能與設定」。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>顯示班級代碼</h3><p>按「班級代碼與 QR 碼」，向全班展示六位數代碼和 QR 碼。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>掃碼直達看板</h3><p>用相機掃碼。首次加入輸入該看板代碼，已加入就能直接上課。</p></div></div></div><img data-tutorial-asset=\"settings-menu.png\" alt=\"雲端版教師功能表，左側七個圖示垂直對齊，班級代碼與 QR 碼排在第一項\" style=\"display:block;width:100%;height:100%;max-height:390px;object-fit:contain\">",
   "notes": "請教師切換「功能開關」與「看板外觀」，再回到第一項。學生看到的是看板 QR 碼，班級代碼由教師提供。",
   "sources": [
     [

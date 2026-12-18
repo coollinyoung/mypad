@@ -37,14 +37,14 @@ test('co-teacher landing lists only authorized boards and can create from one wi
  const made=h.ctx.createBlankBoard(co,{operationId:hex(62),title:'協同教師的新課程',sourceBoardId:copy.boardId});assert.ok(made.ok,JSON.stringify(made));
  assert.equal(h.ctx.createBlankBoard(h.session('student'),{operationId:hex(63),title:'拒絕',sourceBoardId:copy.boardId}).error.code,'FORBIDDEN');
 });
-test('teachers and students always return to home, including legacy login requests',()=>{
- for (const [sub, view] of [['teacher', undefined], ['student', 'board'], ['student', 'home']]) {
+test('explicit board logins return to the board, home and legacy login requests return to home',()=>{
+ for (const [sub, view] of [['teacher', undefined], ['student', 'board'], ['student', 'home'], ['student', 'https://example.invalid/']]) {
   const h=harness();h.init();
   const verifier=hex(9),r=h.ctx.beginLogin(h.ctx.hash_(verifier),view);
   const request=new URL(r.value.url).searchParams;
   h.postExchange=()=>({id_token:h.sign({iss:'https://accounts.google.com',aud:'test.apps.googleusercontent.com',sub,email:sub+'@example.test',email_verified:true,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+600,nonce:request.get('nonce')})});
   const page=h.ctx.doGet({parameter:{state:request.get('state'),code:'google-code'}});
-  assert.ok(page.text.includes('view=home#login='));
+  assert.ok(page.text.includes(view === 'board' ? 'view=board#login=' : 'view=home#login='));
   const handoff=page.text.match(/#login=([a-f0-9]{64})/)[1];
   const session=h.ctx.finishLogin(handoff,verifier);
   assert.ok(session.ok);

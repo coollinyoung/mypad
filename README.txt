@@ -1,26 +1,26 @@
-MyPad 雲端版 v0.2.102（工具 0.1.34） · 文件修訂 1
+MyPad 雲端版 v0.2.103（工具 0.1.35） · 文件修訂 1
 
-欄寬隨欄名自動調整
+iPad 掃碼直達指定看板
 
-在「欄位」版面，開啟「看板外觀」，選「標準」（230 px）或「寬」（340 px）作為基本欄寬。短欄名維持設定的寬度。
+老師開啟要上課的看板，從「功能與設定」開啟班級 QR 碼，投影或下載圖片、PDF。
 
-在欄名旁按「⋯」選「修改名稱」。試把「提問」改成「結構化提示詞」。只有放不下文字的欄位會加寬，標題、貼文數與選單維持一行。改短後會回復原寬。
+學生用 iPad 相機掃碼，在 Safari 以Google帳號登入。第一次加入，請輸入該看板的六位數班級代碼。已加入的學生會直接看到看板。
 
-左右滑動、按底部箭頭或使用 Page Up 和 Page Down。放大看板後仍依各欄實際位置移動，超過畫面寬度的欄位會分段捲動。長貼文和分組提示不會撐寬欄位。
+從一般入口登入仍會看到「我的看板」。要改上其他課程，請回到「我的看板」選課。老師請用原部署更新看板，保留原網址與課程資料。
 
-正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.102
-Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Installer-0.1.34-x64.exe
-完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Cloud-Offline-v0.2.102.zip
-離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Cloud-Offline-v0.2.102.zip.sha256
-教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-v0.2.102.zip
-教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-v0.2.102.zip.sha256
-離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Workshop-v0.2.102-docs-r1.zip
-教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.102/MyPad-Workshop-v0.2.102-docs-r1.zip.sha256
+正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.103
+Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Cloud-Installer-0.1.35-x64.exe
+完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-Cloud-Offline-v0.2.103.zip
+離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-Cloud-Offline-v0.2.103.zip.sha256
+教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-v0.2.103.zip
+教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-v0.2.103.zip.sha256
+離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-Workshop-v0.2.103-docs-r1.zip
+教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-Workshop-v0.2.103-docs-r1.zip.sha256
 研習網站　https://coollinyoung.github.io/mypad/
 藍色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html
 綠色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html
-雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Workshop-HTML-docs-r1.zip
-簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.34/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
+雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Cloud-Workshop-HTML-docs-r1.zip
+簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
 操作說明　https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
 協同教師與授權　https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md
-發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.102-docs-r1-publication.json
+發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.103-docs-r1-publication.json

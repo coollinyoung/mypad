@@ -1,0 +1,45 @@
+{
+  "boardQR": {
+    "version": "0.2.103",
+    "device": "WebKit iPad Mini",
+    "pageErrors": 0,
+    "realDevice": false,
+    "simulatedLogin": "Google",
+    "testedBoards": [
+      "specified",
+      "default"
+    ],
+    "decoded": [
+      "canvas",
+      "projection",
+      "PNG",
+      "PDF image"
+    ],
+    "linkMatched": true,
+    "freshBrowser": true,
+    "wrongCodeDenied": true,
+    "joinedAndReloaded": true,
+    "htmlDigest": "32ea547a1435c5ea29cd4535cce9fd919f54ca812c38264acc0637e7d097e3b0"
+  },
+  "release": "cloud-installer-v0.1.35",
+  "edition": "雲端版",
+  "date": "2026-12-18",
+  "documentationRevision": 1,
+  "tests": {
+    "installer": 106
+  },
+  "passed": 106,
+  "failed": 0,
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "本次驗證直接掃碼，未要求新的真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Cloud-Installer-0.1.35-x64.exe",
+    "sha256": "6b2d1088f34170a3d7701d2aaeddf1564fa7e0bb03afe44d7b157822593540ba"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "cloud": "v0.2.103"
+}

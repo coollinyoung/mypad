@@ -53,3 +53,12 @@ test('duplicate completion is ignored and board-read failure does not show login
 test('a missing deployment disables login without displaying continuation',()=>{
  const s=fixture();s.ui.unavailable();assert.deepEqual(s.actions(),['loginButton']);assert.equal(s.$('loginButton').disabled,true);assert.equal(s.launches,0);assert.equal(s.visible('loginLoading'),false);
 });
+
+test('QR destination is passed at sign-in without sending a return URL', async () => {
+  for (const landing of ['home', 'board']) {
+    const s = fixture({landing});
+    s.ui.showLogin();
+    await s.ui.begin();
+    assert.deepEqual(s.calls[0], ['beginLogin', 'challenge', landing]);
+  }
+});

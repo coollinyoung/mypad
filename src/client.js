@@ -2676,7 +2676,7 @@ function goTeacherHome() {
 }
 $('teacherHomeButton').onclick = goTeacherHome;
 /**
- * 已登入時才依連結開啟指定課程。一般入口不因上次留下的文字雲目標跳過首頁。
+ * 登入後依原連結開啟指定課程，未加入仍須驗證班級代碼。一般入口不因上次留下的文字雲目標跳過首頁。
  */
 function openLanding() {
   return homeIntent ? homeUI.open() : refresh();
@@ -2776,6 +2776,7 @@ const loginUI = setupLogin({
     $('loginPopupHelp').hidden = false;
     $('loginPopupLink').focus();
   }),
+  landing: homeIntent ? 'home' : 'board',
   pending: loginStore,
   id,
   digest,
@@ -2791,7 +2792,7 @@ const loginUI = setupLogin({
     $('logoutButton').hidden = false;
   },
   // 含手動貼回驗證碼及舊版回跳。外部嵌入的展示頁不得顯示私人課程清單。
-  afterLogin: () => embedMode ? refresh() : homeUI.open(),
+  afterLogin: openLanding,
   tell,
   handle,
 });

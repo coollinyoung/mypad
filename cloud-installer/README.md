@@ -1,4 +1,12 @@
-# MyPad 雲端工具 0.1.35｜使用說明
+# MyPad 雲端工具 0.1.36｜使用說明
+
+## 軟體更新與版本資訊
+
+開啟「軟體更新」查看目前版本並檢查新版。下載完成後，請等下課再確認安裝。
+
+先更新 Windows 工具，再選擇原看板更新，保留既有部署網址。
+
+更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。
 
 ## iPad 掃碼直達指定看板
 
@@ -32,29 +40,15 @@
 
 關閉單篇共貼後，僅教師和仍有投稿權的原作者可貼。關閉看板的「多人共貼便利貼」會套用到所有貼文。兩項預設開啟，仍受便利貼白板總開關、活動時間、欄位與投稿權限限制。
 
-## 雲端教師研習 · 文件修訂 1
+## 版本與更新 · 文件修訂 1
 
-[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
-
-[Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Cloud-Installer-0.1.35-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-workshop-blue.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-Workshop-v0.2.103-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-Workshop-v0.2.103-docs-r1.zip.sha256)
-
-兩種配色各 109 頁，教學內容相同。從封面下載 Windows 11 x64 安裝程式，或在[第 6 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-6)選擇手動部署。跟著[第 86–93 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-86)完成首次設定與更新練習。已安裝的老師可以直接開啟教材。
-
-點選封面的 QR 碼可放大投影、複製網址或另存 PNG。封面碼開啟研習首頁，安裝教學中的下載碼開啟[程式下載區](https://coollinyoung.github.io/mypad/#cloud-tool)。手機和平板可查看教學，請在 Windows 電腦安裝。
-
-離線上課請先下載 ZIP 與同名校驗檔，核對 SHA-256 後完整解壓，開啟 START.html。簡報可離線播放，Windows 安裝程式與[教師手動部署 ZIP](https://github.com/coollinyoung/mypad/releases/download/v0.2.103/MyPad-v0.2.103.zip)另行下載。登入、Google 設定及雲端部署需要連線。
-
-本次僅更新雲端研習教材及說明。看板 v0.2.103、Windows 工具 0.1.35、原網址、授權、課程和附件均沿用。工具 Release 中原先隨程式發行的同名 HTML 與校驗表保留。請由上方連結下載這次的教材。
-
-[公開下載與 QR 碼驗收紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.103-docs-r1-publication.json)　　
-
-**[四版本最終交付清單](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md)**　[PDF 列印版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.pdf) · [HTML 網頁版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.html) · [TXT 純文字版](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.txt) · [ZIP 三檔合集](https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.zip) · [測試學生分組、移除與還原學生](https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md)
+工具 0.1.36 內附雲端看板 v0.2.104。請先更新工具，再更新原看板。離線教材請完整解壓縮，在資料夾內開啟 START.html。
 
 ## 測試學生獨立分組與移除、還原學生
 
 按「測試學生」再選「測試學生分組」，或從「功能表」的「班級與資料」開啟「學生分組與欄位投稿權限」。選擇正式或測試名單。12 位測試學生可依序、亂數或手動分組，按「選擇測試學生」即可依組別試用，按「返回授課教師」結束。在學生總表按姓名旁的「移除」，核對後再確認。移除正式學生會取消此看板資格及組別，保留帳號、作品與其他看板。在「已移除的學生」按「還原」後，請重新指定組別。測試名單的分組、欄位及移除只影響目前分頁。重新整理、清除練習或正式看板更新後再次進入即重設。
 
-本版內附雲端看板 v0.2.103。請在「軟體更新」先更新工具，再於下課後更新原看板。沿用原網址與資料。
+本版內附雲端看板 v0.2.104。請在「軟體更新」先更新工具，再於下課後更新原看板。沿用原網址與資料。
 
 ## 12 位測試學生與一鍵返回授課教師
 
@@ -69,8 +63,6 @@
 帳號資料與操作按鈕分行排列，按鈕之間保留 14 像素。長姓名及信箱可換行，登入資料、名冊與原有權限不變。雲端首頁的更名與登出按鈕也已分開。
 
 使用 Windows 雲端工具「軟體更新」檢查並下載。下課後確認更新，工具重開後請確認版本與原看板網址。工具 0.1.4 或更早版本先用同一 Windows 帳號覆蓋安裝。沿用原部署、網址、課程、附件及授權。
-
-[完整離線說明包](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Workshop-v0.2.103-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.35/MyPad-Workshop-v0.2.103-docs-r1.zip.sha256) · [發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.103-docs-r1-publication.json)
 
 ## 看板工具
 
@@ -90,8 +82,6 @@
 
 ## 教師管理學生貼文與討論
 
-[更改顯示名稱操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.103.md) · [教師刪除與還原說明](https://github.com/coollinyoung/mypad/blob/16ad97d951bf5500bf51b0cd057ea8f93ec3b83a/docs/TEACHER-DELETION.md)
-
 授課教師與協同教師可按學生貼文上方的垃圾桶，或展開留言，按姓名旁的「刪除留言」或「刪除回覆」。請先核對作者和內容，再按確認視窗中的刪除按鈕。
 
 貼文移到原作者的回收區，只有原作者能還原，附件和討論會保留。刪除單則留言會保留下方的回覆。老師與原留言者可在「已刪留言」還原，仍須符合活動時間設定。
@@ -104,8 +94,6 @@
 
 展開留言並捲到連結時，系統才讀取公開網頁的封面、圖片或 YouTube 縮圖。同一則留言的相同目的網址只顯示一張卡片，最多顯示 8 張，其餘網址仍能點擊。網站未提供圖片、需要登入或讀取失敗時，保留網址與可用的網站資訊。
 
-[操作方式與隱私說明](https://github.com/coollinyoung/mypad/blob/main/docs/COMMENT-LINKS.md)
-
 ## 貼文一鍵置頂與移動
 
 有管理權限的老師可按貼文右上角的圖釘置頂，再按一次即可解除。學生可看到置頂標記。
@@ -113,9 +101,6 @@
 在「欄位」版面拖曳貼文左上角的把手，可調整同一區內的順序或跨欄移動。也能聚焦把手後按上下鍵排序、左右鍵換欄，或在「⋯」選「移動貼文…」。移到另一欄時仍會置頂。若要排進一般貼文，請先解除置頂。
 
 欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
-
-[操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/POST-PINNING.md) · [本版驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.103-docs-r1-publication.json)
-
 
 在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
@@ -127,7 +112,7 @@
 
 一般入口登入後顯示「我的看板」。從課程連結或班級 QR 碼登入可直達指定看板，首次加入請輸入該看板的六位數代碼。文字雲活動連結保留指定活動。
 
-已有看板的老師請在「軟體更新」確認原看板升到 v0.2.103，無須重跑首次設定。原網址、Google 授權、課程與附件保留。
+已有看板的老師請在「軟體更新」確認原看板升到 v0.2.104，無須重跑首次設定。原網址、Google 授權、課程與附件保留。
 
 連接 Google 帳號、讀取專案或下載更新時，可以按「取消等待」或 Esc，亦可直接關閉視窗。登入等待最長 2 分鐘。若選錯帳號或關閉了 Google 分頁，取消後再按「重新連接／切換帳號」。登入未完成會保留原帳號和看板設定。若已送出雲端部署變更，關閉時請選「保留進度並關閉」，下次先檢查更新。
 
@@ -141,9 +126,9 @@
 
 原有看板預設沿用欄位版面。切換版面不會改寫貼文順序，也不會公開隱藏欄位或未到發布時間的貼文。
 
-雲端 v0.2.103（文件修訂 1），Windows 雲端工具 0.1.35 沿用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
+雲端 v0.2.104（文件修訂 1），Windows 雲端工具 0.1.36 沿用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」。Windows 工具與雲端看板共用更新頁；首次安裝／更換看板獨立放在功能表。原網址、Google 登入設定、課程及附件保留。
 
-0.1.5 以上可直接線上更新。0.1.4 或更舊版本、或原工具無法操作時，請以原 Windows 帳號覆蓋安裝 0.1.35，保留加密設定。請在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
+0.1.5 以上可直接線上更新。0.1.4 或更舊版本、或原工具無法操作時，請以原 Windows 帳號覆蓋安裝 0.1.36，保留加密設定。請在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
 
 ## 110 款看板背景
 
@@ -168,17 +153,6 @@
 在欄位標題旁按「⋯」→「隱藏欄位」，即可暫時收起整欄。要逐欄開放或一次調整多欄，請選齒輪 →「看板工具」→「欄位顯示設定」，勾選要顯示的欄位，再按「套用設定」。
 
 教師投影與學生看板同步顯示已開放的欄位。隱藏會保留原來的貼文、留言、投票與附件。全部隱藏時，教師可從看板中央的「欄位顯示設定」重新開放，學生暫時無法投稿。
-
-## 下載與使用
-
-- [Windows 公開版下載](https://github.com/coollinyoung/mypad/releases/latest)
-- [HTML 操作說明](https://coollinyoung.github.io/mypad/cloud-installer/)
-- [線上更新與備份範圍](https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md)
-- [0.1.35 驗收與限制](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.35.md)
-
-更新頁會分開顯示 Windows 工具版本、原看板實際版本與已備妥版本。只下載不會更新正式看板。按「開啟看板」會自動開啟 MyPad 專用 Chrome／Edge 視窗，與平常的多帳號視窗分開。首次登入原教師 Google 帳號後，依 Google 登入有效期沿用，不必手動複製到無痕視窗。請在專用視窗只使用該教師帳號。
-
-請核對本版驗收紀錄。歷史專用瀏覽器和更新安裝驗收見 [工具 0.1.6](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.6.md)。學生真人跨裝置略過，ilovecoollin 維持停止。
 
 ## 首次必要 Google 設定
 
@@ -213,45 +187,21 @@
 4. 工具開啟 Google 私人安裝頁。老師親自完成要求的 Google 授權後，程式自動建立私人 Drive 資料夾、保存看板登入設定並產生回條。
 5. 工具讀回成功回條後，移除暫存安裝程式，以**相同部署 ID／網址**發布正式看板並開啟。
 
-看板的網站、登入回跳、分享連結與 QR 均使用老師自己的 Apps Script `/exec`。不需 GitHub Pages、Cloudflare、學校伺服器或 Firestore。Google 的藍色來源提示列仍由 Google 控制。多 Google 帳號環境仍依雲端版直接入口限制處理，本工具不會取消 Google 的限制。
+看板的網站、登入回跳、分享連結與 QR 均使用老師自己的 Apps Script `/exec`。不需Cloudflare、學校伺服器或 Firestore。Google 的藍色來源提示列仍由 Google 控制。多 Google 帳號環境仍依雲端版直接入口限制處理，本工具不會取消 Google 的限制。
 
 初次自動安裝預設不啟用 Drive 選檔器及 Classroom，減少初始 API／金鑰設定；一般附件上傳仍保留。之後可依雲端文件選配。**更新既有看板時會沿用原選配功能與設定。**
 
 ## 已有看板如何更新
 
-0.1.5 以上可直接線上更新。0.1.4 或更舊版本、或原工具無法操作時，請以原 Windows 帳號覆蓋安裝 0.1.35，保留加密設定。請在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
-
+0.1.5 以上可直接線上更新。0.1.4 或更舊版本、或原工具無法操作時，請以原 Windows 帳號覆蓋安裝 0.1.36，保留加密設定。請在「軟體更新」按「檢查更新」，有新版時下載並驗證，再於下課時按「結束授課並更新」。需要升級工具時會先備份加密授權、啟動安裝並重新開啟工具，自動接續檢查看板；看板有新版時再確認套用。雲端程式已備妥則免重複下載。
 
 ## 機密與本機檔案
 
 - OAuth JSON、權杖、工作記錄及來源備份，使用 Electron `safeStorage`／Windows DPAPI 加密。加密不可用時不會降級成明文。
 - 本機位置一般為 `%APPDATA%\mypad-cloud-installer\vault`；實際以 Electron 的 `app.getPath('userData')` 為準。每個檔案為 `.bin`，不同 Google 帳號的工作與預設看板分開。
 - 首次設定上傳的暫存來源只有 AES-GCM 密文，解密金鑰放私人安裝頁 URL fragment，不進入 HTTP 查詢字串。正式部署不含暫存安裝入口。
-- 不要將 Google 下載的 JSON 或帶 fragment 的私人安裝連結分享給學生／上傳 GitHub。JSON 是老師自行下載的原始檔，工具不會自動刪除它。
+- 不要將 Google 下載的 JSON 或帶 fragment 的私人安裝連結分享給學生或公開上傳。JSON 是老師自行下載的原始檔，工具不會自動刪除它。
 - 安裝檔目前未購買 Windows 程式碼簽章；發行時需明確標示版本與 SHA-256。若 Windows 顯示安全提示，應由教師自行確認來源，工具不會代為略過。
-
-## 開發與建置
-
-```powershell
-# 先在雲端 repo 根目錄建置與安裝依賴
-npm ci
-npm run build
-cd cloud-installer
-npm ci
-npm run prepare:bundle
-npm test
-npm run dist
-```
-
-安裝檔輸出：`release/MyPad-Cloud-Installer-0.1.35-x64.exe`。`release/`、`payload/`、`node_modules/` 不進 Git。產出物須保留 Electron 第三方授權與雲端套件授權。
-
-- `desktop/main.cjs`：Electron 特權層，驗證 IPC 來源、串行工作、檔案匯入及 DPAPI。
-- `lib/auth.mjs`：系統瀏覽器 OAuth PKCE、一次性 state 與 loopback callback。
-- `lib/google.mjs`：Google REST API 包裝，不將權杖寫入訊息。
-- `lib/engine.mjs`：可接續工作、更新、私人安裝回條與復原。
-- `lib/bootstrap.mjs`：暫時的私人安裝頁，正式發布前移除。
-- `lib/model.mjs`：部署／來源驗證及合併規則。
-- `ui/`：繁體中文介面，sandbox＋contextIsolation，不接收機密。
 
 ## 為什麼仍有少量手動步驟
 

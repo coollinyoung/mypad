@@ -1,4 +1,12 @@
-MyPad 雲端版 v0.2.103 · Windows 雲端工具 0.1.35 · 文件修訂 1
+MyPad 雲端版 v0.2.104 · Windows 雲端工具 0.1.36 · 文件修訂 1
+
+軟體更新與版本資訊
+
+開啟「軟體更新」查看目前版本並檢查新版。下載完成後，請等下課再確認安裝。
+
+先更新 Windows 工具，再選擇原看板更新，保留既有部署網址。
+
+更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。
 
 iPad 掃碼直達指定看板
 
@@ -107,7 +115,7 @@ https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md
 
 手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.103 的看板只要重新整理頁面。
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.104 的看板只要重新整理頁面。
 
 藍白版第 103 頁
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
@@ -143,8 +151,8 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 原看板更新結果請見公開驗收紀錄。
 學生真人跨裝置測試略過。ilovecoollin 測試維持停止。
-工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.35-acceptance.md
-原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.103-validation.json
+工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.36-acceptance.md
+原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.104-validation.json
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102

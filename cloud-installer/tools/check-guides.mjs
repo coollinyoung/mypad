@@ -13,15 +13,15 @@ export function checkGuides(resourceDir, read = bytes) {
   assert.equal(doc.cloudVersion, cloud);
   assert.equal(doc.toolVersion, tool);
   assert.equal(doc.archive, 'MyPad-Workshop-v' + cloud + '-docs-r' + doc.revision + '.zip');
-  const url = 'https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v' + tool + '/';
   for (const [source, target, header] of [
     ['README.md', '使用說明.md', '# MyPad 雲端工具 ' + tool + '｜'],
     ['GUIDE.html', '使用說明.html', 'Windows 工具 ' + tool + ' · 內附雲端 ' + cloud + '<']
   ]) {
     const raw = read(source);
     const text = raw.toString('utf8');
-    for (const token of [header, 'v' + cloud, '文件修訂 ' + doc.revision, url + doc.archive, 'MyPad-Cloud-Installer-' + tool + '-x64.exe'])
+    for (const token of [header, 'v' + cloud, '文件修訂 ' + doc.revision])
       assert.ok(text.includes(token), target + ' 缺少 ' + token);
+    assert.doesNotMatch(text, /github|coollinyoung\//i, target + ' 含外部發布位置');
     if (resourceDir)
       assert.ok(readFileSync(join(resourceDir, target)).equals(raw), target + ' 與封裝來源不一致');
   }

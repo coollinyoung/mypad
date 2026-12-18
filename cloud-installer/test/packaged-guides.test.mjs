@@ -13,3 +13,8 @@ for (const file of ['README.md', 'GUIDE.html']) {
     assert.throws(() => checkGuides(null, read), /使用說明.*缺少/);
   });
 }
+
+test('隨附說明不顯示維護倉庫或下載網址', () => {
+  const read = name => readFileSync(new URL('../' + name, import.meta.url)) + (name === 'GUIDE.html' ? '<a href="https://github.com/example/project">下載</a>' : '');
+  assert.throws(() => checkGuides(null, read), /含外部發布位置/);
+});

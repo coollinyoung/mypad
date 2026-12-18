@@ -14,7 +14,7 @@ let toolUpdates=null,toolAvailable=null,toolReady=null,toolNotice='',afterToolUp
 const page=path.join(__dirname,'../ui/index.html'),pageUrl=pathToFileURL(page).href;
 const links={api:'https://script.google.com/home/usersettings',cloud:'https://console.cloud.google.com/auth/clients',enable:'https://console.cloud.google.com/apis/library/script.googleapis.com',drive:'https://console.cloud.google.com/apis/library/drive.googleapis.com',brand:'https://console.cloud.google.com/auth/overview'};
 async function open(url){
-  const u=new URL(url);if(u.protocol!=='https:'||!['accounts.google.com','script.google.com','console.cloud.google.com','github.com'].includes(u.hostname))throw Error('不允許開啟這個網址。');
+  const u=new URL(url);if(u.protocol!=='https:'||!['accounts.google.com','script.google.com','console.cloud.google.com'].includes(u.hostname))throw Error('不允許開啟這個網址。');
   const launch=u.hostname==='script.google.com'&&u.pathname.startsWith('/macros/')
     ?openBoard({url:u.href,accountId:requireAccount().sub,userData:app.getPath('userData')})
     :shell.openExternal(u.href);
@@ -239,6 +239,7 @@ else{
     try{return{ok:true,value:await operations.run(action,()=>actions[action](value))};}
     catch(error){
       const message=error.name==='TimeoutError'?'連線逾時，請檢查網路後重試。':error.message==='fetch failed'?'無法連線，請檢查網路後重試。':error.message;
+      if(/github|coollinyoung\//i.test(message))return{ok:false,error:'更新服務暫時無法連線，請檢查網路後重試。'};
       return{ok:false,error:String(message||'操作失敗。').slice(0,600)};
     }
    });

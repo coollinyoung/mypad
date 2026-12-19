@@ -40,6 +40,7 @@ function transferAsset_(b, identity, id) {
   const a = (b.assets || []).find((x) => x.id === id);
   if (!a || a.ownerSub !== identity.sub || !a.transferMd5)
     MyPadCore.fail('FORBIDDEN', '目前無法繼續這個附件。');
+  MyPadCore.checkMedia(b,identity,a);
   if (a.status !== 'ready')
     MyPadCore.requireInteraction(b, a.source === 'drive' ? 'drive' : 'uploads');
   return a;
@@ -144,6 +145,7 @@ function beginTransfer_(identity, input, source, importFileId) {
       if (a.status === 'ready') return transferProgress_(a);
     }
     MyPadCore.requireInteraction(b, source === 'drive' ? 'drive' : 'uploads');
+    MyPadCore.checkMedia(b,identity,meta,!a);
     if (!a) {
       const pending = b.assets.filter(
         (x) => x.ownerSub === identity.sub && x.source !== 'background' && !x.postId,
@@ -227,6 +229,7 @@ function beginAttachmentUpload(token, input) {
  * 完成驗證後才寫入 Drive；失敗由 RPC 錯誤回應處理，不先回報保存成功。
  */
 function sendTransferChunk_(b, a, offset, bytes) {
+  if (!offset) MyPadCore.checkHeader(a,bytes);
   // 本機已送出的長度不等於遠端已保存的長度。確認回覆後才可更新傳輸紀錄。
   const expected = Math.min(MP_CHUNK_BYTES, a.size - offset);
   if (bytes.length !== expected) MyPadCore.fail('INVALID_FILE', '分段檔案大小不正確。');
@@ -379,7 +382,7 @@ function importDriveAttachmentChunk(token, input) {
 /**
  * readableAttachment_：核對附件所屬貼文的可見性與下載資格。
  */
-function readableAttachment_(identity, postId, assetId) {
+function readableAttachment_(identity, postId, assetId, stream=false) {
   // 分段下載也必須檢查當下是否能閱讀原貼文，不能把知道附件 ID 視為持有下載權。
   const b = readBoard_(),
     post = b.posts.find((p) => p.id === postId);
@@ -393,14 +396,15 @@ function readableAttachment_(identity, postId, assetId) {
     (a) => a.id === assetId && a.status === 'ready' && a.postId === post.id,
   );
   if (!a) MyPadCore.fail('NOT_FOUND', '附件不存在或尚未保存。');
+  MyPadCore.readMedia(b,identity,a,stream);
   return a;
 }
 /**
  * getAttachmentChunk — 再次核對貼文可見性，依範圍讀取私人附件；回傳分塊而非暴露教師的 Drive token。
  */
-function getAttachmentChunk(token, postId, assetId, offset) {
+function getAttachmentChunk(token, postId, assetId, offset, mode) {
   return rpc_(() => {
-    const asset = readableAttachment_(session_(token), postId, assetId);
+    const asset = readableAttachment_(session_(token), postId, assetId, mode==='play');
     if (!Number.isInteger(offset) || offset < 0 || offset >= asset.size || offset % MP_CHUNK_BYTES)
       MyPadCore.fail('INVALID_FILE', '附件讀取範圍不正確。');
     const r = drive_('drive/v3/files/' + encodeURIComponent(asset.fileId) + '?alt=media', {

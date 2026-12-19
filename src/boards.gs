@@ -666,6 +666,7 @@ function boardRpc(boardId, name, args) {
         beginDriveImport,
         importDriveAttachmentChunk,
         getAttachmentChunk,
+        manageBoardStorage,
         copyBoard,
         listBoards,
         deleteBoard,

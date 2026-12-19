@@ -139,6 +139,8 @@ function saveAsset_(identity, input, bytes, source) {
     MyPadCore.assertCanPost(b, identity);
     if (source !== 'background')
       MyPadCore.requireInteraction(b, source === 'drive' ? 'drive' : 'uploads');
+    MyPadCore.checkMedia(b,identity,meta,!a);
+    MyPadCore.checkHeader(meta,bytes);
     if (!a) {
       if (
         b.assets.length >= 2000 ||
@@ -306,4 +308,12 @@ function getAttachment(token, postId, assetId) {
       MyPadCore.fail('FILE_SIZE', '附件超過目前可讀取範圍。');
     return Object.assign(MyPadCore.publicAsset(asset), { base64: Utilities.base64Encode(bytes) });
   });
+}
+
+function manageBoardStorage(token,input) {
+  return rpc_(()=>locked_(()=>{
+    const b=readBoard_(), result=MyPadCore.manageStorage(b,session_(token),input);
+    if(input?.remove)writeBoard_(b);
+    return result;
+  }));
 }

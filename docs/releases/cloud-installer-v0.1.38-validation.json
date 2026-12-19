@@ -1,0 +1,24 @@
+{
+  "release": "cloud-installer-v0.1.38",
+  "edition": "雲端版",
+  "date": "2026-12-19",
+  "documentationRevision": 1,
+  "tests": {
+    "installer": 110
+  },
+  "passed": 110,
+  "failed": 0,
+  "media": "Chrome 以模擬分段回傳測試 MP3 及 MP4，包含索引位於檔尾的影片。Apps Script 測試環境另驗證學生可播放、預設無法下載或上傳，也不能管理空間。本次未連接正式教室、真人 Google 帳號或實體 iPad。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.38/MyPad-Cloud-Installer-0.1.38-x64.exe",
+    "sha256": "e8b2c7ea738b5dfc8500db7c8b6c00178362bc5ebba7e519a07dabc2af85a5fe"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "cloud": "v0.2.106"
+}

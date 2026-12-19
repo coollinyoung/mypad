@@ -1,6 +1,6 @@
 {
   "name": "mypad-teacher-kit",
-  "version": "0.2.105",
+  "version": "0.2.106",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,6 +14,7 @@
   "dependencies": {
     "@mapbox/vector-tile": "3.0.0",
     "fflate": "0.8.3",
+    "mp4box": "2.6.0",
     "node-forge": "1.4.4",
     "pbf": "5.2.1",
     "pdfjs-dist": "6.5.438",

@@ -1,3 +1,4 @@
+import { MEDIA_BYTES,BOARD_BYTES,mediaType,mediaAccess,mediaDefaults,usage,matchesMediaHeader } from './media-policy.js';
 import { validMapPin, sameMapPin } from './map-pin.js';
 /**
  * 【繁體中文註解版】共學牆的業務規則中心（瀏覽器與伺服器共用）
@@ -216,9 +217,9 @@ export function fileMetadata(input) {
     typeof input.mime === 'string' && /^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(input.mime)
       ? input.mime.toLowerCase()
       : 'application/octet-stream';
-  if (!Number.isInteger(input.size) || input.size < 1 || input.size > MAX_FILE_BYTES)
-    fail('FILE_SIZE', '每個附件須為 1 位元組至 100 MB。');
-  return { id: input.id, name, mime, size: input.size };
+  if (!Number.isInteger(input.size) || input.size < 1 || input.size > (mediaType({name,mime}) ? MEDIA_BYTES : MAX_FILE_BYTES))
+    fail('FILE_SIZE', 'MP4、MP3 單檔上限 1 GB，其他檔案 100 MB，不可為空白。');
+  return { id: input.id, name, ...(mediaType({name,mime})==='video/mp4' && typeof input.poster==='string' && /^data:image\/jpeg;base64,[a-z0-9+\/=]{1,9000}$/i.test(input.poster)?{poster:input.poster}:{}), mime: mediaType({name,mime}) || mime, size: input.size };
 }
 /**
  * assertCanPost：核對投稿身分、鎖定狀態與功能開關。
@@ -272,7 +273,7 @@ export function assertCanPostInSection(b, identity, sectionId, now = Date.now())
  * publicAsset — 輸出瀏覽器需要的附件描述，刻意省略私人 Drive fileId、上傳狀態機與 token。
  */
 export function publicAsset(a) {
-  return { id: a.id, name: a.name, mime: a.mime, size: a.size, source: a.source || 'upload' };
+  return { id: a.id, name: a.name, mime: a.mime, size: a.size, source: a.source || 'upload', ...(a.poster?{poster:a.poster}:{}) };
 }
 /**
  * canReadPost：判斷此身分是否能查看指定貼文，涵蓋待審與刪除狀態。
@@ -547,6 +548,7 @@ function postContent(b, identity, input, postId) {
       (a.postId && a.postId !== postId)
     )
       fail('INVALID_FILE', '附件未完成上傳或不屬於這則貼文。');
+    if (!a.postId) checkMedia(b,identity,a);
     return publicAsset(a);
   });
   if (photoLayout === 'album' && !attachments.some(isPhoto))
@@ -1002,7 +1004,7 @@ export function boardSettings(b) {
         ? !b.locked
         : key === 'moderation'
           ? requiresModeration(b)
-          : b.interactions?.[key] !== false,
+          : (b.interactions?.[key] ?? mediaDefaults[key] ?? true) === true,
     ]),
   );
 }
@@ -1334,6 +1336,7 @@ function boardView(board, identity, owner) {
     schedules: publicSchedules(b, owner),
     appearance: publicAppearance(b),
     settings: boardSettings(b),
+    storage: owner ? usage(board) : undefined,
     settingRevisions: settingRevisions(b),
     title: b.title,
     description: b.description,
@@ -1680,3 +1683,31 @@ export function accountProfile(identity) {
   const displayName = identity.displayNames?.get(identity.sub);
   return displayName ? { ...identity, displayName } : { ...identity };
 }
+
+// 檢查與登記都在原有 SQLite 交易或 Apps Script 鎖內。重送相同識別碼不重複占用。
+export function checkMedia(b, identity, a, reserve=false) {
+  if(mediaType(a) && !mediaAccess(b,isTeacher(b,identity)))
+    fail('FEATURE_DISABLED','老師尚未開放此身分上傳影音。');
+  if(reserve && usage(b).used + a.size > BOARD_BYTES)
+    fail('BOARD_FULL','這個看板的儲存空間不足（上限 3 GB）。請先整理檔案。');
+}
+export function checkHeader(a, bytes) {
+  if(!matchesMediaHeader(a,bytes))fail('INVALID_FILE','影音格式與檔案內容不符，請選擇 MP4 或 MP3。');
+}
+export function readMedia(b, identity, a, stream) {
+  if(stream && !mediaType(a))fail('INVALID_FILE','請選擇影音檔案。');
+  if(!stream && mediaType(a) && !mediaAccess(b,isTeacher(b,identity),'download'))
+    fail('FORBIDDEN','目前僅開放線上播放。');
+}
+export function manageStorage(b,identity,input) {
+  requireTeacher(b, identity);
+  if(input?.remove) {
+    const item=usage(b,true).files.find(a=>a.id===input.remove);
+    if(!item?.unused || item.size!==input.size)fail('CONFLICT','檔案已變動或仍在使用，請重新整理。');
+    // 僅解除本看板的引用。舊備份與其他看板可能共用實體檔案，不在此處刪除。
+    b.assets=b.assets.filter(a=>a.id!==item.id);
+    b.version++;
+  }
+  return usage(b,true);
+}
+export { mediaType };

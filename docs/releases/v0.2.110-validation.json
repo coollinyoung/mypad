@@ -1,0 +1,24 @@
+{
+  "release": "v0.2.110",
+  "edition": "雲端版",
+  "date": "2026-12-20",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 839,
+    "installer": 110
+  },
+  "passed": 949,
+  "failed": 0,
+  "sketchBoard": "隔離教室中以兩位同組模擬成員同時書寫，步驟依序編號，其他組唯讀。關閉共作後可點貼文放大唯讀，已開啟的作品同步隱藏工具，禁止修改。重新開啟後作品保留，仍依原權限書寫。課程 ZIP 匯入後筆跡仍在，新班級由授課教師重新指定共作範圍。雲端驗證使用模擬 Apps Script 與 Drive。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.42/MyPad-Cloud-Installer-0.1.42-x64.exe",
+    "sha256": "11332e74064ebf0c0c171f1fa3bb6bd42064cdee7e18bfba97a705a381dbe913"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

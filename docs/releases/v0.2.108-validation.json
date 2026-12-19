@@ -1,0 +1,24 @@
+{
+  "release": "v0.2.108",
+  "edition": "雲端版",
+  "date": "2026-12-20",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 832,
+    "installer": 110
+  },
+  "passed": 942,
+  "failed": 0,
+  "wallInk": "在隔離看板以 Chromium 檢查 32 種視窗寬度，核對單列功能按鈕和兩列帳號、四角畫記、從頁面指向貼文的箭頭、捲動、儲存重載及模擬師生端筆跡顯示與隱藏。雲端版模擬 Apps Script 與 Drive，檢查學生端不可寫和課程快照。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.40/MyPad-Cloud-Installer-0.1.40-x64.exe",
+    "sha256": "ab05222b364b721767e62fd15b99ffad44d1ca686de7073a6628fc64537ef610"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

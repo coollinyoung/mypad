@@ -7,8 +7,10 @@
 // Show only the current signed-in user's identity; never a board owner's email.
 export function showAccountIdentity(nameElement, emailElement, identity, placeholder = '尚未登入') {
   nameElement.textContent = identity?.displayName || identity?.name || identity?.email || placeholder;
+  nameElement.title = nameElement.textContent;
   if (emailElement) {
     emailElement.textContent = identity?.email || '';
+    emailElement.title = emailElement.textContent;
     emailElement.hidden = !identity?.email;
   }
 }

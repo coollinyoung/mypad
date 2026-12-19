@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.106', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.107', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -1573,6 +1573,19 @@ function saveStickyNote(token, input) {
         r = MyPadCore.mutateStickyNote(b, identity, input, new Date().toISOString());
       if (r.changed) writeBoard_(b);
       return { saved: true, whiteboard: MyPadCore.publicStickyBoard(b, identity, input.postId) };
+    });
+  });
+}
+
+// 學生只透過投影讀取筆跡。保存前在鎖內重新檢查這一版看板的授權與筆跡版號。
+function saveWallInk(token,input) {
+  return rpc_(() => {
+    const identity=session_(token);
+    return locked_(() => {
+      const board=readBoard_();
+      const result=MyPadCore.saveWallInk(board,identity,input);
+      if(result.saved)writeBoard_(board);
+      return result;
     });
   });
 }

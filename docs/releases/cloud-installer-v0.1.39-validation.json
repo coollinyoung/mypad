@@ -1,0 +1,24 @@
+{
+  "release": "cloud-installer-v0.1.39",
+  "edition": "雲端版",
+  "date": "2026-12-20",
+  "documentationRevision": 1,
+  "tests": {
+    "installer": 110
+  },
+  "passed": 110,
+  "failed": 0,
+  "wallInk": "在隔離看板用 Chrome 測試畫筆、連續步驟、跨欄箭頭、六款圖章、復原重做、保存重載及模擬觸控筆和手指分流。權限測試含拒絕學生寫入、撤銷協同教師、隱藏筆跡與舊版號衝突。課程 ZIP 測試包含新舊格式、編號與貼文重新定位。未使用實體 iPad、真人學生或正式教室。雲端版透過模擬 Apps Script 和 Drive 讀寫，核對學生可讀、不可寫及匯出的課程快照。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.39/MyPad-Cloud-Installer-0.1.39-x64.exe",
+    "sha256": "89ecb79841f8c38f40930fdf8d789f597a46c907e3d55b598b673bdab27ef210"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "cloud": "v0.2.107"
+}

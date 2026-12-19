@@ -566,6 +566,8 @@ window.MYPAD_DEMO = {
         return sticky.publicStickyBoard(board, identity, args[1]);
       case 'getStudentStickyBoard':
         return sticky.publicStickyBoard(board, identity, args[1], true);
+      case 'saveWallInk':
+        return core.saveWallInk(board, identity, args[1]);
       case 'saveStickyNote': {
         sticky.mutateStickyNote(board, identity, args[1], new Date().toISOString());
         return {

@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.111",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "布景、貼文與便利貼的鮮豔配色",
+  "cloudInstallerVersion": "0.1.43",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.43-validation.json",
+  "validationReport": "releases/v0.2.111-validation.json",
+  "automatedTests": {
+    "passed": 842,
+    "failed": 0,
+    "executedAt": "2026-12-21T12:15:59.043Z",
+    "googleServices": "mocked"
+  }
+}

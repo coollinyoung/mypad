@@ -39,11 +39,11 @@ test('peer updates refresh visible notes while preserving an unsaved editor draf
  s.board.posts=[];s.ui.sync();assert.equal(s.$('stickyDialog').open,false);
 });
 
-test('draft opens immediately, six colors focus inline editor, Esc saves locally and renders a real thumbnail',async()=>{
+test('draft opens immediately, twelve colors focus inline editor, Esc saves locally and renders a real thumbnail',async()=>{
  const s=fixture();let saved,closed=0;
  s.ui.openDraft({title:'Draft',notes:[],onChange:n=>saved=n,onClose:()=>closed++});
  assert.equal(s.$('stickyDialog').open,true);assert.equal(s.calls.length,0);
- const colors=s.$('stickyPalette').querySelectorAll('button');assert.equal(colors.length,6);
+ const colors=s.$('stickyPalette').querySelectorAll('button');assert.equal(colors.length,12);
  colors[5].click();await tick();assert.equal(s.$('stickyColor').value,'orange');assert.equal(s.window.document.activeElement,s.$('stickyText'));assert.equal(s.$('stickyForm').parentElement,s.$('stickyCanvas'));
  s.$('stickyText').value='My orange idea https://example.com';s.$('stickyDialog').dispatchEvent(new s.window.Event('cancel',{cancelable:true}));await tick();
  assert.equal(closed,1);assert.equal(s.$('stickyDialog').open,false);assert.equal(saved[0].color,'orange');assert.match(saved[0].body,/orange idea/);assert.equal(saved[0].width,320);assert.equal(s.calls.length,0);

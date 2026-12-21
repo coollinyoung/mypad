@@ -1,3 +1,4 @@
+import { vividPaper } from './vivid-colors.js';
 import { nextStep, sketchMarks, sketchHeight } from './sketch-board.js';
 import {projectInk,cleanInk,emptyInk} from './wall-ink.js';
 import { MEDIA_BYTES,BOARD_BYTES,mediaType,mediaAccess,mediaDefaults,usage,matchesMediaHeader } from './media-policy.js';
@@ -196,7 +197,7 @@ export function setBoardAppearance(b, identity, input) {
   ].slice(-50);
   return { changed: true };
 }
-export const COLORS = ['ink', 'white', 'rose', 'amber', 'mint', 'blue', 'violet'];
+export const COLORS = ['ink', 'white', 'rose', 'amber', 'mint', 'blue', 'violet', ...Object.keys(vividPaper)];
 /**
  * cleanLink：正規化外部連結並拒絕不允許的 URL 協定。
  */

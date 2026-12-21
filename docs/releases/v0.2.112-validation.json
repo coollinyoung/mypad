@@ -1,0 +1,24 @@
+{
+  "release": "v0.2.112",
+  "edition": "雲端版",
+  "date": "2026-12-21",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 847,
+    "installer": 110
+  },
+  "passed": 957,
+  "failed": 0,
+  "postVisibility": "以教師與模擬學生分別登入，驗證單篇貼文隱藏、霧化、解除隱藏、學生閱讀器關閉與草稿保留。欄位、電子牆、表格、時間軸和地圖均通過。另核對附件權限、排程、課程 ZIP 還原及複製後的隱藏狀態。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.44/MyPad-Cloud-Installer-0.1.44-x64.exe",
+    "sha256": "26fb11a3a4932411fb01743e0044073a6d4e8d96bab7caf333fd14e51ff62364"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

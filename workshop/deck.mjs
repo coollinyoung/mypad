@@ -63,12 +63,12 @@ const overviewSlides = [
 // 前 18 頁內容保留；第 19–50 頁為圖解帶做。原課堂功能移到附錄。
 const visibilitySlide = {
   "chapter": 3,
-  "kicker": "課堂操作 / 隱藏欄位",
-  "title": "先讓學生猜，再揭曉實驗結果",
-  "lead": "教師與協同教師可控制欄位，投影和學生看板一起更新。",
+  "kicker": "課堂操作 / 貼文與欄位",
+  "title": "先隱藏解答，討論後再揭曉",
+  "lead": "教師與協同教師可以隱藏一篇貼文，也能收起整欄",
   "type": "split",
-  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>先收起答案</h3><p>在「實驗結果」欄按「⋯」→「隱藏欄位」。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>討論後再揭曉</h3><p>按齒輪 →「看板工具」→「欄位顯示設定」，勾選「實驗結果」並按「套用設定」。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>一次調整多欄</h3><p>可全部顯示或全部隱藏。貼文、留言與附件都會保留。</p></div></div></div><div><div style=\"border:1px solid #bbcfc5;background:#fffefa;color:#18382f;border-radius:18px;padding:22px 24px;text-align:left;line-height:1.5\"><div style=\"font-size:21px;font-weight:700\">欄位顯示設定</div><div style=\"font-size:15px;margin:4px 0 12px\">顯示 2 / 3 欄</div><div style=\"font-size:19px;border:1px solid #cadbd4;border-radius:10px;overflow:hidden\"><div style=\"padding:10px 14px;background:#eaf6ef\">☑　觀察種子</div><div style=\"padding:10px 14px;background:#eaf6ef;border-top:1px solid #cadbd4\">☑　小組猜想</div><div style=\"padding:10px 14px;color:#66716c\">☐　實驗結果</div></div><div style=\"text-align:right;margin-top:14px\"><span style=\"display:inline-block;border-radius:9px;padding:8px 16px;background:#146c70;color:white;font-size:16px\">套用設定</span></div></div><p class=\"fine\">操作示意 · 取消勾選的欄位暫時不顯示</p></div>",
-  "notes": "在「我的看板」更改顯示名稱。更名與登出按鈕分開排列，名冊維持原樣。眼睛圖示代表欄位顯示設定。全部隱藏後可按教師看板中央的「欄位顯示設定」恢復。",
+  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>隱藏一篇貼文</h3><p>按解答貼文上方的眼睛按鈕。老師看到霧化卡片，學生同步後看不到這篇貼文。</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>揭曉解答</h3><p>再按一次眼睛按鈕。貼文在原位恢復，留言和附件都保留。</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>收起整欄</h3><p>要一起隱藏多篇貼文，請在「看板工具」開啟「欄位顯示設定」，取消勾選後套用。</p></div></div></div><div><div style=\"border:1px solid #bbcfc5;background:#fffefa;color:#18382f;border-radius:18px;padding:22px 24px;text-align:left;line-height:1.5\"><div style=\"font-size:21px;font-weight:700\">欄位顯示設定</div><div style=\"font-size:15px;margin:4px 0 12px\">顯示 2 / 3 欄</div><div style=\"font-size:19px;border:1px solid #cadbd4;border-radius:10px;overflow:hidden\"><div style=\"padding:10px 14px;background:#eaf6ef\">☑　觀察種子</div><div style=\"padding:10px 14px;background:#eaf6ef;border-top:1px solid #cadbd4\">☑　小組猜想</div><div style=\"padding:10px 14px;color:#66716c\">☐　實驗結果</div></div><div style=\"text-align:right;margin-top:14px\"><span style=\"display:inline-block;border-radius:9px;padding:8px 16px;background:#146c70;color:white;font-size:16px\">套用設定</span></div></div><p class=\"fine\">操作示意 · 取消勾選的欄位暫時不顯示</p></div>",
+  "notes": "隱藏單篇時，只有教師看到霧化卡片。隱藏整欄時，教師和學生都看不到這一欄。解除隱藏仍遵守原來的審核和排程。",
   "sources": [
     [
       "欄位顯示說明",

@@ -1,0 +1,24 @@
+{
+  "release": "cloud-installer-v0.1.46",
+  "edition": "雲端版",
+  "date": "2026-12-22",
+  "documentationRevision": 1,
+  "tests": {
+    "installer": 110
+  },
+  "passed": 110,
+  "failed": 0,
+  "stickyBoardRemoval": "驗證教師整區移除、學生越權拒絕、唯讀與版號衝突、重送保護、保留原貼文及單張刪除。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.46/MyPad-Cloud-Installer-0.1.46-x64.exe",
+    "sha256": "4dc409ebdb1c125ac7d1fd10e3a267e1d62a4d8f36b659ecba19314bacb38e54"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "cloud": "v0.2.114"
+}

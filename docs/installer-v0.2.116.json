@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.116",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "iPhone Safari 登入與班級碼重試",
+  "cloudInstallerVersion": "0.1.48",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.48-validation.json",
+  "validationReport": "releases/v0.2.116-validation.json",
+  "automatedTests": {
+    "passed": 854,
+    "failed": 0,
+    "executedAt": "2026-12-22T08:35:41.086Z",
+    "googleServices": "mocked"
+  }
+}

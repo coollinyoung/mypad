@@ -1,4 +1,4 @@
 {
-  "payload": "{\"schema\":1,\"product\":\"mypad-cloud-installer\",\"version\":\"0.1.47\",\"url\":\"https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.47/MyPad-Cloud-Installer-0.1.47-x64.exe\",\"bytes\":127721598,\"sha256\":\"b5e06c93ee71826ae3817f33d5c3b62a675b025ae0885a4130ec7fcc20d1c0a0\"}",
-  "signature": "2iXwKgh8QelZhD+5F3l/SRitealZiO3De01t5ProF9CYKvC1UiVgZK8Hlu8EEL8eycR+wKi8oQlEWCtx9Aa8Aw=="
+  "payload": "{\"schema\":1,\"product\":\"mypad-cloud-installer\",\"version\":\"0.1.48\",\"url\":\"https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.48/MyPad-Cloud-Installer-0.1.48-x64.exe\",\"bytes\":127722027,\"sha256\":\"a13b81a652f75356f93c964ce797ee4518a067a218c74c3558830bbb509a1135\"}",
+  "signature": "8qce+ygiTcDXWHWP8cyCwwdrR320fpEZDvH6X0sigtX9Z9X2nsCXxjKeoQ1AMnBpGWAranByD2978T2HGltkBA=="
 }

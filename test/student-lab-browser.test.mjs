@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright-core';
+const phone=process.env.MYPAD_IPHONE;
+import { chromium, webkit, devices } from 'playwright-core';
 import { readFileSync } from 'node:fs';
 
 // 測試學生名單：獨立分頁副本
 test("12 位測試學生切換、投稿、返回教師與窄螢幕排版", async t => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = phone ? await webkit.launch() : await chromium.launch({ channel: 'chrome' });
   t.after(() => browser.close());
-  const page = await browser.newPage();
+  const page = await browser.newPage(phone ? devices[phone] : {});
   await page.route('**/*', route => route.request().resourceType() === 'document' ?
     route.fulfill({ contentType:'text/html; charset=utf-8', body: readFileSync('dist/PREVIEW.html') }) : route.abort());
   await page.goto('http://127.0.0.1/?view=board');
@@ -178,9 +179,9 @@ test("12 位測試學生切換、投稿、返回教師與窄螢幕排版", async
 });
 
 test("COL-02 教師可從自己已發布的貼文直接刪除整個便利貼白板", async t => {
-  const browser = await chromium.launch({ channel: 'chrome' });
+  const browser = phone ? await webkit.launch() : await chromium.launch({ channel: 'chrome' });
   t.after(() => browser.close());
-  const page = await browser.newPage();
+  const page = await browser.newPage(phone ? devices[phone] : {});
   await page.route('**/*', route => route.request().resourceType() === 'document' ?
     route.fulfill({ contentType:'text/html; charset=utf-8', body: readFileSync('dist/PREVIEW.html') }) : route.abort());
   await page.goto('http://127.0.0.1/?view=board');

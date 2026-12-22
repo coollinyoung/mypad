@@ -176,3 +176,39 @@ test("12 位測試學生切換、投稿、返回教師與窄螢幕排版", async
   assert.equal(await page.innerText('#accountName'), teacherName);
   assert.deepEqual(errors, []);
 });
+
+test("COL-02 教師可從自己已發布的貼文直接刪除整個便利貼白板", async t => {
+  const browser = await chromium.launch({ channel: 'chrome' });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.route('**/*', route => route.request().resourceType() === 'document' ?
+    route.fulfill({ contentType:'text/html; charset=utf-8', body: readFileSync('dist/PREVIEW.html') }) : route.abort());
+  await page.goto('http://127.0.0.1/?view=board');
+  const errors = [];
+  page.on('pageerror', error => { errors.push(error.message); t.diagnostic(error.stack); });
+  page.setDefaultTimeout(10000);
+  await page.waitForSelector('#testStudentButton:visible');
+  await page.click('#newPostButton');
+  await page.fill('#postTitle', '我的草稿');
+  await page.click('#stickyTool');
+  await page.locator('#stickyPalette button').first().click();
+  await page.fill('#stickyText', '3210');
+  await page.click('#stickySave');
+  await page.click('#stickyClose');
+
+  await page.fill('#postBody', '保留內文');
+  await page.click('#submitButton');
+  const card = page.locator('#board .card').filter({hasText:'保留內文'});
+  const controls = card.locator('.sticky-card-actions');
+  await controls.waitFor();
+  assert.deepEqual(await controls.locator('button').allTextContents(), ['刪除單張便利貼','刪除整個便利貼白板']);
+  await controls.locator('.sticky-remove-board').click();
+  assert.match(await page.innerText('.sticky-remove-confirm'), /全部 1 張/);
+  await page.click('.sticky-remove-confirm .quiet');
+  await controls.locator('.sticky-remove-board').click();
+  await page.click('.sticky-remove-confirm .danger');
+  await controls.waitFor({state:'detached'});
+  assert.match(await card.innerText(), /保留內文/);
+  assert.equal(await card.locator('.sticky-card-preview').count(),0);
+  assert.equal(errors.length,0);
+});

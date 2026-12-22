@@ -1,0 +1,24 @@
+{
+  "release": "v0.2.115",
+  "edition": "雲端版",
+  "date": "2026-12-22",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 853,
+    "installer": 110
+  },
+  "passed": 963,
+  "failed": 0,
+  "stickyBoardRemoval": "驗證授課教師直接從自己的貼文卡片取消及確認整區刪除、保留原文、單張操作、學生權限與版本衝突。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.47/MyPad-Cloud-Installer-0.1.47-x64.exe",
+    "sha256": "b5e06c93ee71826ae3817f33d5c3b62a675b025ae0885a4130ec7fcc20d1c0a0"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

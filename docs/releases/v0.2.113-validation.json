@@ -1,0 +1,24 @@
+{
+  "release": "v0.2.113",
+  "edition": "雲端版",
+  "date": "2026-12-22",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 850,
+    "installer": 110
+  },
+  "passed": 960,
+  "failed": 0,
+  "sketchBackgroundAndSticky": "已驗證教師設定底圖、PDF 選頁、10% 至 500% 縮放、移動、唯讀權限、整板複製及課程 ZIP 還原。單張便利貼刪除涵蓋取消、作者權限、衝突及保留貼文。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.45/MyPad-Cloud-Installer-0.1.45-x64.exe",
+    "sha256": "5f2173b6ae5d42d29cd94363a8ce32636b3d3564010700000648f8ffbc9b39e4"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

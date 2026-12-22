@@ -1203,7 +1203,11 @@ function render(force = false) {
         );
       card.append(el('h3', '', p.title));
       const sticky = stickyUI.card(p);
-      if (sticky) card.append(sticky);
+      if (sticky) {
+        card.append(sticky);
+        const removeNote = stickyUI.deleteButton(p);
+        if (removeNote) card.append(removeNote);
+      }
       if (p.sketch) card.append(inkUI.sketchCard(p));
       const gallery = albumUI.card(p);
       if (gallery) card.append(gallery);
@@ -1452,7 +1456,7 @@ function openEditor(section, post, point) {
     state.whiteboardEnabled = !!post?.whiteboardEnabled;
     state.stickyDraft = post?.whiteboardEnabled ? undefined : [];
     state.stickyCollaboration = post?.stickyCollaboration !== false;
-    state.stickyHasNotes = !!post?.stickyStoredCount;
+    state.stickyHasNotes = !!post?.stickyCount;
     state.photoLayout = post?.photoLayout || 'list';
     state.pollDraft = post?.poll
       ? { options: post.poll.options.map(({ id, label }) => ({ id, label })) }
@@ -2434,6 +2438,8 @@ function renderStickyTool() {
   if (state.whiteboardEnabled) {
     const p = editingPost(),
       notes = state.stickyDraft ?? p?.stickyPreview ?? [];
+    removeEmptySticky.hidden = !!notes.length || !enabledFeature(state.board, 'whiteboard');
+    removeEmptySticky.disabled = state.busy;
     const preview = $('stickyDraftPreview');
     preview.replaceChildren(
       stickyUI.thumbnail(notes),
@@ -2473,9 +2479,26 @@ function openComposerWhiteboard() {
     onClose: renderStickyTool,
   });
 }
+const removeEmptySticky = el('button', 'quiet sticky-choose-delete', '移除空白便利貼區');
+removeEmptySticky.type = 'button';
+removeEmptySticky.onclick = () => {
+  if (state.busy || (state.stickyDraft ?? editingPost()?.stickyPreview ?? []).length ||
+      !enabledFeature(state.board, 'whiteboard')) return;
+  state.whiteboardEnabled = false;
+  changed();
+  renderStickyTool();
+};
+$('stickyComposerHint').append(removeEmptySticky);
 $('stickyTool').onclick = openComposerWhiteboard;
 $('stickyDraftPreview').onclick = openComposerWhiteboard;
 const stickyUI = setupStickyBoard({
+  onSaved(postId, revision) {
+    // 只接受由這個編輯器連續寫出的版本，別人的異動仍交給版本衝突檢查。
+    if (editingPost()?.id === postId && revision === state.editBaseRevision + 1) {
+      state.editBaseRevision = revision;
+      changed();
+    }
+  },
   context: () => ({ token: state.token, identity: state.identity, board: state.board }),
   api,
   id,
@@ -2823,7 +2846,10 @@ const postViewerUI = setupPostViewer({
 const inkUI = setupWallInk(api, () => ({
   key: JSON.stringify([boardId, state.identity?.sub, state.board?.role, !!state.board?.studentView, !!studentLab.active]),
   valid: !!state.token && !homeUI.active && !embedMode,
-  board: state.board, token: state.token
+  board: state.board, token: state.token,
+  loadPdf: loadPrivatePdf,
+  uploadImage: (asset, check) => uploadFile(api, state.token, asset, { check }),
+  readImage: (postId, assetId) => attachmentBlob(api, state.token, postId, assetId)
 }),refresh);
 const boardPolling = createBoardPolling({
   run: readLatestBoard,

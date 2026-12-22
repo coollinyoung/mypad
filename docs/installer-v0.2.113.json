@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.113",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "共作白板底圖與單張便利貼刪除",
+  "cloudInstallerVersion": "0.1.45",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.45-validation.json",
+  "validationReport": "releases/v0.2.113-validation.json",
+  "automatedTests": {
+    "passed": 850,
+    "failed": 0,
+    "executedAt": "2026-12-22T06:56:01.517Z",
+    "googleServices": "mocked"
+  }
+}

@@ -8,11 +8,42 @@
 export function showAccountIdentity(nameElement, emailElement, identity, placeholder = '尚未登入') {
   nameElement.textContent = identity?.displayName || identity?.name || identity?.email || placeholder;
   nameElement.title = nameElement.textContent;
-  if (emailElement) {
-    emailElement.textContent = identity?.email || '';
-    emailElement.title = emailElement.textContent;
-    emailElement.hidden = !identity?.email;
+  showAccountEmails(emailElement, identity);
+}
+
+// 只讀本次登入資料。即使兩個信箱相同，也分別標示用途。
+export function showAccountEmails(element, identity) {
+  if (!element) return;
+  const profile = identity?.loginProfile || identity;
+  const drive = identity?.googleDriveAccount?.email;
+  const login = profile?.email || (identity?.authProvider === 'ntpc' ? '新北教育帳號登入' :
+    identity?.authProvider === 'google' ? 'Google 帳號登入' : '');
+  element.textContent = '';
+  element.title = '';
+  element.hidden = !login && !drive;
+  if (!drive) {
+    element.textContent = login;
+    element.title = login;
+    return;
   }
+  const values = [['登入帳號', login || '未提供信箱'], ['Google Drive', drive]];
+  element.title = values.map(([key, value]) => key + '：' + value).join('\n');
+  const doc = element.ownerDocument;
+  if (!doc) {
+    element.textContent = element.title;
+    return;
+  }
+  const grid = doc.createElement('span');
+  grid.className = 'account-email-pair';
+  for (const [key, value] of values) {
+    const label = doc.createElement('span');
+    const email = doc.createElement('span');
+    label.textContent = key + '：';
+    email.textContent = value;
+    email.dir = 'auto';
+    grid.append(label, email);
+  }
+  element.append(grid);
 }
 
 // 兩個入口共用同一個表單。登入身分一旦切換，就丟棄尚未完成的回應。

@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.130",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "登入帳號與 Google Drive 分列對齊",
+  "cloudInstallerVersion": "0.1.62",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.62-validation.json",
+  "validationReport": "releases/v0.2.130-validation.json",
+  "automatedTests": {
+    "passed": 876,
+    "failed": 0,
+    "executedAt": "2026-12-23T19:20:21.308Z",
+    "googleServices": "mocked"
+  }
+}

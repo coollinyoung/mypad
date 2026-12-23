@@ -4,6 +4,7 @@
  * 身分切換會遞增操作代次，拒絕舊請求回寫；私人背景只在卡片接近可見區時經教師授權讀取，不公開 Drive 檔案。
  * 程式閱讀順序見 docs/READING-GUIDE.md，版本差異見 docs/releases/。
  */
+import { showAccountEmails } from './account-identity-client.js';
 import { filterTeacherBoards } from './teacher-home.js';
 import { backgroundStyle } from './backgrounds.js';
 import { setupBoardDeletion } from './board-delete-client.js';
@@ -316,7 +317,7 @@ export function setupTeacherHome({
       sourceBoardId = boards.find((b) => b.canManage)?.id ?? '';
       if (r.identity) onIdentity(r.identity);
       $('homeGreeting').textContent = '您好，' + (context().identity?.displayName || context().identity?.name || '同學');
-      $('homeEmail').textContent = context().identity?.email || '';
+      showAccountEmails($('homeEmail'), context().identity);
       $('homeCreate').disabled = !canCreate;
       $('homeCreate').hidden = !canCreate;
       $('homeStatus').textContent = canCreate ? '選擇課程看板，開始今天的教學與學習。' : '選擇已加入的課程看板，開始今天的學習。';
@@ -353,7 +354,7 @@ export function setupTeacherHome({
     clearImages();
     deletion.reset();
     $('homeGrid').replaceChildren();
-    $('homeEmail').textContent = '';
+    showAccountEmails($('homeEmail'), null);
     $('homeGreeting').textContent = '';
     $('homeSearch').value = '';
     filter = 'all';

@@ -1,0 +1,24 @@
+{
+  "release": "v0.2.121",
+  "edition": "雲端版",
+  "date": "2026-12-23",
+  "documentationRevision": 1,
+  "tests": {
+    "board": 862,
+    "installer": 114
+  },
+  "passed": 976,
+  "failed": 0,
+  "iphoneSafari": "隔離驗證文字雲 QR 碼在桌機、投影、手機直橫向及縮放時完整顯示，畫面與下載圖均解碼至同一活動。以 Playwright WebKit 模擬五種 iPhone 直橫向設定，驗證看板 QR 解碼、模擬身分回傳、錯碼後直接重試及貼文操作。未使用實體 iPhone、相機或真實帳號授權。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.53/MyPad-Cloud-Installer-0.1.53-x64.exe",
+    "sha256": "0f8b8d9e1e4b80edfe2336acfe5da1abd8edaf7e9b1f947c3737766ddadd0265"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false
+}

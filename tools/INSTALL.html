@@ -2,10 +2,11 @@
 .maker-credit{margin:28px 0 12px}
 
 .four-files{margin:16px 0;padding:14px 16px;border:1px solid #b9d6e6;border-radius:12px;background:#fff}.four-files .delivery-formats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 0;font-size:15px}.four-files a{display:inline-block;color:#135a85;text-decoration:underline;text-underline-offset:3px;padding:4px 0;overflow-wrap:anywhere}.four-files a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-</style><main><a href="START.html">← 開啟安裝精靈</a><h1>MyPad v0.2.128 安裝與升級</h1>
+</style><main><a href="START.html">← 開啟安裝精靈</a><h1>MyPad v0.2.129 安裝與升級</h1>
 <div class="four-files"><strong><a href="https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-ALL.md">四版本最終交付清單</a></strong><div class="delivery-formats" role="group" aria-label="四版本最終交付清單"><span>保存清單</span><a href="https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.pdf">PDF 列印版</a><a href="https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.html">HTML 網頁版</a><a href="https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.txt" download>TXT 純文字版</a><a href="https://coollinyoung.github.io/mypad/delivery/MyPad-20261216.zip" download title="內含交付清單 PDF、HTML 及 TXT">ZIP 三檔合集</a><a href="https://github.com/coollinyoung/mypad/blob/main/docs/TEST-STUDENTS.md">測試學生分組、移除與還原</a></div></div>
 <p><strong>主入口登入後先到「我的看板」</strong></p><p>一般入口登入後顯示「我的看板」。從課程連結或班級 QR 碼登入可直達指定看板，首次加入請輸入該看板的六位數代碼。文字雲活動連結保留指定活動。</p>
 <p>本版沿用 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。</p>
+<h2>畫筆與共作白板直線及框選擦除</h2><p>在看板畫筆或共作白板選「直線」，拖曳預覽，放開即畫出直線。可調整顏色與粗細。</p><p>選「框選擦除」並拖出矩形，放開後會整筆移除碰到選框範圍且有權刪除的筆跡與圖形。框在空心圖形內不碰邊線就會保留。原本的橡皮擦仍可擦除單筆。</p><p>網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。</p>
 <h2>畫筆與共作白板幾何及文具圖形</h2><p>按「畫筆」再選「圖形」。點選矩形、梯形、星形等 12 種幾何圖形，或鉛筆、橡皮擦、圓規、兩款三角板、量角器、直尺等 7 種文具圖形。</p><p>點一下放置，或拖曳預覽大小，放開完成。可換顏色和粗細。共作白板依權限同步，兩指平移不誤畫。文具是插圖，橡皮擦圖形不會擦除筆跡。</p><p>網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。</p>
 <h2>看板分區捲動與共作白板多指平移</h2><p>在長欄位上滾動滑鼠只捲該欄。要捲整頁，將游標移到視窗最右側再滾動。用兩指或三指左右拖曳，看板和下方捲軸會一起移動。</p><p>在共作白板上用兩指或三指向任意方向平移。滾輪以游標為中心縮放 10%～600%，按「回復原點」回到 100%。每人視角獨立，唯讀也可操作。</p><p>網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。</p>
 <h2>共作白板縮放、手型平移與回復原點</h2><p>所有共作者可用畫面滑桿縮放 10%～600%。選手型向四方拖曳，再選畫筆即可在原框外書寫。按「回復原點」回到初始 100%。</p><p>每人獨立檢視，底圖、筆跡一起移動。底圖本身仍可另調 10%～500%。唯讀可移動畫面，不可書寫。</p><p>網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。</p>
@@ -26,13 +27,13 @@
 <h2>單列工具列與全頁畫布</h2><p>看板上方的功能按鈕排成一列。姓名在上、帳號在下。信箱太長時，將滑鼠停在帳號上或開啟功能選單，就能查看完整內容。窄螢幕會收起帳號，部分按鈕移到「⋯」選單。</p><p>按右上角「畫筆」，從頁首、標題到頁尾留白都能畫記。先在標題下畫線，再從標題旁拖曳箭頭指向貼文。按「移動」可捲動看板，按「完成」可收起工具列。</p><p>頁首和留白的筆跡跟著頁面捲動，貼文標記跟著貼文。等「已儲存」再離開。跨裝置接續教學或匯入含全頁筆跡的課程 ZIP 前，請先更新接收端。</p>
 <h2>電子白板畫筆</h2><p>教師在看板功能表旁按「畫筆」，從下方選擇畫筆、螢光筆、步驟、箭頭或圖章。點一下放一個編號，拖曳可畫箭頭。六款圖章可重複蓋印。</p><p>iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動。授課教師可設定協同教師畫記與學生顯示。學生只能觀看，前景看板通常數秒內更新。</p><p>等候顯示「已儲存」再換頁。完整備份與課程 ZIP 都包含筆跡。暫時隱藏不會刪除，舊備份沒有筆跡仍可匯入。</p>
 <h2>影音貼文與看板容量</h2><p>新增貼文時按「影音檔案」，選擇 MP4（建議 H.264／AAC）或 MP3，先預覽再發佈。按播放後可快轉、調速及全螢幕播放。</p><p>影音單檔最多 1 GB，每個看板共用 3 GB。教師可在「功能開關」查看容量、整理未引用的檔案或取消未完成的上傳。</p><p>預設允許教師上傳。學生上傳及下載須分別開啟，仍依原有分組及投稿權限。下載開關僅管理下載按鈕，無法防止錄製。</p>
-<h2>看板與啟動程式的更新入口</h2><p>授課教師在「我的看板」或「功能與設定」按「軟體更新」，再按「開啟工具並檢查更新」。</p><p>請在 Windows 允許開啟雲端工具 0.1.60 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。</p><p>更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。</p>
+<h2>看板與啟動程式的更新入口</h2><p>授課教師在「我的看板」或「功能與設定」按「軟體更新」，再按「開啟工具並檢查更新」。</p><p>請在 Windows 允許開啟雲端工具 0.1.61 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。</p><p>更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。</p>
 <h2>軟體更新與版本資訊</h2><p>開啟「軟體更新」查看目前版本並檢查新版。下載完成後，請等下課再確認安裝。</p><p>先更新 Windows 工具，再選擇原看板更新，保留既有部署網址。</p><p>更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。</p>
 <h2>iPad 掃碼直達指定看板</h2><p>老師開啟要上課的看板，從「功能與設定」開啟班級 QR 碼，投影或下載圖片、PDF。</p><p>學生用 iPad 相機掃碼，在 Safari 以Google帳號登入。第一次加入，請輸入該看板的六位數班級代碼。已加入的學生會直接看到看板。</p><p>從一般入口登入仍會看到「我的看板」。要改上其他課程，請回到「我的看板」選課。老師請用原部署更新看板，保留原網址與課程資料。</p>
 <h2>欄寬隨欄名自動調整</h2><p>在「欄位」版面，開啟「看板外觀」，選「標準」（230 px）或「寬」（340 px）作為基本欄寬。短欄名維持設定的寬度。</p><p>在欄名旁按「⋯」選「修改名稱」。試把「提問」改成「結構化提示詞」。只有放不下文字的欄位會加寬，標題、貼文數與選單維持一行。改短後會回復原寬。</p><p>左右滑動、按底部箭頭或使用 Page Up 和 Page Down。放大看板後仍依各欄實際位置移動，超過畫面寬度的欄位會分段捲動。長貼文和分組提示不會撐寬欄位。</p>
 <h2>核對協同看板與 Google 部署專案</h2><p>在「我的看板」開啟課程，進入「班級與資料 → 協同教師」。新增或移除前，請在名單和確認視窗核對「目前看板」及教師信箱。</p><p>在雲端工具按「連接 Google 帳號」或「重新連接／切換帳號」，以原專案擁有者授權。首頁和軟體更新頁只會隱藏經原安裝紀錄核對的工作碼。部署專案可有多個看板，請用原網址開啟，進入課程核對名稱。</p><p>若取消登入，回到工具重新連接。更新既有課程請選「軟體更新」並核對原網址，勿重建專案。</p>
 <h2>下載</h2>
-<p>此份為 0.2.128 教師部署包。背景圖庫見 <a href="BACKGROUND-GALLERY.md">選用教學</a>。貼文排程見 <a href="POST-TIME.md">操作說明</a>。隱藏欄位見 <a href="SECTION-VISIBILITY.md">操作說明</a>。其他功能見 <a href="PREVIEWS-ZOOM-QR.md">貼文縮圖、縮放與 QR 操作說明</a>；<a href="https://github.com/coollinyoung/mypad/releases/tag/v0.2.128">版本發布說明</a>列出本次驗證範圍。</p>
+<p>此份為 0.2.129 教師部署包。背景圖庫見 <a href="BACKGROUND-GALLERY.md">選用教學</a>。貼文排程見 <a href="POST-TIME.md">操作說明</a>。隱藏欄位見 <a href="SECTION-VISIBILITY.md">操作說明</a>。其他功能見 <a href="PREVIEWS-ZOOM-QR.md">貼文縮圖、縮放與 QR 操作說明</a>；<a href="https://github.com/coollinyoung/mypad/releases/tag/v0.2.129">版本發布說明</a>列出本次驗證範圍。</p>
 <p>完整解壓縮後開啟 START.html，不需 Node.js、Git 或自行建置。這是雲端版部署精靈，不是 Windows 桌面版安裝 EXE。</p>
 <h2>四步快速安裝</h2>
 <p>1. <strong>建立 MyPad</strong>：以老師帳號在 Apps Script 新建專案，從同一份精靈複製 Code.gs、Index.html、appsscript.json。HTML 名稱只輸入 Index（大寫 I），Google 會自動加上 .html。部署網頁應用程式，執行身分選「我」，存取選「所有人／任何人」。完成 Google 授權，將編輯器與正式 /exec 網址貼回精靈。</p>
@@ -42,7 +43,7 @@
 <p>Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老師完成。精靈會自動填寫可推導欄位、產生設定並保留非密鑰進度；不用逐項勾選或回貼報告。密鑰不存進度、不上傳 GitHub。Google Cloud 是登入管理介面，並未額外架設伺服器或資料庫。</p>
 <h2>安裝遇到問題</h2>
 <p><a href="#troubleshooting">完整排錯步驟：版本不一致、Index 大小寫、Google 提示列</a>。請先讀對應錯誤，不必重建專案或刪除課程資料。</p>
-<p>- 精靈與三個正式檔案使用同一份部署包；產品 v0.2.128 的 Setup 設定格式仍為 0.2.69，屬正常相容設定。</p>
+<p>- 精靈與三個正式檔案使用同一份部署包；產品 v0.2.129 的 Setup 設定格式仍為 0.2.69，屬正常相容設定。</p>
 <p>- HTML 名稱須為 Index；修改後要更新原部署的新版本，只有儲存不會更新 /exec。</p>
 <p>- Google 藍色來源列不是安裝失敗，可按 × 暫時關閉；沒有公開的永久隱藏開關。</p>
 <h2>學生使用</h2>
@@ -64,11 +65,11 @@
 <p>- <a href="https://developers.google.com/apps-script/guides/support/troubleshooting#issues_with_multiple_google_accounts">多 Google 帳號限制</a></p>
 <p>- <a href="https://developers.google.com/identity/protocols/oauth2/web-server">OAuth 精確回跳規則</a></p>
 <p>- <a href="https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance">正式發布與驗證規則</a></p><h2 id="troubleshooting">MyPad 安裝排錯：版本、Index 檔名與 Google 提示列</h2>
-<p>適用於 v0.2.128 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。</p>
+<p>適用於 v0.2.129 教師部署包；沿用 Apps Script＋Drive 直接入口。遇到問題先對照下面訊息，不必重建專案或刪除課程資料。</p>
 <h3>先用同一份部署包</h3>
-<p>請先更新 Windows 工具到 0.1.60，下課後再更新原看板至 v0.2.128。選錯帳號或登入沒回應時，按「取消等待」或 Esc，也能直接關閉。保留原部署與課程，無須重新執行首次設定。</p>
-<p>手動安裝請取得 MyPad-v0.2.128.zip，完整解壓縮到新的資料夾。從這個資料夾開啟 <strong>START.html</strong>，並使用它提供的 <strong>Code.gs、Index.html、appsscript.json</strong>。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。</p>
-<p>精靈右上角與主程式 <code>MP.VERSION</code> 是產品版本。本包均為 <strong>0.2.128</strong>；暫存 Setup 設定中的 <code>version</code> 是設定格式版本，本版仍為 <strong>0.2.69</strong>，這是正常的。不要手動把所有版本字串改成相同數字。</p>
+<p>請先更新 Windows 工具到 0.1.61，下課後再更新原看板至 v0.2.129。選錯帳號或登入沒回應時，按「取消等待」或 Esc，也能直接關閉。保留原部署與課程，無須重新執行首次設定。</p>
+<p>手動安裝請取得 MyPad-v0.2.129.zip，完整解壓縮到新的資料夾。從這個資料夾開啟 <strong>START.html</strong>，並使用它提供的 <strong>Code.gs、Index.html、appsscript.json</strong>。不要混用其他資料夾、舊下載或舊精靈分頁的檔案。</p>
+<p>精靈右上角與主程式 <code>MP.VERSION</code> 是產品版本。本包均為 <strong>0.2.129</strong>；暫存 Setup 設定中的 <code>version</code> 是設定格式版本，本版仍為 <strong>0.2.69</strong>，這是正常的。不要手動把所有版本字串改成相同數字。</p>
 <h3>1. 執行 runMyPadSetup：安裝設定不屬於這個專案</h3>
 <p><strong>畫面訊息：</strong>「安裝設定不屬於這個專案，請重新複製正確的編輯器網址。」</p>
 <p>這個訊息不一定代表網址填錯。程式會一起檢查設定格式、版本、識別碼與專案 ID；舊主程式搭配新精靈，也可能出現相同訊息。這次已在本機重現舊主程式拒絕新版設定的情況，不能只看錯誤行號就判定線上版本。</p>

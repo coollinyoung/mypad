@@ -1,4 +1,4 @@
 {
-  "payload": "{\"schema\":1,\"product\":\"mypad-cloud\",\"version\":\"0.2.118\",\"minToolVersion\":\"0.1.3\",\"url\":\"https://github.com/coollinyoung/mypad/releases/download/v0.2.118/MyPad-Cloud-Bundle-0.2.118.json\",\"sha256\":\"96d195376530d27ff1710e700588c44a325bf2428cba6834a54369086ec9175a\",\"bytes\":9721586}",
-  "signature": "Myf9orXaBj0Me3CMXY6NOftsooyXjgd92GNQvAcZCx4QFChHUwp2rZd7ddeo+k5xETFLwGB50P2uFXiAQqS7Cw=="
+  "payload": "{\"schema\":1,\"product\":\"mypad-cloud\",\"version\":\"0.2.119\",\"minToolVersion\":\"0.1.3\",\"url\":\"https://github.com/coollinyoung/mypad/releases/download/v0.2.119/MyPad-Cloud-Bundle-0.2.119.json\",\"sha256\":\"0455ade7761dd539945b8a00f41a71e04134c1ff54d2cc7dfcbbc42d802ff25d\",\"bytes\":9722650}",
+  "signature": "5aS1wFnV4ON6v85z6adbS4LX+61Ma3TNtoSSNI4tEmB4YWq/M30sI8LX1Lbm7OrKCiS3Niq270UaGSJ184VoAw=="
 }

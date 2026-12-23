@@ -1,10 +1,10 @@
-# MyPad 雲端版 v0.2.127（工具 0.1.59） · 文件修訂 1
+# MyPad 雲端版 v0.2.128（工具 0.1.60） · 文件修訂 1
 
-## 看板分區捲動與共作白板多指平移
+## 畫筆與共作白板幾何及文具圖形
 
-在長欄位上滾動滑鼠只捲該欄。要捲整頁，將游標移到視窗最右側再滾動。用兩指或三指左右拖曳，看板和下方捲軸會一起移動。
+按「畫筆」再選「圖形」。點選矩形、梯形、星形等 12 種幾何圖形，或鉛筆、橡皮擦、圓規、兩款三角板、量角器、直尺等 7 種文具圖形。
 
-在共作白板上用兩指或三指向任意方向平移。滾輪以游標為中心縮放 10%～600%，按「回復原點」回到 100%。每人視角獨立，唯讀也可操作。
+點一下放置，或拖曳預覽大小，放開完成。可換顏色和粗細。共作白板依權限同步，兩指平移不誤畫。文具是插圖，橡皮擦圖形不會擦除筆跡。
 
 網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。
 
@@ -16,23 +16,23 @@
 
 ## 發布前驗收
 
-982 項自動測試通過。Chrome 與 WebKit 隔離測試通過。長欄滾輪、右緣整頁捲動、二至三指換指橫移與底部滑桿同步。共作白板支援雙指與三指平移、滾輪以游標為中心縮放 10%～600%，各人視角獨立。未使用實體大屏。延伸筆跡可同步、收回發文及以課程 ZIP 還原。隔離驗證整機自訂檔名前綴、612 和 613 分別編號、留空沿用舊名及拒絕無效輸入。Drive 採模擬測試。隔離驗證教師選板、匯入備份、帳號權限與 Server、Pad 分流及序號。以 Playwright WebKit 模擬五種 iPhone 直橫向設定，驗證看板 QR 解碼、模擬身分回傳、錯碼後直接重試及貼文操作。未使用實體 iPhone、相機或真實帳號授權。 本次未安排真人學生跨裝置測試。
+985 項自動測試通過。畫筆及共作白板 12 種幾何、7 種文具圖形，點放、拖曳、同步與還原通過隔離驗證。Chrome 與 WebKit 隔離測試通過。長欄滾輪、右緣整頁捲動、二至三指換指橫移與底部滑桿同步。共作白板支援雙指與三指平移、滾輪以游標為中心縮放 10%～600%，各人視角獨立。未使用實體大屏。延伸筆跡可同步、收回發文及以課程 ZIP 還原。隔離驗證整機自訂檔名前綴、612 和 613 分別編號、留空沿用舊名及拒絕無效輸入。Drive 採模擬測試。隔離驗證教師選板、匯入備份、帳號權限與 Server、Pad 分流及序號。以 Playwright WebKit 模擬五種 iPhone 直橫向設定，驗證看板 QR 解碼、模擬身分回傳、錯碼後直接重試及貼文操作。未使用實體 iPhone、相機或真實帳號授權。 本次未安排真人學生跨裝置測試。
 
 ## 下載與教學
 
-- [正式版](https://github.com/coollinyoung/mypad/releases/tag/v0.2.127)
-- [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.59/MyPad-Cloud-Installer-0.1.59-x64.exe)
-- [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.127/MyPad-Cloud-Offline-v0.2.127.zip)
-- [離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.127/MyPad-Cloud-Offline-v0.2.127.zip.sha256)
-- [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.127/MyPad-v0.2.127.zip)
-- [教師包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.127/MyPad-v0.2.127.zip.sha256)
-- [離線教學包](https://github.com/coollinyoung/mypad/releases/download/v0.2.127/MyPad-Workshop-v0.2.127-docs-r1.zip)
-- [教學包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.127/MyPad-Workshop-v0.2.127-docs-r1.zip.sha256)
+- [正式版](https://github.com/coollinyoung/mypad/releases/tag/v0.2.128)
+- [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.60/MyPad-Cloud-Installer-0.1.60-x64.exe)
+- [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.128/MyPad-Cloud-Offline-v0.2.128.zip)
+- [離線包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.128/MyPad-Cloud-Offline-v0.2.128.zip.sha256)
+- [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.128/MyPad-v0.2.128.zip)
+- [教師包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.128/MyPad-v0.2.128.zip.sha256)
+- [離線教學包](https://github.com/coollinyoung/mypad/releases/download/v0.2.128/MyPad-Workshop-v0.2.128-docs-r1.zip)
+- [教學包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.128/MyPad-Workshop-v0.2.128-docs-r1.zip.sha256)
 - [研習網站](https://coollinyoung.github.io/mypad/)
 - [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html)
 - [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html)
-- [雙配色 HTML 下載](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.59/MyPad-Cloud-Workshop-HTML-docs-r1.zip)
-- [簡報 SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.59/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256)
+- [雙配色 HTML 下載](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.60/MyPad-Cloud-Workshop-HTML-docs-r1.zip)
+- [簡報 SHA-256](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.60/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256)
 - [操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md)
 - [協同教師與授權](https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md)
-- [發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.127-docs-r1-publication.json)
+- [發布驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.128-docs-r1-publication.json)

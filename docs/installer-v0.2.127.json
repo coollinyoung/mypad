@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.127",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "看板分區捲動與共作白板多指平移",
+  "cloudInstallerVersion": "0.1.59",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.59-validation.json",
+  "validationReport": "releases/v0.2.127-validation.json",
+  "automatedTests": {
+    "passed": 868,
+    "failed": 0,
+    "executedAt": "2026-12-23T17:10:12.495Z",
+    "googleServices": "mocked"
+  }
+}

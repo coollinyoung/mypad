@@ -1,4 +1,12 @@
-MyPad 雲端版 v0.2.121 · Windows 雲端工具 0.1.53 · 文件修訂 1
+MyPad 雲端版 v0.2.122 · Windows 雲端工具 0.1.54 · 文件修訂 1
+
+整機備份與看板資料分流
+
+啟動程式「資料與備份」分為整機備份與看板備份。整機使用 MyPad/Server，名稱為 MyPad-YYYYMMDD-1。
+
+看板選單開啟「看板資料」，按「備份看板」選擇自己擁有的看板，或按「匯入看板」選取備份另建副本。
+
+單板存入 MyPad/Pad，以看板名稱-YYYYMMDD-1 命名。臺灣日期，同日序號遞增。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。
 
 文字雲 QR 碼自動縮放
 
@@ -14,7 +22,7 @@ MyPad 雲端版 v0.2.121 · Windows 雲端工具 0.1.53 · 文件修訂 1
 
 測試學生自動分組時勾選「補齊各組專屬欄位」，教師看板會補欄並限制各組投稿。測試身分不加入正式名冊。
 
-看板擁有者從齒輪的「班級與資料」選「備份看板」或「匯入看板備份」。匯入為獨立看板，保留原板。MyPad 下分「主機備份」及「看板備份」，單板按看板名稱、臺灣日期及序號保存。由部署者的 Google Drive 保存，完整備份由部署者管理。
+看板擁有者從齒輪的「看板資料」選「備份看板」或「匯入看板」。匯入為獨立看板，保留原板。MyPad 下分「Server」及「Pad」，單板按看板名稱、臺灣日期及序號保存。由部署者的 Google Drive 保存，完整備份由部署者管理。
 
 共作白板六款圖章按鈕
 
@@ -116,7 +124,7 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 授課教師在「我的看板」或「功能與設定」按「軟體更新」，再按「開啟工具並檢查更新」。
 
-請在 Windows 允許開啟雲端工具 0.1.53 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。
+請在 Windows 允許開啟雲端工具 0.1.54 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。
 
 更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。
 
@@ -235,7 +243,7 @@ https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md
 
 手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.121 的看板只要重新整理頁面。
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.122 的看板只要重新整理頁面。
 
 藍白版第 103 頁
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
@@ -271,8 +279,8 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 原看板更新結果請見公開驗收紀錄。
 學生真人跨裝置測試略過。ilovecoollin 測試維持停止。
-工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.53-acceptance.md
-原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.121-validation.json
+工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.54-acceptance.md
+原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.122-validation.json
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102

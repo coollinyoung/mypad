@@ -7,6 +7,7 @@ import {createHostedStorage} from '../src/hosted-storage.js';
 const app='https://teacher.example/mypad/app.html',callback='https://teacher.example/mypad/oauth.html',deploy='https://script.google.com/macros/s/TEST/exec',nonce='a'.repeat(64),board='b'.repeat(64),sha=s=>createHash('sha256').update(s).digest('base64url');
 function storage(){const map=new Map();return{get length(){return map.size;},key:i=>[...map.keys()][i],getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};}
 test('hosted URLs preserve copied board, cloud and embeds but strip Google account and external redirect parameters',()=>{
+ assert.equal(new URL(frameURL(deploy,app+'?view=home&vault=hostload',nonce)).searchParams.get('vault'),'hostload');
  const u=new URL(frameURL(deploy,app+'?board='+board+'&wordcloud='+nonce+'&embed=slides&autoplay=1&authuser=1&next=https://evil.test#login='+nonce,nonce));
  assert.equal(u.pathname,'/macros/s/TEST/exec');assert.equal(u.searchParams.get('board'),board);assert.equal(u.searchParams.get('wordcloud'),nonce);assert.equal(u.searchParams.get('entry'),'1');assert.equal(u.searchParams.get('embed'),'slides');assert.equal(u.searchParams.get('authuser'),null);assert.equal(u.searchParams.get('next'),null);assert.equal(u.hash,'#login='+nonce);
  assert.throws(()=>frameURL('https://evil.test',app,nonce));
@@ -56,6 +57,9 @@ test('hosted entry requires valid nonce and configured origin; ordinary deployme
  assert.throws(()=>h.ctx.configureHostedEntry_('https://script.google.com/macros/s/OTHER/exec',app,callback));
  assert.throws(()=>h.ctx.configureHostedEntry_(deploy,app,'https://evil.test/oauth.html'));
  h.ctx.configureHostedEntry_(deploy,app,callback);assert.ok(h.ctx.doGet({parameter:{}}).text.includes('開啟看板'));
+ assert.ok(h.ctx.doGet({parameter:{view:'home',vault:'save'}}).text.includes('vault=save'));
+ assert.ok(h.ctx.doGet({parameter:{entry:'1',entryNonce:nonce,view:'home',vault:'load'}}).text.includes('data-vault="load"'));
+ assert.ok(!h.ctx.doGet({parameter:{view:'home',vault:'not-an-action'}}).text.includes('vault='));
  assert.ok(h.ctx.doGet({parameter:{entry:'1',entryNonce:'bad'}}).text.includes('入口尚未就緒'));
  const page=h.ctx.doGet({parameter:{entry:'1',entryNonce:nonce}});assert.equal(page.frameMode,'ALLOWALL');assert.ok(page.text.includes('data-entry-origin="https://teacher.example"'));assert.ok(page.text.includes('data-entry-nonce="'+nonce+'"'));
  h.setActive('student@example.test');assert.throws(()=>h.ctx.configureHostedEntry_(deploy,app,callback));

@@ -43,6 +43,9 @@ export function frameURL(deployment, location, nonce) {
       src.searchParams.set(name, input.searchParams.get(name));
   if (['home', 'board'].includes(input.searchParams.get('view')))
     src.searchParams.set('view', input.searchParams.get('view'));
+  const vault = input.searchParams.get('vault');
+  if (src.searchParams.get('view') === 'home' && ['save','load','hostsave','hostload'].includes(vault))
+    src.searchParams.set('vault', vault);
   if (['board', 'preview', 'slides'].includes(input.searchParams.get('embed'))) {
     src.searchParams.set('embed', input.searchParams.get('embed'));
     if (input.searchParams.get('autoplay') === '1') src.searchParams.set('autoplay', '1');

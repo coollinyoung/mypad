@@ -193,7 +193,7 @@ const actions={
     return{installingTool:true};
   },
   async updateFolder(){const directory=path.join(app.getPath('userData'),'tool-updates');await fs.mkdir(directory,{recursive:true});const error=await shell.openPath(directory);if(error)throw Error('無法開啟更新下載資料夾。');},
-  async openTarget(){const target=await vault.get(targetKey());if(!target)throw Error('請先選擇原看板。');await open(target.webUrl);},
+  async openTarget(intent){const target=await vault.get(targetKey());if(!target)throw Error('請先選擇原看板。');const url=new URL(target.webUrl);if(['save','load','hostsave','hostload'].includes(intent)){url.searchParams.delete('board');url.searchParams.set('view','home');url.searchParams.set('vault',intent)}await open(url.href);},
   async copyTarget(){const target=await vault.get(targetKey());if(!target)throw Error('請先選擇原看板。');clipboard.writeText(target.webUrl);},
   async resume(id){return runJob(await getJob(id));},
   async importWeb(id){const job=await getJob(id);await selectJobBundle(job);if(engine.busy)throw Error('請等待目前操作完成。');const web=await readJsonFile('web');if(!web)return model.publicJob(job);await engine.configure(job,web);return runJob(job);},

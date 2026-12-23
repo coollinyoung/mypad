@@ -86,7 +86,7 @@ function render(){
  $('clientStatus').textContent=state.clientConfigured?'已匯入電腦版用戶端：'+state.clientProject:'尚未匯入電腦版 OAuth JSON。';
  const targetName=targetDisplayName(state.target,state.jobs);
  $('quickTarget').hidden=!state.target;$('targetTitle').textContent=targetName;$('targetUrl').textContent=state.target?.webUrl||'';
- $('homeTarget').hidden=!state.target;$('homeTargetTitle').textContent=targetName;$('homeTargetUrl').textContent=state.target?.webUrl||'';
+ $('vaultTarget').hidden=$('homeTarget').hidden=!state.target;$('homeTargetTitle').textContent=targetName;$('homeTargetUrl').textContent=state.target?.webUrl||'';
  $('chooseTarget').hidden=!!state.target;$('targetDetails').hidden=!state.target;
  $('deployedVersion').textContent=verified?'v'+state.inspection.version:state.target?.version?'上次記錄 v'+state.target.version+'（待核對）':'尚未核對';
  $('preparedVersion').textContent='v'+state.cloudVersion;
@@ -122,6 +122,7 @@ $('importClient').onclick=()=>act(()=>call('importClient'));
 $('login').onclick=()=>{if(!state.clientConfigured){tab('setup');notice('請先完成一次性 Google 設定，匯入電腦版 OAuth JSON。');}else void act(async()=>{await call('login');selectedProject='';$('project').innerHTML='<option value="">請先載入專案</option>';$('deployment').innerHTML='<option value="">選擇專案後自動載入</option>';});};
 function updateResult(result){if(result.canceled){notice('已取消更新，原看板可繼續授課。',true);return;}if(result.installingTool){notice('安裝程序已啟動，工具即將重新開啟。Google 看板仍可使用。',true);return;}if(result.alreadyCurrent){notice('原看板已是目前版本，無須重複更新。',true);return;}notice(result.warning||'原看板更新完成，原網址、課程資料與登入設定保留。已在 MyPad 專用瀏覽器開啟原網址。',!result.warning);}
 $('quickUpdate').onclick=()=>act(async()=>{updateResult(await call('quickUpdate'));});
+for(const [key,intent] of Object.entries({padSave:'save',padLoad:'load',hostSave:'hostsave',hostLoad:'hostload'}))$(key).onclick=()=>act(()=>call('openTarget',intent));
 for(const id of ['openTarget','openHomeTarget'])$(id).onclick=()=>act(()=>call('openTarget'));
 for(const id of ['copyTarget','copyHomeTarget'])$(id).onclick=()=>act(async()=>{await call('copyTarget');notice('原看板網址已複製。',true);});
 $('updateFolder').onclick=()=>act(()=>call('updateFolder'));

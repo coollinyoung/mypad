@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.121', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.122', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -508,6 +508,8 @@ function doGet(e) {
   const updateTarget = String(props_().getProperty('MYPAD_WEB_APP_URL') || '').match(/\/s\/([A-Za-z0-9_-]{8,256})\/exec\/?$/);
   if (updateTarget) attrs.push('data-update-deployment="' + updateTarget[1] + '"');
   if (props_().getProperty('MYPAD_WEB_APP_URL')) attrs.push('data-home-url="' + escape_(boardURL_('', 'home')) + '"');
+  if (q.view === 'home' && ['save','load','hostsave','hostload'].includes(q.vault))
+    attrs.push('data-vault="' + q.vault + '"');
   if (['home', 'board'].includes(q.view)) attrs.push('data-view="' + q.view + '"');
   if (boardId) attrs.push('data-board="' + boardId + '"');
   if (q.syncDebug === '1') attrs.push('data-sync-debug="1"');
@@ -523,6 +525,8 @@ function doGet(e) {
       '<p>請使用新的看板入口，以 Gmail 或學校帳號登入。</p><a href="' +
         escape_(
           url +
+            (q.view === 'home' && ['save','load','hostsave','hostload'].includes(q.vault)
+              ? (url.includes('?') ? '&' : '?') + 'vault=' + q.vault : '') +
             (q.wordcloud && /^[a-f0-9]{64}$/.test(q.wordcloud)
               ? (url.includes('?') ? '&' : '?') + 'wordcloud=' + q.wordcloud
               : ''),

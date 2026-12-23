@@ -374,6 +374,7 @@ function listBoardCards_(token, includeJoined) {
     }
     if (!includeJoined && !visible.length) MyPadCore.fail('FORBIDDEN', '只有看板老師可以查看管理清單。');
     return {
+      canBackupHost: isDeploymentOwner,
       canCreate: isDeploymentOwner || visible.some((b) => b.canManage),
       identity: { sub: identity.sub, name: identity.name, email: identity.email,
         ...(identity.displayNames?.get(identity.sub) ? { displayName: identity.displayNames.get(identity.sub) } : {}) },
@@ -948,7 +949,7 @@ function vaultDir_(props, parent, name) {
 
 function vaultPrefix_(name, day) {
   return (Array.from(name.normalize('NFC').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim())
-    .slice(0, 52).join('').replace(/[. ]+$/, '') || '看板') + day;
+    .slice(0, 52).join('').replace(/[. ]+$/, '') || '看板') + '-' + day;
 }
 
 function vaultName_(props, folder, prefix) {
@@ -990,12 +991,22 @@ function boardBackup(token, input) {
   return rpc_(() => {
     const who = session_(token);
     return locked_(() => {
-      const props = PropertiesService.getScriptProperties(), current = readBoard_();
+      const props = PropertiesService.getScriptProperties();
       const host = input?.scope === 'host', restore = input?.action === 'restore';
       if (!['board','host'].includes(input?.scope) || !['list','save','restore'].includes(input.action) ||
           typeof input.id !== 'string' || !/^[a-f0-9]{64}$/.test(input.id))
         MyPadCore.fail('INVALID_INPUT','備份項目錯誤。');
-      if (host ? who.sub !== props.getProperty('MYPAD_OWNER_SUB') : !MyPadCore.isOwner(current, who))
+      const savingPad = !host && input.action === 'save';
+      const scope = savingPad ? (Object.prototype.hasOwnProperty.call(input, 'boardId') ? input.boardId : storageBoardId_()) : '';
+      if (typeof scope !== 'string' || (scope && !/^[a-f0-9]{64}$/.test(scope)))
+        MyPadCore.fail('INVALID_INPUT','請選擇看板。');
+      const deploymentOwner = who.sub === props.getProperty('MYPAD_OWNER_SUB');
+      const entry = savingPad && boardState_(scope);
+      if (savingPad && (entry.status !== 'ready' || entry.purged)) MyPadCore.fail('NOT_FOUND','看板已停用。');
+      const current = savingPad && managedBoardData_(scope);
+      const canImport = () => deploymentOwner || [{...boardState_(''), id:''}, ...boardEntries_()]
+        .some(b => !b.purged && b.status === 'ready' && MyPadCore.isTeacher(managedBoardData_(b.id), who));
+      if (host ? !deploymentOwner : savingPad ? !MyPadCore.isOwner(current, who) : !canImport())
         MyPadCore.fail('FORBIDDEN','請由擁有者管理備份。');
       const prefix = 'MYPAD_VAULT_' + input.scope + '_' + hash_(who.sub) + '_';
       if (input.action === 'list') {
@@ -1006,7 +1017,6 @@ function boardBackup(token, input) {
         }).filter(Boolean).sort((a,b) => b.date - a.date)};
       }
       const key = (restore ? 'IMPORT_' : '') + prefix + input.id;
-      const scope = storageBoardId_();
       let job = vaultRead_(props, key);
       if (job && (job.scope !== scope || job.source !== (restore ? input.source : '')))
         MyPadCore.fail('OPERATION_CONFLICT','操作內容已變更。');
@@ -1026,7 +1036,7 @@ function boardBackup(token, input) {
           items = copy.items.map(x => ({file:x.targetDataId, digest:x.digest, deleted:x.deleted}));
         } else {
           const root = vaultDir_(props, 'root', 'MyPad');
-          const parent = vaultDir_(props, root, host ? '主機備份' : '看板備份');
+          const parent = vaultDir_(props, root, host ? 'Server' : 'Pad');
           const day = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd');
           name = vaultName_(props, parent, host ? 'MyPad-' + day : vaultPrefix_(current.title, day));
           folder = makeDriveFile_({name, mimeType:'application/vnd.google-apps.folder', parents:[parent]}).id;

@@ -7,6 +7,7 @@
 </div>
 <div id="notice" role="status" aria-live="polite" hidden></div>
 <section id="home" class="page">
+<article id="vaultTarget" class="card" hidden><h2>資料與備份</h2><p>在目前的雲端看板進行操作，備份存入部署者的 Google Drive。</p><section><h2>整機備份</h2><p>部署擁有者可保存所有看板與附件。MyPad/Server　MyPad-YYYYMMDD-1，匯入會另建副本。</p><div class="actions"><button class="primary" id="hostSave">整機備份 ↗</button><button class="secondary" id="hostLoad">匯入整機備份 ↗</button></div></section><hr><section><h2>看板備份</h2><p>在瀏覽器用教師帳號登入，選擇自己擁有的看板或要匯入的備份。匯入會建立新看板。</p><div class="actions"><button id="padSave" class="primary">備份看板 ↗</button> <button id="padLoad" class="secondary">匯入看板 ↗</button></div><p>MyPad/Pad　看板名稱-YYYYMMDD-1，同日依序編號。</p></section></article>
 <article class="card" id="homeTarget" hidden><span class="eyebrow">YOUR TEACHING SPACE</span><h2 id="homeTargetTitle"></h2><p>已記住您的原看板，日常使用直接開啟即可。</p><div class="actions"><button id="openHomeTarget" class="primary">開啟我的看板 ↗</button><button data-tab="updates" class="secondary">軟體更新</button></div><details><summary>看板網址與開啟說明</summary><p id="homeTargetUrl" class="url"></p><button id="copyHomeTarget" class="secondary">複製原看板網址</button><p>工具會自動開啟 MyPad 專用瀏覽器視窗，與平常多帳號視窗分開。第一次請登入原教師 Google 帳號；之後依登入有效期沿用。請在專用視窗只使用該教師帳號。</p></details></article>
 <div id="connect" class="card connect"><div><h2>從您的 Google 帳號開始</h2><p>程式與作品屬於老師；工具替您處理檔案上傳、版本與部署。</p><small>初次使用需完成一次性設定；後續沿用已授權的設定。</small></div><button id="login" class="primary">連接 Google 帳號 ↗</button><button id="setupShortcut" class="text-button">首次設定指引</button></div>
 <article id="chooseTarget" class="card"><h2>準備您的教學空間</h2><p>選擇既有看板，或建立全新的教學空間。只需設定一次。</p><button data-tab="manage" class="primary">選擇／建立看板 →</button></article></section>
@@ -19,7 +20,8 @@
 <details><summary>Windows 工具下載位置</summary><p>安裝檔保存在此 Windows 使用者的 AppData → Roaming → mypad-cloud-installer → tool-updates → 版本資料夾，檔名為 MyPad-Cloud-Setup.exe。只有驗證通過後才可安裝。</p><button id="updateFolder" class="secondary">開啟下載資料夾</button></details>
 <article class="card release-notes" aria-labelledby="notesTitle">
           <h2 id="notesTitle">版本更新說明</h2>
-          <ol><li data-version="0.2.121"><strong>v0.2.121 · 工具 0.1.53</strong><span>文字雲 QR 碼隨視窗縮放，投影或轉向時保留完整白邊，班級代碼和按鈕不再遮住圖案。</span></li>
+          <ol><li data-version="0.2.122"><strong>v0.2.122 · 工具 0.1.54</strong><span>啟動程式「資料與備份」分為整機備份與看板備份。看板選單「看板資料」可依登入帳號選擇看板及匯入副本。</span></li>
+              <li data-version="0.2.121"><strong>v0.2.121 · 工具 0.1.53</strong><span>文字雲 QR 碼隨視窗縮放，投影或轉向時保留完整白邊，班級代碼和按鈕不再遮住圖案。</span></li>
               <li data-version="0.2.120"><strong>v0.2.120 · 工具 0.1.52</strong><span>新增文字雲、抽籤捷徑，勾選試教補欄同步設定投稿權限。齒輪可分開備份與匯入看板。</span></li>
               <li data-version="0.2.119"><strong>v0.2.119 · 工具 0.1.51</strong><span>共作白板按「蓋章」後可直接點選六款圖章，選好即可連續蓋印。</span></li>
               <li data-version="0.2.118"><strong>v0.2.118 · 工具 0.1.50</strong><span>確認更新後自動關閉本帳號的 MyPad 專用看板視窗。可離線查閱歷次更新。</span></li></ol>

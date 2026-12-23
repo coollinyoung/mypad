@@ -321,6 +321,7 @@ export function setupTeacherHome({
       $('homeCreate').hidden = !canCreate;
       $('homeStatus').textContent = canCreate ? '選擇課程看板，開始今天的教學與學習。' : '選擇已加入的課程看板，開始今天的學習。';
       render();
+      document.dispatchEvent(new document.defaultView.CustomEvent('vault-home', {detail:r}));
       return true;
     } catch (e) {
       if (!current(run, token)) return false;

@@ -1,4 +1,12 @@
-# MyPad 雲端版 v0.2.125（工具 0.1.57） · 文件修訂 1
+# MyPad 雲端版 v0.2.126（工具 0.1.58） · 文件修訂 1
+
+## 共作白板縮放、手型平移與回復原點
+
+所有共作者可用畫面滑桿縮放 10%～600%。選手型向四方拖曳，再選畫筆即可在原框外書寫。按「回復原點」回到初始 100%。
+
+每人獨立檢視，底圖、筆跡一起移動。底圖本身仍可另調 10%～500%。唯讀可移動畫面，不可書寫。
+
+網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。
 
 ## 看板首頁與選單全面移除整機備份
 
@@ -40,4 +48,4 @@
 
 下載後請先比對 SHA-256。離線包可在無網路時解壓與安裝，登入及使用 Google 服務需要網路。Windows 更新清單有數位簽章，安裝程式未加上 Authenticode 簽章。
 
-[研習首頁](https://coollinyoung.github.io/mypad/) · [下載與版本說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.125.md)
+[研習首頁](https://coollinyoung.github.io/mypad/) · [下載與版本說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.126.md)

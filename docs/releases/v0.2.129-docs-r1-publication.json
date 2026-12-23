@@ -1,0 +1,538 @@
+{
+  "lineBox": [
+    {
+      "edition": "雲端版",
+      "engine": "chrome",
+      "line": true,
+      "box": true,
+      "crossing": true,
+      "hollow": true,
+      "undo": true,
+      "ownOnly": true,
+      "readOnly": true,
+      "multiCancel": true,
+      "sync": true
+    },
+    {
+      "edition": "雲端版",
+      "engine": "webkit",
+      "line": true,
+      "box": true,
+      "crossing": true,
+      "hollow": true,
+      "undo": true,
+      "ownOnly": true,
+      "readOnly": true,
+      "multiCancel": true,
+      "sync": true
+    }
+  ],
+  "lineCourse": {
+    "edition": "雲端版",
+    "wall": 20,
+    "collaboration": 20,
+    "courseSnapshot": true,
+    "zipRoundTrip": true
+  },
+  "batch19": [
+    {
+      "edition": "雲端版",
+      "engine": "chrome",
+      "count": 19,
+      "restored": true
+    },
+    {
+      "edition": "雲端版",
+      "engine": "webkit",
+      "count": 19,
+      "restored": true
+    }
+  ],
+  "figures": [
+    {
+      "edition": "雲端版",
+      "engine": "chrome",
+      "shapes": 19,
+      "wall": 2,
+      "noPhantomMark": true,
+      "studentDrag": true,
+      "teacherClick": true,
+      "readOnly": true
+    },
+    {
+      "edition": "雲端版",
+      "engine": "webkit",
+      "shapes": 19,
+      "wall": 2,
+      "noPhantomMark": true,
+      "studentDrag": true,
+      "teacherClick": true,
+      "readOnly": true
+    }
+  ],
+  "figureCourse": {
+    "edition": "雲端版",
+    "wall": 19,
+    "collaboration": 19,
+    "courseSnapshot": true,
+    "zipRoundTrip": true
+  },
+  "boardGestures": [
+    {
+      "edition": "雲端版",
+      "engine": "chrome",
+      "column": true,
+      "right": true,
+      "two": true,
+      "three": true,
+      "left": 75,
+      "dockX": 75
+    },
+    {
+      "edition": "雲端版",
+      "engine": "webkit",
+      "column": true,
+      "right": true,
+      "two": true,
+      "three": true,
+      "left": 75,
+      "dockX": 75
+    }
+  ],
+  "afterMultiTouch": {
+    "edition": "雲端版",
+    "engine": "chrome",
+    "column": true,
+    "right": true,
+    "singleFingerAfter": true,
+    "accidentalClicks": 0,
+    "two": true,
+    "three": true,
+    "left": 75,
+    "dockX": 75
+  },
+  "eraserGesture": {
+    "edition": "雲端版",
+    "engine": "chrome",
+    "eraserCancelled": true,
+    "tapErase": true,
+    "wheelLimits": true
+  },
+  "boardSlides": [
+    {
+      "file": "MyPad-workshop-blue.html",
+      "page": 98
+    },
+    {
+      "file": "MyPad-workshop-green.html",
+      "page": 98
+    }
+  ],
+  "physicalTouchDisplayTest": false,
+  "edition": "雲端版",
+  "release": "v0.2.129",
+  "documentationRevision": 1,
+  "source": "5dfdbcb6a7cda446e18d560baca90f32cadf3b27",
+  "releases": [
+    "https://github.com/coollinyoung/mypad/releases/tag/v0.2.129",
+    "https://github.com/coollinyoung/mypad/releases/tag/cloud-installer-v0.1.61"
+  ],
+  "date": "2026-12-24",
+  "tests": {
+    "board": 874,
+    "installer": 114
+  },
+  "passed": 988,
+  "failed": 0,
+  "iphoneSafari": {
+    "engine": "Playwright WebKit",
+    "devices": [
+      "iPhone SE",
+      "iPhone 13 Mini",
+      "iPhone 15",
+      "iPhone 15 Pro Max",
+      "iPhone 15 landscape"
+    ],
+    "passed": 15,
+    "failed": 0,
+    "providers": [
+      "Google"
+    ],
+    "mockIdentity": true,
+    "realCamera": false,
+    "physicalDevice": false
+  },
+  "isolatedChecks": [
+    "直線拖曳、框選擦除、共作權限及同步通過隔離驗證。畫筆及共作白板 12 種幾何、7 種文具圖形，點放、拖曳、同步與還原通過隔離驗證。Chrome 與 WebKit 隔離測試通過。長欄滾輪、右緣整頁捲動、二至三指換指橫移與底部滑桿同步。共作白板支援雙指與三指平移、滾輪以游標為中心縮放 10%～600%，各人視角獨立。未使用實體大屏。延伸筆跡可同步、收回發文及以課程 ZIP 還原。 Chrome 與 WebKit 隔離驗證全班及小組白板。授課教師、協同教師及成員均能獨立檢視、在原框外落筆。切成唯讀後可平移與回原點。",
+    "雲端整機備份輸入 612，跨批次傳遞保持原值。模擬雲端還原核對兩個看板。",
+    "OPS-04 隔離驗證整機自訂檔名前綴、612 和 613 分別編號、留空沿用舊名及拒絕無效輸入。Drive 採模擬測試。",
+    "直線拖曳、框選擦除、共作權限及同步通過隔離驗證。畫筆及共作白板 12 種幾何、7 種文具圖形，點放、拖曳、同步與還原通過隔離驗證。Chrome 與 WebKit 隔離測試通過。長欄滾輪、右緣整頁捲動、二至三指換指橫移與底部滑桿同步。共作白板支援雙指與三指平移、滾輪以游標為中心縮放 10%～600%，各人視角獨立。未使用實體大屏。延伸筆跡可同步、收回發文及以課程 ZIP 還原。隔離驗證整機自訂檔名前綴、612 和 613 分別編號、留空沿用舊名及拒絕無效輸入。Drive 採模擬測試。隔離驗證教師選板、匯入備份、帳號權限與 Server、Pad 分流及序號。以 Playwright WebKit 模擬五種 iPhone 直橫向設定，驗證看板 QR 解碼、模擬身分回傳、錯碼後直接重試及貼文操作。未使用實體 iPhone、相機或真實帳號授權。",
+    "雲端預覽檢查看板資料入口。以隔離模擬 Drive 測試跨帳號拒絕、選板、同日編號及副本還原。",
+    "ACT-03 以 Chrome 及 WebKit 各檢查 12 次可視區，直接解碼螢幕及 1000 × 1160 的下載圖，比對相同活動。",
+    "使用隔離看板或雲端預覽建立文字雲，測試 1204×831、1366×768、1024×768、390×844、844×390。各尺寸均正確解碼。",
+    "解開 Windows 安裝程式比對內含看板。未變更正式教室或使用真人帳號。"
+  ],
+  "whiteboardView": [
+    {
+      "edition": "雲端版",
+      "engine": "chrome",
+      "zoom": [
+        10,
+        600
+      ],
+      "members": 2,
+      "outside": 2,
+      "readOnlyPan": true,
+      "twoAndThreeFingerPan": true,
+      "wheelZoom": true
+    },
+    {
+      "edition": "雲端版",
+      "engine": "webkit",
+      "zoom": [
+        10,
+        600
+      ],
+      "members": 2,
+      "outside": 2,
+      "readOnlyPan": true,
+      "twoAndThreeFingerPan": true,
+      "wheelZoom": true
+    },
+    {
+      "edition": "雲端版",
+      "engine": "chrome",
+      "zoom": [
+        10,
+        600
+      ],
+      "roles": [
+        "協同教師",
+        "小組成員"
+      ],
+      "outside": 2,
+      "readOnlyPan": true,
+      "twoAndThreeFingerPan": true,
+      "wheelZoom": true
+    },
+    {
+      "edition": "雲端版",
+      "engine": "webkit",
+      "zoom": [
+        10,
+        600
+      ],
+      "roles": [
+        "協同教師",
+        "小組成員"
+      ],
+      "outside": 2,
+      "readOnlyPan": true,
+      "twoAndThreeFingerPan": true,
+      "wheelZoom": true
+    }
+  ],
+  "whiteboardSlide": [
+    {
+      "file": "MyPad-workshop-blue.html",
+      "page": 63
+    },
+    {
+      "file": "MyPad-workshop-green.html",
+      "page": 63
+    }
+  ],
+  "onlineUpdate": {
+    "prior": "0.2.128",
+    "current": "0.2.129",
+    "priorTool": "0.1.60",
+    "currentTool": "0.1.61",
+    "signature": true,
+    "downloadAndDigest": true,
+    "cache": true,
+    "noReoffer": true,
+    "isolatedMerge": {
+      "customFilePreserved": true,
+      "webAccessPreserved": true,
+      "scopesUnchanged": true,
+      "productionDeploymentChanged": false
+    }
+  },
+  "installationScope": "解開 Windows 安裝程式核對內容。以更新模組設定前版版號，檢查更新、下載及驗證快取。未覆蓋教師電腦或部署到正式教室。",
+  "liveStudentTesting": false,
+  "productionDataChanged": false,
+  "publicDownloads": 25,
+  "bytes": 419366231,
+  "workshopSlides": [
+    {
+      "file": "MyPad-workshop-blue.html",
+      "total": 109,
+      "backupSlide": 61,
+      "otherSlideChecked": 62
+    },
+    {
+      "file": "MyPad-workshop-green.html",
+      "total": 109,
+      "backupSlide": 61,
+      "otherSlideChecked": 62
+    }
+  ],
+  "offline": {
+    "name": "MyPad-Cloud-Offline-v0.2.129.zip",
+    "sha256": "3d18ba8190fe0dd11be98a2955d5f3eb1466e273482ce2f48839e7ef6a35f6a2",
+    "externalSha256Verified": true,
+    "internalChecksums": 8,
+    "instructionsMatch": true,
+    "checksum": "MyPad-Cloud-Offline-v0.2.129.zip.sha256"
+  },
+  "verifiedPublicFiles": 20,
+  "publicReads": [
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/package.json",
+      "bytes": 852,
+      "sha256": "cb9274afc8ff00ccd697d9406ff2c04d4a9b97d2c354e25270e2fa6e2ab8cce3"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/v0.2.129.md",
+      "bytes": 3867,
+      "sha256": "b7d43a1b69319c82ead698edf2859365e246d320a807498c380f1e2c36347817"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/FINAL-DELIVERY.md",
+      "bytes": 3867,
+      "sha256": "b7d43a1b69319c82ead698edf2859365e246d320a807498c380f1e2c36347817"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/releases/v0.2.129-validation.json",
+      "bytes": 1584,
+      "sha256": "7a8b3b8016bc082691ccfa4afceea055ff93e820b6abd63e539c25c73f3f8930"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/src/sketch-client.js",
+      "bytes": 40439,
+      "sha256": "e02d1d25e3615beca70765569020a7a7fe6054142a6216649bf30adbf1425367"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/TEACHER-GUIDE.md",
+      "bytes": 35985,
+      "sha256": "c8cf180b0405e0451b549f1ed3bbaa2ebccaec8a8b794a824798bf9edf4572f1"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/README.md",
+      "bytes": 64033,
+      "sha256": "ec63e5b47a26373e20f13ff249fb1da083c3631d4a33f6f9a884e91f437e8c00"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/cloud-installer/ui/index.html",
+      "bytes": 20107,
+      "sha256": "d2cfab9018fe4c95ce9275b4277b5c1f3fa204eb5fe5c679ab5e75e659bf9e27"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/src/wall-ink-client.js",
+      "bytes": 51828,
+      "sha256": "4120edc7de0f61d49a92ec14df10cf71b53ae5adfbdcb43691e718b379eeb5e2"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/index.html",
+      "bytes": 62790,
+      "sha256": "63a016c6e6db47acb51c3b6e66905188bbfd37bdcfc1498c1949d8b54e93d1db"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/test/figures.test.mjs",
+      "bytes": 4444,
+      "sha256": "72e0c35fc7490f55267907d906de98ad306d7a410e9560e55bd9ca3f355cdd85"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/updates/stable.json",
+      "bytes": 429,
+      "sha256": "63feb613aa67a07383c7e62f1ee58c58c3eaf2ba7ab8b9af030aa08e8b076a53"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/updates/tool-stable.json",
+      "bytes": 431,
+      "sha256": "3b56ff4415a6c055c625775f761aa3d58d10e32fa44c02889362292609ed0681"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/workshop/MyPad-workshop-blue.html",
+      "bytes": 10040777,
+      "sha256": "7c509d87b1713acd4f1fa0eb49f5472df5e95d51b47d48aae3bb6026f33bce48"
+    },
+    {
+      "host": "raw",
+      "url": "https://raw.githubusercontent.com/coollinyoung/mypad/main/docs/workshop/MyPad-workshop-green.html",
+      "bytes": 10023413,
+      "sha256": "e60010dc3ff8af35345327e8a9176974f1f85e27d361b5241858ccdf27eb28a7"
+    },
+    {
+      "host": "site",
+      "url": "https://coollinyoung.github.io/mypad/updates/stable.json",
+      "bytes": 429,
+      "sha256": "63feb613aa67a07383c7e62f1ee58c58c3eaf2ba7ab8b9af030aa08e8b076a53"
+    },
+    {
+      "host": "site",
+      "url": "https://coollinyoung.github.io/mypad/index.html",
+      "bytes": 62790,
+      "sha256": "63a016c6e6db47acb51c3b6e66905188bbfd37bdcfc1498c1949d8b54e93d1db"
+    },
+    {
+      "host": "site",
+      "url": "https://coollinyoung.github.io/mypad/updates/tool-stable.json",
+      "bytes": 431,
+      "sha256": "3b56ff4415a6c055c625775f761aa3d58d10e32fa44c02889362292609ed0681"
+    },
+    {
+      "host": "site",
+      "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html",
+      "bytes": 10040777,
+      "sha256": "7c509d87b1713acd4f1fa0eb49f5472df5e95d51b47d48aae3bb6026f33bce48"
+    },
+    {
+      "host": "site",
+      "url": "https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html",
+      "bytes": 10023413,
+      "sha256": "e60010dc3ff8af35345327e8a9176974f1f85e27d361b5241858ccdf27eb28a7"
+    }
+  ],
+  "assets": [
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/COPYRIGHT.md",
+      "bytes": 1956,
+      "sha256": "eac028d8688b6765b9981fea616e17c24954ea95c7dd5e706d72fadff9f7f6fa"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/VALIDATION.json",
+      "bytes": 1584,
+      "sha256": "7a8b3b8016bc082691ccfa4afceea055ff93e820b6abd63e539c25c73f3f8930"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-v0.2.129.zip",
+      "bytes": 19144050,
+      "sha256": "8c83abd626d271c1fde880265e9f5754f45593e14d493c31f49f814e7ff159af"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-v0.2.129.zip.sha256",
+      "bytes": 85,
+      "sha256": "0a79db59393d78c487eb9662825ad745b8c34cf122122df8eeaecab4b4b7b5c0"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-Workshop-v0.2.129-docs-r1.zip",
+      "bytes": 16302974,
+      "sha256": "116834a65fca02d6707af8a618023068e27ba9dc7bff63adb315c4f3be1bacc1"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-Workshop-v0.2.129-docs-r1.zip.sha256",
+      "bytes": 102,
+      "sha256": "51d2afa08c68b34040b85fc7c74c0b78f4f387aa88a214ec10b4a4ed54fafb31"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/stable.json",
+      "bytes": 429,
+      "sha256": "63feb613aa67a07383c7e62f1ee58c58c3eaf2ba7ab8b9af030aa08e8b076a53"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-Cloud-Bundle-0.2.129.json",
+      "bytes": 9771004,
+      "sha256": "907056e138ac2c4c03b975fe069418a249aff038f1864d14146574d95a9c4753"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-workshop-blue.html",
+      "bytes": 10040777,
+      "sha256": "7c509d87b1713acd4f1fa0eb49f5472df5e95d51b47d48aae3bb6026f33bce48"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-workshop-green.html",
+      "bytes": 10023413,
+      "sha256": "e60010dc3ff8af35345327e8a9176974f1f85e27d361b5241858ccdf27eb28a7"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-Cloud-Offline-v0.2.129.zip",
+      "bytes": 176566652,
+      "sha256": "3d18ba8190fe0dd11be98a2955d5f3eb1466e273482ce2f48839e7ef6a35f6a2"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/MyPad-Cloud-Offline-v0.2.129.zip.sha256",
+      "bytes": 99,
+      "sha256": "d38ff13e2a2de848d3022edee030219f891eeba351f8e0e4ec1fbae8b075c8e4"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/v0.2.129/SHA256SUMS.txt",
+      "bytes": 1113,
+      "sha256": "57dcea64b97bbb114d88376aeabfd20101e95b85e3de09219137d03f3c1555c9"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-Cloud-Installer-0.1.61-x64.exe",
+      "bytes": 127745354,
+      "sha256": "bf0d3c5f764f91119233aa445ecfca51b1e8990e75477afa0a5c99d0b381113f"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-Cloud-Installer-Guide.html",
+      "bytes": 36911,
+      "sha256": "9e324b7d6542513eab19a03ba3d835e8d111143afef8993e3369aa6bb973b972"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-Cloud-Workshop-HTML-docs-r1.zip",
+      "bytes": 13355352,
+      "sha256": "798cd040f2bce18dcb7b8b0dfd2aca89091f3b6be6e5f19d40294f1d92ef207a"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256",
+      "bytes": 104,
+      "sha256": "9a415c2e8ea79e5a300dd3feae9a8ab6bcb585fcea2c2a1c0e0f3cceda0897f5"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-workshop-blue.html",
+      "bytes": 10040777,
+      "sha256": "7c509d87b1713acd4f1fa0eb49f5472df5e95d51b47d48aae3bb6026f33bce48"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-workshop-green.html",
+      "bytes": 10023413,
+      "sha256": "e60010dc3ff8af35345327e8a9176974f1f85e27d361b5241858ccdf27eb28a7"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-Workshop-v0.2.129-docs-r1.zip",
+      "bytes": 16302974,
+      "sha256": "116834a65fca02d6707af8a618023068e27ba9dc7bff63adb315c4f3be1bacc1"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/MyPad-Workshop-v0.2.129-docs-r1.zip.sha256",
+      "bytes": 102,
+      "sha256": "51d2afa08c68b34040b85fc7c74c0b78f4f387aa88a214ec10b4a4ed54fafb31"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/cloud-installer-v0.1.61-validation.json",
+      "bytes": 1604,
+      "sha256": "f51e90d87b000385c49ce03a16ddfb505075b05610de48fbb114398d04c1065a"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/cloud-installer-v0.1.61-acceptance.md",
+      "bytes": 3867,
+      "sha256": "b7d43a1b69319c82ead698edf2859365e246d320a807498c380f1e2c36347817"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/tool-stable.json",
+      "bytes": 431,
+      "sha256": "3b56ff4415a6c055c625775f761aa3d58d10e32fa44c02889362292609ed0681"
+    },
+    {
+      "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.61/SHA256SUMS.txt",
+      "bytes": 1104,
+      "sha256": "b41f66f9bbb15ebff0dcf587e8357626bbfc2e7cf5ce1e3a533ce76cf3034734"
+    }
+  ]
+}

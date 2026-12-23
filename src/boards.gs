@@ -952,6 +952,16 @@ function vaultPrefix_(name, day) {
     .slice(0, 52).join('').replace(/[. ]+$/, '') || '看板') + '-' + day;
 }
 
+// 整機備份的班級或科目是檔名的一部分，不接受路徑或控制字元。
+function serverLabel_(value = "") {
+  if (typeof value !== "string" || /[<>:"/\\|?*\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(value))
+    MyPadCore.fail("INVALID_INPUT", "整機備份前綴含有無法使用的檔名字元，請改用班級或科目。");
+  const label = value.trim().normalize("NFC");
+  if (label.length > 40 || /^\.+$/.test(label) || /[\ud800-\udfff]/u.test(label))
+    MyPadCore.fail("INVALID_INPUT", "請輸入 40 字以內的有效備份前綴，或留空沿用原名。");
+  return label;
+}
+
 function vaultName_(props, folder, prefix) {
   const key = 'MYPAD_VAULT_SEQ_' + hash_(folder + prefix);
   let n = Number(props.getProperty(key) || 0), token = '';
@@ -1016,9 +1026,10 @@ function boardBackup(token, input) {
           return ref.ready && {id:k.slice(prefix.length), name:ref.name, date:ref.date};
         }).filter(Boolean).sort((a,b) => b.date - a.date)};
       }
+      const label = host && !restore ? serverLabel_(input.label) : '';
       const key = (restore ? 'IMPORT_' : '') + prefix + input.id;
       let job = vaultRead_(props, key);
-      if (job && (job.scope !== scope || job.source !== (restore ? input.source : '')))
+      if (job && ((job.label || '') !== label || job.scope !== scope || job.source !== (restore ? input.source : '')))
         MyPadCore.fail('OPERATION_CONFLICT','操作內容已變更。');
       if (job?.result) return job.result;
       if (!job) {
@@ -1038,7 +1049,7 @@ function boardBackup(token, input) {
           const root = vaultDir_(props, 'root', 'MyPad');
           const parent = vaultDir_(props, root, host ? 'Server' : 'Pad');
           const day = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd');
-          name = vaultName_(props, parent, host ? 'MyPad-' + day : vaultPrefix_(current.title, day));
+          name = vaultName_(props, parent, host ? (label ? label + '-' : '') + 'MyPad-' + day : vaultPrefix_(current.title, day));
           folder = makeDriveFile_({name, mimeType:'application/vnd.google-apps.folder', parents:[parent]}).id;
           const entries = host ? [{...boardState_(''),id:''}, ...boardEntries_()] : [boardState_(scope)];
           items = entries.map(entry => {
@@ -1048,7 +1059,7 @@ function boardBackup(token, input) {
           });
         }
         const file = makeDriveFile_({name:restore ? '匯入紀錄.json' : '備份索引.json', mimeType:'application/json', parents:[folder]}).id;
-        job = {file, folder, name, date:Date.now(), items, index:0, scope, source:restore ? input.source : ''};
+        job = {file, folder, name, label, date:Date.now(), items, index:0, scope, source:restore ? input.source : ''};
         vaultWrite_(props, key, job);
       }
       const item = job.items[job.index];

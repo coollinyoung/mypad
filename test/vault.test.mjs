@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import {createHash,randomUUID} from 'node:crypto';
 import * as core from '../src/core.js';
-test('Server 與 Pad 分流，授權選板、同日序號、跨帳號及另存還原',()=>{
+function setupVault(){
   const text=fs.readFileSync(new URL('../src/boards.gs',import.meta.url),'utf8');
   const data={MYPAD_OWNER_SUB:'host',MYPAD_DATA_ID:'root',MYPAD_ROOT_ID:'folder'};
   const props={getProperty:k=>data[k],setProperty:(k,v)=>data[k]=v,getProperties:()=>data,setProperties:o=>Object.assign(data,o)};
@@ -24,6 +24,11 @@ test('Server 與 Pad 分流，授權選板、同日序號、跨帳號及另存�
     drive_:url=>({getContentText:()=>JSON.stringify(url.includes('files?')?{files:[]}:folders.find(d=>url.includes(d.id)))})};
   vm.runInNewContext(text.slice(text.indexOf('function vaultDir_')),env);
   const run=(user,action,opts={})=>env.boardBackup(user,{scope:'board',action,id:env.hash_(randomUUID()),...opts});
+  return {run,selected,folders,data};
+}
+
+test('Server 與 Pad 分流，授權選板、同日序號、跨帳號及另存還原',()=>{
+  const {run,selected,folders,data}=setupVault();
   const first=run('teacher','save',{boardId:selected});
   assert.equal(first.name,'科學課-20261224-1');
   assert.equal(run('teacher','save',{boardId:selected}).name,'科學課-20261224-2');
@@ -40,4 +45,21 @@ test('Server 與 Pad 分流，授權選板、同日序號、跨帳號及另存�
   assert.equal(run('host','save',task).more,true);
   assert.equal(run('host','save',task).name,'MyPad-20261224-1');
   for(const name of ['Server','Pad'])assert.equal(folders.find(f=>f.name===name).parents[0],data.MYPAD_VAULT_DIR_MyPad);
+});
+
+test("整機前綴按班級及日期分別編號，保留原名、拒絕路徑",()=>{
+  const {run} = setupVault();
+  const save = label => {
+    const op = {scope:"host", id:createHash("sha256").update(randomUUID()).digest("hex"), label};
+    assert(run("host","save",op).more);
+    assert.throws(()=>run("host","save",{...op,label:"不同"}));
+    return run("host","save",op).name;
+  };
+  for(const bad of ["../612","a\\b","*?",".","a".repeat(41),123]) assert.throws(()=>save(bad));
+  assert.equal(save(" 612 "),"612-MyPad-20261224-1");
+  assert.equal(save("613"),"613-MyPad-20261224-1");
+  assert.equal(save("612"),"612-MyPad-20261224-2");
+  assert.equal(save("  "),"MyPad-20261224-1");
+  assert.equal(save("自然(一)"),"自然(一)-MyPad-20261224-1");
+  assert.equal(run("host","list",{scope:"host"}).files.length,5);
 });

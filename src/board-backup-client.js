@@ -8,6 +8,7 @@ export function setupBoardBackup({ context, api, id, handle }) {
   dialog.setAttribute('aria-labelledby', 'vaultTitle');
   dialog.innerHTML = '<div class="dialog-heading"><h2 id="vaultTitle"></h2><button id="vaultClose" type="button" class="secondary">關閉</button></div>' +
     '<p id="vaultHint"></p><select id="vaultFiles" aria-label="備份檔案" hidden></select>' +
+    '<div id="vaultLabelBox" hidden><label for="hostPrefix">整機備份檔名前綴（選填）</label> <input type="text" id="hostPrefix" maxlength="40" autocomplete="off" placeholder="例如 612" aria-describedby="hostPrefixHelp"><p class="hint" id="hostPrefixHelp">輸入 612 可存為 612-MyPad-YYYYMMDD-1。留空沿用原名，同日各班分別編號。</p></div>' +
     '<div class="vault-actions"><button id="vaultStart" type="button"></button>' +
     '<button id="vaultPick" class="secondary" type="button" hidden>選擇看板 ZIP</button></div>' +
     '<p id="vaultStatus" role="status"></p><a id="vaultLink" target="_blank" rel="noopener noreferrer" hidden>開啟備份資料夾 ↗</a>';
@@ -56,6 +57,10 @@ export function setupBoardBackup({ context, api, id, handle }) {
       : (host ? '保存全部看板與附件。' : '請選擇您擁有的看板。') +
         (cloud ? '存至部署者的 Google Drive。' : '存至教師主機，已授權時同步至 Google Drive。')) +
       ' 位置為 MyPad/' + folder + '。';
+    const input = $('hostPrefix');
+    $('vaultLabelBox').hidden = !host || load;
+    input.value = '';
+    input.disabled = false;
     select.setAttribute('aria-label', load ? '備份檔案' : '選擇看板');
     $('vaultLink').hidden = true;
     $('vaultPick').hidden = !load || cloud;
@@ -111,12 +116,14 @@ export function setupBoardBackup({ context, api, id, handle }) {
         toImport(new File(chunks, item.name, { type: 'application/zip' }));
         return;
       }
+      const label = input.value;
+      input.disabled = true;
       let result;
-      do {
-        result = await rpc(load ? 'restore' : 'save', load ? { source: item.id } : host ? {} : { boardId: item.id });
+      try { do {
+        result = await rpc(load ? 'restore' : 'save', load ? { source: item.id } : host ? { label } : { boardId: item.id });
         if (!valid()) return;
         if (result.more) msg('正在核對看板及附件… ' + result.done + ' / ' + result.total);
-      } while (result.more);
+      } while (result.more); } finally { if (valid()) input.disabled = false; }
       start.hidden = select.hidden = true;
       msg(load ? '已匯入 ' + result.boards + ' 個看板。請到「我的看板」重新整理。'
         : '已保存 ' + result.name + '\n' + (cloud ? 'Google Drive' : result.cloud ? '本機及 Google Drive' : '本機') +

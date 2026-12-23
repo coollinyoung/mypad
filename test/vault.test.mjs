@@ -63,3 +63,19 @@ test("整機前綴按班級及日期分別編號，保留原名、拒絕路徑",
   assert.equal(save("自然(一)"),"自然(一)-MyPad-20261224-1");
   assert.equal(run("host","list",{scope:"host"}).files.length,5);
 });
+
+
+test('OPS-03 看板資料只有備份與匯入看板，整機控制不在齒輪內', async () => {
+  const { readFileSync } = await import('node:fs');
+  const read = name => readFileSync(new URL('../src/' + name, import.meta.url), 'utf8');
+  const html = read('Index.html');
+  const panel = html.match(/<dialog id="padOptions"[\s\S]*?<\/dialog>/)?.[0];
+  assert.ok(panel);
+  assert.deepEqual([...panel.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map(m => m[1]), ['關閉', '備份看板', '匯入看板']);
+  assert.doesNotMatch(panel, /整機|主機|Server|全部看板|hostPrefix|teacherDrive/i);
+  assert.match(panel, /MyPad\/Pad/);
+  const js = read('board-backup-client.js');
+  assert.doesNotMatch(js, /saveHostBackup|loadHostBackup|hostOptions|teacherDriveDialog/);
+  assert.match(js, /isHome\(\) && home.canBackupHost/);
+  assert.match(js, /hostsave/);
+});

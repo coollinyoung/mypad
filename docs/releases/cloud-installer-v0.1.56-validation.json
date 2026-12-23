@@ -1,0 +1,24 @@
+{
+  "release": "cloud-installer-v0.1.56",
+  "edition": "雲端版",
+  "date": "2026-12-23",
+  "documentationRevision": 1,
+  "tests": {
+    "installer": 114
+  },
+  "passed": 114,
+  "failed": 0,
+  "iphoneSafari": "隔離驗證齒輪「看板資料」只提供「備份看板」與「匯入看板」，整機功能、前綴、狀態與連結不出現在此選單。隔離驗證整機自訂檔名前綴、612 和 613 分別編號、留空沿用舊名及拒絕無效輸入。Drive 採模擬測試。隔離驗證教師選板、匯入備份、帳號權限與 Server、Pad 分流及序號。以 Playwright WebKit 模擬五種 iPhone 直橫向設定，驗證看板 QR 解碼、模擬身分回傳、錯碼後直接重試及貼文操作。未使用實體 iPhone、相機或真實帳號授權。",
+  "drive": {
+    "newGoogleAuthorization": false,
+    "scope": "隔離環境驗證，未使用真人授權。"
+  },
+  "installer": {
+    "url": "https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.56/MyPad-Cloud-Installer-0.1.56-x64.exe",
+    "sha256": "b9697e79ad45b36634e1421a78fb1dccbcb59f9b92fdfad1ca4ba2f462b7db1f"
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "cloud": "v0.2.124"
+}

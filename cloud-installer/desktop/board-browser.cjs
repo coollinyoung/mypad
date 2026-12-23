@@ -43,4 +43,56 @@ async function openBoard({url,accountId,userData,env=process.env,io=fs,spawnProc
   await launch(browser.exe,['--user-data-dir='+profile,'--no-first-run','--new-window',href],spawnProcess,graceMs);
   if(!selected)await io.writeFile(marker,JSON.stringify({schema:1,kind:browser.kind})+'\n','utf8');
 }
-module.exports={boardUrl,candidates,launch,openBoard};
+
+// Only normal window close requests, scoped to the current teacher's isolated
+// profile. Never terminate the browser process or close mixed-use windows.
+const closeScript=String.raw`
+$ErrorActionPreference = 'Stop'
+$filter = if ($env:MYPAD_KIND -eq 'edge') { "Name='msedge.exe'" } else { "Name='chrome.exe'" }
+$exact = '(?:^|\s)(?:"--user-data-dir=' + [regex]::Escape($env:MYPAD_PROFILE) + '"|--user-data-dir=(?:"' + [regex]::Escape($env:MYPAD_PROFILE) + '"|' + [regex]::Escape($env:MYPAD_PROFILE) + '))(?=\s|$)'
+$browsers = @(Get-CimInstance Win32_Process -Filter $filter | Where-Object { $_.SessionId -eq [Diagnostics.Process]::GetCurrentProcess().SessionId -and $_.CommandLine -match $exact -and $_.CommandLine -notmatch '(?:^|\s)--type=' })
+if (!$browsers.Count) { exit 0 }
+Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes
+$ui = [System.Windows.Automation.AutomationElement]
+$scope = [System.Windows.Automation.TreeScope]
+$tab = New-Object System.Windows.Automation.PropertyCondition($ui::ControlTypeProperty,[System.Windows.Automation.ControlType]::TabItem)
+$board = '^MyPad 共學牆(?:\s*[-–—]|$)'
+$closing = @()
+foreach ($browser in $browsers) {
+  $own = New-Object System.Windows.Automation.PropertyCondition($ui::ProcessIdProperty,[int]$browser.ProcessId)
+  foreach ($window in $ui::RootElement.FindAll($scope::Children,$own)) {
+    try {
+      if ($window.Current.ClassName -notlike 'Chrome_WidgetWin*' -or $window.Current.Name -notmatch $board) { continue }
+      $tabs = $window.FindAll($scope::Descendants,$tab)
+      if (@($tabs | Where-Object { $_.Current.Name -notmatch $board }).Count) { continue }
+      if ($window.Current.ProcessId -ne $browser.ProcessId -or $window.Current.Name -notmatch $board) { continue }
+      $window.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close()
+      $closing += $window
+    } catch [System.Windows.Automation.ElementNotAvailableException] {}
+  }
+}
+$deadline = [DateTime]::UtcNow.AddSeconds(8)
+foreach ($window in $closing) {
+  try {
+    while ($window.Current.ProcessId -gt 0) {
+      if ([DateTime]::UtcNow -gt $deadline) { exit 2 }
+      Start-Sleep -Milliseconds 120
+    }
+  } catch [System.Windows.Automation.ElementNotAvailableException] {}
+}
+`;
+async function closeTeachingWindows({accountId,userData,io=fs,run=require('node:util').promisify(require('node:child_process').execFile)}) {
+  if (!accountId) return; // Tool updates can also run while signed out.
+  if (typeof accountId!=='string'||!accountId.trim()||!path.isAbsolute(userData)) throw Error('請確認原教師帳號及工具資料夾。');
+  const root=path.join(userData,'board-browser',createHash('sha256').update(accountId).digest('hex'));
+  let kind;
+  try { kind=JSON.parse(await io.readFile(path.join(root,'browser.json'),'utf8')).kind; }
+  catch(e) { if(e.code==='ENOENT') return; throw Error('無法讀取專用瀏覽器設定。'); }
+  if (!['chrome','edge'].includes(kind)) throw Error('專用瀏覽器設定無效。');
+  try {
+    const exe=path.join(process.env.SystemRoot || 'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');
+    await run(exe,['-NoProfile','-NonInteractive','-Command',closeScript],{windowsHide:true,timeout:20000,
+      env:{...process.env,MYPAD_KIND:kind,MYPAD_PROFILE:path.join(root,kind)}});
+  } catch { throw Error('專用看板視窗未能確認關閉。請檢查是否有尚未儲存的作品，再重試更新。'); }
+}
+module.exports={boardUrl,candidates,launch,openBoard,closeTeachingWindows};

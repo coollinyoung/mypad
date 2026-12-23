@@ -3,7 +3,7 @@ const {app,BrowserWindow,ipcMain,dialog,shell,safeStorage,clipboard}=require('el
 const fs=require('node:fs/promises'),path=require('node:path'),{pathToFileURL}=require('node:url'),{createHash}=require('node:crypto');
 const {Vault}=require('./vault.cjs');
 const {matchingUpdates,unfinished,reconcileUpdates}=require('./update-history.cjs');
-const {openBoard}=require('./board-browser.cjs');
+const {openBoard,closeTeachingWindows}=require('./board-browser.cjs');
 const {Operations,allowClose}=require('./operations.cjs');
 const operations=new Operations();
 const {boardRequest,checkTarget}=require('./board-updates.cjs');
@@ -39,6 +39,7 @@ async function token(){
   }
   return session.tokens.access_token;
 }
+const closeBoards=()=>closeTeachingWindows({accountId:session?.account?.sub,userData:app.getPath('userData')});
 function requireAccount(){if(!session?.account)throw Error('請先登入 Google。');return session.account;}
 const targetKey=()=> 'target-'+createHash('sha256').update(requireAccount().sub).digest('hex');
 // 只讀取正式部署對應的不可變版本；本機負載版本不代表老師的看板已更新。
@@ -159,7 +160,7 @@ const actions={
     const target=await vault.get(targetKey());if(!target)throw Error('請先選擇一次原看板。');
     if(!inspection||inspection.scriptId!==target.scriptId||inspection.deploymentId!==target.deploymentId)throw Error('請先按「檢查更新」，確認原看板版本。');
     const pending=await targetPending(target);
-    const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新原雲端看板',message:pending?'接續上次尚未完成的更新？':'現在更新「'+target.title+'」？',detail:'將先保存程式備份，再更新原部署。原網址、登入設定、課程與附件保留；請先讓師生完成目前操作。'});
+    const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新原雲端看板',message:pending?'接續上次尚未完成的更新？':'現在更新「'+target.title+'」？',detail:'將自動關閉本帳號的專用看板視窗，保存程式備份，再更新原部署。原網址、登入設定、課程與附件保留；請先讓師生完成目前操作。'});
     if(answer.response!==1)return{canceled:true};
     // 確認視窗開啟期間可能已有其他電腦更新，不能直接接續先前快照。
     inspection=null;
@@ -167,22 +168,25 @@ const actions={
     const active=await targetPending(target);
     if(active){
       if(active.id!==pending?.id)throw Error('更新工作已變更，請重新檢查更新。');
+      await closeBoards();
       return runJob(active);
     }
     if(model.compareVersions(inspection.version,bundle.version)>=0)return{alreadyCurrent:true};
     if(pending)throw Error('上次工作已結束，請再按「檢查更新」確認下一版。');
+    await closeBoards();
     return actions.update(target);
   },
   async installToolUpdate(){
     // 升級 Windows 工具不應建立新看板。交給外部更新程序前要核對快取檔並保留目前的本機設定。
     if(!app.isPackaged||!toolAvailable?.newer||!toolReady)throw Error('請先下載並驗證新版 Windows 工具。');
     if(engine.busy||authBusy)throw Error('請等待目前工作完成。');
-    const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新 Windows 雲端工具',message:'安裝工具 '+toolAvailable.manifest.version+' 並重新開啟？',detail:'先備份本機加密授權與工作紀錄，再覆蓋安裝。原 Google 看板、網址與課程不變；重新開啟後會自動檢查雲端看板是否也需要更新。'});
+    const answer=await dialog.showMessageBox(win,{type:'question',buttons:['繼續授課，稍後再更新','結束授課並更新'],defaultId:0,cancelId:0,title:'更新 Windows 雲端工具',message:'安裝工具 '+toolAvailable.manifest.version+' 並重新開啟？',detail:'將自動關閉本帳號的專用看板視窗，備份本機加密授權與工作紀錄，再覆蓋安裝。原 Google 看板、網址與課程不變；重新開啟後會自動檢查雲端看板是否也需要更新。'});
     if(answer.response!==1)return{canceled:true};
     const checked=await toolUpdates.verifyCached(toolReady.envelope);
     operations.commit();
     const {installedScope,launchToolUpdate}=require('./tool-update-launch.cjs');
     const scope=await installedScope(process.execPath);
+    await closeBoards();
     await launchToolUpdate({profile:app.getPath('userData'),installer:checked.file,manifest:checked.manifest,executable:process.execPath,scope,runner:path.join(__dirname,'tool-update-runner.ps1'),testProfile:!!testProfile});
     // 獨立程序已回報就緒。讓 IPC 回應完成後正常關閉，不使用父程序子行程安裝。
     setTimeout(()=>{if(win&&!win.isDestroyed())win.destroy();app.quit();},300);

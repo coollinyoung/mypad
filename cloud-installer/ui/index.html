@@ -17,7 +17,49 @@
 <p id="onlineStatus" role="status" aria-live="polite"></p><p class="muted">檢查與下載不影響授課。只有按下「結束授課並更新」並確認，才會更新 Google 上的原看板；無須重新安裝或填寫 Google 設定。</p>
 <details id="targetDetails" hidden><summary>原看板網址與開啟說明</summary><p id="targetUrl" class="url"></p><button id="copyTarget" class="secondary">複製看板網址</button><p>按「開啟看板」會直接進入 MyPad 專用瀏覽器視窗，不必複製網址。首次登入原教師 Google 帳號後可繼續沿用；更新是否完成以上方版本核對結果為準。</p></details></article>
 <details><summary>Windows 工具下載位置</summary><p>安裝檔保存在此 Windows 使用者的 AppData → Roaming → mypad-cloud-installer → tool-updates → 版本資料夾，檔名為 MyPad-Cloud-Setup.exe。只有驗證通過後才可安裝。</p><button id="updateFolder" class="secondary">開啟下載資料夾</button></details>
-<article class="card"><h2>先備份，再更新</h2><p>工具會先加密保存原程式，再更新原部署。原看板網址、登入設定、課程與附件保留。</p><button data-tab="history" class="secondary">查看更新紀錄與版本復原</button><p class="muted">若更新中斷，重新檢查後可接續同一筆工作。程式版本復原不回溯課程內容。</p></article><div id="currentJob"></div></section>
+<article class="card release-notes" aria-labelledby="notesTitle">
+          <h2 id="notesTitle">版本更新說明</h2>
+          <ol><li data-version="0.2.118"><strong>v0.2.118 · 工具 0.1.50</strong><span>確認更新後自動關閉本帳號的 MyPad 專用看板視窗。可離線查閱歷次更新。</span></li></ol>
+          <details><summary>查看歷次更新（自 v0.2.84 起）</summary>
+            <ol tabindex="0" aria-label="歷次版本，由新到舊">
+              <li data-version="0.2.117"><strong>v0.2.117 · 工具 0.1.49</strong><span>可清空自己擁有的已刪除看板，或本人的已刪除貼文，釋放教材空間。</span></li>
+              <li data-version="0.2.116"><strong>v0.2.116 · 工具 0.1.48</strong><span>改善 iPhone Safari 掃碼、登入及班級代碼重試流程。</span></li>
+              <li data-version="0.2.115"><strong>v0.2.115 · 工具 0.1.47</strong><span>貼文卡片可分別刪除單張便利貼或整個便利貼白板。</span></li>
+              <li data-version="0.2.114"><strong>v0.2.114 · 工具 0.1.46</strong><span>教師可在編輯貼文時移除整個便利貼白板。</span></li>
+              <li data-version="0.2.113"><strong>v0.2.113 · 工具 0.1.45</strong><span>共作白板可用圖片或 PDF 當底圖，最高放大至 500%。可單獨刪除便利貼。</span></li>
+              <li data-version="0.2.112"><strong>v0.2.112 · 工具 0.1.44</strong><span>教師可隱藏或重新顯示貼文，學生看不到隱藏內容。</span></li>
+              <li data-version="0.2.111"><strong>v0.2.111 · 工具 0.1.43</strong><span>新增鮮豔的布景、貼文與便利貼配色。</span></li>
+              <li data-version="0.2.110"><strong>v0.2.110 · 工具 0.1.42</strong><span>關閉共作後，既有白板仍可放大唯讀檢視。</span></li>
+              <li data-version="0.2.109"><strong>v0.2.109 · 工具 0.1.41</strong><span>新增小組共作白板，可收回成貼文並再次開啟。</span></li>
+              <li data-version="0.2.108"><strong>v0.2.108 · 工具 0.1.40</strong><span>上方按鈕維持單列，帳號可分兩行，畫筆可覆蓋全頁。</span></li>
+              <li data-version="0.2.107"><strong>v0.2.107 · 工具 0.1.39</strong><span>加入電子白板畫筆、編號、箭頭與獎勵圖章。</span></li>
+              <li data-version="0.2.106"><strong>v0.2.106 · 工具 0.1.38</strong><span>支援 MP4、MP3 上傳、預覽、播放及容量管理。</span></li>
+              <li data-version="0.2.105"><strong>v0.2.105 · 工具 0.1.37</strong><span>授課教師可從看板喚起 Windows 工具並檢查更新。</span></li>
+              <li data-version="0.2.104"><strong>v0.2.104 · 工具 0.1.36</strong><span>簡化軟體更新及版本資訊，隱藏更新來源。</span></li>
+              <li data-version="0.2.103"><strong>v0.2.103 · 工具 0.1.35</strong><span>修正 iPad Safari 直接掃碼進入指定看板的流程。</span></li>
+              <li data-version="0.2.102"><strong>v0.2.102 · 工具 0.1.34</strong><span>欄寬隨標題自動調整，短標題維持基本寬度。</span></li>
+              <li data-version="0.2.101"><strong>v0.2.101 · 工具 0.1.33</strong><span>改善協同看板名稱與原 Google 部署專案的核對。</span></li>
+              <li data-version="0.2.100"><strong>v0.2.100 · 工具 0.1.32</strong><span>便利貼支援多人共貼，教師可設定分組權限。</span></li>
+              <li data-version="0.2.99"><strong>v0.2.99 · 工具 0.1.31</strong><span>測試學生可獨立分組，教師可移除或還原學生。</span></li>
+              <li data-version="0.2.98"><strong>v0.2.98 · 工具 0.1.30</strong><span>可切換 12 位測試學生，並一鍵返回授課教師。</span></li>
+              <li data-version="0.2.97"><strong>v0.2.97 · 工具 0.1.28</strong><span>新增自動分組、學生總表及欄位投稿權限。</span></li>
+              <li data-version="0.2.96"><strong>v0.2.96 · 工具 0.1.27</strong><span>調整帳號按鈕間距，避免重疊。</span></li>
+              <li data-version="0.2.95"><strong>v0.2.95 · 工具 0.1.26</strong><span>可自訂帳號顯示名稱。</span></li>
+              <li data-version="0.2.94"><strong>v0.2.94 · 工具 0.1.25</strong><span>對齊看板工具的圖示與文字。</span></li>
+              <li data-version="0.2.93"><strong>v0.2.93 · 工具 0.1.24</strong><span>改善 iPad 與 MacBook 的 Safari 上課操作。</span></li>
+              <li data-version="0.2.92"><strong>v0.2.92 · 工具 0.1.23</strong><span>教師可管理學生貼文、留言和回覆。</span></li>
+              <li data-version="0.2.91"><strong>v0.2.91 · 工具 0.1.22</strong><span>留言及回覆中的網址可點選並顯示縮圖。</span></li>
+              <li data-version="0.2.90"><strong>v0.2.90 · 工具 0.1.21</strong><span>貼文可一鍵置頂或移動。</span></li>
+              <li data-version="0.2.89"><strong>v0.2.89 · 工具 0.1.20</strong><span>AI 助教可協助建立欄位和貼文。</span></li>
+              <li data-version="0.2.88"><strong>v0.2.88 · 工具 0.1.19</strong><span>調整功能表圖示與文字的對齊。</span></li>
+              <li data-version="0.2.87"><strong>v0.2.87 · 工具 0.1.18</strong><span>新增 AI 助教與批次發文。</span></li>
+              <li data-version="0.2.86"><strong>v0.2.86 · 工具 0.1.17</strong><span>點選地圖圖釘或貼文清單，兩邊會同步定位。</span></li>
+              <li data-version="0.2.85"><strong>v0.2.85 · 工具 0.1.16</strong><span>地圖貼文可標記街道與門牌。</span></li>
+              <li data-version="0.2.84"><strong>v0.2.84 · 工具 0.1.15</strong><span>移除看板頂端的白色提示列，操作後貼文不再跳動。</span></li>
+            </ol>
+          </details>
+        </article>
+        <article class="card"><h2>先備份，再更新</h2><p>工具會先加密保存原程式，再更新原部署。原看板網址、登入設定、課程與附件保留。</p><button data-tab="history" class="secondary">查看更新紀錄與版本復原</button><p class="muted">若更新中斷，重新檢查後可接續同一筆工作。程式版本復原不回溯課程內容。</p></article><div id="currentJob"></div></section>
 <section id="manage" class="page" hidden><div class="section-title"><h2>首次安裝／更換看板</h2><p>日常更新使用「軟體更新」。只有初次使用或要管理另一個看板時才需要這裡。</p></div>
 <div class="two"><article class="card"><div class="icon blue">＋</div><h2>建立新的 MyPad</h2><p>在這個 Google 帳號中建立獨立專案與私人 Drive 資料夾。</p><label for="title">教學空間名稱</label><input id="title" value="MyPad 共學牆" maxlength="70"><button id="create" class="primary wide">開始安裝 ↗</button><small>完成必要 Google 設定後，會開放看板登入入口；作品仍需登入與班級資格才能存取。</small></article>
 <article class="card"><div class="icon sage">↻</div><h2>選擇原有 MyPad</h2><p>沿用原看板網址、Google 登入設定與所有課程資料。</p><button id="loadProjects" class="secondary wide">載入我的 Apps Script 專案</button><label for="project">要管理的專案</label><select id="project"><option value="">請先載入專案</option></select><details><summary>清單找不到？使用編輯器網址</summary><input id="projectUrl" placeholder="https://script.google.com/home/projects/…/edit"><button id="lookup" class="text-button">讀取這個專案</button></details><label for="deployment">原正式部署</label><select id="deployment"><option value="">選擇專案後自動載入</option></select><button id="update" class="primary wide">記住原看板，前往更新 →</button><small>這一步只確認並記住原看板，不會更動程式或課程。</small></article></div>

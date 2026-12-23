@@ -13,7 +13,7 @@ function desktop(){
  const app={commandLine:{getSwitchValue:()=>''},requestSingleInstanceLock:()=>false,quit(){},getVersion:()=> '0.1.6',getPath:()=> 'C:\\test-profile'};
  const dialog={response:1,showMessageBox:async()=>({response:dialog.response})};
  const dedicated=[],normal=[];
- const ctx=vm.createContext({require:name=>name==='electron'?{app,dialog,shell:{openExternal:async url=>{normal.push(url);opened.push(url);}}}:name==='./board-browser.cjs'?{openBoard:async value=>{dedicated.push(value);opened.push(value.url);}}:require(name),__dirname:fileURLToPath(new URL('../desktop',import.meta.url)),URL});
+ const ctx=vm.createContext({require:name=>name==='electron'?{app,dialog,shell:{openExternal:async url=>{normal.push(url);opened.push(url);}}}:name==='./board-browser.cjs'?{closeTeachingWindows:async value=>{dedicated.push(value);},openBoard:async value=>{dedicated.push(value);opened.push(value.url);}}:require(name),__dirname:fileURLToPath(new URL('../desktop',import.meta.url)),URL});
  vm.runInContext(readFileSync(new URL('../desktop/main.cjs',import.meta.url),'utf8')+'\nglobalThis.operationsForTest=operations;globalThis.withAuth=a=>{auth=a;client={};};globalThis.actionsForTest=actions;globalThis.inject=o=>{model=o.model;vault=o.vault;engine=o.engine;online=o.online;session=o.session;bundle=packagedBundle=o.bundle;available=o.available;google=o.google;};',ctx);
  const account={sub:'test',email:'teacher@example.test'},bundle={version:'0.2.76'},vault={
    list:async()=>[...saved.keys()].filter(k=>/^[a-f0-9]{32}$/.test(k)),archived:async()=>[...saved.keys()].filter(k=>k.startsWith('archived-')),
@@ -87,10 +87,10 @@ test('記住原看板只讀正式版本，檢查與下載不建立工作或切�
 test('取消更新不寫入；同部署未完成工作接續一次，其他部署工作不接續',async()=>{
  const h=desktop();await h.actions.selectTarget(h.target);await h.actions.checkOnline();
  let created=0,ran=0;h.engine.newUpdate=async()=>{created++;throw Error('不得建立新工作');};h.engine.run=async j=>{ran++;j.phase='complete';return model.publicJob(j);};
- h.dialog.response=0;assert.equal((await h.actions.quickUpdate()).canceled,true);assert.equal(ran,0);assert.equal(created,0);
+ h.dialog.response=0;assert.equal((await h.actions.quickUpdate()).canceled,true);assert.equal(ran,0);assert.equal(created,0);assert.equal(h.dedicated.length,0);
  const job={id:'a'.repeat(32),mode:'update',phase:'publish',account:h.account,bundleVersion:'0.2.76',oldVersion:15,newVersion:16,webConfig:{executeAs:'USER_DEPLOYING',access:'ANYONE_ANONYMOUS'},startedAt:new Date().toISOString(),...h.target};await h.vault.put(job.id,job);
  await h.vault.put('b'.repeat(32),{...job,id:'b'.repeat(32),deploymentId:'other'});h.dialog.response=1;
- const result=await h.actions.quickUpdate();assert.equal(result.phase,'complete');assert.equal(ran,1);assert.equal(created,0);assert.equal((await h.actions.state()).target.version,'0.2.76');
+ const result=await h.actions.quickUpdate();assert.equal(result.phase,'complete');assert.equal(ran,1);assert.equal(created,0);assert.equal(h.dedicated.length,1);assert.equal(h.dedicated[0].accountId,h.account.sub);assert.equal((await h.actions.state()).target.version,'0.2.76');
 });
 test('檢查原版本失敗會清除之前成功結果，不允許沿用舊結果更新',async()=>{
  const h=desktop();await h.actions.selectTarget(h.target);await h.actions.checkOnline();h.google.content=async()=>{throw Error('offline');};

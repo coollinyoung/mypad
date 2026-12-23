@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.125",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "看板首頁與選單全面移除整機備份",
+  "cloudInstallerVersion": "0.1.57",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.57-validation.json",
+  "validationReport": "releases/v0.2.125-validation.json",
+  "automatedTests": {
+    "passed": 866,
+    "failed": 0,
+    "executedAt": "2026-12-23T13:42:39.770Z",
+    "googleServices": "mocked"
+  }
+}

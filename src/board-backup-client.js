@@ -7,22 +7,23 @@ export function setupBoardBackup({ context, api, id, handle }) {
   dialog.setAttribute('aria-labelledby', 'vaultTitle');
   dialog.innerHTML = '<div class="dialog-heading"><h2 id="vaultTitle"></h2><button id="vaultClose" type="button" class="secondary">關閉</button></div>' +
     '<p id="vaultHint"></p><select id="vaultFiles" aria-label="備份檔案" hidden></select>' +
-    '<div id="vaultLabelBox" hidden><label for="hostPrefix">整機備份檔名前綴（選填）</label> <input type="text" id="hostPrefix" maxlength="40" autocomplete="off" placeholder="例如 612" aria-describedby="hostPrefixHelp"><p class="hint" id="hostPrefixHelp">輸入 612 可存為 612-MyPad-YYYYMMDD-1。留空沿用原名，同日各班分別編號。</p></div>' +
     '<div class="vault-actions"><button id="vaultStart" type="button"></button>' +
     '</div>' +
     '<p id="vaultStatus" role="status"></p><a id="vaultLink" target="_blank" rel="noopener noreferrer" hidden>開啟備份資料夾 ↗</a>';
   document.body.append(dialog);
-  const labelBox = $('vaultLabelBox');
-  labelBox.remove();
-  // 啟動器只指定要開的面板。帳號、權限與看板清單由目前登入工作階段提供。
+  // 只有雲端工具指定的首頁能啟動整機操作。舊分頁暫存不可觸發整機操作。
   const intentKey = 'mypad:backup-intent';
-  let intent = document.body.dataset.vault || new URLSearchParams(document.location?.search).get('vault');
+  const query = new URLSearchParams(document.location?.search);
+  const single = ['save', 'load'];
+  let intent = document.body.dataset.vault || (query.get('view') === 'home' ? query.get('vault') : null);
   try {
-    if (['save','load','hostsave','hostload'].includes(intent))
+    const previous = sessionStorage.getItem(intentKey);
+    sessionStorage.removeItem(intentKey);
+    if (single.includes(intent)) {
       sessionStorage.setItem(intentKey, JSON.stringify({intent, until:Date.now()+600000}));
-    else {
-      const prior = JSON.parse(sessionStorage.getItem(intentKey) || 'null');
-      if (prior?.until > Date.now()) intent = prior.intent;
+    } else if (!intent && previous) {
+      const prior = JSON.parse(previous);
+      if (prior?.until > Date.now() && single.includes(prior.intent)) intent = prior.intent;
     }
   } catch {}
   let home = null;
@@ -36,7 +37,16 @@ export function setupBoardBackup({ context, api, id, handle }) {
     busy = lock;
     for (const el of dialog.querySelectorAll('button,select')) el.disabled = lock;
   };
-  const close = () => { serial++; dialog.close(); controls(false); msg(''); $('vaultFiles').replaceChildren(); $('vaultLink').removeAttribute('href'); };
+  const close = () => {
+    serial++; dialog.close(); controls(false); msg('');
+    $('vaultFiles').replaceChildren();
+    $('vaultLabelBox')?.remove();
+    $('vaultLink').removeAttribute('href');
+    $('vaultLink').hidden = true;
+    $('vaultTitle').textContent = $('vaultHint').textContent = '';
+    $('vaultStart').onclick = null;
+    hostDialog = false;
+  };
   $('vaultClose').onclick = close;
   dialog.oncancel = e => { e.preventDefault(); if (!busy) close(); };
   async function open(load, host = false) {
@@ -55,12 +65,11 @@ export function setupBoardBackup({ context, api, id, handle }) {
       : (host ? '保存全部看板與附件。' : '請選擇您擁有的看板。') +
         '存至部署者的 Google Drive。') +
       ' 位置為 MyPad/' + folder + '。';
-    const input = labelBox.querySelector('input');
-    labelBox.remove();
-    if (host && !load) select.after(labelBox);
-    labelBox.hidden = false;
-    input.value = '';
-    input.disabled = false;
+    $('vaultLabelBox')?.remove();
+    if (host && !load) {
+      select.insertAdjacentHTML('afterend', '<div id="vaultLabelBox"><label for="hostPrefix">整機備份檔名前綴（選填）</label> <input type="text" id="hostPrefix" maxlength="40" autocomplete="off" placeholder="例如 612" aria-describedby="hostPrefixHelp"><p class="hint" id="hostPrefixHelp">輸入 612 可存為 612-MyPad-YYYYMMDD-1。留空沿用原名，同日各班分別編號。</p></div>');
+    }
+    const input = $('hostPrefix');
     select.setAttribute('aria-label', load ? '備份檔案' : '選擇看板');
     $('vaultLink').hidden = true;
     select.hidden = true;
@@ -101,14 +110,14 @@ export function setupBoardBackup({ context, api, id, handle }) {
       msg(load ? '正在讀取及核對備份…' : '正在建立備份，請保持視窗開啟…');
       const item = files[select.selectedIndex];
       if ((load || !host) && !item) return;
-      const label = input.value;
-      input.disabled = true;
+      const label = input?.value;
+      if (input) input.disabled = true;
       let result;
       try { do {
         result = await rpc(load ? 'restore' : 'save', load ? { source: item.id } : host ? { label } : { boardId: item.id });
         if (!valid()) return;
         if (result.more) msg('正在核對看板及附件… ' + result.done + ' / ' + result.total);
-      } while (result.more); } finally { if (valid()) input.disabled = false; }
+      } while (result.more); } finally { if (input && valid()) input.disabled = false; }
       start.hidden = select.hidden = true;
       msg(load ? '已匯入 ' + result.boards + ' 個看板。請到「我的看板」重新整理。'
         : '已保存 ' + result.name + '\n' + 'Google Drive' +
@@ -143,13 +152,14 @@ export function setupBoardBackup({ context, api, id, handle }) {
   };
   document.addEventListener('vault-home', e => {
     home = {token:context().token, canCreate:e.detail.canCreate, canBackupHost:e.detail.canBackupHost};
+    if (hostDialog) close();
     syncButtons();
     const request = intent;
     intent = null;
     try { sessionStorage.removeItem(intentKey); } catch {}
     if (!['save','load','hostsave','hostload'].includes(request)) return;
     if (!home.canCreate || (request.startsWith('host') && !home.canBackupHost)) {
-      $('homeStatus').textContent = '請改用有權限的教師帳號，整機操作限部署擁有者。';
+      $('homeStatus').textContent = '請改用有權限的教師帳號。';
       return;
     }
     void open(request.endsWith('load'), request.startsWith('host'));

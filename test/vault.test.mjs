@@ -79,3 +79,14 @@ test('OPS-03 看板資料只有備份與匯入看板，整機控制不在齒輪�
   assert.match(js, /isHome\(\) && home.canBackupHost/);
   assert.match(js, /hostsave/);
 });
+
+test("OPS-04 首頁與看板移除整機備份，保留單板與工具入口", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = file => readFileSync(new URL("../src/" + file, import.meta.url), "utf8");
+  const js = src("board-backup-client.js");
+  assert.doesNotMatch(src("Index.html"), /整機備份|hostPrefix|MyPad\/Server/);
+  assert.match(js, /single\.includes\(prior.intent\)/);
+  assert.match(js, /if \(host && !load\) \{\s*select.insertAdjacentHTML/);
+  assert.match(js, /q?uery.get\(.view.\) === .home./);
+  assert.match(js, /vaultLabelBox.*remove\(/);
+});

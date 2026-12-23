@@ -597,6 +597,7 @@ function boardRpc(boardId, name, args) {
         submitPeerReview,
         setPostHighlight,
         getStudentGroups,
+        boardBackup,
         manageStudentGroups,
         beginClassroomConnect,
         getClassroomRoster,
@@ -928,3 +929,165 @@ function purgeTrash_(token, input, wholeBoards) {
 }
 function emptyBoardTrash(token, input) { return purgeTrash_(token, input, true); }
 function emptyPostTrash(token, input) { return purgeTrash_(token, input, false); }
+
+// 分層備份。雲端版使用 Drive 原生副本，分段複製大檔，不把部署憑證、存取權杖或附件交給前端。
+function vaultDir_(props, parent, name) {
+  const key = 'MYPAD_VAULT_DIR_' + name;
+  let id = props.getProperty(key);
+  if (!id) {
+    id = makeDriveFile_({name, mimeType:'application/vnd.google-apps.folder', parents:[parent]}).id;
+    props.setProperty(key, id);
+  }
+  const dir = JSON.parse(drive_('drive/v3/files/' + encodeURIComponent(id) +
+    '?fields=id,ownedByMe,shared,trashed,parents,name,mimeType').getContentText());
+  if (!dir.ownedByMe || dir.shared || dir.trashed || dir.name !== name ||
+      dir.mimeType !== 'application/vnd.google-apps.folder' || (parent !== 'root' && !dir.parents?.includes(parent)))
+    MyPadCore.fail('DRIVE_FOLDER', '請確認 MyPad 資料夾為私人、未移動且可寫入。');
+  return id;
+}
+
+function vaultPrefix_(name, day) {
+  return (Array.from(name.normalize('NFC').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim())
+    .slice(0, 52).join('').replace(/[. ]+$/, '') || '看板') + day;
+}
+
+function vaultName_(props, folder, prefix) {
+  const key = 'MYPAD_VAULT_SEQ_' + hash_(folder + prefix);
+  let n = Number(props.getProperty(key) || 0), token = '';
+  do {
+    const q = "'" + folder + "' in parents and trashed=false and name contains '" + prefix.replace(/'/g,"\\'") + "'";
+    const data = JSON.parse(drive_('drive/v3/files?q=' + encodeURIComponent(q) +
+      '&fields=files(name),nextPageToken,incompleteSearch&pageSize=1000' + (token ? '&pageToken=' + encodeURIComponent(token) : '')).getContentText());
+    if (!data.files || data.incompleteSearch || (token && data.nextPageToken === token))
+      MyPadCore.fail('DRIVE_ERROR','無法確認備份序號。');
+    for (const f of data.files) {
+      const m = f.name.startsWith(prefix) && /^-(\d+)$/.exec(f.name.slice(prefix.length));
+      if (m) n = Math.max(n, Number(m[1]));
+    }
+    token = data.nextPageToken;
+  } while (token);
+  if (!Number.isSafeInteger(n + 1)) MyPadCore.fail('INVALID_INPUT','序號已達上限。');
+  props.setProperty(key, String(n + 1));
+  return prefix + '-' + (n + 1);
+}
+
+// 作業清單只登記在伺服器。核對摘要後才採用其中的檔案識別碼。
+function vaultRead_(props, key) {
+  const ref = JSON.parse(props.getProperty(key) || 'null');
+  if (!ref) return null;
+  const raw = storageRead_(ref.file);
+  if (hash_(raw) !== ref.digest) MyPadCore.fail('FILE_INTEGRITY','備份索引已變更，未匯入。');
+  return JSON.parse(raw);
+}
+function vaultWrite_(props, key, job) {
+  storageWrite_(job.file, job);
+  const digest = hash_(JSON.stringify(job));
+  if (hash_(storageRead_(job.file)) !== digest) MyPadCore.fail('FILE_INTEGRITY','備份索引讀回失敗。');
+  props.setProperty(key, JSON.stringify({ file: job.file, digest, name: job.name, date: job.date, ready: !!job.result }));
+}
+
+function boardBackup(token, input) {
+  return rpc_(() => {
+    const who = session_(token);
+    return locked_(() => {
+      const props = PropertiesService.getScriptProperties(), current = readBoard_();
+      const host = input?.scope === 'host', restore = input?.action === 'restore';
+      if (!['board','host'].includes(input?.scope) || !['list','save','restore'].includes(input.action) ||
+          typeof input.id !== 'string' || !/^[a-f0-9]{64}$/.test(input.id))
+        MyPadCore.fail('INVALID_INPUT','備份項目錯誤。');
+      if (host ? who.sub !== props.getProperty('MYPAD_OWNER_SUB') : !MyPadCore.isOwner(current, who))
+        MyPadCore.fail('FORBIDDEN','請由擁有者管理備份。');
+      const prefix = 'MYPAD_VAULT_' + input.scope + '_' + hash_(who.sub) + '_';
+      if (input.action === 'list') {
+        const all = props.getProperties();
+        return {files: Object.keys(all).filter(k => k.startsWith(prefix)).map(k => {
+          const ref = JSON.parse(all[k]);
+          return ref.ready && {id:k.slice(prefix.length), name:ref.name, date:ref.date};
+        }).filter(Boolean).sort((a,b) => b.date - a.date)};
+      }
+      const key = (restore ? 'IMPORT_' : '') + prefix + input.id;
+      const scope = storageBoardId_();
+      let job = vaultRead_(props, key);
+      if (job && (job.scope !== scope || job.source !== (restore ? input.source : '')))
+        MyPadCore.fail('OPERATION_CONFLICT','操作內容已變更。');
+      if (job?.result) return job.result;
+      if (!job) {
+        let items, folder, name;
+        if (restore) {
+          if (typeof input.source !== 'string' || !/^[a-f0-9]{64}$/.test(input.source))
+            MyPadCore.fail('INVALID_INPUT','請選擇備份。');
+          const copy = vaultRead_(props, prefix + input.source);
+          if (!copy?.result || !copy.items.length || (!host && copy.items.length !== 1))
+            MyPadCore.fail('NOT_FOUND','備份不存在或尚未完成。');
+          if (boardEntries_().length + copy.items.length > 49)
+            MyPadCore.fail('BOARD_LIMIT','看板數量不足以另存此備份，原看板保留。');
+          folder = props.getProperty('MYPAD_ROOT_ID');
+          name = copy.name;
+          items = copy.items.map(x => ({file:x.targetDataId, digest:x.digest, deleted:x.deleted}));
+        } else {
+          const root = vaultDir_(props, 'root', 'MyPad');
+          const parent = vaultDir_(props, root, host ? '主機備份' : '看板備份');
+          const day = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd');
+          name = vaultName_(props, parent, host ? 'MyPad-' + day : vaultPrefix_(current.title, day));
+          folder = makeDriveFile_({name, mimeType:'application/vnd.google-apps.folder', parents:[parent]}).id;
+          const entries = host ? [{...boardState_(''),id:''}, ...boardEntries_()] : [boardState_(scope)];
+          items = entries.map(entry => {
+            if (!['ready','deleted'].includes(entry.status)) MyPadCore.fail('BUSY','請等看板建立完成。');
+            storageAssertWritable_(entry.id);
+            return {file:entry.id ? entry.dataId : props.getProperty('MYPAD_DATA_ID'), deleted:entry.status === 'deleted'};
+          });
+        }
+        const file = makeDriveFile_({name:restore ? '匯入紀錄.json' : '備份索引.json', mimeType:'application/json', parents:[folder]}).id;
+        job = {file, folder, name, date:Date.now(), items, index:0, scope, source:restore ? input.source : ''};
+        vaultWrite_(props, key, job);
+      }
+      const item = job.items[job.index];
+      if (item) {
+        const raw = storageRead_(item.file);
+        if (item.digest && item.digest !== hash_(raw)) MyPadCore.fail('FILE_INTEGRITY','來源資料已變更，未完成匯入。');
+        const board = MyPadCore.checkBoard(JSON.parse(raw));
+        if (!host && !MyPadCore.isOwner(board, who)) MyPadCore.fail('FORBIDDEN','只有原擁有者可以操作。');
+        if (!item.folderId) {
+          const ids = storageIds_(2);
+          Object.assign(item, {folderId:ids[0],targetDataId:ids[1],kind:'copy',id:Utilities.getUuid().replace(/-/g,'') + Utilities.getUuid().replace(/-/g,'')});
+          vaultWrite_(props,key,job);
+        }
+        storageCreate_({id:item.folderId, name:board.title, mimeType:'application/vnd.google-apps.folder', parents:[job.folder]});
+        if (!storageRead_(item.targetDataId, true)) {
+          delete board.storage;
+          if (restore && !host) { board.coTeachers = []; board.teacherRevision = 1; }
+          storagePrepare_(item.id, item, board);
+        }
+        const step = storageAdvance_(item.id,item);
+        if (step.done) {
+          const text = storageRead_(item.targetDataId);
+          const checked = MyPadCore.checkBoard(JSON.parse(text));
+          item.digest = hash_(text);
+          item.summary = { title:checked.title, sectionCount:checked.sections.length, postCount:checked.posts.length };
+          job.index++;
+          vaultWrite_(props, key, job);
+        }
+        if (job.index < job.items.length) return {more:true,done:job.index,total:job.items.length};
+      }
+      if (restore) {
+        // 全部副本及其附件就緒才一次登錄。既有看板、網址及登入設定均不覆寫。
+        const codes = new Set(boardJoinCodes_()), add = {};
+        const missing = job.items.filter(x => !props.getProperty(MP_BOARD_META_PREFIX + x.id));
+        if (boardEntries_().length + missing.length > 49) MyPadCore.fail('BOARD_LIMIT','可用看板數不足。');
+        for (const x of missing) {
+          let joinCode;
+          do { joinCode = newJoinCode_(); } while (codes.has(joinCode));
+          codes.add(joinCode);
+          const entry = {id:x.id,folderId:x.folderId,dataId:x.targetDataId,joinCode,
+            ...x.summary, createdAt:new Date().toISOString(), managementRevision:1, status:x.deleted?'deleted':'ready'};
+          add[MP_BOARD_META_PREFIX + x.id] = JSON.stringify(entry);
+          add['MYPAD_BOARD_' + x.id + '_MYPAD_JOIN_CODE'] = joinCode;
+        }
+        props.setProperties(add);
+      }
+      job.result = {boards:job.items.length, name:job.name, folder:job.folder};
+      vaultWrite_(props, key, job);
+      return job.result;
+    });
+  });
+}

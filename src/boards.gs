@@ -342,7 +342,11 @@ function listBoardCards_(token, includeJoined) {
         ...boardEntries_().filter((e) => ['ready', 'deleted'].includes(e.status)),
       ],
       visible = [];
+    if (isDeploymentOwner && Object.keys(p.getProperties()).some(k => k.startsWith("MYPAD_TRASH_JOB_"))) {
+      try { locked_(() => finishTrash_(p)); } catch (error) { /* 留待下次開啟首頁 */ }
+    }
     for (const entry of all) {
+      if (entry.purged) continue;
       const b = managedBoardData_(entry.id),
         canManage = MyPadCore.isTeacher(b, identity);
       if (!canManage && (!includeJoined || entry.status === 'deleted' ||
@@ -370,7 +374,7 @@ function listBoardCards_(token, includeJoined) {
     }
     if (!includeJoined && !visible.length) MyPadCore.fail('FORBIDDEN', '只有看板老師可以查看管理清單。');
     return {
-      canCreate: visible.some((b) => b.canManage),
+      canCreate: isDeploymentOwner || visible.some((b) => b.canManage),
       identity: { sub: identity.sub, name: identity.name, email: identity.email,
         ...(identity.displayNames?.get(identity.sub) ? { displayName: identity.displayNames.get(identity.sub) } : {}) },
       homeUrl: boardURL_('', 'home'),
@@ -571,6 +575,7 @@ function boardRpc(boardId, name, args) {
           'setDisplayName',
           'joinMyBoardByCode',
           'getMyBoardBackground',
+          'emptyBoardTrash',
           'deleteBoard',
           'restoreBoard',
           'createBlankBoard',
@@ -670,6 +675,8 @@ function boardRpc(boardId, name, args) {
         saveWallInk,
         copyBoard,
         listBoards,
+        emptyBoardTrash,
+        emptyPostTrash,
         deleteBoard,
         restoreBoard,
         migrateBoardStorage,
@@ -763,6 +770,7 @@ function changeBoardState_(token, input, deleting) {
         ),
         receipt = (entry.managementOperations || []).find((r) => r.id === input.operationId),
         wanted = deleting ? 'deleted' : 'ready';
+      if (entry.purged) MyPadCore.fail('BOARD_NOT_FOUND', '看板已永久刪除。');
       if (receipt) {
         if (receipt.signature !== signature)
           MyPadCore.fail('OPERATION_CONFLICT', '重試操作的內容不一致。');
@@ -814,3 +822,109 @@ function deleteBoard(token, input) {
 function restoreBoard(token, input) {
   return changeBoardState_(token, input, false);
 }
+
+// 清空前先在指令碼鎖內建立引用表。遷移或複製尚未完成時不得假定檔案已無人使用。
+function trashInventory_() {
+  const props = PropertiesService.getScriptProperties();
+  return [{ ...boardState_(''), id: '' }, ...boardEntries_()].map(entry => {
+    if (!['ready', 'deleted'].includes(entry.status))
+      MyPadCore.fail('BUSY', '有看板正在建立，請稍後重試。');
+    storageAssertWritable_(entry.id);
+    const board = managedBoardData_(entry.id);
+    const folder = storageState_(entry.id)?.folderId || entry.folderId ||
+      board.storage?.folderId || props.getProperty('MYPAD_ROOT_ID');
+    const file = entry.id ? entry.dataId : props.getProperty('MYPAD_DATA_ID');
+    return {entry, board, folder, file};
+  });
+}
+
+// 工作只含伺服器登記的附件及看板檔識別碼。每次重新核對父資料夾與全部引用，不遞迴刪資料夾。
+function stageTrash_(props, row, files) {
+  const ids = [...new Set(files.filter(id => typeof id === 'string' && id))];
+  for (let i = 0; i < ids.length; i += 32) {
+    const batch = {folder:row.folder, ids:ids.slice(i, i + 32)};
+    props.setProperty('MYPAD_TRASH_JOB_' + Utilities.getUuid(), JSON.stringify(batch));
+  }
+}
+
+function finishTrash_(props) {
+  const jobs = props.getProperties();
+  const keys = Object.keys(jobs).filter(k => k.startsWith('MYPAD_TRASH_JOB_'));
+  if (!keys.length) return {pending:0, bytes:0};
+  const used = new Set([jobs.MYPAD_DATA_ID, jobs.MYPAD_ROOT_ID]);
+  for (const {file, board, folder} of trashInventory_()) {
+    used.add(file);
+    used.add(folder);
+    used.add(board.storage?.previousDataId);
+    for (const a of board.assets || []) used.add(a.fileId);
+    for (const f of board.storage?.files || []) used.add(f.sourceId);
+  }
+  let pending = 0, bytes = 0;
+  const started = Date.now();
+  for (const key of keys) {
+    const batch = JSON.parse(jobs[key]), retry = [];
+    for (const id of batch.ids) {
+      if (used.has(id)) continue;
+      if (Date.now() - started > 15000) { retry.push(id); continue; }
+      try {
+        const meta = storageMeta_(id, true);
+        if (!meta) continue;
+        if (!batch.folder || meta.id !== id || !meta.parents?.includes(batch.folder) ||
+            String(meta.mimeType).startsWith('application/vnd.google-apps.')) {
+          retry.push(id);
+          continue;
+        }
+        drive_('drive/v3/files/' + encodeURIComponent(id), {method:'delete'});
+        bytes += Number(meta.size) || 0;
+      } catch (error) { retry.push(id); }
+    }
+    if (retry.length) props.setProperty(key, JSON.stringify({folder:batch.folder, ids:retry}));
+    else props.deleteProperty(key);
+    pending += retry.length;
+  }
+  return {pending, bytes};
+}
+
+function purgeTrash_(token, input, wholeBoards) {
+  return rpc_(() => {
+    const identity = session_(token);
+    return locked_(() => {
+      const p = PropertiesService.getScriptProperties(), inventory = trashInventory_();
+      if (wholeBoards) {
+        const mine = inventory.filter(({entry, board}) => !entry.purged &&
+          entry.status === 'deleted' && MyPadCore.isOwner(board, identity));
+        MyPadCore.verifyTrash(input, mine.map(({entry, board}) =>
+          [entry.id, entry.managementRevision || 1, board.title]));
+        for (const row of mine) {
+          const {entry, board, file} = row;
+          const ids = (board.assets || []).map(a => a.fileId);
+          if (entry.id) ids.push(file);
+          stageTrash_(p, row, ids);
+        }
+        for (const {entry, file} of mine) {
+          if (entry.id) {
+            p.deleteProperty(MP_BOARD_META_PREFIX + entry.id);
+            p.deleteProperty(storageKey_(entry.id));
+            for (const key of MP_BOARD_KEYS.slice(1)) p.deleteProperty('MYPAD_BOARD_' + entry.id + '_' + key);
+          } else {
+            // 根看板也是部署初始化依據。只留下空的身分容器，不留下原作品或可還原入口。
+            storageWrite_(file, MyPadCore.createBoard(identity, new Date().toISOString()));
+            p.setProperty('MYPAD_ROOT_BOARD_STATE', JSON.stringify({id:'', status:'deleted',
+              purged:true, managementRevision:(entry.managementRevision || 1) + 1}));
+          }
+        }
+      } else {
+        assertBoardActive_();
+        const row = inventory.find(r => r.entry.id === storageBoardId_());
+        const removed = MyPadCore.purgePostTrash(row.board, identity, input);
+        stageTrash_(p, row, removed.map(a => a.fileId));
+        writeBoard_(row.board);
+      }
+      const result = {saved:true, count:input.items.length};
+      try { return {...result, ...finishTrash_(p)}; }
+      catch (error) { return {...result, pending:1}; }
+    });
+  });
+}
+function emptyBoardTrash(token, input) { return purgeTrash_(token, input, true); }
+function emptyPostTrash(token, input) { return purgeTrash_(token, input, false); }

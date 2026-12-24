@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.132",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "畫筆與共作白板九種工具統一紫色指標",
+  "cloudInstallerVersion": "0.1.64",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.64-validation.json",
+  "validationReport": "releases/v0.2.132-validation.json",
+  "automatedTests": {
+    "passed": 878,
+    "failed": 0,
+    "executedAt": "2026-12-24T02:13:38.910Z",
+    "googleServices": "mocked"
+  }
+}

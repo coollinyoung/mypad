@@ -1,6 +1,6 @@
-> **MyPad 雲端版 v0.2.132 · 工具 0.1.64 · 文件修訂 1**　[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
+> **MyPad 雲端版 v0.2.132 · 工具 0.1.64 · 文件修訂 2**　[研習首頁](https://coollinyoung.github.io/mypad/) · [藍白版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [墨綠版](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [安裝說明](https://coollinyoung.github.io/mypad/cloud-installer/)
 
-[完整離線部署包（含 Windows 安裝程式）](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Cloud-Offline-v0.2.132.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Cloud-Offline-v0.2.132.zip.sha256) · [協同教師與 Google 授權說明](https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md)
+[完整離線部署包（含 Windows 安裝程式）](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Cloud-Offline-v0.2.132-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Cloud-Offline-v0.2.132-docs-r2.zip.sha256) · [協同教師與 Google 授權說明](https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md)
 
 ## 畫筆與共作白板九種工具統一紫色指標
 
@@ -192,11 +192,13 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 新增貼文時按「影音檔案」，選擇 MP4（建議 H.264／AAC）或 MP3，先預覽再發佈。按播放後可快轉、調速及全螢幕播放。
 
-影音單檔最多 1 GB，每個看板共用 3 GB。教師可在「功能開關」查看容量、整理未引用的檔案或取消未完成的上傳。
+MP4、MP3 每檔最多 1 GiB，每個看板共用 3 GiB。教師可在「功能開關」查看容量、整理未引用的檔案或取消未完成的上傳。
 
 預設允許教師上傳。學生上傳及下載須分別開啟，仍依原有分組及投稿權限。下載開關僅管理下載按鈕，無法防止錄製。
 
-每篇附件合計最多 1 GB，非影音單檔維持 100 MB。1 GB 以 1,024³ 位元組計算。附件、背景、回收區和上傳預留共用看板額度。達 80% 及 90% 時提示，超額不接受新檔，既有資料保留。可按容量排序，確認後釋放未引用項目。釋放只取消看板引用，不會清除歷史備份、共用的原始檔或直接回收電腦及雲端硬碟空間。
+一般附件每檔最多 100 MiB。每篇貼文的所有附件合計最多 1 GiB。介面顯示的 MB、GB 分別按 MiB、GiB 計算，1 GiB 等於 1,024 MiB。
+
+附件、背景、回收區和上傳預留共用看板額度。達 80% 及 90% 時提示，超額不接受新檔，既有資料保留。可按容量排序，確認後釋放未引用項目。釋放只取消看板引用，不會清除歷史備份、共用的原始檔或直接回收電腦及雲端硬碟空間。
 
 搬移教材請匯出課程 ZIP，匯入時會檢查檔案大小及摘要，重建影音關聯和權限。舊課程未設定影音權限時，學生上傳和下載預設關閉。請保留原始檔，確認新看板能播放後再交接。課程分享包僅供教學交流，請勿公開含個資的檔案。
 
@@ -206,12 +208,17 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 ## 看板與啟動程式的更新入口
 
-授課教師在「我的看板」或「功能與設定」按「軟體更新」，再按「開啟工具並檢查更新」。
+雲端 v0.2.132 · Windows 工具 0.1.64 · 文件修訂 2
 
-請在 Windows 允許開啟雲端工具 0.1.64 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。
+本次只更新說明與離線教材。已使用雲端 v0.2.132 和工具 0.1.64 的老師可沿用原網址與資料，無須重裝或重新部署。
 
-更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。
+授課教師在「我的看板」或「功能與設定」按「軟體更新」，再按「開啟工具並檢查更新」。若沒有反應，可直接從原電腦開啟工具。
 
+先在原 Windows 電腦開啟「軟體更新」，按「檢查更新」。若有工具更新，請先下載，通過驗證後於下課時確認安裝。重開工具，用原 Google 帳號核對原專案、部署 ID 和 /exec 網址，再檢查原看板的實際版本。
+
+以通過簽章驗證的更新清單為準。看板同版免部署，只有原看板較舊時才下載並驗證，於下課後按「結束授課並更新」。版本較新、無法讀取、網址不符或驗證失敗時請停止，勿降版、建立新部署或重跑首次設定。
+
+[線上更新操作](https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Cloud-Offline-v0.2.132-docs-r2.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Cloud-Offline-v0.2.132-docs-r2.zip.sha256) · [修訂驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132-docs-r2-publication.json)
 
 ## iPad 掃碼直達指定看板
 
@@ -245,12 +252,12 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 關閉單篇共貼後，僅教師和仍有投稿權的原作者可貼。關閉看板的「多人共貼便利貼」會套用到所有貼文。兩項預設開啟，仍受便利貼白板總開關、活動時間、欄位與投稿權限限制。
 
-[專案](https://github.com/coollinyoung/mypad) · [正式版](https://github.com/coollinyoung/mypad/releases/tag/v0.2.132) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Installer-0.1.64-x64.exe) · [安裝檔校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/SHA256SUMS.txt) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-v0.2.132.zip) · [部署包校驗](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-v0.2.132.zip.sha256) · [離線教學包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r1.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r1.zip.sha256) · [研習網站](https://coollinyoung.github.io/mypad/) · [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [雙配色 HTML 下載](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Workshop-HTML-docs-r1.zip) · [簡報校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256) · [操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md) · [共貼教學](https://github.com/coollinyoung/mypad/blob/main/docs/STICKY-SHARING.md) · [公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132-docs-r1-publication.json)
+[專案](https://github.com/coollinyoung/mypad) · [正式版](https://github.com/coollinyoung/mypad/releases/tag/v0.2.132) · [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Installer-0.1.64-x64.exe) · [安裝檔校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/SHA256SUMS.txt) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-v0.2.132.zip) · [部署包校驗](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-v0.2.132.zip.sha256) · [離線教學包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r2.zip) · [獨立 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r2.zip.sha256) · [研習網站](https://coollinyoung.github.io/mypad/) · [藍色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html) · [綠色簡報](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html) · [雙配色 HTML 下載](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Workshop-HTML-docs-r2.zip) · [簡報校驗](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Workshop-HTML-docs-r2.zip.sha256) · [操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md) · [共貼教學](https://github.com/coollinyoung/mypad/blob/main/docs/STICKY-SHARING.md) · [公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132-docs-r2-publication.json)
 
 [本版驗收範圍](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132.md) · [前一版原文](https://github.com/coollinyoung/mypad/blob/c7384b7/docs/TEACHER-GUIDE.md)
 
 
-> [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Installer-0.1.64-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-workshop-blue.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r1.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r1.zip.sha256)
+> [Windows 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Installer-0.1.64-x64.exe) · [下載藍白 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-workshop-blue-docs-r2.html) · [下載墨綠 HTML](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-workshop-green-docs-r2.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r2.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.132/MyPad-Workshop-v0.2.132-docs-r2.zip.sha256)
 
 > **v0.2.69 更新：** 本版改為 Apps Script＋Drive 直接入口。網頁、Google 登入回跳、分享與 QR 都使用教師自己的 /exec，不需 GitHub Pages、Cloudflare 或學校伺服器。Google OAuth 設定仍須完成；每個瀏覽器設定檔只登入一個 Google 帳號。不同學生可在不同電腦使用。 [最新安裝與轉換指引](GOOGLE-ONLY-ENTRY.md)。下方較早的實測與研究保留其歷史範圍；外部入口描述僅適用舊部署。
 
@@ -280,7 +287,7 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 欄位和表格各欄置頂，電子牆將各欄的置頂貼文集中排在前面。時間軸各欄先列出置頂貼文，其餘依建立時間排列。地圖調整清單順序，保留地點座標。置頂不會改變隱藏、排程或審核規則。
 
-[操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/POST-PINNING.md) · [本版驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json)
+[操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/POST-PINNING.md) · [舊版釘選功能驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.92-docs-r1-publication.json)
 
 ## 110 款看板背景
 
@@ -375,7 +382,20 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 包含貼文、欄位、背景、附件、便利貼、投票選項與文字雲題目；排除留言、回覆、表情、學生、協同教師、組別、投票紀錄及文字雲答案。匯入後使用新班級碼與獨立資料夾，貼文歸接收教師管理，欄位恢復全班可投稿。教材中的文字、圖片與附件仍可能有個資，分享前請檢查內容。
 
-每檔上限 100 MiB，課程包附件及背景合計 1 GiB。外部連結只保存網址。中斷時選相同檔案及名稱接續，只有完整性檢查完成才開放新看板。
+**課程分享包的容量限制**
+
+| 檢查範圍 | 容量上限 |
+| --- | --- |
+| 一般附件（如 PDF、圖片） | 每檔 100 MiB |
+| MP4 影片、MP3 音訊 | 每檔 1 GiB |
+| 同一篇貼文 | 所有附件合計 1 GiB |
+| 整份課程分享包 | 所有貼文附件與看板背景合計 3 GiB |
+
+匯出與匯入時，MyPad 都會把清單中的附件與看板背景加總。請用這個總量判斷是否超過 3 GiB，ZIP 檔本身的大小可能不同。外部連結只保存網址。
+
+例如，兩段各 800 MiB 的 MP4 影片合計超過單篇上限，請分成兩篇貼文。若加上其他附件和看板背景後超過 3 GiB，請將教材分到不同看板，再分別匯出。
+
+匯入中斷時，選擇相同的檔案並填入相同的看板名稱即可接續。完整性檢查通過後才能開啟新看板。
 
 <a id="activity-time"></a>
 ## 活動時間：設定開始與截止

@@ -1,45 +1,23 @@
 # 雲端程式線上更新
 
-在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
+## 雲端 v0.2.132 · Windows 工具 0.1.64 · 文件修訂 2
 
-手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
+本次只更新說明與離線教材。已使用雲端 v0.2.132 和工具 0.1.64 的老師可沿用原網址與資料，無須重裝或重新部署。
 
-[藍白版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103) · [墨綠版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103)
+授課教師在「我的看板」或「功能與設定」選「軟體更新」→「開啟工具並檢查更新」。若沒有開啟，請在原 Windows 電腦手動開啟 MyPad 雲端工具。
 
-在「設定」→「看板工具」→「AI 助教」選「欄位與貼文」，輸入欄位數、貼文總篇數及教學需求。也可選「只建欄位」或「只寫貼文」。免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
+1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.64](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Installer-0.1.64-x64.exe)。
+2. **重開工具，再查原看板。** 使用原 Google 帳號，核對原專案、部署 ID、/exec 網址及正式看板的實際版本。安裝工具不會自動更新 Google 部署。
+3. **決定是否套用。** 以通過簽章驗證的更新清單為準。看板同版免部署，只有原看板較舊時才下載並驗證，於下課後按「結束授課並更新」。版本較新、無法讀取、網址不符或驗證失敗時請停止，勿降版、建立新部署或重跑首次設定。
+4. **確認更新結果。** 按「開啟看板」，從原網址確認課程與附件仍在，再檢查一次更新。若工具和看板都已達清單版本，無須重複操作。
 
-使用 ChatGPT 或 Gemini 網頁可先複製提示詞，再匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。
+[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.64 說明](releases/cloud-installer-v0.1.64-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132-docs-r2-publication.json)
 
-[AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [藍色版第 102 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102) · [綠色版第 102 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102)
-
-在「看板外觀」的「版面配置」選「地圖」。左側清單依欄位顯示貼文與縮圖。點清單會移到對應圖釘，點圖釘也會選取貼文。手機可從左下角展開清單。未設定地點的貼文集中在下方「未定位」區。
-
-放大看路名、學校與地標。點空白處或拖放彩色圖釘選地點，選名稱會保留原落點。請用公共場所練習，避免分享住家位置。「街道」會連線載入圖資，按「查附近門牌」才會把約略座標送到 Photon。關閉「街道」仍可用內建地圖及自訂名稱。
-
-[地圖貼文教學](https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md) · [藍白版第 101 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-101) · [墨綠版第 101 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-101)
-
-變更設定、發布貼文、留言或按讚時，看板上方不再出現白色長條，貼文位置也不會被往下推。一般結果仍可用螢幕閱讀器聽取。操作失敗或需要手動處理時，請查看左下角的提示。按「×」即可關閉。
-
-一般入口登入後顯示「我的看板」。從課程連結或班級 QR 碼登入可直達指定看板，首次加入請輸入該看板的六位數代碼。文字雲活動連結保留指定活動。
-
-已登入時，主動點選課程、開啟指定連結或重新整理課程，會保留原目的地。清單讀取失敗可在首頁按「重新讀取」。嵌入展示頁不顯示私人課程清單。
-
-雲端 v0.2.74／Windows 雲端工具 0.1.3 起，工具能透過網路取得後續雲端程式，不必每次為了換雲端版本重新下載 Windows 工具。這是 Windows 工具內的操作；目前不在看板內直接執行自我更新。
-
-## 老師操作（工具 0.1.23）
-
-0.1.5 以上工具請從「軟體更新」按「檢查更新」，下載並驗證後，下課時按「結束授課並更新」。若先安裝工具，重開後請再確認原看板版本。看板已是 v0.2.92 即可開啟，不必重複部署。0.1.4 或更舊工具請用同一 Windows 帳號覆蓋安裝。
+## 登入等待、舊工作與下載
 
 選錯帳號、關閉 Google 分頁或登入沒有回應時，回到工具按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，未完成時保留原帳號與看板設定。登入、檢查或下載期間可直接按右上角 ×。若已送出雲端部署變更，請選「保留進度並關閉」，下次先檢查更新。
 
 若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
-
-[工具 0.1.23 實測紀錄](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.23-acceptance.md)
-
-1. 檢查更新：先核對 Windows 工具，再讀取原正式看板的實際版本。
-2. 下載更新：需要更新工具時先下載 EXE；工具重開後再檢查雲端程式。各自通過簽章、大小及 SHA-256 校驗才可套用。
-3. 結束授課並更新：老師確認後才開始。工具升級前備份本機加密授權與工作紀錄；看板更新前備份原程式。
-4. 開啟看板：沿用原網址。工具重新開啟只自動檢查，不在背景直接切換 Google 部署。
 
 首次選原專案與部署移到「首次安裝／更換看板」，選定本身不修改程式。過期授權仍須教師本人重新登入。
 
@@ -82,11 +60,37 @@ Google 官方說明：[多帳號登入限制](https://developers.google.com/apps
 - 偵測到未發布草稿、其他人同時修改、備份失敗、新增權限或正式看板版本較新時停止更新。
 - 已開始的工作固定使用當時的版本，下載其他版本不會改掉正在進行的安裝。重開工具後快取須再次通過簽章與雜湊核對。
 
+## 其他教學參考
+
+在看板右上角按齒輪，開啟「功能與設定」。左側圖示排成一直線，選項文字從同一位置開始。「班級代碼與 QR 碼」維持單行。
+
+手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
+
+[藍白版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103) · [墨綠版第 103 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-103)
+
+在「設定」→「看板工具」→「AI 助教」選「欄位與貼文」，輸入欄位數、貼文總篇數及教學需求。也可選「只建欄位」或「只寫貼文」。免金鑰練習可選「匯入」→「欄位與貼文範例」→「預覽貼文」。先改欄名、調整貼文歸屬，再按「確認發布」或「確認建立」。
+
+使用 ChatGPT 或 Gemini 網頁可先複製提示詞，再匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。
+
+[AI 助教與 API 教學](https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md) · [藍色版第 102 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102) · [綠色版第 102 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102)
+
+在「看板外觀」的「版面配置」選「地圖」。左側清單依欄位顯示貼文與縮圖。點清單會移到對應圖釘，點圖釘也會選取貼文。手機可從左下角展開清單。未設定地點的貼文集中在下方「未定位」區。
+
+放大看路名、學校與地標。點空白處或拖放彩色圖釘選地點，選名稱會保留原落點。請用公共場所練習，避免分享住家位置。「街道」會連線載入圖資，按「查附近門牌」才會把約略座標送到 Photon。關閉「街道」仍可用內建地圖及自訂名稱。
+
+[地圖貼文教學](https://github.com/coollinyoung/mypad/blob/main/docs/MAP.md) · [藍白版第 101 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-101) · [墨綠版第 101 頁](https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-101)
+
+變更設定、發布貼文、留言或按讚時，看板上方不再出現白色長條，貼文位置也不會被往下推。一般結果仍可用螢幕閱讀器聽取。操作失敗或需要手動處理時，請查看左下角的提示。按「×」即可關閉。
+
+一般入口登入後顯示「我的看板」。從課程連結或班級 QR 碼登入可直達指定看板，首次加入請輸入該看板的六位數代碼。文字雲活動連結保留指定活動。
+
+已登入時，主動點選課程、開啟指定連結或重新整理課程，會保留原目的地。清單讀取失敗可在首頁按「重新讀取」。嵌入展示頁不顯示私人課程清單。
+
 ## 維護者發布
 
 Windows 工具另以 `node tools/sign-tool-update.mjs` 簽署 EXE 的固定 URL／大小／SHA-256，產品識別為 `mypad-cloud-installer`。公開 Release 下載核對後，才將 `release/cloud-installer-v版本/tool-stable.json` 同步至 `docs/updates/tool-stable.json`。工具與雲端負載的產品識別分開驗證，不可互換。
 
-唯一更新來源是 `https://coollinyoung.github.io/mypad/updates/stable.json`；程式負載限定此倉庫的固定版本 Release。下載沒有 Google token 或個人資料，使用 Ed25519 簽章及 SHA-256 核對。Apps Script 與學生登入仍使用教師自己的 Google 網址。
+雲端看板的更新來源是 `https://coollinyoung.github.io/mypad/updates/stable.json`；程式負載限定此倉庫的固定版本 Release。下載沒有 Google token 或個人資料，使用 Ed25519 簽章及 SHA-256 核對。Apps Script 與學生登入仍使用教師自己的 Google 網址。
 
 1. 更新版本及來源，執行根目錄建置與測試，再 `npm run prepare:bundle --prefix cloud-installer`。
 2. `node tools/sign-cloud-update.mjs` 產生公開負載及簽章清單。私鑰由 `MYPAD_CLOUD_SIGNING_KEY` 指定，原機預設位於忽略的 `artifacts/cloud-update-signing-key.pem`；私鑰需另外安全保存，不能上傳 GitHub、離線包或安裝檔。
@@ -95,7 +99,7 @@ Windows 工具另以 `node tools/sign-tool-update.mjs` 簽署 EXE 的固定 URL�
 
 程式位置：`cloud-installer/lib/online-bundles.mjs`、`lib/update-key.mjs`、`desktop/main.cjs`、`ui/`。既有部署引擎在 `lib/engine.mjs`。
 
-工具 0.1.3 初次發布測試包含模擬 Google 服務與真實本機檔案下載／快取驗證。雲端 v0.2.77 已另行完成原部署更新、原教師登入、透明底列與資料保存核對，見 [本版驗收](releases/v0.2.77-validation.json)。學生真人手機與新安裝未在本次重測；ilovecoollin 測試仍停止。
+工具 0.1.3 初次發布測試包含模擬 Google 服務與真實本機檔案下載／快取驗證。雲端 v0.2.77 已另行完成原部署更新、原教師登入、透明底列與資料保存核對，見 [歷史驗收](releases/v0.2.77-validation.json)。學生真人手機與新安裝未在本次重測；ilovecoollin 測試仍停止。
 
 MyPad由板橋國小 楊凱文製作<br>
 [Email:coollinyoung@gmail.com](mailto:coollinyoung@gmail.com)

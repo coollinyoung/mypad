@@ -24,6 +24,7 @@ import sha256 from 'node-forge/lib/sha256.js';
 import { shareSnapshot } from '../src/share-data.js';
 import * as sticky from '../src/sticky-board.js';
 import * as cloud from '../src/word-cloud.js';
+import { getParticipation } from '../src/participation.js';
 import * as lottery from '../src/lottery.js';
 const demoParams = new URLSearchParams(location.search);
 if (/^[a-f0-9]{64}$/.test(demoParams.get('wordcloud') || ''))
@@ -717,6 +718,8 @@ window.MYPAD_DEMO = {
         core[name](board, identity, args[1], new Date().toISOString());
         return { saved: true, board: core.publicBoard(board, identity) };
       }
+      case 'getParticipation':
+        return getParticipation(board, identity);
       case 'getLotteryState':
         return lottery.getLotteryState(board, identity);
       case 'saveLotterySettings':

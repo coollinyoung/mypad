@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.133', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.134', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -1487,6 +1487,15 @@ function exportBoard(token) {
     if (!MyPadCore.isTeacher(board, identity))
       MyPadCore.fail('FORBIDDEN', '只有老師可以完整匯出。');
     return JSON.stringify(board, null, 2);
+  });
+}
+/**
+ * getParticipation：驗證目前工作階段，再由核心核對本板教師權限。
+ */
+function getParticipation(token) {
+  return rpc_(() => {
+    const identity = session_(token);
+    return MyPadCore.getParticipation(readBoard_(), identity);
   });
 }
 /**

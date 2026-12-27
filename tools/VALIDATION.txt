@@ -1,4 +1,10 @@
-MyPad 雲端版 v0.2.132 · Windows 雲端工具 0.1.64 · 文件修訂 1
+MyPad 雲端版 v0.2.133 · Windows 雲端工具 0.1.65 · 文件修訂 1
+
+## 尚未儲存內容的離開提醒
+
+貼文還沒發布、附件尚未上傳，或留言、白板和活動內容還沒儲存時，離開看板前會提醒。按「取消」可留在原畫面繼續編輯。
+
+縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
 
 畫筆與共作白板九種工具統一紫色指標
 
@@ -196,7 +202,7 @@ iPad 可用 Apple Pencil。開啟「只用觸控筆書寫」後用手指捲動�
 
 授課教師在「我的看板」或「功能與設定」按「軟體更新」，再按「開啟工具並檢查更新」。
 
-請在 Windows 允許開啟雲端工具 0.1.64 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。
+請在 Windows 允許開啟雲端工具 0.1.65 以上版本，核對原看板後再按「結束授課並更新」。若未開啟，請從原電腦的工具選「軟體更新」。
 
 更新時會核對檔案完整性。連線失敗請稍後重試，原有課程和附件保留。
 
@@ -315,7 +321,7 @@ https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-DELETION.md
 
 手機上可左右滑動上方的分類列。教師可開啟「班級代碼與 QR 碼」，學生則會看到「看板 QR 碼」。
 
-保留原看板網址、登入設定、課程和附件。已經是 v0.2.132 的看板只要重新整理頁面。
+保留原看板網址、登入設定、課程和附件。已經是 v0.2.133 的看板只要重新整理頁面。
 
 藍白版第 103 頁
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-103
@@ -351,8 +357,8 @@ AI 助教支援建立空欄、批次建立欄位與貼文及沿用原有欄位�
 
 原看板更新結果請見公開驗收紀錄。
 學生真人跨裝置測試略過。ilovecoollin 測試維持停止。
-工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.64-acceptance.md
-原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132-validation.json
+工具實測見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.65-acceptance.md
+原看板驗收見 https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.133-validation.json
 https://github.com/coollinyoung/mypad/blob/main/docs/AI-ASSISTANT.md
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html#slide-102
 https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html#slide-102

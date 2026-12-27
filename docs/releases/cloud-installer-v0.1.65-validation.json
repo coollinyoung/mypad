@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-27",
+  "release": "v0.2.133",
+  "tool": "cloud-installer-v0.1.65",
+  "documentationRevision": 1,
+  "feature": "尚未儲存內容的離開提醒",
+  "summary": "雲端看板 885 項、Windows 雲端工具 115 項，共 1,000 項自動測試通過。另通過 15 次 iPhone WebKit 模擬及 81 個離開提醒檢查點（Chrome 41、WebKit 40）。已解包比對工具、內附看板與說明，核對兩份更新清單版本。使用隔離資料與模擬 Google 服務，未更動正式部署、Google 權限或教室資料。真人登入、Google 授權、正式部署與實機補測另列。",
+  "tests": {
+    "app": 885,
+    "tool": 115
+  },
+  "passed": 1000,
+  "failed": 0,
+  "skipped": 0,
+  "iphoneSafari": {
+    "simulations": 15,
+    "profiles": 5,
+    "physical": false
+  },
+  "PST-01": {
+    "requirement": "PST-01",
+    "chrome": 41,
+    "webkitIphone13": 40,
+    "nativeChromeReloadCancel": true,
+    "confirmedHomeSinglePrompt": true,
+    "saveFailureAndRetry": true,
+    "restoreAfterCancel": true,
+    "liveAccount": false,
+    "physicalMobile": false
+  },
+  "installer": {
+    "installer": "e5868dda4b5498e8e8230dee1cbe210a87b3dbe28d71a4de1715ea613115c690",
+    "appAsar": "0a87ca2d83664f9e503f0675ea271fd5c141615cb326c8b906afe72f10af4f0b",
+    "board": "0.2.133",
+    "tool": "0.1.65",
+    "bundled": true,
+    "matchedGuides": true
+  },
+  "productionDeploymentChanged": false,
+  "studentCrossDevice": false
+}

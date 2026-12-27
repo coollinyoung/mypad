@@ -1,17 +1,23 @@
 # 雲端程式線上更新
 
-## 雲端 v0.2.132 · Windows 工具 0.1.64 · 文件修訂 2
+## 尚未儲存內容的離開提醒
 
-本次只更新說明與離線教材。已使用雲端 v0.2.132 和工具 0.1.64 的老師可沿用原網址與資料，無須重裝或重新部署。
+貼文還沒發布、附件尚未上傳，或留言、白板和活動內容還沒儲存時，離開看板前會提醒。按「取消」可留在原畫面繼續編輯。
+
+縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
+
+## 雲端 v0.2.133 · Windows 工具 0.1.65 · 文件修訂 1
+
+雲端工具 0.1.65 內附看板 v0.2.133。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
 
 授課教師在「我的看板」或「功能與設定」選「軟體更新」→「開啟工具並檢查更新」。若沒有開啟，請在原 Windows 電腦手動開啟 MyPad 雲端工具。
 
-1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.64](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.64/MyPad-Cloud-Installer-0.1.64-x64.exe)。
+1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.65](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.65/MyPad-Cloud-Installer-0.1.65-x64.exe)。
 2. **重開工具，再查原看板。** 使用原 Google 帳號，核對原專案、部署 ID、/exec 網址及正式看板的實際版本。安裝工具不會自動更新 Google 部署。
 3. **決定是否套用。** 以通過簽章驗證的更新清單為準。看板同版免部署，只有原看板較舊時才下載並驗證，於下課後按「結束授課並更新」。版本較新、無法讀取、網址不符或驗證失敗時請停止，勿降版、建立新部署或重跑首次設定。
 4. **確認更新結果。** 按「開啟看板」，從原網址確認課程與附件仍在，再檢查一次更新。若工具和看板都已達清單版本，無須重複操作。
 
-[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.64 說明](releases/cloud-installer-v0.1.64-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.132-docs-r2-publication.json)
+[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.65 說明](releases/cloud-installer-v0.1.65-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.133-docs-r1-publication.json)
 
 ## 登入等待、舊工作與下載
 

@@ -1,0 +1,43 @@
+{
+  "release": "v0.2.136",
+  "edition": "雲端版",
+  "date": "2026-12-27",
+  "documentationRevision": 1,
+  "feature": "AI 共用金鑰單一欄位",
+  "tests": {
+    "cloud": 909,
+    "tool": 115
+  },
+  "passed": 1024,
+  "failed": 0,
+  "skipped": 0,
+  "summary": "本版通過 1,024 項自動測試，0 失敗、0 略過。另通過五組 iPhone WebKit 共 15 次模擬。雲端看板與工具分別驗證，核對內附看板、安裝說明及簽署的更新清單。未對學校的正式部署寫入。ACT-08 以合成資料和模擬回覆驗證共用金鑰設定、工具切換與清除，未使用真實 API 金鑰。\n\n另列真實 Gemini 與 OpenAI API 授權、評量與費用、成人教師真人登入、校內受管 iPad、實機安裝與升級、Excel 開檔、跨裝置同步、Drive 真人授權及雲端備份還原。只用隔離教室，不測正式學生或既有部署。另測真實 Apps Script 部署、OAuth、Drive 及多人負載。",
+  "iphoneSafari": {
+    "simulated": 15,
+    "settings": 5,
+    "physical": false
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "productionDeploymentChanged": false,
+  "ACT-08": {
+    "sharedField": true,
+    "providers": [
+      "Gemini",
+      "OpenAI"
+    ],
+    "storage": "in-memory",
+    "realApi": false,
+    "simulated": true
+  },
+  "installer": {
+    "installer": "93002c7473c9eee5b9ec52cca9b1ecb98cb328074b832eabaca8e2c2e15c1add",
+    "appAsar": "d1c75f427b2a3eded00e53059a6c3a52b9472cb4050ffe5c863b5679580c6f31",
+    "board": "0.2.136",
+    "tool": "0.1.68",
+    "bundled": true,
+    "matchedGuides": true
+  },
+  "tool": "0.1.68"
+}

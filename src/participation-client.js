@@ -1,3 +1,4 @@
+import { forgetModelKey } from './model-key.js';
 import { setupLearning } from './learning-client.js';
 /**
  * ACT-07 教師唯讀報表。一次讀取後在本頁篩選、查看和匯出，關閉即釋放快照。
@@ -333,7 +334,7 @@ export function setupParticipation({cloud,api, context, showPost, showNote, hand
   };
   anon.onchange=()=>{
     dismiss();
-    if(anon.checked) learningUI.reset();
+    if(anon.checked) { forgetModelKey(); learningUI.reset(); }
     dialog.classList.toggle('anonymous',anon.checked);
     opts.sort='name';
     opts.direction=1;

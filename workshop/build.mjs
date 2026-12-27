@@ -1,8 +1,10 @@
+import { withTeacherGuide } from './teacher-guide.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {copyrightHTML,copyrightCSS} from '../tools/copyright.mjs';
 import {createRequire} from 'node:module';
 import {slides,chapters} from './deck.mjs';
 import {workshopURL,installURL,downloadPanel,arrow} from './workshop-share.mjs';
+const teacherGuide = await readFile(new URL('../docs/MyPad-AI-API.html', import.meta.url));
 const require=createRequire(import.meta.url);
 const QRCode=require('qrcode');
 // 公開研習 QR 使用四個模組的白色留邊與高對比，直接嵌入 HTML，不依賴第三方服務。
@@ -72,5 +74,5 @@ const blue=embedded.replace(`<style>${css}`,`<style>${blueCSS}`)
   .replace('href="MyPad-workshop.html" download','href="MyPad-workshop-blue.html" download')
   .replace('<button id="resetProgress">','<a href="MyPad-workshop-green.html">切換墨綠版</a><button id="resetProgress">');
 await mkdir(new URL('./dist/',import.meta.url),{recursive:true});
-await Promise.all([['index.html',blue],['MyPad-workshop-blue.html',blue],['MyPad-workshop-green.html',green],['MyPad-workshop.html',green]].map(([f,content])=>writeFile(new URL('./dist/'+f,import.meta.url),content.replace(/\r\n/g,'\n'))));
+await Promise.all([['index.html',blue],['MyPad-workshop-blue.html',blue],['MyPad-workshop-green.html',green],['MyPad-workshop.html',green]].map(([f,content])=>writeFile(new URL('./dist/'+f,import.meta.url),withTeacherGuide(content.replace(/\r\n/g,'\n'),teacherGuide,'cloud'))));
 console.log(JSON.stringify({slides:slides.length,blueBytes:Buffer.byteLength(blue),greenBytes:Buffer.byteLength(green),output:'dist/index.html',editions:['MyPad-workshop-blue.html','MyPad-workshop-green.html']}));

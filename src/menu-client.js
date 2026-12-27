@@ -1,3 +1,4 @@
+import { setupModelKeyMenu, forgetModelKey } from './model-key.js';
 import { setupBoardBackup } from './board-backup-client.js';
 /**
  * 【繁體中文註解版】齒輪設定面板的開關與導覽
@@ -33,6 +34,7 @@ export function setupMenu({
   $('quickWordCloud').onclick = () => $('wordCloudButton').click();
   $('quickLottery').onclick = () => $('lotteryButton').click();
   const assistant = createAiAssistant({ context, api, refresh, id });
+  const syncModelKey = setupModelKeyMenu(context);
   const names = FEATURE_NAMES;
   const list = $('featureSettingsList');
   for (const [group, label] of Object.entries(FEATURE_GROUPS)) {
@@ -107,7 +109,11 @@ export function setupMenu({
     $('ownerBar').hidden = !teacher;
     $('menuAddSection').hidden = !teacher;
     $('aiAssistantButton').hidden = !teacher;
-    if (!teacher) assistant.reset();
+    syncModelKey();
+    if (!teacher || board.deleted || board.studentView) {
+      assistant.reset();
+      forgetModelKey();
+    }
     $('menuNewPost').hidden = !board?.sections?.some(s => groupAllowsPosting(board, s));
     $('menuNewPost').disabled =
       !!board?.studentView ||
@@ -270,6 +276,7 @@ export function setupMenu({
       $('drawerCloudUpdate').hidden = true;
       $('cloudUpdateDialog').close();
       assistant.reset();
+      forgetModelKey();
       $('quickWordCloud').hidden = $('quickLottery').hidden = true;
       backups.sync(false);
       generation++;

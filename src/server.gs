@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.134', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.135', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -1492,6 +1492,28 @@ function exportBoard(token) {
 /**
  * getParticipation：驗證目前工作階段，再由核心核對本板教師權限。
  */
+function learningAssessment(token,input) {
+  return rpc_(()=>{
+    const who=session_(token);
+    if(input?.action==='model'){
+      const job=MyPadCore.prepareLearning(readBoard_(),who,input);
+      if(job.provider==='ollama') MyPadCore.fail('AI_DENIED','本機模型須在教師電腦使用。');
+      const req=job.request;
+      let response;
+      try{
+        response=UrlFetchApp.fetch(req.url,{method:'post',contentType:'application/json',headers:req.headers,
+          payload:JSON.stringify(req.payload),followRedirects:false,muteHttpExceptions:true});
+      }catch(_){MyPadCore.fail('AI_PROVIDER','模型未回應，請稍後重試。');}
+      const checked=MyPadCore.prepareLearning(readBoard_(),session_(token),input);
+      return MyPadCore.finishLearning(checked,response.getResponseCode(),response.getContentText());
+    }
+    return locked_(()=>{
+      const board=readBoard_(), version=board.version, value=MyPadCore.learning(board,who,input);
+      if(board.version!==version) writeBoard_(board);
+      return value;
+    });
+  });
+}
 function getParticipation(token) {
   return rpc_(() => {
     const identity = session_(token);

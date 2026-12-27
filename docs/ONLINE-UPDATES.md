@@ -1,5 +1,15 @@
 # 雲端程式線上更新
 
+## AI 學習評量與 AI 即時學習引導
+
+教師從「功能與設定」→「看板工具」→「學生參與統計」開啟「AI 學習評量」。設定學習目標、選擇作品，預覽送出內容後再執行。模型預設關閉，使用外部模型會傳送預覽文字，請先依校方規範核對資料與費用。
+
+檢視每件作品的 1～10 分建議、總評語與異常標記。教師可定位原文、調整分數、確認或撤回，選擇只給學生本人查看。修改後重新讀取並重評，可匯出 Excel。缺乏評分依據時請人工檢視。
+
+「即時學習引導」預設為課後分析。可改為溫和提醒或提醒並列入教師檢視。送出前只用裝置上的規則提醒，不外送草稿，學生可修改或照常送出。標記供教師覆核，請勿直接用來處分學生。
+
+[教師操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/AI-LEARNING.md) · [ACT-08 需求與驗收](https://github.com/coollinyoung/mypad/blob/main/docs/SDD-ACT-08.md)
+
 ## 學生參與統計
 
 教師開啟「功能與設定」→「看板工具」→「學生參與統計」，即可查看全班的貼文、便利貼、按讚、留言及收到的讚與留言。零參與的學生也會列出。
@@ -14,18 +24,18 @@
 
 縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
 
-## 雲端 v0.2.134 · Windows 工具 0.1.66 · 文件修訂 1
+## 雲端 v0.2.135 · Windows 工具 0.1.67 · 文件修訂 1
 
-雲端工具 0.1.66 內附看板 v0.2.134。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
+雲端工具 0.1.67 內附看板 v0.2.135。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
 
 授課教師在「我的看板」或「功能與設定」選「軟體更新」→「開啟工具並檢查更新」。若沒有開啟，請在原 Windows 電腦手動開啟 MyPad 雲端工具。
 
-1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.66](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.66/MyPad-Cloud-Installer-0.1.66-x64.exe)。
+1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.67](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.67/MyPad-Cloud-Installer-0.1.67-x64.exe)。
 2. **重開工具，再查原看板。** 使用原 Google 帳號，核對原專案、部署 ID、/exec 網址及正式看板的實際版本。安裝工具不會自動更新 Google 部署。
 3. **決定是否套用。** 以通過簽章驗證的更新清單為準。看板同版免部署，只有原看板較舊時才下載並驗證，於下課後按「結束授課並更新」。版本較新、無法讀取、網址不符或驗證失敗時請停止，勿降版、建立新部署或重跑首次設定。
 4. **確認更新結果。** 按「開啟看板」，從原網址確認課程與附件仍在，再檢查一次更新。若工具和看板都已達清單版本，無須重複操作。
 
-[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.66 說明](releases/cloud-installer-v0.1.66-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.134-docs-r1-publication.json)
+[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.67 說明](releases/cloud-installer-v0.1.67-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.135-docs-r1-publication.json)
 
 ## 登入等待、舊工作與下載
 

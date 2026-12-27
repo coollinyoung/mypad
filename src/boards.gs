@@ -655,6 +655,7 @@ function boardRpc(boardId, name, args) {
         restoreComment,
         updateComment,
         exportBoard,
+        learningAssessment,
         getParticipation,
         getLotteryState,
         saveLotterySettings,

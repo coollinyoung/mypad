@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.135",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "AI 學習評量與 AI 即時學習引導",
+  "cloudInstallerVersion": "0.1.67",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.67-validation.json",
+  "validationReport": "releases/v0.2.135-validation.json",
+  "automatedTests": {
+    "passed": 905,
+    "failed": 0,
+    "executedAt": "2026-12-27T08:09:21.650Z",
+    "googleServices": "mocked"
+  }
+}

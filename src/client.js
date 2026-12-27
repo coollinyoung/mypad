@@ -1,3 +1,4 @@
+import {guide, rememberLearning} from './learning-rules.js';
 import { installLeaveGuard, postSnapshot } from "./unsaved-changes.js";
 import { vividPaper, addVividOptions, paintPaper } from './vivid-colors.js';
 import {setupWallInk} from './wall-ink-client.js';
@@ -173,7 +174,14 @@ const voting = new Set(),
 // 直接呼叫 sendAPI 會跳過預覽限制與測試學生的本機攔截。
 const studentLab = createStudentLab(sendAPI);
 const viewAccess = createStudentViewAccess(studentLab.call);
-const api = (name, ...args) => viewAccess.call(name, ...args);
+const api = (name, ...args) => {
+  const result=viewAccess.call(name,...args);
+  if(!['addComment','submitPost','saveStickyNote'].includes(name)) return result;
+  return Promise.resolve(result).then(r=>{
+    if(r?.saved && args[0]===state.token) rememberLearning(state,name,args[1]);
+    return r;
+  });
+};
 /**
  * sendAPI — 把 Google callback 介面包成 Promise。多看板統一交給 boardRpc 路由；本機示範則走 MYPAD_DEMO，不會寫入真實 Drive。
  */
@@ -302,6 +310,7 @@ function pendingWork() {
     || (peerReviewUI.hasUnsaved() && '互評尚未送出')
     || (appearanceUI.hasUnsaved() && '看板外觀尚未儲存')
     || (activityScheduleUI.hasUnsaved() && '活動時間尚未儲存')
+    || (participationUI.hasUnsaved() && '學習評量尚未儲存')
     || (lotteryUI.hasUnsaved() && '抽籤名單尚未儲存')
     || ($('sectionName').value.trim() && '新欄位尚未儲存')
     || '';
@@ -1834,6 +1843,7 @@ async function submit(e) {
   // 先處理附件，再送出引用它們的貼文。失敗重試要區分原操作和使用者另一次投稿。
   e.preventDefault();
   if (state.busy || $('submitButton').disabled) return;
+  if (!guide(state,$('postBody').value.trim()||$('postTitle').value,!!state.editingPostId)) return;
   setBusy(true);
   stopCamera();
   saveDraft();
@@ -2677,7 +2687,7 @@ const wordCloudUI = setupWordCloud({
   refresh,
   handle,
 });
-const participationUI = setupParticipation({
+const participationUI = setupParticipation({ cloud:true,
   api, handle, tell,
   context: () => ({
     token: state.token, subject: state.identity?.sub, boardId, board: state.board,

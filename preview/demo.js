@@ -24,6 +24,7 @@ import sha256 from 'node-forge/lib/sha256.js';
 import { shareSnapshot } from '../src/share-data.js';
 import * as sticky from '../src/sticky-board.js';
 import * as cloud from '../src/word-cloud.js';
+import { learning } from '../src/learning.js';
 import { getParticipation } from '../src/participation.js';
 import * as lottery from '../src/lottery.js';
 const demoParams = new URLSearchParams(location.search);
@@ -718,6 +719,9 @@ window.MYPAD_DEMO = {
         core[name](board, identity, args[1], new Date().toISOString());
         return { saved: true, board: core.publicBoard(board, identity) };
       }
+      case 'learningAssessment':
+        if(args[1]?.action==='model')throw Error('離線示範不連線到模型。');
+        return learning(board,identity,args[1]);
       case 'getParticipation':
         return getParticipation(board, identity);
       case 'getLotteryState':

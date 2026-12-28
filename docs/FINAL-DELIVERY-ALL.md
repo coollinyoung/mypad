@@ -1,6 +1,14 @@
 # MyPad 四版本最終交付清單
 
-## 教師工作區 v0.2.140
+## 側欄信箱 v0.2.141
+
+[教師側欄聯絡信箱](SDD-CLOUD-TOOLS.md) · [交付清單](FINAL-DELIVERY-v0.2.141.md) · [驗收報告](releases/v0.2.141-validation.json)
+
+看板 927 項與工具 115 項自動測試通過，共 1,042 項。另完成五組 iPhone WebKit 模擬各 3 次，共 15 次。另以 Chrome 與 WebKit 檢查兩個側欄與 12 組視窗配置，共 48 次，地址均完整單行顯示且保留原 mailto 連結。以縮放後的可用視窗尺寸模擬瀏覽器縮放。已核對安裝程式內附看板與操作說明。
+
+尚待實機安裝、真人 Google 登入、真實 Drive 授權與分享、校內受管 iPad、多人共作同步、實際雲端備份還原、真實 API 與正式部署驗收。250 人真實負載及 5 秒同步未驗收通過。沿用各項測試限制。
+
+## 上一版驗收 v0.2.140
 
 [看板工具與共作白板](SDD-CLOUD-TOOLS.md) · [交付清單](FINAL-DELIVERY-v0.2.140.md) · [驗收報告](releases/v0.2.140-validation.json)
 

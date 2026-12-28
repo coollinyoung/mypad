@@ -1,4 +1,4 @@
-# MyPad 雲端版 v0.2.140（工具 0.1.72） · 文件修訂 1
+# MyPad 雲端版 v0.2.141（工具 0.1.73） · 文件修訂 1
 
 ## 畫筆與共作白板九種工具統一紫色指標
 
@@ -88,4 +88,4 @@
 
 下載後請先比對 SHA-256。離線包可在無網路時解壓與安裝，登入及使用 Google 服務需要網路。Windows 更新清單有數位簽章，安裝程式未加上 Authenticode 簽章。
 
-[研習首頁](https://coollinyoung.github.io/mypad/) · [下載與版本說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.140.md)
+[研習首頁](https://coollinyoung.github.io/mypad/) · [下載與版本說明](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141.md)

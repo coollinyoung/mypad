@@ -133,3 +133,37 @@ test('學生、協同教師及擁有者的快捷鍵符合各自權限',async t=>
   assert.ok(await p.isVisible('#toolsTeacherImport'));
   assert.equal(await p.isVisible('#toolsTeacherExport'),false);
 });
+
+test('教師首頁與設定側欄在捲軸、縮放及窄螢幕下都完整顯示聯絡信箱',async t=>{
+  const page=await preview(t,'home');
+  const email='coollinyoung@gmail.com';
+  async function verify(selector, widths) {
+    const link=page.locator(selector+' .maker-credit a');
+    await link.waitFor({state:'visible'});
+    assert.equal(await link.getAttribute('href'),'mailto:'+email);
+    for (const [width,zoom] of widths) {
+      await page.setViewportSize({width,height:620});
+      await page.evaluate(z=>{document.body.style.zoom=z},zoom);
+      await link.focus();
+      await link.scrollIntoViewIfNeeded();
+      const result=await link.evaluate((a,address)=>{
+        const range=document.createRange();
+        const node=a.lastChild;
+        const start=node.textContent.indexOf(address);
+        range.setStart(node,start);
+        range.setEnd(node,start+address.length);
+        const box=a.getBoundingClientRect();
+        const lines=[...range.getClientRects()];
+        return {rows:lines.length,contained:lines.every(r=>r.left>=box.left-1&&r.right<=box.right+1&&r.bottom<=box.bottom+1),
+          scrolls:a.scrollWidth>a.clientWidth+1};
+      },email);
+      assert.deepEqual(result,{rows:1,contained:true,scrolls:false},selector+' '+width+'px × '+zoom);
+    }
+    await page.evaluate(()=>{document.body.style.zoom='1'});
+  }
+  await verify('.home-sidebar',[[1000,1],[820,1],[375,1],[1440,1]]);
+  await page.locator('.home-tools').first().click();
+  // Reserve the space occupied by a non-overlay scrollbar even on headless Chrome.
+  await page.addStyleTag({content:'.settings-nav {scrollbar-gutter:stable} .settings-nav::-webkit-scrollbar {width:17px}'});
+  await verify('.settings-nav',[[1280,1],[1024,1.25],[820,1],[681,1],[375,1],[1440,1.5]]);
+});

@@ -1,8 +1,14 @@
-MyPad 雲端版 v0.2.140（工具 0.1.72） · 文件修訂 1
+MyPad 雲端版 v0.2.141（工具 0.1.73） · 文件修訂 1
+
+## 教師首頁與設定側欄的 Email 顯示修正
+
+教師首頁和設定側欄現在會完整顯示製作者信箱。空間不足時，信箱可在「Email:」之後另起一行，避免最後一個字母單獨換行。點選信箱仍可開啟郵件程式。
+
+請先備份，在原電腦將雲端工具更新至 v0.1.73。重開後使用原 Google 帳號核對部署 ID 與網址，下課後按「結束授課並更新」，再用原網址重新整理，確認看板為 v0.2.141。
 
 ## 教師首頁與看板工具、畫筆、共作白板及課程簡報
 
-1. 先備份。使用原 Google 帳號和原電腦的雲端工具，在「軟體更新」更新至 0.1.72，重開工具核對原部署，於下課後按「結束授課並更新」。使用原網址重新整理，在「我的看板」確認 v0.2.140。只安裝工具不會改變線上的舊看板。
+1. 先備份。使用原 Google 帳號和原電腦的雲端工具，在「軟體更新」更新至 0.1.73，重開工具核對原部署，於下課後按「結束授課並更新」。使用原網址重新整理，在「我的看板」確認 v0.2.141。只安裝工具不會改變線上的舊看板。
 
 2. 從「我的看板」選課程卡片下方的「看板工具」。在看板頁首找齒輪旁的快捷工具，小螢幕請展開「更多」。
 
@@ -57,12 +63,12 @@ MyPad 雲端版 v0.2.140（工具 0.1.72） · 文件修訂 1
 
 縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
 
-雲端工具 0.1.72 內附看板 v0.2.140。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
+雲端工具 0.1.73 內附看板 v0.2.141。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
 
 一般附件每檔上限 100 MiB，MP4、MP3 每檔上限 1 GiB。每篇貼文的附件合計最多 1 GiB，整份課程分享包的附件和看板背景合計最多 3 GiB。請依清單中的檔案大小加總，勿以壓縮後的 ZIP 大小判斷。
 
 線上更新操作　https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md
-文件修訂 1 驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.140-docs-r1-publication.json
+文件修訂 1 驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141-docs-r1-publication.json
 
 畫筆與共作白板九種工具統一紫色指標
 
@@ -72,19 +78,19 @@ MyPad 雲端版 v0.2.140（工具 0.1.72） · 文件修訂 1
 
 網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。
 
-正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.140
-Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.72/MyPad-Cloud-Installer-0.1.72-x64.exe
-完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Cloud-Offline-v0.2.140.zip
-離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Cloud-Offline-v0.2.140.zip.sha256
-教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-v0.2.140.zip
-教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-v0.2.140.zip.sha256
-離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Workshop-v0.2.140-docs-r1.zip
-教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Workshop-v0.2.140-docs-r1.zip.sha256
+正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.141
+Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.73/MyPad-Cloud-Installer-0.1.73-x64.exe
+完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141.zip
+離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141.zip.sha256
+教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-v0.2.141.zip
+教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-v0.2.141.zip.sha256
+離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Workshop-v0.2.141-docs-r1.zip
+教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Workshop-v0.2.141-docs-r1.zip.sha256
 研習網站　https://coollinyoung.github.io/mypad/
 藍色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html
 綠色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html
-雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.72/MyPad-Cloud-Workshop-HTML-docs-r1.zip
-簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.72/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
+雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.73/MyPad-Cloud-Workshop-HTML-docs-r1.zip
+簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.73/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
 操作說明　https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
 協同教師與授權　https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md
-原程式發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.140-docs-r1-publication.json
+原程式發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141-docs-r1-publication.json

@@ -1,0 +1,35 @@
+{
+  "release": "v0.2.140",
+  "edition": "雲端版",
+  "date": "2026-12-28",
+  "documentationRevision": 1,
+  "feature": "教師首頁與看板工具、畫筆、共作白板、課程簡報與教師課程移轉",
+  "tests": {
+    "cloud": 926,
+    "tool": 115
+  },
+  "passed": 1041,
+  "failed": 0,
+  "skipped": 0,
+  "summary": "看板 926 項與工具 115 項自動測試通過，合計 1,041 項。另完成五組 iPhone WebKit 模擬各 3 次，共 15 次。Chrome 測試 14 種寬度、教師及學生角色、畫筆、蓋章、復原、清除、發表共作白板與重開筆跡、簡報及完整課程 ZIP。分享與撤銷使用模擬 Drive。已核對安裝程式內附看板與操作說明。",
+  "iphoneSafari": {
+    "simulated": 15,
+    "settings": 5,
+    "physical": false
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "productionDeploymentChanged": false,
+  "installer": {
+    "installer": "806f97ca601c7c6f4c9a3f4d9526422cf9caa751b3478bf1fee3dbf583674c17",
+    "appAsar": "803386ca9146986665ee307b6b4c023deb0929005137dc7b8c40266954baa1a4",
+    "board": "0.2.140",
+    "tool": "0.1.72",
+    "bundled": true,
+    "matchedGuides": true
+  },
+  "pending": "尚待實機安裝、真人 Google 登入、真實 Drive 授權與分享、校內受管 iPad、多人共作同步、實際雲端備份還原、真實 API 與正式部署驗收。250 人真實負載及 5 秒同步未驗收通過。沿用各項測試限制。",
+  "board": "0.2.140",
+  "tool": "0.1.72"
+}

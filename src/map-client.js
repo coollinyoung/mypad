@@ -144,10 +144,10 @@ function compactActions(narrow) {
   const controls = document.querySelector('.topbar .header-view-controls');
   if (!controls) return;
   const ids = ['demoSwitch','newBoardButton','copyBoardButton','presentationButton'];
-  if (narrow) ids.unshift('teacherHomeButton');
+  if (narrow) ids.unshift('teacherHomeButton','quickWordCloud','quickLottery','quickBoardTools','quickSketch');
   const items = ids.map(id => document.getElementById(id)).filter(Boolean);
   const menu = make('div', 'map-more-menu');
-  const more = button('map-more', '⋯');
+  const more = button('map-more', '更多');
   more.setAttribute('aria-label', '更多看板操作');
   let cleanup;
   if ('showPopover' in HTMLElement.prototype) {
@@ -199,8 +199,8 @@ export function setupBoardMap() {
   const compact = window.matchMedia('(max-width: 820px)');
   let surface, panel, active, previous, pendingId, showSections, panelObserver;
   let expanded, restoreActions, offset = 0;
-  const small = window.matchMedia('(max-width: 740px)');
-  const narrow = window.matchMedia('(max-width: 440px)');
+  const small = window.matchMedia('(max-width: 1239px)');
+  const narrow = window.matchMedia('(max-width: 720px)');
   function resizeHeader() {
     restoreActions?.();
     restoreActions = small.matches || (compact.matches && (surface || window.MYPAD_DEMO))

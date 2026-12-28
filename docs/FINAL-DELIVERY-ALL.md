@@ -1,5 +1,13 @@
 # MyPad 四版本最終交付清單
 
+## 教師工作區 v0.2.140
+
+[看板工具與共作白板](SDD-CLOUD-TOOLS.md) · [交付清單](FINAL-DELIVERY-v0.2.140.md) · [驗收報告](releases/v0.2.140-validation.json)
+
+看板 926 項與工具 115 項自動測試通過，合計 1,041 項。另完成五組 iPhone WebKit 模擬各 3 次，共 15 次。Chrome 測試 14 種寬度、教師及學生角色、畫筆、蓋章、復原、清除、發表共作白板與重開筆跡、簡報及完整課程 ZIP。分享與撤銷使用模擬 Drive。已核對安裝程式內附看板與操作說明。
+
+尚待實機安裝、真人 Google 登入、真實 Drive 授權與分享、校內受管 iPad、多人共作同步、實際雲端備份還原、真實 API 與正式部署驗收。250 人真實負載及 5 秒同步未驗收通過。沿用各項測試限制。
+
 [本版 v0.2.139 下載與驗收](https://github.com/coollinyoung/mypad/blob/main/docs/FINAL-DELIVERY-v0.2.139.md)
 
 ## OpenAI 與 Gemini 生成及預覽修正

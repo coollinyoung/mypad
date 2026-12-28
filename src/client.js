@@ -1,3 +1,6 @@
+import {setupTeacherCourse} from './teacher-course-client.js';
+import {setupPresentation} from './presentation-client.js';
+import {setupCloudAccount} from './cloud-account-client.js';
 import {guide, rememberLearning} from './learning-rules.js';
 import { installLeaveGuard, postSnapshot } from "./unsaved-changes.js";
 import { vividPaper, addVividOptions, paintPaper } from './vivid-colors.js';
@@ -644,6 +647,9 @@ function resetLogin() {
   boardCopyUI.reset();
   blankBoardUI.reset();
   courseUI.reset();
+  teacherCourseUI.reset();
+  presentationUI.reset();
+  accountUI.reset();
   coTeacherUI.reset();
   classroomUI.reset();
   groupsUI.reset();
@@ -785,6 +791,9 @@ async function toggleStudentView(entry = null) {
   boardCopyUI.reset();
   blankBoardUI.reset();
   courseUI.reset();
+  teacherCourseUI.reset();
+  presentationUI.reset();
+  accountUI.reset();
   coTeacherUI.reset();
   classroomUI.reset();
   groupsUI.reset();
@@ -1057,6 +1066,11 @@ function renderDeletedBoard() {
   boardCopyUI.sync();
   blankBoardUI.sync();
   courseUI.sync();
+  syncTeacherTools();
+  if(showBoardTools && !$('quickBoardTools').hidden){
+    showBoardTools=false;
+    $('quickBoardTools').click();
+  }
   coTeacherUI.sync();
   classroomUI.sync();
   groupsUI.sync();
@@ -1114,6 +1128,11 @@ function render(force = false) {
   boardCopyUI.sync();
   blankBoardUI.sync();
   courseUI.sync();
+  syncTeacherTools();
+  if(showBoardTools && !$('quickBoardTools').hidden){
+    showBoardTools=false;
+    $('quickBoardTools').click();
+  }
   coTeacherUI.sync();
   classroomUI.sync();
   groupsUI.sync();
@@ -2476,6 +2495,9 @@ async function init() {
       boardCopyUI.reset();
       blankBoardUI.reset();
       courseUI.reset();
+      teacherCourseUI.reset();
+      presentationUI.reset();
+      accountUI.reset();
       coTeacherUI.reset();
       classroomUI.reset();
       groupsUI.reset();
@@ -2789,6 +2811,7 @@ const responseUI = setupResponses({
   store,
 });
 const homeContext = () => ({
+  boardId,
   token: state.token,
   identity: state.identity,
   board: state.board,
@@ -2804,6 +2827,16 @@ const blankBoardUI = setupBlankBoards({
     if (homeUI.active) homeUI.open();
   },
 });
+const teacherCourseUI=setupTeacherCourse({api,context:homeContext,id,store,handle,
+  onImported(){if(homeUI.active) homeUI.open();}});
+const presentationUI=setupPresentation({api,context:homeContext});
+const accountUI=setupCloudAccount({api,id,digest,context:homeContext});
+let showBoardTools=document.body.dataset.tools==='1';
+function syncTeacherTools(){
+  teacherCourseUI.sync();
+  presentationUI.sync();
+  accountUI.sync();
+}
 const courseUI = setupCourseSharing({
   api,
   id,
@@ -2883,6 +2916,23 @@ $('cloudUpdateDialog').addEventListener('close', () => $('cloudUpdateLaunch').re
 const homeUI = setupTeacherHome({
   api,
   context: () => state,
+  onTools(b) {
+    if (!state.token || !homeUI.active) return;
+    if ((b.id===boardId || (!state.board && !window.MYPAD_DEMO)) && !wordCloudUI.pendingTarget()) {
+      showBoardTools=true;
+      boardId=b.id;
+      document.body.dataset.board=boardId;
+      homeUI.reset();
+      refresh();
+      return;
+    }
+    const url=new URL(b.url);
+    url.searchParams.set('tools','1');
+    const link=document.createElement('a');
+    link.href=url.href;
+    link.target='_top';
+    link.click();
+  },
   openInPlace(targetId) {
     // Safari 限制分頁儲存時，重新導向會遺失登入。只從已授權的首頁開啟，
     // 不把 token 放進網址。伺服器仍逐次核對該課程的身分及成員資格。
@@ -2910,6 +2960,7 @@ const homeUI = setupTeacherHome({
     state.identity = identity;
     remember();
     syncAccount();
+    syncTeacherTools();
   },
   onVisibility(active) {
     state.refreshId++;
@@ -2923,6 +2974,7 @@ const homeUI = setupTeacherHome({
       tell('');
     }
     syncAccount();
+    syncTeacherTools();
   },
 });
 /**
@@ -3039,6 +3091,25 @@ const inkUI = setupWallInk(api, () => ({
   uploadImage: (asset, check) => uploadFile(api, state.token, asset, { check }),
   readImage: (postId, assetId) => attachmentBlob(api, state.token, postId, assetId)
 }),refresh);
+// 讓老師從快捷列或齒輪找到同一組畫筆與共作白板。未開放時仍需教師親自開啟。
+$('inkMenu').onclick=()=>{
+  $('functionDrawer').close();
+  if(!$('wallInkButton').hidden) $('wallInkButton').click();
+};
+$('quickSketch').onclick=$('sketchMenu').onclick=()=>{
+  if(!state.board?.isBoardOwner || state.board.studentView || homeUI.active || embedMode)return;
+  const drawer=$('functionDrawer');
+  if(state.board.settings?.sketchBoard){
+    drawer.close();
+    inkUI.openSketch();
+  }else{
+    if(!drawer.open) $('menuButton').click();
+    drawer.querySelector('[data-settings-page="features"]').click();
+    const setting=drawer.querySelector('[data-setting="sketchBoard"]');
+    setting.scrollIntoView({block:'center'});
+    setting.focus();
+  }
+};
 const boardPolling = createBoardPolling({
   run: readLatestBoard,
   enabled: () => !!state.token && !homeUI.active && !$('wordCloudDialog').open,

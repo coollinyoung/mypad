@@ -715,5 +715,5 @@ document.addEventListener('keydown',e=>{
 const sketch = setupSketch({ api, getContext, refresh, path, tools, palette, figurePicker, figureBox, inkCursor, eraseBox, intersectsInk, stampChoices: $('stamps'), icon,
  choices: $('choices'), closeTools: () => edit(false) });
 sync();
-return {update,reset,sketchCard:sketch.card,hasUnsaved:()=>dirty||sketch.hasUnsaved()};
+return {update,reset,openSketch:()=>ui.getElementById("sketchLaunch").click(),sketchCard:sketch.card,hasUnsaved:()=>dirty||sketch.hasUnsaved()};
 }

@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.139', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.140', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -511,6 +511,7 @@ function doGet(e) {
   if (q.view === 'home' && ['save','load','hostsave','hostload'].includes(q.vault))
     attrs.push('data-vault="' + q.vault + '"');
   if (['home', 'board'].includes(q.view)) attrs.push('data-view="' + q.view + '"');
+  if (q.tools === '1') attrs.push('data-tools="1"');
   if (boardId) attrs.push('data-board="' + boardId + '"');
   if (q.syncDebug === '1') attrs.push('data-sync-debug="1"');
   if (hosted && q.entry !== '1') {
@@ -766,13 +767,13 @@ function beginLogin(verifierHash, landing) {
 /**
  * beginDriveConnect：建立額外 Drive 授權流程，讓使用者選取自己的檔案。
  */
-function beginDriveConnect(token, verifierHash) {
-  return beginOAuth_(verifierHash, token);
+function beginDriveConnect(token, verifierHash, sourceId) {
+  return beginOAuth_(verifierHash, token, null, null, sourceId);
 }
 /**
  * beginOAuth_ — 為一次登入／Drive 額外授權建立短期 state、nonce 與挑戰資料，組合 Google 授權網址。完成時必須回到相同請求。
  */
-function beginOAuth_(verifierHash, driveSession, grantKind, landing) {
+function beginOAuth_(verifierHash, driveSession, grantKind, landing, sourceId) {
   // 一般登入、Drive 選檔及 Classroom 授權共用入口。追加授權要先確認現有身分，再依用途檢查教師或成員資格。
   return rpc_(() => {
     const p = authConfig_();
@@ -782,7 +783,8 @@ function beginOAuth_(verifierHash, driveSession, grantKind, landing) {
       driveIdentity = session_(driveSession);
       if (grantKind === 'classroom') MyPadCore.requireTeacher(readBoard_(), driveIdentity);
       else {
-        MyPadCore.requireMember(readBoard_(), driveIdentity);
+        if (sourceId !== undefined) teacherImportSource_(sourceId,driveIdentity);
+        else MyPadCore.requireMember(readBoard_(), driveIdentity);
         pickerSettings_();
       }
     }

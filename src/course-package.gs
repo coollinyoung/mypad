@@ -47,27 +47,38 @@ function getCourseFile(token, assetId, offset) {
  * token 必須經 session_ 驗證；瀏覽器傳入的姓名或角色不能作為授權依據。
  */
 function beginCourseImport(token, input) {
+  return startCourseImport_(token, input, false);
+}
+function beginTeacherCourseImport(token, json) {
+  return startCourseImport_(token, json, true);
+}
+// 只有伺服器入口能決定模式。私人課程與一般教材共用準備、分塊、校驗和最後發布。
+function startCourseImport_(token, raw, full) {
   // 課程清單先通過驗證，再建立暫存匯入工作。沿用工作識別才能在中斷後接著傳送原教材。
   return rpc_(() => {
-    const identity = session_(token),
-      source = readBoard_();
+    const identity = session_(token);
+    const input = full ? JSON.parse(raw) : raw;
+    const sourceId = full && input?.sourceBoardId !== undefined ? input.sourceBoardId : storageBoardId_();
+    const source = full ? teacherImportSource_(sourceId, identity) : readBoard_();
     MyPadCore.requireTeacher(source, identity);
-    const m = MyPadCore.validateCourse(input?.manifest),
+    const kind = full ? 'teacher-import' : 'course-import';
+    const m = full ? MyPadCore.validateTeacherCourse(input?.manifest) : MyPadCore.validateCourse(input?.manifest),
       op = MyPadCore.boardCopyInput({ ...input, baseVersion: 1 }),
       now = new Date().toISOString();
     // Build/validate content before creating anything in Drive.
-    const fresh = MyPadCore.buildCourseBoard(m, source, identity, op.operationId, op.title, now);
+    const fresh = full ? MyPadCore.restoreTeacherCourse(m, identity, op.title, now) : MyPadCore.buildCourseBoard(m, source, identity, op.operationId, op.title, now);
     if (JSON.stringify(fresh).length > MP.MAX_JSON - 300000)
       MyPadCore.fail('PROTOTYPE_LIMIT', '課程內容過多，請分成多個分享包。');
     return storageLock_(() => {
-      MyPadCore.requireTeacher(readBoard_(), identity);
+      if (full) teacherImportSource_(sourceId, identity);
+      else MyPadCore.requireTeacher(readBoard_(), identity);
       const p = PropertiesService.getScriptProperties(),
         key = MP_BOARD_META_PREFIX + op.operationId;
-      const signature = hash_(JSON.stringify([storageBoardId_(), identity.sub, op.title, m]));
+      const signature = hash_(JSON.stringify([sourceId, identity.sub, op.title, m]));
       let entry = JSON.parse(p.getProperty(key) || 'null');
       if (entry) {
         if (
-          entry.kind !== 'course-import' ||
+          entry.kind !== kind ||
           entry.signature !== signature ||
           entry.importer !== identity.sub
         )
@@ -82,9 +93,9 @@ function beginCourseImport(token, input) {
         const ids = storageIds_(2);
         entry = {
           id: op.operationId,
-          kind: 'course-import',
+          kind,
           importer: identity.sub,
-          sourceBoard: storageBoardId_(),
+          sourceBoard: sourceId,
           signature,
           status: 'preparing',
           dataId: ids[1],
@@ -128,12 +139,13 @@ function courseEntry_(identity, id) {
     entry = raw && JSON.parse(raw);
   if (
     !entry ||
-    entry.kind !== 'course-import' ||
+    !['course-import','teacher-import'].includes(entry.kind) ||
     entry.importer !== identity.sub ||
-    entry.sourceBoard !== storageBoardId_()
+    (entry.kind === 'course-import' && entry.sourceBoard !== storageBoardId_())
   )
     MyPadCore.fail('FORBIDDEN', '只有開始匯入的老師可以接續這個作業。');
-  MyPadCore.requireTeacher(readBoard_(), identity);
+  if (entry.kind === 'teacher-import') teacherImportSource_(entry.sourceBoard, identity);
+  else MyPadCore.requireTeacher(readBoard_(), identity);
   if (entry.status === 'deleted') MyPadCore.fail('BOARD_DELETED', '此匯入看板已刪除。');
   return entry;
 }

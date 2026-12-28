@@ -3,21 +3,25 @@
 <!-- 繁體中文註解版：這是畫面骨架，元素 id 由對應 client.js 綁定事件。
      MYPAD_* 佔位符在建置時替換；請修改來源，不要直接維護 dist 產物。 --><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><base target="_top"><title>MyPad 共學牆</title><style>/*MYPAD_STYLES*/</style></head>
 <body>
-<header class="topbar"><div class="brand">MyPad <span>讓每一個想法，都有位置。</span></div><div class="account"><div class="account-identity"><span id="accountName">正在確認登入…</span><span id="accountEmail" class="account-email" hidden></span></div><button id="demoSwitch" class="role-switch" type="button" title="切換預覽身分" hidden>切換為學生</button><button id="teacherHomeButton" class="role-switch" type="button" hidden>▦ 我的看板</button><button type="button" id="testStudentButton" class="role-switch" aria-pressed="false" aria-controls="testStudentDialog" hidden>測試學生</button><button id="studentViewButton" class="role-switch" type="button" aria-pressed="false" title="預覽學生可見的內容（唯讀）" hidden>學生檢視</button><button id="newBoardButton" class="role-switch" type="button" hidden>＋ 空白看板</button><button id="copyBoardButton" class="role-switch board-copy-launch" type="button" title="將欄位、貼文與附件複製成獨立看板" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>複製看板</span></button><button id="quickWordCloud" type="button" class="role-switch" aria-controls="wordCloudDialog" hidden>文字雲</button>
+<header class="topbar"><div class="brand">MyPad <span>讓每一個想法，都有位置。</span></div><div class="account"><div class="account-identity"><span id="accountName">正在確認登入…</span><span id="accountEmail" class="account-email" hidden></span></div><button id="demoSwitch" class="role-switch" type="button" title="切換預覽身分" hidden>切換為學生</button><button id="teacherHomeButton" class="role-switch" type="button" hidden>▦ 我的看板</button><button type="button" id="testStudentButton" class="role-switch" aria-pressed="false" aria-controls="testStudentDialog" hidden>測試學生</button><button id="studentViewButton" class="role-switch" type="button" aria-pressed="false" title="預覽學生可見的內容（唯讀）" hidden>學生檢視</button><button id="newBoardButton" class="role-switch" type="button" hidden>＋ 空白看板</button><button id="copyBoardButton" class="role-switch board-copy-launch" type="button" title="將欄位、貼文與附件複製成獨立看板" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg><span>複製看板</span></button><button id="presentationButton" class="role-switch" type="button" hidden>課程簡報</button>
+<button id="quickWordCloud" type="button" class="role-switch" aria-controls="wordCloudDialog" hidden>文字雲</button>
         <button id="quickLottery" type="button" class="role-switch" aria-controls="lotteryDialog" hidden>抽籤</button>
-        <div class="header-view-controls"><button id="fullscreenButton" class="role-switch fullscreen-launch" type="button" aria-label="全螢幕" aria-pressed="false" title="全螢幕顯示看板"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fullscreen-enter" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path class="fullscreen-exit" d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/></svg><span id="fullscreenLabel">全螢幕</span></button><button id="menuButton" class="menu-launch" type="button" aria-label="開啟功能選單" title="功能與設定" aria-controls="functionDrawer" aria-expanded="false" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.84,9.17 L21.39,10.00 L21.39,14.00 L18.84,14.83 L18.84,14.83 L20.05,17.23 L17.23,20.05 L14.83,18.84 L14.83,18.84 L14.00,21.39 L10.00,21.39 L9.17,18.84 L9.17,18.84 L6.77,20.05 L3.95,17.23 L5.16,14.83 L5.16,14.83 L2.61,14.00 L2.61,10.00 L5.16,9.17 L5.16,9.17 L3.95,6.77 L6.77,3.95 L9.17,5.16 L9.17,5.16 L10.00,2.61 L14.00,2.61 L14.83,5.16 L14.83,5.16 L17.23,3.95 L20.05,6.77 L18.84,9.17 Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div></div></header>
+        <button type="button" id="quickSketch" class="role-switch" hidden>共作白板</button><button id="quickBoardTools" class="role-switch" type="button" hidden>看板工具</button><div class="header-view-controls"><button id="fullscreenButton" class="role-switch fullscreen-launch" type="button" aria-label="全螢幕" aria-pressed="false" title="全螢幕顯示看板"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fullscreen-enter" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><path class="fullscreen-exit" d="M3 8h5V3m8 0v5h5M8 21v-5H3m18 0h-5v5"/></svg><span id="fullscreenLabel">全螢幕</span></button>
+<button id="menuButton" class="menu-launch" type="button" aria-label="開啟功能選單" title="功能與設定" aria-controls="functionDrawer" aria-expanded="false" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.84,9.17 L21.39,10.00 L21.39,14.00 L18.84,14.83 L18.84,14.83 L20.05,17.23 L17.23,20.05 L14.83,18.84 L14.83,18.84 L14.00,21.39 L10.00,21.39 L9.17,18.84 L9.17,18.84 L6.77,20.05 L3.95,17.23 L5.16,14.83 L5.16,14.83 L2.61,14.00 L2.61,10.00 L5.16,9.17 L5.16,9.17 L3.95,6.77 L6.77,3.95 L9.17,5.16 L9.17,5.16 L10.00,2.61 L14.00,2.61 L14.83,5.16 L14.83,5.16 L17.23,3.95 L20.05,6.77 L18.84,9.17 Z"/><circle cx="12" cy="12" r="3.2"/></svg></button></div></div></header>
 <section id="teacherHome" class="teacher-home-page" aria-label="我的看板首頁" hidden>
- <aside class="home-sidebar"><p class="home-eyebrow">MY WORKSPACE</p><h2 id="homeGreeting">我的看板</h2><p id="homeEmail" class="home-email"></p>
+ <aside class="home-sidebar"><p class="home-eyebrow">MY WORKSPACE</p><h2 id="homeGreeting">我的看板</h2><span id="homeLoginRole" hidden></span><p id="homeEmail" class="home-email"></p>
  <nav class="home-navigation" aria-label="我的看板分類"><button data-home-filter="all" type="button" aria-pressed="true">▦ 全部看板 <span>0</span></button><button data-home-filter="owned" type="button" aria-pressed="false">▤ 我的課程 <span>0</span></button><button data-home-filter="shared" type="button" aria-pressed="false">♧ 協同教學 <span>0</span></button><button data-home-filter="joined" type="button" aria-pressed="false">▧ 我參加的 <span>0</span></button><button data-home-filter="trash" type="button" aria-pressed="false">♲ 已刪除看板 <span>0</span></button></nav>
  <div class="home-sidebar-note"><strong>一個課程，一面共學牆。</strong><p>教材、作品與背景，保存在老師自己的 Google Drive。</p></div>
  <div class="home-account-actions">
 <button id="homePadMenu" type="button" class="secondary" hidden>看板資料</button>
+<button id="homeTeacherDrive" class="secondary" type="button" hidden>Google Drive 管理</button><button id="homeAccountLinks" class="secondary" type="button" hidden>登入帳號資訊</button>
 <button id="homeCloudUpdate" type="button" class="secondary" aria-haspopup="dialog" aria-controls="cloudUpdateDialog" hidden>軟體更新</button>
    <button id="homeDisplayName" class="secondary" type="button">更改顯示名稱</button>
    <button id="homeLogout" class="secondary" type="button">登出帳號</button>
  </div>
- <div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></aside>
- <div class="home-content"><header class="home-heading"><div><p class="home-eyebrow">每一堂課，都有自己的空間</p><h1 id="homeHeading">我的看板</h1><p class="home-subtitle">共 <strong id="homeTotal">—</strong> 個使用中的看板</p></div><button id="homeCreate" class="home-create" type="button">＋ 建立空白看板</button></header>
+ <div class="maker-credit"><span>MyPad 雲端版 v0.2.140</span><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></aside>
+ <div class="home-content"><header class="home-heading"><div><p class="home-eyebrow">每一堂課，都有自己的空間</p><h1 id="homeHeading">我的看板</h1><p class="home-subtitle">共 <strong id="homeTotal">—</strong> 個使用中的看板</p></div><div class="home-create-actions"><button id="homeJoin" class="secondary" type="button" hidden>加入看板</button>
+<button id="homeCreate" class="home-create" type="button">＋ 建立空白看板</button><button id="homeImportTeacherCourse" class="secondary" type="button" hidden>匯入教師課程 ZIP</button></div></header><section hidden id="homeDriveSetup"><div><strong>連接 Google Drive 教材</strong><p id="homeDriveSetupHint">使用登入帳號選取教材，原檔權限不變。</p></div><button id="homeDriveAuthorize" class="secondary" type="button" hidden>管理授權</button></section>
  <section class="home-join" aria-labelledby="homeJoinTitle"><div><h2 id="homeJoinTitle">加入課程</h2><p id="homeJoinHint">輸入老師提供的 6 位數字班級代碼，加入此入口的課程。</p></div><form id="homeJoinForm"><label for="homeJoinCode">班級代碼</label><div class="home-join-fields"><input id="homeJoinCode" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required autocomplete="off" placeholder="6 位數字" aria-describedby="homeJoinHint" disabled><button id="homeJoinSubmit" type="submit" disabled>加入課程</button></div></form><p id="homeJoinStatus" role="status" aria-live="polite"></p></section>
  <div class="home-toolbar"><label class="home-search"><span aria-hidden="true">⌕</span><input id="homeSearch" type="search" placeholder="搜尋課程或看板名稱" aria-label="搜尋課程看板"></label><label class="home-sort">排序<select id="homeSort" aria-label="看板排序"><option value="newest">最新建立</option><option value="title">看板名稱</option></select></label><button id="homeRefresh" class="secondary" type="button">重新整理</button></div>
  <div class="home-feedback"><p id="homeStatus" role="status" aria-live="polite"></p><button type="button" class="danger small" id="emptyBoardTrash" hidden disabled>清空回收桶</button><span id="homeResults"></span><button id="homeRetry" class="secondary" type="button" hidden>重新讀取</button></div><div id="homeGrid" class="home-grid"></div><p id="homeEmpty" class="home-empty" hidden></p></div>
@@ -73,7 +77,7 @@
 <button type="button" data-settings-page="classroom" data-teacher-page><span aria-hidden="true">♙</span>班級與資料</button>
 <button type="button" data-settings-page="account"><span aria-hidden="true">◎</span>我的帳號</button>
 <button id="drawerCloudUpdate" type="button" aria-haspopup="dialog" aria-controls="cloudUpdateDialog" hidden><span aria-hidden="true">↻</span>軟體更新</button>
-<p class="settings-nav-note">功能開關自動保存<br>看板外觀自動儲存</p><div class="maker-credit"><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></nav><div class="drawer-body" tabindex="0" aria-label="可捲動的功能面板">
+<p class="settings-nav-note">功能開關自動保存<br>看板外觀自動儲存</p><div class="maker-credit"><span>MyPad 雲端版 v0.2.140</span><span>MyPad由板橋國小 楊凱文製作</span><a href="mailto:coollinyoung@gmail.com">Email:coollinyoung@gmail.com</a></div></nav><div class="drawer-body" tabindex="0" aria-label="可捲動的功能面板">
 <div id="boardTools" class="drawer-status" hidden><span id="moderationStatus" class="review-status" role="status"></span><span id="interactionStatus" class="status"></span></div>
 <div data-settings-panel="tools"><section id="drawerBoardActions" hidden><h3>看板工具</h3><div class="drawer-action-grid">
   <button id="shareButton" type="button" hidden>
@@ -113,6 +117,11 @@
     <span id="sectionVisibilityButtonLabel">欄位顯示設定</span>
   </button>
 </div>
+<section id="teacherExtras" hidden><h3>教學與教材</h3>
+<div class="drawer-action-list"><button type="button" id="inkMenu" hidden>畫筆</button>
+<button type="button" id="sketchMenu" hidden>共作白板</button><button id="toolsTeacherExport" class="drawer-action" type="button" hidden>匯出完整教師課程 ZIP</button><button id="toolsTeacherImport" class="drawer-action" type="button" hidden>匯入教師課程 ZIP</button>
+<button id="presentationMenuButton" class="drawer-action" type="button" hidden>課程簡報與下載 QR 碼</button><button id="teacherDriveMenu" class="drawer-action" type="button" hidden>Google Drive 管理</button>
+</div></section>
 <label class="field drawer-jump">前往欄位<select id="sectionJump" aria-label="前往分類"></select></label><button id="refreshButton" class="drawer-action" type="button">↻ 重新整理看板</button>
 <h3>整理與回收</h3><div class="drawer-action-list"><button id="trashButton" type="button">我的回收區</button><button id="myBoardsButton" type="button" hidden>我的看板</button><button id="sectionArchiveButton" type="button" hidden>已刪欄位</button><button id="retryCopyButton" type="button" hidden>確認上次複製</button></div></section>
 </div><div data-settings-panel="appearance"><section id="appearanceSection" hidden><form id="appearanceForm">
@@ -217,7 +226,8 @@
 <div class="schedule-toolbar"><button type="submit" id="scheduleSave">儲存時間</button><button type="button" id="scheduleClear" class="secondary">清除時間</button></div></form>
 <p id="scheduleStatus" role="status" aria-live="polite"></p><h4>已設定的時段</h4><div id="scheduleOverview"></div>
 </section>
-</div><div data-settings-panel="classroom"><section id="ownerBar" class="drawer-owner" hidden><h3>班級與資料</h3><button type="button" id="testStudentMenu" class="drawer-action" aria-controls="testStudentDialog" hidden>測試學生名單</button><button id="groupsButton" class="drawer-action" type="button" hidden>學生分組與欄位投稿權限</button><button id="classroomButton" class="drawer-action" type="button" hidden>從 Google Classroom 匯入學生名單</button><button id="coTeachersButton" class="drawer-action" type="button" hidden>協同教師</button><div class="drawer-join"><span>班級代碼 <code id="teacherJoinCode"></code></span><button id="copyCodeButton" class="secondary small" type="button">複製代碼</button></div><button id="regenerateCodeButton" class="secondary small" type="button" aria-describedby="joinCodeHint" hidden>重新產生班級代碼</button><p id="joinCodeHint" class="drawer-hint">更換後舊代碼立即失效；已加入的學生不受影響。</p><p id="joinCodeStatus" class="drawer-setting-status" role="status" aria-live="polite"></p><div class="drawer-action-list"><button type="button" id="padMenu" hidden>看板資料</button>
+</div><div data-settings-panel="classroom"><section id="ownerBar" class="drawer-owner" hidden><h3>班級與資料</h3><button type="button" id="testStudentMenu" class="drawer-action" aria-controls="testStudentDialog" hidden>測試學生名單</button><button id="groupsButton" class="drawer-action" type="button" hidden>學生分組與欄位投稿權限</button><button id="classroomButton" class="drawer-action" type="button" hidden>從 Google Classroom 匯入學生名單</button><button id="coTeachersButton" class="drawer-action" type="button" hidden>協同教師</button><div class="drawer-join"><span>班級代碼 <code id="teacherJoinCode"></code></span><button id="copyCodeButton" class="secondary small" type="button">複製代碼</button></div><button id="regenerateCodeButton" class="secondary small" type="button" aria-describedby="joinCodeHint" hidden>重新產生班級代碼</button><p id="joinCodeHint" class="drawer-hint">更換後舊代碼立即失效；已加入的學生不受影響。</p><p id="joinCodeStatus" class="drawer-setting-status" role="status" aria-live="polite"></p><div class="drawer-action-list"><button id="teacherCourseExport" class="drawer-action" type="button" hidden>匯出完整教師課程 ZIP</button><button id="teacherCourseImport" class="drawer-action" type="button" hidden>匯入教師課程 ZIP</button>
+<button type="button" id="padMenu" hidden>看板資料</button>
                 <button id="exportButton" type="button">匯出完整文字與索引（JSON）</button><a id="driveLink" target="_blank" rel="noreferrer">開啟我的 Drive 資料夾 ↗</a></div></section>
 </div><div data-settings-panel="account"><section class="drawer-account"><h3>目前帳號</h3><div><div class="account-identity"><span id="drawerAccountName"></span><span id="drawerAccountEmail" class="account-email" hidden></span></div><button id="logoutButton" class="secondary small" type="button" hidden>登出</button></div>
               <button id="drawerDisplayName" class="secondary" type="button">更改顯示名稱</button></section>
@@ -468,4 +478,58 @@
   <span role="status" aria-atomic="true"></span>
   <button type="button" aria-label="關閉提示" hidden>×</button>
 </div>
+<dialog id="teacherCourseDialog" class="small-dialog" aria-labelledby="teacherCourseTitle">
+      <div class="dialog-heading"><h2 id="teacherCourseTitle">教師課程轉移</h2><button id="teacherCourseClose" type="button" class="secondary">關閉</button></div>
+      <div id="teacherCourseExportOptions">
+        <p>將這個看板的貼文、留言、按讚、學生名單、活動紀錄、附件及背景保存為課程 ZIP，供換機或課程交接。</p>
+        <p class="hint">僅匯出您擁有的這個看板。ZIP 含學生作品與互動資料，請交給接手授課的教師妥善保管；不包含登入授權與其他老師的課程。</p>
+        <button id="teacherCourseExportStart" type="button">產生完整課程 ZIP</button>
+      </div>
+      <div id="teacherCourseImportOptions" hidden>
+        <label class="field">1. 選擇教師課程 ZIP<input id="teacherCourseFile" type="file" accept=".zip,application/zip" /></label>
+        <p id="teacherCourseSummary" class="hint"></p>
+        <label class="field">2. 新看板名稱<input id="teacherCourseName" maxlength="120" /></label>
+        <p>匯入為您擁有的新看板，使用新網址與班級代碼。學生名單及歷程保留；協同教師管理權須重新授予。原本的其他課程不會被覆寫。</p>
+        <button id="teacherCourseImportStart" type="button" disabled>3. 確認匯入為我的看板</button>
+        <button id="teacherCourseCancelPending" type="button" class="secondary" hidden>取消未完成匯入</button>
+      </div>
+      <p class="hint">影音單檔 1 GB、其他單檔 100 MB，附件合計最多 3 GB。請使用電腦並保持視窗開啟；中斷後選回同一個 ZIP 與名稱可接續。</p>
+      <p id="teacherCourseStatus" role="status" aria-live="polite"></p>
+      <a id="teacherCourseDownload" class="share-download" hidden>下載完整課程 ZIP</a>
+      <a id="teacherCourseOpen" class="share-download" target="_top" hidden>開啟匯入的課程</a>
+    </dialog>
+<dialog id="presentationDialog" class="small-dialog presentation-dialog" aria-labelledby="presentationTitle">
+      <div class="dialog-heading"><h2 id="presentationTitle">課程簡報 · 帶著走</h2><button id="presentationClose" class="secondary" type="button">關閉</button></div>
+      <p>把上課內容整理成可編輯 PowerPoint 與 PDF，讓學員掃碼下載。</p>
+      <fieldset><legend>選擇要匯出的欄位</legend><div id="presentationSections" class="presentation-sections"></div></fieldset>
+      <div class="presentation-options">
+        <label><input id="presentationParticipants" type="checkbox" /> 包含協同教師與學員已發布的作品</label>
+        <label><input id="presentationNames" type="checkbox" /> 包含作者姓名</label>
+        <label><input id="presentationComments" type="checkbox" /> 包含未刪除的留言</label>
+        <label><input id="presentationLinkImages" type="checkbox" checked /> 包含可取得的連結封面（最多 12 個）</label>
+        <label>簡報配色 <select id="presentationTheme"><option value="green">墨綠 · 米金</option><option value="blue">霧藍 · 光白</option></select></label>
+      </div>
+      <p class="hint">預設只匯出看板擁有者已發布的教材。影片與網站保留連結；附件提供原檔下載。PDF 的文字以影像保存。</p>
+
+<button id="presentationGenerate" type="button">產生簡報與教材 ZIP</button>
+<p id="presentationStatus" role="status"></p>
+<img id="presentationPreview" alt="簡報封面預覽" hidden>
+<section id="presentationLocal" hidden>
+<div id="presentationDownloads" class="presentation-actions"></div>
+<h3>讓學員掃碼下載</h3>
+<p>請先檢查上方檔案與附件中的個資。分享後，任何持有連結的人都可下載這份教材 ZIP，直到您停止分享。原始看板的存取權不變。若學校限制公開分享，請使用上方下載。</p>
+<label><input id="presentationConsent" type="checkbox"> 同意在部署者的 Drive 建立並公開分享這份 ZIP。</label>
+<button type="button" id="presentationPublish" disabled>建立下載 QR 碼</button>
+</section>
+<section id="presentationResult" hidden><img id="presentationQR" alt="課程簡報下載 QR 碼">
+<label class="field">下載網址<input id="presentationURL" readonly></label>
+<div class="presentation-actions"><button id="presentationCopy" type="button" class="secondary">複製網址</button><a id="presentationOpen" class="share-download" target="_blank" rel="noopener noreferrer">開啟下載頁</a></div></section>
+<h3>分享紀錄</h3><div id="presentationHistory"></div></dialog>
+<dialog id="cloudAccountDialog" class="small-dialog" aria-labelledby="cloudAccountTitle">
+<div class="dialog-heading"><h2 id="cloudAccountTitle"></h2><button type="button" id="cloudAccountClose" class="secondary">關閉</button></div>
+<p id="cloudAccountName"></p><p id="cloudAccountStatus" role="status"></p>
+<a id="cloudDriveConnect" class="share-download" target="_blank" rel="noopener noreferrer" hidden>授權我的 Google Drive</a>
+<button type="button" id="cloudDriveCheck" hidden>重新檢查授權</button>
+<button type="button" id="cloudDriveDisconnect" class="secondary" hidden>中斷本次 Drive 連線</button>
+</dialog>
 <script>/*MYPAD_CLIENT*/</script></body></html>

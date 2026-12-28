@@ -1,0 +1,22 @@
+{
+  "appVersion": "0.2.140",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "教師首頁與看板工具、畫筆、共作白板及課程簡報",
+  "cloudInstallerVersion": "0.1.72",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.72-validation.json",
+  "validationReport": "releases/v0.2.140-validation.json",
+  "automatedTests": {
+    "passed": 926,
+    "failed": 0,
+    "executedAt": "2026-12-28T12:08:48.321Z",
+    "googleServices": "mocked"
+  }
+}

@@ -25,6 +25,7 @@ export function setupTeacherHome({
   photos = {},
   deletion: sharedDeletion,
   onVisibility,
+  onTools,
   openInPlace,
   onIdentity,
   onCreate,
@@ -258,6 +259,14 @@ export function setupTeacherHome({
             : '',
         ),
       );
+      if (onTools && b.canManage && !b.deleted) {
+        const tools=node('button','secondary home-tools','看板工具');
+        const run=generation;
+        tools.type='button';
+        tools.setAttribute('aria-label',b.title+' · 看板工具');
+        tools.onclick=()=>{if(active && authorized && run===generation) onTools(b);};
+        actions.append(tools);
+      }
       if (b.canManage) deletion.decorate(actions, b);
       card.append(actions);
       $('homeGrid').append(card);

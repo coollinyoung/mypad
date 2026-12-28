@@ -102,6 +102,7 @@ const code =
   (await readFile(path.join(root, 'src/storage.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/course-package.gs'), 'utf8')) +
+  '\n' + (await readFile(path.join(root, 'src/teacher-tools.gs'), 'utf8')) +
   '\n' +
   (await readFile(path.join(root, 'src/installer.gs'), 'utf8'));
 await writeFile(path.join(out, 'Code.gs'), code);
@@ -154,7 +155,7 @@ await writeFile(
   path.join(out, 'build-info.json'),
   JSON.stringify(
     {
-      version: '0.2.139',
+      version: '0.2.140',
       edition: 'zh-TW-annotated',
       capacity250Verified: false, // 整體效能與 250 個真實帳號尚未驗收。
       wordCloud250VirtualPersistenceVerified: true,

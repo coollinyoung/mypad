@@ -24,6 +24,8 @@ export { boardCopyInput, cloneTeachingBoard, createBlankTeachingBoard } from './
 export * from './co-teachers.js';
 
 export * from './course-package.js';
+export * from './teacher-course.js';
+export { cloudPresentation } from './cloud-presentation.js';
 
 export * from './classroom.js';
 
@@ -31,3 +33,4 @@ export * from './groups.js';
 
 export * from './peer-review.js';
 export { previewURL, hasPreviewLink, postPreviewLinks, parseLinkMetadata } from './link-preview.js';
+export * from './teacher-transfer.js';

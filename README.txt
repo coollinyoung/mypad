@@ -1,4 +1,19 @@
-MyPad 雲端版 v0.2.139（工具 0.1.71） · 文件修訂 1
+MyPad 雲端版 v0.2.140（工具 0.1.72） · 文件修訂 1
+
+## 教師首頁與看板工具、畫筆、共作白板及課程簡報
+
+1. 先備份。使用原 Google 帳號和原電腦的雲端工具，在「軟體更新」更新至 0.1.72，重開工具核對原部署，於下課後按「結束授課並更新」。使用原網址重新整理，在「我的看板」確認 v0.2.140。只安裝工具不會改變線上的舊看板。
+
+2. 從「我的看板」選課程卡片下方的「看板工具」。在看板頁首找齒輪旁的快捷工具，小螢幕請展開「更多」。
+
+3. 按「畫筆」可直接在牆上標記、蓋章、復原或清除筆跡。若要全班或小組一起畫，由看板擁有者按「共作白板」，第一次先啟用對應的功能開關，再按「共作白板」，選擇欄位、範圍和標題，按「收回並發文」。學生從該貼文加入，仍依分組和投稿權限操作。共作白板與便利貼白板是兩種工具。
+
+4. 在看板工具可從「Google Drive 管理」連接本次登入帳號的選檔授權。若尚未設定 Google Picker，先請部署者完成設定。教師可依權限使用文字雲、抽籤、AI 助教、學生參與統計與課程資料等功能。學生檢視、協同教學與擁有者可用項目不同。
+
+5. 課程擁有者可選「課程簡報」，勾選可見欄位和配色後產生 PPTX、PDF 與教材 ZIP。學生作品、姓名、留言預設不選。檢查個資後另行勾選同意，才能把該 ZIP 放在部署者的 Drive，產生可分享的下載 QR 碼。任何持有連結的人都能下載，到分享紀錄可停止分享。學校限制公開分享時可改用私人下載。
+
+6. 完整教師課程 ZIP 含學生名單、作品及歷程，僅供教師交接，請妥善保管。由擁有者匯出，在「我的看板」選「匯入教師課程 ZIP」，確認新名稱。完成後另建看板，原課程不變，協同教師須重新授權。原有一般分享包與備份功能保留。
+
 
 ## OpenAI 與 Gemini 生成及預覽修正
 
@@ -42,12 +57,12 @@ MyPad 雲端版 v0.2.139（工具 0.1.71） · 文件修訂 1
 
 縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
 
-雲端工具 0.1.71 內附看板 v0.2.139。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
+雲端工具 0.1.72 內附看板 v0.2.140。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
 
 一般附件每檔上限 100 MiB，MP4、MP3 每檔上限 1 GiB。每篇貼文的附件合計最多 1 GiB，整份課程分享包的附件和看板背景合計最多 3 GiB。請依清單中的檔案大小加總，勿以壓縮後的 ZIP 大小判斷。
 
 線上更新操作　https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md
-文件修訂 1 驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.139-docs-r1-publication.json
+文件修訂 1 驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.140-docs-r1-publication.json
 
 畫筆與共作白板九種工具統一紫色指標
 
@@ -57,19 +72,19 @@ MyPad 雲端版 v0.2.139（工具 0.1.71） · 文件修訂 1
 
 網頁只備份單板 MyPad/Pad。整機由啟動程式或雲端工具操作，保留 MyPad/Server、612-MyPad-YYYYMMDD-1 及舊備份。雲端版保存於部署者 Drive，以原生資料夾另存，整機匯入保留原部署。
 
-正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.139
-Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.71/MyPad-Cloud-Installer-0.1.71-x64.exe
-完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.139/MyPad-Cloud-Offline-v0.2.139.zip
-離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.139/MyPad-Cloud-Offline-v0.2.139.zip.sha256
-教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.139/MyPad-v0.2.139.zip
-教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.139/MyPad-v0.2.139.zip.sha256
-離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.139/MyPad-Workshop-v0.2.139-docs-r1.zip
-教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.139/MyPad-Workshop-v0.2.139-docs-r1.zip.sha256
+正式版　https://github.com/coollinyoung/mypad/releases/tag/v0.2.140
+Windows 安裝程式　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.72/MyPad-Cloud-Installer-0.1.72-x64.exe
+完整離線部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Cloud-Offline-v0.2.140.zip
+離線包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Cloud-Offline-v0.2.140.zip.sha256
+教師部署包　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-v0.2.140.zip
+教師包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-v0.2.140.zip.sha256
+離線教學包　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Workshop-v0.2.140-docs-r1.zip
+教學包 SHA-256　https://github.com/coollinyoung/mypad/releases/download/v0.2.140/MyPad-Workshop-v0.2.140-docs-r1.zip.sha256
 研習網站　https://coollinyoung.github.io/mypad/
 藍色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-blue.html
 綠色簡報　https://coollinyoung.github.io/mypad/workshop/MyPad-workshop-green.html
-雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.71/MyPad-Cloud-Workshop-HTML-docs-r1.zip
-簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.71/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
+雙配色 HTML 下載　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.72/MyPad-Cloud-Workshop-HTML-docs-r1.zip
+簡報 SHA-256　https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.72/MyPad-Cloud-Workshop-HTML-docs-r1.zip.sha256
 操作說明　https://github.com/coollinyoung/mypad/blob/main/docs/TEACHER-GUIDE.md
 協同教師與授權　https://github.com/coollinyoung/mypad/blob/main/docs/CO-TEACHING-DRIVE.md
-原程式發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.139-docs-r1-publication.json
+原程式發布驗收　https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.140-docs-r1-publication.json

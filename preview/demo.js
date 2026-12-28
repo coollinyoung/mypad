@@ -1,3 +1,6 @@
+import {teacherSnapshot,restoreTeacherCourse} from '../src/teacher-transfer.js';
+import {validateTeacherCourse} from '../src/teacher-course.js';
+import {cloudPresentation} from '../src/cloud-presentation.js';
 /**
  * 【繁體中文註解版】本機示範資料與模擬 RPC
  * 攔截前端 API 呼叫，用虛構身分與記憶體看板展示互動。
@@ -189,6 +192,7 @@ const demoBoardId = /^[a-f0-9]{64}$/.test(demoParams.get('board') || '')
   ? demoParams.get('board')
   : '';
 document.body.dataset.board = demoBoardId;
+if (demoParams.get('tools') === '1') document.body.dataset.tools = '1';
 document.body.dataset.view = demoParams.get('view') || '';
 {
   const home = new URL(location.href);
@@ -339,6 +343,18 @@ window.MYPAD_DEMO = {
         persistDemoBoards();
         return { saved: true, summary: result.summary, roster: classroomRoster(board, identity) };
       }
+      case 'teacherDriveStatus': return {enabled:false,connected:false};
+      case 'listPresentations': return [];
+      case 'beginPresentation': throw Error('示範模式只提供本機下載，正式部署後才能開放 Drive 分享。');
+      case 'preparePresentation': return cloudPresentation(board,identity,args[1]);
+      case 'exportTeacherCourse': return teacherSnapshot(board,identity);
+      case 'getTeacherCourseFile':
+        if (!core.isOwner(board,identity) || args[1]!==board.version) throw Error('課程已變更。');
+        return this.dispatch('getCourseFile',[args[0],args[2],args[3]]);
+      case 'cancelTeacherCourseImport':
+        core.requireTeacher(board,identity);
+        courseJobs.delete(args[1]);
+        return {cancelled:true};
       case 'exportCourse':
         return JSON.stringify(courseSnapshot(board, identity));
       case 'getCourseFile': {
@@ -353,10 +369,11 @@ window.MYPAD_DEMO = {
           base64: btoa(atob(data).slice(offset, offset + CHUNK_BYTES)),
         };
       }
+      case 'beginTeacherCourseImport':
       case 'beginCourseImport': {
         core.requireTeacher(board, identity);
-        const input = args[1],
-          m = validateCourse(input.manifest),
+        const full = name==='beginTeacherCourseImport', input = full ? JSON.parse(args[1]) : args[1],
+          m = full ? validateTeacherCourse(input.manifest) : validateCourse(input.manifest),
           old = demoBoards.get(input.operationId);
         if (old)
           return {
@@ -370,7 +387,7 @@ window.MYPAD_DEMO = {
           };
         if (!courseJobs.has(input.operationId))
           courseJobs.set(input.operationId, {
-            board: buildCourseBoard(
+            board: full ? restoreTeacherCourse(m,identity,input.title,new Date().toISOString()) : buildCourseBoard(
               m,
               board,
               identity,

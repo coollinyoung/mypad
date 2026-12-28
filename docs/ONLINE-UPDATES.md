@@ -1,5 +1,11 @@
 # 雲端程式線上更新
 
+## OpenAI 與 Gemini 生成及預覽修正
+
+在「看板工具 → AI 共用金鑰」選擇服務並套用金鑰。「已設定」只代表本分頁已暫存金鑰。開啟「AI 助教 → 生成貼文」，先試一篇不含個資的題目，按「生成並預覽」，核對後再發布。
+
+展開「指定模型」，留白使用預設值。OpenAI 改用 gpt-6.1-terra，Gemini 使用 gemini-4-hydrogen。若專案無權使用，請改選可用型號。費率依模型而異。失敗會保留題目，請依提示核對權限、額度或服務狀態後再手動重試。
+
 ## 畫筆、步驟與蓋章後，背景維持滿版
 
 在內容較少的看板開啟「畫筆」，畫第一筆、放置步驟編號或蓋章時，背景會持續覆蓋整個視窗。按「復原」「重做」或「完成」後，底部也不會露出底色。
@@ -36,18 +42,18 @@
 
 縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
 
-## 雲端 v0.2.138 · Windows 工具 0.1.70 · 文件修訂 1
+## 雲端 v0.2.139 · Windows 工具 0.1.71 · 文件修訂 1
 
-雲端工具 0.1.70 內附看板 v0.2.138。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
+雲端工具 0.1.71 內附看板 v0.2.139。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
 
 授課教師在「我的看板」或「功能與設定」選「軟體更新」→「開啟工具並檢查更新」。若沒有開啟，請在原 Windows 電腦手動開啟 MyPad 雲端工具。
 
-1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.70](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.70/MyPad-Cloud-Installer-0.1.70-x64.exe)。
+1. **先檢查 Windows 工具。** 0.1.5 以上可從「軟體更新」按「檢查更新」。如有新版，按「下載更新」，待工具核對簽章、大小及 SHA-256，下課後再按「結束授課並更新」。0.1.4 或更早版本請使用原 Windows 帳號[覆蓋安裝工具 0.1.71](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.71/MyPad-Cloud-Installer-0.1.71-x64.exe)。
 2. **重開工具，再查原看板。** 使用原 Google 帳號，核對原專案、部署 ID、/exec 網址及正式看板的實際版本。安裝工具不會自動更新 Google 部署。
 3. **決定是否套用。** 以通過簽章驗證的更新清單為準。看板同版免部署，只有原看板較舊時才下載並驗證，於下課後按「結束授課並更新」。版本較新、無法讀取、網址不符或驗證失敗時請停止，勿降版、建立新部署或重跑首次設定。
 4. **確認更新結果。** 按「開啟看板」，從原網址確認課程與附件仍在，再檢查一次更新。若工具和看板都已達清單版本，無須重複操作。
 
-[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.70 說明](releases/cloud-installer-v0.1.70-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.138-docs-r1-publication.json)
+[看板更新清單](https://coollinyoung.github.io/mypad/updates/stable.json) · [工具更新清單](https://coollinyoung.github.io/mypad/updates/tool-stable.json) · [工具 0.1.71 說明](releases/cloud-installer-v0.1.71-acceptance.md) · [本次公開驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.139-docs-r1-publication.json)
 
 ## 登入等待、舊工作與下載
 

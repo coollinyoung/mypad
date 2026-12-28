@@ -173,8 +173,8 @@ const aiSlide = {
   "title": "用 AI 建立欄位與貼文",
   "lead": "選「欄位與貼文」、「只建欄位」或「只寫貼文」",
   "type": "split",
-  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>開啟 AI 助教</h3><p>在「設定」→「看板工具」開啟助教，匯入不含個資的「欄位與貼文範例」</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>預覽與編輯</h3><p>按「預覽貼文」，試改新欄名或移動貼文，核對各欄篇數</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>確認發布</h3><p>同名可見欄位會沿用。只建空欄時按「確認建立」</p></div></div></div><img data-tutorial-asset=\"ai-preview.png\" alt=\"AI 助教預覽新欄位與貼文歸屬\" style=\"display:block;width:100%;height:100%;max-height:390px;object-fit:contain\">",
-  "notes": "只提供不含個資的課堂題目給 ChatGPT 或 Gemini，再把結果匯入 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。",
+  "body": "<div><div class=\"instruction\"><span class=\"step-no\">1</span><div><h3>開啟 AI 助教</h3><p><a href='../MyPad-AI-Lesson.html' data-lesson>實作課例「校園裡，哪裡最涼快？」</a>。套用 AI 共用金鑰後，選「欄位與貼文」</p></div></div><div class=\"instruction\"><span class=\"step-no\">2</span><div><h3>預覽與編輯</h3><p>填 3 欄、共 6 篇，按「生成並預覽」。沒有金鑰可匯入課例 JSON，按「預覽貼文」</p></div></div><div class=\"instruction\"><span class=\"step-no\">3</span><div><h3>確認發布</h3><p>每欄核對兩篇，改好第一題，再按「確認發布」。同名可見欄位會沿用。</p></div></div></div><img data-tutorial-asset=\"ai-preview.png\" alt=\"AI 助教預覽三個新欄位，每欄兩篇任務\" style=\"display:block;width:100%;height:100%;max-height:390px;object-fit:contain\">",
+  "notes": "開啟「AI 課例」示範五年級自然課。用虛構內容比較樹下與操場的氣溫，沒有金鑰時匯入課例 JSON。直接生成需自備模型 API 金鑰，可能產生費用。請勿輸入學生個資。外部串接預設先送審，看板金鑰限七天，可隨時撤銷，請勿貼入 AI 對話。",
   "sources": [
     [
       "助教操作與 API 教學",

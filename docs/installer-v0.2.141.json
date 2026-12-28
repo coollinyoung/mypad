@@ -8,15 +8,16 @@
   "setupFormatVersion": "0.2.69",
   "fullLiveAcceptanceComplete": false,
   "existingPCPSDeploymentChanged": false,
-  "releaseScope": "教師首頁與設定側欄的 Email 顯示修正",
-  "cloudInstallerVersion": "0.1.73",
-  "documentationRevision": 1,
-  "toolValidationReport": "releases/cloud-installer-v0.1.73-validation.json",
+  "releaseScope": "移除「工作與版本復原」，保留教師備份匯入",
+  "cloudInstallerVersion": "0.1.74",
+  "documentationRevision": 2,
+  "toolValidationReport": "releases/cloud-installer-v0.1.74-validation.json",
   "validationReport": "releases/v0.2.141-validation.json",
   "automatedTests": {
     "passed": 927,
     "failed": 0,
-    "executedAt": "2026-12-28T12:59:03.225Z",
+    "executedAt": "2026-12-28T13:31:16.544596+00:00",
     "googleServices": "mocked"
-  }
+  },
+  "installerTests": 121
 }

@@ -26,7 +26,7 @@ class Vault {
     const job=await this.get(key);
     if(!job)return null;
     const info={};
-    for(const field of ['id','mode','phase','account','title','scriptId','deploymentId','webUrl','bundleVersion','oldVersion','newVersion','receiptName','error','warning','startedAt','completedAt'])info[field]=job[field];
+    for(const field of ['id','mode','phase','account','title','scriptId','deploymentId','webUrl','bundleVersion','oldVersion','newVersion','receiptName','projectRequested','error','warning','startedAt','completedAt'])info[field]=job[field];
     this.summaries.set(key,{revision,info});
     return info;
   }

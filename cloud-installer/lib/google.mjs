@@ -18,7 +18,7 @@ export class Google {
     const token = await this.token();
     let response;
     try { response = await this.fetcher(url,{method,cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','Cache-Control':'no-cache'},...(body ? {body:JSON.stringify(body)} : {}),signal:AbortSignal.timeout(45000)}); }
-    catch { throw Error('連線中斷，操作結果尚未確認。請按「繼續」，工具會先核對雲端狀態，不會直接重建專案。'); }
+    catch { throw Error('連線中斷，操作結果尚未確認。請回到原安裝頁接續，或在「軟體更新」檢查更新。請勿重建專案。'); }
     let data; try { data=await response.json(); } catch { if(!response.ok)throw new GoogleError(response.status);throw Error('Google 回應格式不完整，請稍後繼續。'); }
     if (!response.ok) throw new GoogleError(response.status,data.error?.status);
     return data;

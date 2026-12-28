@@ -14,7 +14,7 @@ async function matchingUpdates(vault,account,target){
   return jobs;
 }
 const unfinished=j=>!['complete','rolled-back'].includes(j.phase);
-const conflict='原部署與工作紀錄不符。已停止更新，保留原看板及備份。請先核對「工作與版本復原」。';
+const conflict='原部署與工作紀錄不符。已停止更新，保留原看板及備份。請在「首次安裝／更換看板」確認原專案和部署，再檢查更新。';
 
 // 本機紀錄可能比已發布版本落後。依部署設定、實際內容摘要與已知工作交叉核對，不能只看版號就結案。
 async function reconcileUpdates({vault,account,target,deployment,files,model,google,bundle}){
@@ -38,7 +38,7 @@ async function reconcileUpdates({vault,account,target,deployment,files,model,goo
        model.cloudVersion(job.desired)!==job.bundleVersion)throw Error(conflict);
     candidates.push({job,published});
   }
-  if(pending.length-candidates.length>1)throw Error('原看板有多筆未完成工作，請到「工作與版本復原」核對後再更新。');
+  if(pending.length-candidates.length>1)throw Error('原看板有多筆未完成的更新，已停止以保護原部署。請聯絡管理員核對原專案。');
   if(!candidates.length)return 0;
   const hash=model.digest(files);
   // 不僅比較版號。驗證本次發布的實際檔案、後續成功工作的指紋或已驗證的內附／下載程式。

@@ -1,12 +1,12 @@
 /** 畫面僅接收去除機密後的工作摘要；所有 API 與憑證留在主程序。 */
 const $=id=>document.getElementById(id),escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let state,selectedProject='',localBusy=false,polling=false,currentJob=null;
-const phases={'create-project':'建立專案','prepare-bootstrap':'準備安裝程式','private-deploy':'建立私人安裝入口','google-settings':'需要首次 Google 設定','upload-settings':'上傳加密安裝設定',authorize:'開啟 Google 授權','awaiting-google':'等待 Google 授權及保存回條',finalize:'準備正式版本','publish-install':'發布正式看板',upload:'上傳並核對程式',version:'建立版本',publish:'更新原部署',complete:'已完成','rolled-back':'已復原'};
+let state,selectedProject='',localBusy=false,polling=false,updatePhase='';
+const phases={'create-project':'建立專案','prepare-bootstrap':'準備安裝程式','private-deploy':'建立私人安裝入口','google-settings':'需要首次 Google 設定','upload-settings':'上傳加密安裝設定',authorize:'開啟 Google 授權','awaiting-google':'等待 Google 授權及保存回條',finalize:'準備正式版本','publish-install':'發布正式看板',upload:'上傳並核對程式',version:'建立版本',publish:'更新原部署',complete:'已完成'};
 const waits={
  login:['等待 Google 登入','請在瀏覽器選擇帳號。若選錯帳號或已關閉分頁，請取消後重試。最多等待 2 分鐘。'],
  projects:['正在載入專案'],deployments:['正在讀取看板'],selectTarget:['正在確認原看板'],
  checkOnline:['正在檢查更新'],downloadOnline:['正在下載並驗證更新'],
- receipt:['正在核對 Google 安裝回條','您可暫停等待，稍後到「工作與版本復原」繼續核對。']
+ receipt:['正在核對 Google 安裝回條','您可暫停等待，稍後到「首次安裝／更換看板」繼續核對。']
 };
 let waiting='',stopping=false,receiptWatch=null;
 function showWait(key){
@@ -37,7 +37,7 @@ async function cancelWait(){
 $('cancelOperation').onclick=cancelWait;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&waiting){e.preventDefault();void cancelWait();}});
 function notice(text,success=false){$('notice').textContent=text;$('notice').hidden=!text;$('notice').className=success?'success':'';}
-function tab(name){for(const p of document.querySelectorAll('.page'))p.hidden=p.id!==name;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.tab===name);$('pageTitle').textContent=name==='updates'?'更新，照您的步調。':'把時間，留給教學。';$('pageEyebrow').textContent=name==='updates'?'READY WHEN YOU ARE':'READY FOR YOUR CLASS';$('pageDescription').textContent=name==='updates'?'原網址、登入設定、課程與附件繼續保留。':'您的課程與作品，保存在自己的 Google 帳號。';}
+function tab(name){window.scrollTo?.(0,0);for(const p of document.querySelectorAll('.page'))p.hidden=p.id!==name;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.tab===name);$('pageTitle').textContent=name==='updates'?'更新，照您的步調。':'把時間，留給教學。';$('pageEyebrow').textContent=name==='updates'?'READY WHEN YOU ARE':'READY FOR YOUR CLASS';$('pageDescription').textContent=name==='updates'?'原網址、登入設定、課程與附件繼續保留。':'您的課程與作品，保存在自己的 Google 帳號。';}
 function disableActions(busy){
  for(const b of document.querySelectorAll('button')){
    if(b.id==='cancelOperation')b.disabled=stopping;
@@ -50,22 +50,24 @@ async function act(fn){
  if(localBusy||polling)return;
  localBusy=true;disableActions(true);notice('');
  try{await fn();}catch(e){notice(e.message);}
- finally{localBusy=false;disableActions(false);await refresh();}
+ finally{localBusy=false;updatePhase='';disableActions(false);await refresh();}
 }
 async function refresh(){try{state=await call('state');render();}catch(e){notice(e.message);}}
-// 安裝時為專案名稱附加工作碼，只在同一專案的安裝紀錄能核對時省略。
-function targetDisplayName(target,jobs){
- const title=target?.title||'';
- if(!target?.scriptId)return title;
- const install=jobs.find(j=>j.mode==='install'&&j.scriptId===target.scriptId&&j.title===title&&/^[a-f0-9]{32}$/.test(j.id));
- if(!install)return title;
- const suffix=' · '+install.id.slice(0,8);
- return title.endsWith(suffix)?title.slice(0,-suffix.length):title;
-}
-function jobHTML(j){
- if(j.phase==='archived')return `<article class="card job"><span class="job-tag">已封存 · v${escape(j.version)}</span><h3>${escape(j.title)}</h3><p>原看板已套用後續版本，這筆舊工作不需接續。原加密備份已保留。</p></article>`;
- const done=j.phase==='complete',canResume=!['complete','rolled-back','google-settings'].includes(j.phase);
- return `<article class="card job" data-job="${escape(j.id)}"><span class="job-tag">${j.mode==='install'?'NEW INSTALLATION':'UPDATE & RECOVERY'} · ${escape(j.version)}</span><h3>${escape(j.title)}</h3><span class="phase">${escape(phases[j.phase]||j.phase)}</span>${j.error?`<p class="error">${escape(j.error)}</p>`:''}${j.warning?`<p role="status">${escape(j.warning)}</p>`:''}${j.webUrl?`<p class="url">${escape(j.webUrl)}</p>`:''}${j.phase==='google-settings'?`<p>已自動建立私人專案與部署網址。請在 Google 建立此看板的 <strong>網頁應用程式 OAuth 用戶端</strong>，將上方完整網址加入「已授權的重新導向 URI」，下載 JSON 並匯入。</p><p class="muted">這個步驟每個新看板系統只做一次。Google 品牌、使用對象與基本登入範圍 openid、userinfo.email、userinfo.profile 需依 Google 指示完成。Drive 選檔與 Classroom 可於安裝完成後選配。</p><div class="actions"><button data-job-action="copyUrl" class="secondary">複製重新導向 URI</button><button data-link="cloud" class="secondary">開啟 Google 用戶端 ↗</button><button data-job-action="importWeb" class="primary">匯入網頁 OAuth JSON</button></div>`:''}${j.phase==='awaiting-google'?'<p>請在 Google 開啟的私人安裝頁完成本人授權。工具每隔數秒自動核對回條，成功後接續發布，無須回貼執行紀錄。</p>':''}${done?`<p>${j.mode==='update'?'新版程式已核對，原部署網址與設定沿用。':'已收到資料保存回條，並核對正式部署完成。'}<br>可開啟看板登入，開始教學。</p><p class="muted">開啟 MyPad 專用瀏覽器視窗，首次請登入原教師 Google 帳號。之後依登入有效期沿用，不必手動複製網址。</p>`:''}<div class="actions">${canResume?'<button data-job-action="resume" class="primary">繼續／重新核對</button>':''}${j.phase==='awaiting-google'?'<button data-job-action="authorizeAgain" class="secondary">重新開啟 Google 授權頁 ↗</button>':''}${j.scriptId?'<button data-job-action="editor" class="text-button">開啟原專案 ↗</button>':''}${done?'<button data-job-action="openJob" class="primary">開啟 MyPad ↗</button><button data-job-action="copyUrl" class="secondary">複製看板網址</button>':''}${j.mode==='update'&&j.phase!=='rolled-back'?'<button data-job-action="rollback" class="secondary">復原更新前版本</button>':''}</div></article>`;
+// 只在首次安裝頁提供當前安裝所需的授權和核對操作。
+function installHTML(j){
+ if(j?.mode!=='install'||['complete','archived','rolled-back'].includes(j.phase))return '';
+ const settings=j.phase==='google-settings',authorizing=j.phase==='awaiting-google';
+ return `<article class="card job" data-job="${escape(j.id)}">
+  <h3>${escape(j.title)}</h3><span class="phase">${escape(phases[j.phase]||j.phase)}</span>
+  ${j.error?`<p class="error">${escape(j.error)}</p>`:''}
+  ${j.webUrl?`<p class="url">${escape(j.webUrl)}</p>`:''}
+  ${settings?`<p>已自動建立私人專案與部署網址。請在 Google 建立此看板的 <strong>網頁應用程式 OAuth 用戶端</strong>，將上方完整網址加入「已授權的重新導向 URI」，下載 JSON 並匯入。</p><p class="muted">這個步驟每個新看板系統只做一次。Google 品牌、使用對象與基本登入範圍 openid、userinfo.email、userinfo.profile 需依 Google 指示完成。Drive 選檔與 Classroom 可於安裝完成後選配。</p><div class="actions"><button data-job-action="copyUrl" class="secondary">複製重新導向 URI</button><button data-link="cloud" class="secondary">開啟 Google 用戶端 ↗</button><button data-job-action="importWeb" class="primary">匯入網頁 OAuth JSON</button></div>`:''}
+  ${authorizing?'<p>請在 Google 私人安裝頁完成本人授權。工具會自動核對回條，成功後接續發布。</p>':''}
+  <div class="actions">
+   ${settings?'':'<button data-job-action="resume" class="primary">繼續／重新核對</button>'}
+   ${authorizing?'<button data-job-action="authorizeAgain" class="secondary">重新開啟 Google 授權頁 ↗</button>':''}
+   ${j.scriptId?'<button data-job-action="editor" class="text-button">開啟原專案 ↗</button>':''}
+  </div></article>`;
 }
 function render(){
  // 顯示時區分原看板、已備妥及最新可用版本。若有未完成工作，仍要依工作階段決定是否接續。
@@ -84,7 +86,7 @@ function render(){
  $('account').innerHTML=state.account?`<strong>${escape(state.account.name)}</strong><br>${escape(state.account.email)}<br><button id="logout" class="text-button">中斷本機登入</button>`:'尚未連接 Google';
  $('login').textContent=state.account?'重新連接／切換帳號 ↗':'連接 Google 帳號 ↗';
  $('clientStatus').textContent=state.clientConfigured?'已匯入電腦版用戶端：'+state.clientProject:'尚未匯入電腦版 OAuth JSON。';
- const targetName=targetDisplayName(state.target,state.jobs);
+ const targetName=state.targetName||state.target?.title||'';
  $('quickTarget').hidden=!state.target;$('targetTitle').textContent=targetName;$('targetUrl').textContent=state.target?.webUrl||'';
  $('vaultTarget').hidden=$('homeTarget').hidden=!state.target;$('homeTargetTitle').textContent=targetName;$('homeTargetUrl').textContent=state.target?.webUrl||'';
  $('chooseTarget').hidden=!!state.target;$('targetDetails').hidden=!state.target;
@@ -97,10 +99,8 @@ function render(){
  $('checkOnline').className=verified?'secondary':'primary';
  const activeStep=download||hasNew?1:ready?2:current?3:0;
  ['stepCheck','stepDownload','stepApply','stepOpen'].forEach((id,i)=>{$(id).classList.toggle('active',i===activeStep);if(i===activeStep)$(id).setAttribute('aria-current','step');else $(id).removeAttribute('aria-current');});
- $('jobs').innerHTML=state.jobs.length?state.jobs.map(jobHTML).join(''):'<article class="card"><p>尚無此帳號的安裝或更新工作。</p></article>';
- currentJob=state.targetPending||state.jobs.find(j=>j.phase!=='archived'&&(!state.target||(j.scriptId===state.target.scriptId&&(!j.webUrl||j.webUrl===state.target.webUrl))));
- $('currentJob').innerHTML=currentJob?currentJob.phase==='complete'?'<details><summary>最近一次更新紀錄</summary>'+jobHTML(currentJob)+'</details>':jobHTML(currentJob):'';
- const setupJob=state.jobs.find(j=>j.mode==='install'&&!['complete','rolled-back'].includes(j.phase));$('setupJob').innerHTML=setupJob?jobHTML(setupJob):'';
+ $('setupJob').innerHTML=installHTML(state.pendingInstall);
+ if(updatePhase)$('onlineStatus').textContent=updatePhase+'…';
  const busy=localBusy||state.busy||polling;
  disableActions(busy);
  $('create').disabled=busy||!state.account;$('loadProjects').disabled=busy||!state.account;$('update').disabled=busy||!state.account||!$('deployment').value;
@@ -110,7 +110,7 @@ document.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
  if(b.dataset.tab){tab(b.dataset.tab);return;}
  if(b.dataset.link){void act(()=>call('link',b.dataset.link));return;}
- if(b.dataset.jobAction){const id=b.closest('[data-job]').dataset.job;void act(async()=>{if(['resume','authorizeAgain'].includes(b.dataset.jobAction))receiptWatch=null;const result=await call(b.dataset.jobAction,id);if(result?.warning)notice(result.warning);else if(b.dataset.jobAction==='copyUrl')notice('網址已複製。',true);});return;}
+ if(b.dataset.jobAction){const id=b.closest('[data-job]').dataset.job;void act(async()=>{if(['resume','authorizeAgain'].includes(b.dataset.jobAction))receiptWatch=null;const result=await call(b.dataset.jobAction,id);if(result?.phase==='complete')installComplete(result);else if(result?.warning)notice(result.warning);else if(b.dataset.jobAction==='copyUrl')notice('網址已複製。',true);});return;}
  if(b.id==='logout')void act(async()=>{await call('logout');$('project').innerHTML='<option value="">請先載入專案</option>';$('deployment').innerHTML='<option value="">選擇專案後自動載入</option>';selectedProject='';});
 });
 // 電子郵件交給系統預設程式，不透過主程式讀取或寄送信件。
@@ -126,27 +126,36 @@ for(const [key,intent] of Object.entries({padSave:'save',padLoad:'load',hostSave
 for(const id of ['openTarget','openHomeTarget'])$(id).onclick=()=>act(()=>call('openTarget'));
 for(const id of ['copyTarget','copyHomeTarget'])$(id).onclick=()=>act(async()=>{await call('copyTarget');notice('原看板網址已複製。',true);});
 $('updateFolder').onclick=()=>act(()=>call('updateFolder'));
-$('create').onclick=()=>act(async()=>{await call('create',$('title').value);});
+function installComplete(result){
+ tab('home');
+ notice(result.warning||'安裝完成，已記住看板網址。您可在「教學空間」開啟看板或匯入備份。',!result.warning);
+}
+$('create').onclick=()=>act(async()=>{const result=await call('create',$('title').value);if(result?.phase==='complete')installComplete(result);});
 $('loadProjects').onclick=()=>act(async()=>{const projects=await call('projects');$('project').innerHTML='<option value="">選擇要更新的 MyPad 專案</option>'+projects.map(p=>`<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');notice('已載入 '+projects.length+' 個 Apps Script 專案。選擇後會先確認是否為 MyPad。',true);});
 async function loadDeployments(value){selectedProject=value;const list=await call('deployments',value);$('deployment').innerHTML='<option value="">選擇原本使用的 /exec 部署</option>'+list.map(d=>`<option value="${escape(d.id)}">版本 ${d.version} · ${escape(d.description||d.id.slice(-12))}</option>`).join('');if(list.length===1)$('deployment').value=list[0].id;}
 $('project').onchange=()=>act(()=>loadDeployments($('project').value));
 $('lookup').onclick=()=>act(()=>loadDeployments($('projectUrl').value));
 $('deployment').onchange=()=>render();
 $('update').onclick=()=>act(async()=>{await call('selectTarget',{scriptId:selectedProject,deploymentId:$('deployment').value});tab('updates');notice('已記住原看板。請按「檢查更新」。',true);});
-window.myPadCloud.onProgress(j=>{const i=state?.jobs.findIndex(x=>x.id===j.id);if(i>=0)state.jobs[i]=j;else if(state)state.jobs.unshift(j);if(state)render();});
+window.myPadCloud.onProgress(j=>{
+ if(!state)return;
+ if(j.mode==='install')state.pendingInstall=j.phase==='complete'?null:j;
+ if(j.mode==='update')updatePhase=j.phase==='complete'||j.error?'':phases[j.phase]||'';
+ render();
+});
 window.myPadCloud.onDownload?.(progress=>{if(state){state.downloadProgress=progress;render();}});
 // 僅在等待 Google 的私人授權階段讀取回條，不輪詢或修改使用中的課程資料。
 setInterval(async()=>{
  if(localBusy||polling||!state?.account)return;
- const job=state.jobs.find(j=>j.phase==='awaiting-google'&&!j.error);
- if(!job)return;
+ const job=state.pendingInstall;
+ if(job?.phase!=='awaiting-google'||job.error)return;
  if(receiptWatch?.id!==job.id)receiptWatch={id:job.id,until:Date.now()+120000,paused:false};
  if(receiptWatch.paused)return;
  if(Date.now()>=receiptWatch.until){
-   receiptWatch.paused=true;notice('已暫停等待 Google 回條。完成授權後，請到「工作與版本復原」按「繼續／重新核對」。');return;
+   receiptWatch.paused=true;notice('已暫停等待 Google 回條。完成授權後，請到「首次安裝／更換看板」按「繼續／重新核對」。');return;
  }
  polling=true;
- try{render();await call('resume',job.id);}
+ try{render();const result=await call('resume',job.id);if(result?.phase==='complete')installComplete(result);}
  catch(e){receiptWatch.paused=true;notice(e.message);}
  finally{polling=false;disableActions(false);await refresh();}
 },5000);

@@ -1,6 +1,12 @@
-# MyPad 雲端版 v0.2.141（工具 0.1.73） · 文件修訂 1
+# MyPad 雲端版 v0.2.141（工具 0.1.74） · 文件修訂 2
 
-## 側欄信箱 v0.2.141
+## Windows 工具 v0.1.74
+
+[測試與限制](releases/cloud-installer-v0.1.74-acceptance.md) · [公開下載與更新紀錄](releases/v0.2.141-docs-r2-publication.json)
+
+這次只更新 Windows 雲端安裝工具。原看板已是 v0.2.141 時，請直接開啟原網址，不必重新部署。工具不再提供「工作與版本復原」。 真人 Google 備份還原另列補測。
+
+## 前次看板驗收 v0.2.141（工具 v0.1.73）
 
 [教師側欄聯絡信箱](SDD-CLOUD-TOOLS.md) · [交付清單](FINAL-DELIVERY-v0.2.141.md) · [驗收報告](releases/v0.2.141-validation.json)
 
@@ -1131,7 +1137,7 @@ Windows 安裝程式 MyPad-Cloud-Installer-0.1.20-x64.exe 共 127595560 bytes，
 
 選錯帳號、關閉 Google 分頁或登入沒有回應時，回到工具按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，未完成時保留原帳號與看板設定。登入、檢查或下載期間可直接按右上角 ×。若已送出雲端部署變更，請選「保留進度並關閉」，下次先檢查更新。
 
-若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
+若更新中斷，先核對原帳號與看板，到「軟體更新」按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
 
 [安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.19/MyPad-Cloud-Installer-0.1.19-x64.exe) · [教師部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-v0.2.88.zip) · [完整離線包](https://github.com/coollinyoung/mypad/releases/download/v0.2.88/MyPad-Workshop-v0.2.88-docs-r4.zip) · [更新實測](https://github.com/coollinyoung/mypad/blob/main/docs/releases/cloud-installer-v0.1.19-acceptance.md)
 

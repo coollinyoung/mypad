@@ -1,0 +1,36 @@
+{
+  "release": "cloud-installer-v0.1.74",
+  "edition": "Windows 雲端安裝與更新工具",
+  "date": "2026-12-28",
+  "documentationRevision": 2,
+  "feature": "移除「工作與版本復原」，保留教師備份匯入",
+  "tests": {
+    "cloud": 927,
+    "tool": 121
+  },
+  "passed": 1048,
+  "failed": 0,
+  "skipped": 0,
+  "summary": "看板 927 項和工具 121 項自動測試通過，共 1,048 項。另完成 5 組 iPhone WebKit 模擬各 3 次。解開 Windows x64 安裝程式，核對工具版號、內附說明與看板原始檔，並以 Chrome 在三種視窗尺寸驗證封裝內介面。",
+  "iphoneSafari": {
+    "simulated": 15,
+    "settings": 5,
+    "physical": false
+  },
+  "preserveOriginal": true,
+  "productionClassroomTest": false,
+  "studentCrossDevice": false,
+  "productionDeploymentChanged": false,
+  "installer": {
+    "installer": "16ee7d29d8a8ef84c6aeb132bf2eb426e6ffea65b4dfe4b2ffa7201f774c760b",
+    "appAsar": "9739b1ae4b7a56b3282d07f25ab5995dc8e95758b32de7dd357c9bd9f60907c9",
+    "board": "0.2.141",
+    "tool": "0.1.74",
+    "bundled": true,
+    "matchedGuides": true
+  },
+  "boardBundleSHA256": "2ccde9d5482e91f7bc39bdf84063c29fe2b5f003cadef5dc51bfb35c233f0f78",
+  "pending": "真人 Google 登入、雲端備份與還原、實機覆蓋安裝、Drive 授權和分享、受管 iPad、跨機同步、實際 AI API、250 人負載及 5 秒同步均未列為通過。未改動學校正式部署。",
+  "board": "0.2.141",
+  "tool": "0.1.74"
+}

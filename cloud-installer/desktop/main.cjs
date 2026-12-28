@@ -57,7 +57,7 @@ async function inspectTarget(target,reconcile=false){
 }
 async function targetPending(target){
   const jobs=(await matchingUpdates(vault,requireAccount(),target)).filter(unfinished);
-  if(jobs.length>1)throw Error('原看板有多筆未完成工作，請到「工作與版本復原」核對後再更新。');
+  if(jobs.length>1)throw Error('原看板有多筆未完成的更新，已停止以保護原部署。請聯絡管理員核對原專案。');
   return jobs[0]||null;
 }
 // 接續舊工作時使用該工作原先核對的版本，避免新下載改變進行中的安裝。
@@ -79,27 +79,45 @@ async function runJob(job){
   if(job.phase==='complete')try{inspection={scriptId:job.scriptId,deploymentId:job.deploymentId,title:job.title,webUrl:job.webUrl,version:job.bundleVersion,checkedAt:job.completedAt||new Date().toISOString()};await vault.put(targetKey(),inspection);}catch{result.warning=(result.warning||'')+' 雲端部署已完成，但無法記住本機捷徑。請保留原看板網址並檢查磁碟空間。';}
   return result;
 }
-async function getJob(id){
+// 本機仍保留加密紀錄供更新時核對。畫面只接收當前安裝與原部署待接續狀態。
+async function activity(target){
+  let latest=null,targetName=target?.title||'';
+  const active=[];
+  if(session?.account)for(const key of await vault.list()){
+    const j=await vault.jobInfo(key);
+    if(j?.account?.sub!==session.account.sub||j.id!==key)continue;
+    if(j.mode==='install'){
+      // 更新另一個看板不應中斷首次安裝。只以同一教師最近一次安裝判定進度。
+      if(!latest||(j.startedAt||'')>(latest.startedAt||''))latest=j;
+      // 只去掉工具為相同專案加入的識別碼，不更動教師自訂的標題。
+      const suffix=' · '+key.slice(0,8);
+      if(target?.scriptId&&target.scriptId===j.scriptId&&j.title===target.title&&target.title?.endsWith(suffix))
+        targetName=target.title.slice(0,-suffix.length);
+    }else if(j.mode==='update'&&target&&j.scriptId===target.scriptId&&j.deploymentId===target.deploymentId&&unfinished(j)){
+      active.push(j);
+    }
+  }
+  // 已確定未建立專案的舊錯誤不再列出。若 Google 可能已收到請求，保留原編號以防重建。
+  const failedBeforeCreate=latest?.phase==='create-project'&&!latest.projectRequested&&latest.error;
+  const pendingInstall=latest&&unfinished(latest)&&!failedBeforeCreate
+    ?model.publicJob(latest):null;
+  return {targetName,pendingInstall,targetPending:active.length===1?{id:active[0].id}:null};
+}
+async function getInstallation(id){
   if(typeof id!=='string'||!/^[a-f0-9]{32}$/.test(id))throw Error('無效的工作編號。');
+  const account=requireAccount();
+  const {pendingInstall}=await activity(null);
+  if(pendingInstall?.id!==id)throw Error('找不到此帳號進行中的首次安裝。');
   const job=await vault.get(id);
-  if(!job||job.account.sub!==requireAccount().sub)throw Error('找不到此帳號的安裝工作。');
+  if(!job||job.account?.sub!==account.sub||job.id!==id||job.mode!=='install'||!unfinished(job))
+    throw Error('安裝進度已變更，請重新核對。');
   return job;
 }
 function notify(job){if(win&&!win.isDestroyed())win.webContents.send('cloud:progress',job);}
 async function state(){
   const target=session?.account?await vault.get(targetKey()):null;
-  const jobs=[],active=[];
-  if(session?.account)for(const key of [...await vault.list(),...await vault.archived()]){
-    const j=await vault.jobInfo(key);
-    if(j?.account?.sub!==session.account.sub)continue;
-    const archived=key.startsWith('archived-');
-    const summary=model.publicJob(j);
-    if(archived)Object.assign(summary,{phase:'archived',error:'',warning:''});
-    jobs.push(summary);
-    if(!archived&&target&&j.mode==='update'&&j.scriptId===target.scriptId&&j.deploymentId===target.deploymentId&&unfinished(j))active.push(summary);
-  }
-  const pending=active.length===1?active[0]:null;
-  return {version:app.getVersion(),cloudVersion:bundle.version,available:available?{version:available.manifest.version,newer:available.newer}:null,toolUpdate:toolAvailable?{version:toolAvailable.manifest.version,newer:toolAvailable.newer,ready:!!toolReady}:null,toolNotice,afterToolUpdate,inspection,targetPending:pending,updateNotice,downloadProgress,clientConfigured:!!client,clientProject:client?.project_id || '',account:session?.account || null,target,jobs:jobs.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)),busy:engine?.busy || authBusy};
+  const progress=await activity(target);
+  return {version:app.getVersion(),cloudVersion:bundle.version,available:available?{version:available.manifest.version,newer:available.newer}:null,toolUpdate:toolAvailable?{version:toolAvailable.manifest.version,newer:toolAvailable.newer,ready:!!toolReady}:null,toolNotice,afterToolUpdate,inspection,...progress,updateNotice,downloadProgress,clientConfigured:!!client,clientProject:client?.project_id || '',account:session?.account || null,target,busy:engine?.busy || authBusy};
 }
 const actions={
   // 僅允許固定聯絡信箱，不讓 renderer 傳入任意外部網址。
@@ -148,7 +166,6 @@ const actions={
   async projects(){requireAccount();return(await google.projects()).map(p=>({id:p.id,name:p.name}));},
   async deployments(value){const sid=model.scriptId(value);await engine.owned(sid,requireAccount());return(await google.deployments(sid)).filter(d=>d.deploymentConfig.versionNumber&&d.entryPoints?.some(p=>p.entryPointType==='WEB_APP')).map(d=>({id:d.deploymentId,version:d.deploymentConfig.versionNumber,url:model.entry(d).url,description:d.deploymentConfig.description || ''}));},
   async create(title){engine.bundle=bundle;const job=await engine.newInstall(requireAccount(),title);return runJob(job);},
-  async update(value){engine.bundle=bundle;const job=await engine.newUpdate(requireAccount(),model.scriptId(value.scriptId),String(value.deploymentId));return runJob(job);},
   async selectTarget(value){
     const target=await inspectTarget({scriptId:model.scriptId(value.scriptId),deploymentId:String(value.deploymentId)});
     operations.commit();
@@ -174,7 +191,9 @@ const actions={
     if(model.compareVersions(inspection.version,bundle.version)>=0)return{alreadyCurrent:true};
     if(pending)throw Error('上次工作已結束，請再按「檢查更新」確認下一版。');
     await closeBoards();
-    return actions.update(target);
+    engine.bundle=bundle;
+    const job=await engine.newUpdate(requireAccount(),target.scriptId,target.deploymentId);
+    return runJob(job);
   },
   async installToolUpdate(){
     // 升級 Windows 工具不應建立新看板。交給外部更新程序前要核對快取檔並保留目前的本機設定。
@@ -195,13 +214,11 @@ const actions={
   async updateFolder(){const directory=path.join(app.getPath('userData'),'tool-updates');await fs.mkdir(directory,{recursive:true});const error=await shell.openPath(directory);if(error)throw Error('無法開啟更新下載資料夾。');},
   async openTarget(intent){const target=await vault.get(targetKey());if(!target)throw Error('請先選擇原看板。');const url=new URL(target.webUrl);if(['save','load','hostsave','hostload'].includes(intent)){url.searchParams.delete('board');url.searchParams.set('view','home');url.searchParams.set('vault',intent)}await open(url.href);},
   async copyTarget(){const target=await vault.get(targetKey());if(!target)throw Error('請先選擇原看板。');clipboard.writeText(target.webUrl);},
-  async resume(id){return runJob(await getJob(id));},
-  async importWeb(id){const job=await getJob(id);await selectJobBundle(job);if(engine.busy)throw Error('請等待目前操作完成。');const web=await readJsonFile('web');if(!web)return model.publicJob(job);await engine.configure(job,web);return runJob(job);},
-  async authorizeAgain(id){const job=await getJob(id);if(job.phase!=='awaiting-google'||!job.bootstrapKey)throw Error('目前不需開啟 Google 安裝授權。');await open(job.webUrl+'#'+job.bootstrapKey);job.error='';await engine.save(job);return model.publicJob(job);},
-  async rollback(id){const job=await getJob(id);const answer=await dialog.showMessageBox(win,{type:'question',buttons:['取消','復原原版本'],defaultId:0,cancelId:0,title:'復原 MyPad 程式版本',message:'將此工作還原到更新前的程式版本。',detail:'原看板網址、登入設定與課程資料保持不變。若雲端有其他修改，工具會停止以避免覆寫。'});if(answer.response===1){await engine.rollback(job,requireAccount());inspection=null;}return state();},
-  async openJob(id){return engine.openCompleted(await getJob(id));},
-  async editor(id){const job=await getJob(id);await open('https://script.google.com/home/projects/'+job.scriptId+'/edit');},
-  async copyUrl(id){const job=await getJob(id);if(job.webUrl)clipboard.writeText(job.webUrl);},
+  async resume(id){return runJob(await getInstallation(id));},
+  async importWeb(id){const job=await getInstallation(id);await selectJobBundle(job);if(engine.busy)throw Error('請等待目前操作完成。');const web=await readJsonFile('web');if(!web)return model.publicJob(job);await engine.configure(job,web);return runJob(job);},
+  async authorizeAgain(id){const job=await getInstallation(id);if(job.phase!=='awaiting-google'||!job.bootstrapKey)throw Error('目前不需開啟 Google 安裝授權。');await open(job.webUrl+'#'+job.bootstrapKey);job.error='';await engine.save(job);return model.publicJob(job);},
+  async editor(id){const job=await getInstallation(id);await open('https://script.google.com/home/projects/'+job.scriptId+'/edit');},
+  async copyUrl(id){const job=await getInstallation(id);if(job.webUrl)clipboard.writeText(job.webUrl);},
   async link(name){if(name==='guide'){const file=app.isPackaged?path.join(process.resourcesPath,'使用說明.html'):path.join(__dirname,'../GUIDE.html');const result=await shell.openPath(file);if(result)throw Error('無法開啟說明文件，請以瀏覽器開啟安裝目錄 resources 內的「使用說明.html」。');return;}if(!links[name])throw Error('未知說明頁面。');await open(links[name]);},
 };
 function createWindow(){

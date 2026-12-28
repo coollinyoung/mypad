@@ -33,7 +33,7 @@ export function manifest(files) {
 }
 export function identify(files) {
   // 私人安裝頁尚未建立登入屬性與 Drive 資料；不能被一般更新提前替換成正式程式。
-  if (files.some(f => f.type === 'SERVER_JS' && /MYPAD_DESKTOP_INSTALL_META|function completeMyPadCloudInstall\(/.test(f.source))) throw Error('此專案仍在首次安裝階段。請從「工作與版本復原」接續原安裝，完成後才能更新。');
+  if (files.some(f => f.type === 'SERVER_JS' && /MYPAD_DESKTOP_INSTALL_META|function completeMyPadCloudInstall\(/.test(f.source))) throw Error('此專案仍在首次安裝階段。請從「首次安裝／更換看板」接續原安裝，完成後才能更新。');
   const code = files.filter(f => f.type === 'SERVER_JS' && /function initializeMyPad\(/.test(f.source) && /function setupMyPadFromWizard_\(/.test(f.source));
   if (code.length !== 1) throw Error('無法辨識為完整 MyPad 專案；停止更新以保留原程式。');
   const html = files.filter(f => f.type === 'HTML' && /^index$/i.test(f.name));

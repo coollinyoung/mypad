@@ -27,7 +27,7 @@ test('A refused window close blocks the handoff',async()=>{
 test('Board, resume and tool updates only close windows after confirmation and revalidation',()=>{
   const main=read('desktop/main.cjs');
   assert.equal(main.match(/await closeBoards\(\)/g).length,3);
-  assert.match(main,/更新原雲端看板[\s\S]*?answer.response!==1[\s\S]*?targetPending\(target\)[\s\S]*?await closeBoards\(\);\s*return runJob\(active\)[\s\S]*?alreadyCurrent:true[\s\S]*?await closeBoards\(\);\s*return actions.update/);
+  assert.match(main,/更新原雲端看板[\s\S]*?answer.response!==1[\s\S]*?targetPending\(target\)[\s\S]*?await closeBoards\(\);\s*return runJob\(active\)[\s\S]*?alreadyCurrent:true[\s\S]*?await closeBoards\(\);\s*engine.bundle=bundle;[\s\S]*?await engine.newUpdate/);
   assert.match(main,/更新 Windows 雲端工具[\s\S]*?answer.response!==1[\s\S]*?verifyCached[\s\S]*?await closeBoards\(\);\s*await launchToolUpdate/);
 });
 test('Offline board history lists consecutive releases since 0.2.84 and tool numbers',()=>{

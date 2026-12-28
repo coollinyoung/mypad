@@ -95,12 +95,24 @@ test('尚未完成的私人安裝不能走一般更新，原初始化入口與�
  await assert.rejects(h.engine.newUpdate(owner,sid,did),/首次安裝階段/);
  assert.equal(digest(h.api.files),before);assert.deepEqual(h.api.dep,deployment);assert.equal(h.api.calls.length,0);assert.equal(h.saved.size,0);
 });
-test('切回原版本並還原編輯器，但不回溯課程資料',async()=>{const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await h.engine.run(job,owner);h.api.driveData.posts.push({text:'更新後的新作品'});await h.engine.rollback(job,owner);assert.equal(job.phase,'rolled-back');assert.equal(h.api.dep.deploymentConfig.versionNumber,1);assert.equal(digest(h.api.files),digest(original));assert.equal(h.api.driveData.posts.length,2);});
-test('其他帳號不能接續、更新或復原教師工作',async()=>{const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await assert.rejects(h.engine.run(job,{...owner,sub:'student'}),/原教師/);await assert.rejects(h.engine.rollback(job,{...owner,sub:'student'}),/原老師/);h.api.metadata.owners[0].me=false;await assert.rejects(h.engine.newUpdate(owner,sid,did),/擁有者/);assert.equal(h.api.calls.length,0);});
+test('移除版本回退能力，保留更新前加密備份及更新後的作品',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await h.engine.run(job,owner);
+ h.api.driveData.posts.push({text:'更新後的新作品'});
+ assert.equal(typeof h.engine.rollback,'undefined');assert.equal(job.phase,'complete');
+ assert.equal(h.api.dep.deploymentConfig.versionNumber,job.newVersion);
+ assert.equal(digest(h.saved.get(job.id).original),digest(original));assert.equal(h.api.driveData.posts.length,2);
+});
+test('其他帳號不能接續或更新教師工作',async()=>{const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await assert.rejects(h.engine.run(job,{...owner,sub:'student'}),/原教師/);h.api.metadata.owners[0].me=false;await assert.rejects(h.engine.newUpdate(owner,sid,did),/擁有者/);assert.equal(h.api.calls.length,0);});
 test('未發布草稿與其他人同時修改，會停止而非覆寫',async()=>{const h=harness();h.api.files[0].source+='draft';await assert.rejects(h.engine.newUpdate(owner,sid,did),/尚未發布/);h.api.files=structuredClone(original);const job=await h.engine.newUpdate(owner,sid,did);h.api.files[0].source+='concurrent';await assert.rejects(h.engine.run(job,owner),/其他視窗/);assert.equal(h.api.calls.length,0);});
 test('上傳後斷線重試不重複寫入；部署仍指向原版直到驗證完成',async()=>{const h=harness(),job=await h.engine.newUpdate(owner,sid,did),put=h.api.putContent.bind(h.api);let once=true;h.api.putContent=async(...a)=>{await put(...a);if(once){once=false;throw Error('network lost');}};await assert.rejects(h.engine.run(job,owner),/network lost/);assert.equal(h.api.dep.deploymentConfig.versionNumber,1);await h.engine.run(job,owner);assert.equal(job.phase,'complete');assert.equal(h.api.calls.filter(c=>c[0]==='put').length,1);});
 test('版本與發布回應丟失後，重試先核對既有結果',async()=>{const h=harness(),job=await h.engine.newUpdate(owner,sid,did),version=h.api.createVersion.bind(h.api),update=h.api.updateDeployment.bind(h.api);let once=true;h.api.createVersion=async(...a)=>{const r=await version(...a);if(once){once=false;throw Error('lost version');}return r;};await assert.rejects(h.engine.run(job,owner),/lost version/);let twice=true;h.api.updateDeployment=async(...a)=>{const r=await update(...a);if(twice){twice=false;throw Error('lost deployment');}return r;};await assert.rejects(h.engine.run(job,owner),/lost deployment/);await h.engine.run(job,owner);assert.equal(job.phase,'complete');assert.equal(h.api.calls.filter(c=>c[0]==='version').length,1);assert.equal(h.api.calls.filter(c=>c[0]==='update-deployment').length,1);});
-test('復原時遇到其他人修改，不覆蓋新版本或新草稿',async()=>{const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await h.engine.run(job,owner);h.api.files[0].source+='new-work';await assert.rejects(h.engine.rollback(job,owner),/其他修改/);assert.equal(h.api.dep.deploymentConfig.versionNumber,job.newVersion);});
+test('即使保留舊工作，仍拒絕用較舊的程式包降版',async()=>{
+ const h=harness(),job=await h.engine.newUpdate(owner,sid,did);await h.engine.run(job,owner);
+ h.api.files[0].source+='new-work';const before=digest(h.api.files);
+ h.engine.bundle={...bundle,version:'0.2.1'};
+ await assert.rejects(h.engine.newUpdate(owner,sid,did),/版本較新/);
+ assert.equal(h.api.dep.deploymentConfig.versionNumber,job.newVersion);assert.equal(digest(h.api.files),before);
+});
 test('Google 部署 GET 延遲會自動重讀，直到新版與權限確認；不重送部署更新',async()=>{
  const h=harness(),job=await h.engine.newUpdate(owner,sid,did),old=structuredClone(h.api.dep),get=h.api.deployment.bind(h.api);let stale=0,waits=0;
  h.engine.wait=async()=>{waits++;};h.api.deployment=async()=>h.api.dep.deploymentConfig.versionNumber!==1&&stale++<3?structuredClone(old):get();

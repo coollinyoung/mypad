@@ -26,7 +26,7 @@ test('重查畫面不反覆解密課程備份，工作改變會重新取得摘�
 test('登入和網路等待可切換頁面、取消或按 Esc，失敗後按鈕會恢復',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const $=id=>win.document.getElementById(id),tick=()=>new Promise(r=>setImmediate(r));
- const state={clientConfigured:true,account:{email:'owner@example.test'},target:{webUrl:'https://script.google.com/macros/s/TEST/exec'},jobs:[],cloudVersion:'0.2.82',version:'0.1.13'};
+ const state={clientConfigured:true,account:{email:'owner@example.test'},target:{webUrl:'https://script.google.com/macros/s/TEST/exec'},cloudVersion:'0.2.82',version:'0.1.13'};
  let stop,count=0;
  win.myPadCloud={invoke:async action=>{
   if(action==='state')return{ok:true,value:structuredClone(state)};
@@ -50,7 +50,7 @@ test('登入和網路等待可切換頁面、取消或按 Esc，失敗後按鈕�
 test('背景核對回條逾時即停止輪詢，手動繼續才恢復',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const tick=()=>new Promise(r=>setImmediate(r));let timer,now=0,calls=0;
- const state={clientConfigured:true,account:{email:'owner@example.test'},jobs:[{id:'a',mode:'install',phase:'awaiting-google'}]};
+ const state={clientConfigured:true,account:{email:'owner@example.test'},pendingInstall:{id:'a',mode:'install',phase:'awaiting-google'}};
  win.myPadCloud={invoke:async action=>{if(action==='resume')calls++;return{ok:true,value:state};},onProgress:()=>{}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:f=>{timer=f;},Date:{now:()=>now}});
  await tick();await timer();assert.equal(calls,1);
@@ -70,17 +70,19 @@ test('舊工作封存保留加密檔原始內容，拒絕變更中的工作與�
  assert.deepEqual(await reopened.get('archived-'+id),job);
  await assert.rejects(reopened.archiveUpdate(job),/變更/);
 });
-test('工具及看板已更新時，封存工作僅列於歷史，首頁不要求接續或復原',async t=>{
+test('工具及看板已更新時，不顯示歷史紀錄、復原或舊的安裝錯誤',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const target={scriptId:'s',deploymentId:'d',version:'0.2.82',title:'原看板'};
  const job={...target,id:'1',mode:'update',phase:'archived',version:'0.2.79'};
- const state={version:'0.1.12',toolUpdate:{version:'0.1.11',newer:false},cloudVersion:'0.2.82',account:{email:'teacher@example.test'},target,inspection:target,jobs:[job],targetPending:null};
+ const state={version:'0.1.12',toolUpdate:{version:'0.1.11',newer:false},cloudVersion:'0.2.82',account:{email:'teacher@example.test'},target,inspection:target,jobs:[job,{...job,phase:'complete'},{...job,mode:'install',phase:'create-project',error:'舊的 Google 拒絕操作'}],targetPending:null};
  win.myPadCloud={invoke:async()=>({ok:true,value:state}),onProgress:()=>{}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});
  await new Promise(resolve=>setImmediate(resolve));
  const $=id=>win.document.getElementById(id);
- assert.match($('jobs').textContent,/已封存/);assert.equal($('jobs').querySelector('button'),null);
- assert.equal($('currentJob').textContent,'');assert.match($('updateSummary').textContent,/最新版本/);
+ assert.deepEqual(Array.from(win.document.querySelectorAll('nav button'),b=>b.dataset.tab),['home','updates','manage','setup']);
+ assert.equal(win.document.querySelector('#jobs,#currentJob,#history,[data-tab="history"],[data-job-action="rollback"]'),null);
+ assert.doesNotMatch(win.document.body.textContent,/舊的 Google 拒絕操作|版本復原|最近一次更新紀錄|復原更新前版本|已封存/);
+ assert.match($('updateSummary').textContent,/最新版本/);
  assert.doesNotMatch($('toolVersionStatus').textContent,/0\.1\.11/);
  assert.equal($('quickUpdate').hidden,true);assert.equal($('openTarget').hidden,false);assert.equal($('stepOpen').getAttribute('aria-current'),'step');
 });
@@ -113,7 +115,7 @@ test('私人安裝頁呼叫真正 MyPad 安裝函式：資料夾、設定與回�
 test('實際 HTML 畫面：一次性設定、帳號隔離、記住一鍵更新及工作狀態',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const $=id=>win.document.getElementById(id),calls=[];let progress;
- let state={version:'0.1.0-beta.1',cloudVersion:'0.2.71',clientConfigured:false,account:null,jobs:[],busy:false};
+ let state={version:'0.1.0-beta.1',cloudVersion:'0.2.71',clientConfigured:false,account:null,busy:false};
  win.myPadCloud={invoke:async(action,value)=>{calls.push([action,value]);return{ok:true,value:state};},onProgress:callback=>{progress=callback;}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});
  const tick=()=>new Promise(resolve=>setImmediate(resolve));await tick();
@@ -121,28 +123,19 @@ test('實際 HTML 畫面：一次性設定、帳號隔離、記住一鍵更新�
  state={...state,clientConfigured:true,account:{sub:'teacher',email:'teacher@example.test',name:'<img src=x onerror=alert(1)>'},target:{scriptId:'s',deploymentId:'d',title:'原看板',webUrl:'https://script.google.com/macros/s/TEST/exec'},inspection:{scriptId:'s',deploymentId:'d',version:'0.2.70'}};
  $('importClient').click();await tick();await tick();assert.equal($('quickTarget').hidden,false);assert.equal($('account').querySelector('img'),null);
  assert.equal($('login').disabled,false);
- const title='課程教學領導人工作坊 · 0f11d099';
- state.target.title=title;
- const job={id:'0f11d099'+'a'.repeat(24),scriptId:'other',mode:'install',phase:'complete',title,version:state.cloudVersion};
- state.jobs=[job];
- const redraw=async()=>{ $('importClient').click();await tick();await tick(); };
- await redraw();
- assert.equal($('homeTargetTitle').textContent,title);
- job.scriptId=state.target.scriptId;
- await redraw();
- for(const id of ['homeTargetTitle','targetTitle'])assert.equal($(id).textContent,'課程教學領導人工作坊');
- assert.equal(state.target.title,title);
- state.target.title='歷史 · 0f11d099';
- await redraw();
- assert.equal($('targetTitle').textContent,state.target.title);
+ state.targetName='課程教學領導人工作坊';
+ $('importClient').click();await tick();await tick();
+ for(const id of ['homeTargetTitle','targetTitle'])assert.equal($(id).textContent,state.targetName);
  $('quickUpdate').click();await tick();await tick();assert.ok(calls.some(c=>c[0]==='quickUpdate'));
- progress({id:'1',scriptId:'s',mode:'update',phase:'upload',title:'原看板',account:state.account.email});assert.match($('currentJob').textContent,/上傳並核對程式/);
+ progress({id:'1',scriptId:'s',mode:'update',phase:'upload',title:'原看板',account:state.account.email});assert.match($('onlineStatus').textContent,/上傳並核對程式/);
+ progress({mode:'update',phase:'complete'});assert.equal($('currentJob'),null);
+ assert.doesNotMatch($('onlineStatus').textContent,/上傳並核對程式/);
 });
 
 test('實際畫面分開下載、驗證與部署，下載失敗解除鎖定且不誤報成功',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const $=id=>win.document.getElementById(id),calls=[];let download,release;
- const state={version:'0.1.4',cloudVersion:'0.2.76',account:{sub:'test',email:'teacher@example.test'},clientConfigured:true,jobs:[],available:{newer:true,version:'0.2.77'}};
+ const state={version:'0.1.4',cloudVersion:'0.2.76',account:{sub:'test',email:'teacher@example.test'},clientConfigured:true,available:{newer:true,version:'0.2.77'}};
  win.myPadCloud={invoke:async action=>{calls.push(action);if(action==='downloadOnline')return new Promise(resolve=>{release=resolve;});return{ok:true,value:structuredClone(state)};},onProgress:()=>{},onDownload:fn=>{download=fn;}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});const tick=()=>new Promise(resolve=>setImmediate(resolve));await tick();
  $('downloadOnline').click();download({phase:'download',version:'0.2.77',percent:99});assert.match($('onlineStatus').textContent,/99%/);assert.equal($('quickUpdate').disabled,true);
@@ -153,17 +146,25 @@ test('實際畫面分開下載、驗證與部署，下載失敗解除鎖定且�
 test('實際畫面部署成功但瀏覽器失敗仍有開啟與複製網址按鈕',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const job={id:'1',mode:'update',phase:'complete',title:'原課程',warning:'雲端部署已完成，但 Windows 無法開啟瀏覽器。',webUrl:'https://script.google.com/macros/s/TEST/exec'};
- const state={version:'0.1.4',cloudVersion:'0.2.77',account:{email:'teacher@example.test'},jobs:[job]};
- win.myPadCloud={invoke:async action=>({ok:true,value:action==='quickUpdate'?job:state}),onProgress:()=>{},onDownload:()=>{}};
+ const target={...job,scriptId:'s',deploymentId:'d'};
+ const state={version:'0.1.4',cloudVersion:'0.2.77',account:{email:'teacher@example.test'},target,inspection:{...target,version:'0.2.76'}};
+ win.myPadCloud={invoke:async action=>{
+   if(action==='quickUpdate'){state.inspection.version=state.cloudVersion;return{ok:true,value:job};}
+   return{ok:true,value:state};
+ },onProgress:()=>{},onDownload:()=>{}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});const tick=()=>new Promise(resolve=>setImmediate(resolve));await tick();
- const card=win.document.getElementById('currentJob');assert.match(card.textContent,/部署已完成.*瀏覽器/);assert.ok(card.querySelector('[data-job-action="openJob"]'));assert.ok(card.querySelector('[data-job-action="copyUrl"]'));
- assert.match(card.textContent,/MyPad 專用瀏覽器/);assert.equal(win.document.getElementById('quickUpdate').disabled,true);
+ const $=id=>win.document.getElementById(id);
+ $('quickUpdate').click();await tick();
+ assert.match($('notice').textContent,/部署已完成.*瀏覽器/);
+ assert.equal($('openTarget').hidden,false);assert.equal($('targetDetails').hidden,false);
+ assert.ok($('targetDetails').contains($('copyTarget')));
+ assert.match($('targetDetails').textContent,/MyPad 專用瀏覽器/);assert.equal($('quickUpdate').disabled,true);
 });
 
 test('更新流程依實際部署版本推進，檢查與下載不套用，重新開啟需重新核對',async t=>{
  const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
  const $=id=>win.document.getElementById(id),calls=[],target={scriptId:'s',deploymentId:'d',title:'原看板',version:'0.2.76',webUrl:'https://script.google.com/macros/s/TEST/exec'};
- let state={version:'0.1.5',cloudVersion:'0.2.76',clientConfigured:true,account:{email:'teacher@example.test'},target,jobs:[]};
+ let state={version:'0.1.5',cloudVersion:'0.2.76',clientConfigured:true,account:{email:'teacher@example.test'},target};
  win.myPadCloud={invoke:async action=>{calls.push(action);if(action==='checkOnline'){state.inspection={...target};state.available={newer:true,version:'0.2.77'};}if(action==='downloadOnline'){state.cloudVersion='0.2.77';state.available=null;}return{ok:true,value:structuredClone(state)};},onProgress:()=>{}};
  vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});const tick=()=>new Promise(resolve=>setImmediate(resolve));await tick();
  assert.equal($('quickUpdate').hidden,true);assert.match($('deployedVersion').textContent,/待核對/);
@@ -172,4 +173,20 @@ test('更新流程依實際部署版本推進，檢查與下載不套用，重�
  $('downloadOnline').click();await tick();await tick();assert.equal($('quickUpdate').hidden,false);assert.equal($('quickUpdate').disabled,false);assert.equal($('deployedVersion').textContent,'v0.2.76');assert.equal($('preparedVersion').textContent,'v0.2.77');assert.equal($('stepApply').getAttribute('aria-current'),'step');assert.ok(!calls.includes('quickUpdate'));
  state.inspection=null;$('importClient').click();await tick();await tick();assert.equal($('quickUpdate').hidden,true);
  state.inspection={...target,version:'0.2.77'};$('importClient').click();await tick();await tick();assert.equal($('quickUpdate').hidden,true);assert.match($('updateSummary').textContent,/最新版本/);assert.equal($('stepOpen').getAttribute('aria-current'),'step');
+});
+
+test('教學空間提供兩種備份及匯入，不會呼叫程式更新或復原',async t=>{
+ const win=new Window();t.after(()=>win.close());win.document.write(readFileSync(new URL('../ui/index.html',import.meta.url),'utf8'));
+ const calls=[],state={account:{email:'teacher@example.test'},target:{title:'原看板',webUrl:'https://script.google.com/macros/s/TEST/exec'}};
+ win.myPadCloud={invoke:async(action,value)=>{if(action!=='state')calls.push([action,value]);return {ok:true,value:state};},onProgress:()=>{}};
+ vm.runInNewContext(readFileSync(new URL('../ui/app.js',import.meta.url),'utf8'),{window:win,document:win.document,setInterval:()=>0});
+ const tick=()=>new Promise(r=>setImmediate(r));await tick();
+ const panel=win.document.querySelector('#home #vaultTarget');
+ assert.equal(panel.hidden,false);
+ for(const id of ['padSave','padLoad','hostSave','hostLoad']){
+   const button=panel.querySelector('#'+id);
+   if(id.endsWith('Load'))assert.match(button.textContent,/匯入.*備份/);
+   button.click();await tick();
+ }
+ assert.deepEqual(calls,['save','load','hostsave','hostload'].map(k=>['openTarget',k]));
 });

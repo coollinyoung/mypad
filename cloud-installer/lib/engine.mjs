@@ -23,7 +23,7 @@ export class Engine {
     // 取出專案草稿與目前正式版本，先確認內容一致。備份必須在第一個外部寫入前落盤。
     const meta=await this.owned(scriptId,account), original=cleanFiles((await this.api.content(scriptId)).files);
     const current=identify(original).code.source.match(/VERSION:\s*'([^']+)'/)?.[1];
-    if(validVersion(current)&&compare(current,this.bundle.version)>0)throw Error('正式看板版本較新，請先檢查並下載新版；版本復原請使用原工作紀錄。');
+    if(validVersion(current)&&compare(current,this.bundle.version)>0)throw Error('正式看板版本較新，請先檢查並下載新版。');
     const deployed=await this.api.deployment(scriptId,deploymentId), web=entry(deployed);
     if(!deployed.deploymentConfig.versionNumber) throw Error('不能更新測試部署，請選擇正式 /exec 部署。');
     // 若有未發布的程式修改，先停止，避免替老師把尚未完成的草稿發布出去。
@@ -53,7 +53,7 @@ export class Engine {
       if(current===version&&w.entryPointConfig.access===access)return d;
       if(attempt<15)await this.wait(4000);
     }
-    throw Error('Google 仍在同步部署狀態。工作進度已保存，請稍後按「繼續／重新核對」；工具不會重建專案或網址。');
+    throw Error('Google 仍在同步部署狀態。工作進度已保存，請稍後回到原安裝頁接續或在「軟體更新」檢查更新。原專案及網址保留。');
   }
   async upload(job,files,allowedDigests) {
     // 先比對內容摘要。目標已存在代表上次可能成功但回應遺失，來源不在允許清單則停止覆寫。
@@ -67,7 +67,7 @@ export class Engine {
       if(!allowedDigests.includes(actual))throw Error('上傳後發現其他程式修改，尚未切換正式部署。');
       if(attempt<15)await this.wait(4000);
     }
-    throw Error('Google 仍在同步程式內容。原部署尚未切換，請稍後按「繼續／重新核對」。');
+    throw Error('Google 仍在同步程式內容。原部署尚未切換，請稍後回到原安裝頁接續或在「軟體更新」檢查更新。');
   }
   async version(job,key,files) {
     // description 含工作 ID 與階段，供中斷後查找。建立前先保存 pendingVersion，避免回應遺失後連續建立版本。
@@ -75,7 +75,7 @@ export class Engine {
     const matches=(await this.api.versions(job.scriptId)).filter(v=>v.description===description);
     let version=matches[0];
     if(!version){
-      if(job.pendingVersion===key) throw Error('上次建立版本的結果尚未確認，請稍後再按繼續；工具不會重複建立版本。');
+      if(job.pendingVersion===key) throw Error('上次建立版本的結果尚未確認，請稍後再核對。工具不會重複建立版本。');
       job.pendingVersion=key;await this.save(job);
       try { version=await this.api.createVersion(job.scriptId,description); }
       catch(error){if(error.status && error.status<500){job.pendingVersion=null;await this.save(job);}throw error;}
@@ -87,7 +87,7 @@ export class Engine {
     // 續作必須使用原帳號與原程式包。只有首次進入完成狀態才自動開啟瀏覽器，重試開啟不需要再部署。
     if(this.busy)throw Error('正在處理另一項操作，請稍候。');
     if(job.account.sub!==account.sub)throw Error('請使用建立這項工作的原教師帳號。');
-    if(job.bundleVersion!==this.bundle.version)throw Error('此工作使用不同的雲端版本，請以原安裝工具完成或復原。');
+    if(job.bundleVersion!==this.bundle.version)throw Error('此工作使用不同的雲端版本，請以原安裝工具接續。');
     const wasComplete=job.phase==='complete';
     this.busy=true;job.error='';
     try {
@@ -101,7 +101,7 @@ export class Engine {
     if(job.phase!=='complete')throw Error('部署尚未完成，請先繼續核對。');
     // 啟動瀏覽器失敗不代表已核對完成的 Google 部署失敗。
     job.warning='';job.error='';
-    try{await this.open(job.webUrl);}catch{job.warning='雲端部署已完成，但 Windows 無法開啟瀏覽器。請確認 Chrome／Edge 可正常啟動，再按「開啟 MyPad」重試。';}
+    try{await this.open(job.webUrl);}catch{job.warning='雲端部署已完成，但 Windows 無法開啟瀏覽器。請確認 Chrome／Edge 可正常啟動，再到「教學空間」按「開啟我的看板」重試。';}
     try{await this.save(job);}catch{job.warning+=' 雲端部署已完成，但本機狀態暫時無法保存。請保留看板網址並檢查磁碟空間。';this.onChange(publicJob(job));}
     return publicJob(job);
   }
@@ -210,21 +210,5 @@ export class Engine {
       delete job.bootstrapKey;delete job.envelope;delete job.configuredBootstrap;delete job.initialBootstrap;
       job.phase='complete';job.completedAt=new Date().toISOString();await this.save(job);
     }
-  }
-  async rollback(job,account) {
-    // 還原使用這筆工作保存的原始內容與原部署。先核對目前狀態，避免回復時覆蓋之後的其他修訂。
-    if(this.busy)throw Error('仍有工作進行中。');
-    if(job.mode!=='update'||job.account.sub!==account.sub||!job.original)throw Error('只能由原老師復原更新工作。');
-    this.busy=true;
-    try {
-      await this.owned(job.scriptId,account);await this.sameDeployment(job);
-      const current=cleanFiles((await this.api.content(job.scriptId)).files);
-      if(![job.originalDigest,job.desiredDigest].includes(digest(current)))throw Error('雲端有其他修改，工具不會用備份覆寫。');
-      // 先讓學生回到原版本，再恢復編輯器；途中斷線仍可重試。
-      await this.api.updateDeployment(job.scriptId,job.deploymentId,job.oldConfig);
-      await this.upload(job,job.original,[job.desiredDigest]);
-      await this.confirmedDeployment(job,job.oldVersion,job.webConfig.access);
-      job.phase='rolled-back';job.error='';await this.save(job);return publicJob(job);
-    }finally{this.busy=false;}
   }
 }

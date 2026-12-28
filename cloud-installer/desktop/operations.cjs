@@ -27,7 +27,8 @@ class Operations {
     const task=this.current;
     if(!task||task.committing)return false;
     const text=task.action==='login'?'已取消登入，原帳號與看板設定保留。':
-      task.writing?'已暫停工作。請在「工作與版本復原」重新核對雲端進度。':'已取消等待，可以重新操作。';
+      !task.writing?'已取消等待，可以重新操作。':
+      task.action==='quickUpdate'?'已暫停更新。請在「軟體更新」按「檢查更新」。':'已暫停安裝。請回到「首次安裝／更換看板」核對進度。';
     task.controller.abort(Error(message||text));
     return true;
   }
@@ -77,7 +78,7 @@ function allowClose(win,dialog,operations){
     dialog.showMessageBox(win,{
       type:'question',buttons:['繼續工作','保留進度並關閉'],defaultId:0,cancelId:0,
       title:'關閉 MyPad 雲端工具',message:'正在更新 Google 部署，要暫停並關閉嗎？',
-      detail:'已送出的變更可能仍會完成。工具會保留工作紀錄，下次請先檢查更新。'
+      detail:'已送出的變更可能仍會完成。工具會保留進度，請在原安裝或更新頁面接續。'
     }).then(({response})=>{
       if(response!==1||win.isDestroyed())return;
       return closeAfterSave(task);

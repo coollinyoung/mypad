@@ -1,5 +1,11 @@
 # MyPad 雲端 0.2.141 安裝與升級
 
+## 工具 v0.1.74 改用備份匯入還原課程
+
+這次只更新 Windows 雲端安裝工具。原看板已是 v0.2.141 時，請直接開啟原網址，不必重新部署。工具不再提供「工作與版本復原」。
+
+要還原一堂課，請在「教學空間 → 資料與備份」選「匯入看板備份」，從 MyPad/Pad 選檔。部署擁有者也可選「匯入整機備份」，從 MyPad/Server 選檔。核對帳號、名稱和日期，按「確認匯入」，再到「我的看板」查看副本。原課程與原網址都會保留。
+
 ## OpenAI 與 Gemini 生成及預覽修正
 
 在「看板工具 → AI 共用金鑰」選擇服務並套用金鑰。「已設定」只代表本分頁已暫存金鑰。開啟「AI 助教 → 生成貼文」，先試一篇不含個資的題目，按「生成並預覽」，核對後再發布。
@@ -42,13 +48,13 @@
 
 縮小貼文框可保留草稿。儲存失敗時仍會提醒，儲存成功或復原原文後不再提醒。重新整理、關閉分頁時由瀏覽器決定是否顯示警告，手機強制關閉可能無法提醒。未上傳的附件離開後可能要重新選取，請先確認送出成功。
 
-雲端工具 0.1.73 內附看板 v0.2.141。先更新工具，再於下課後確認更新原看板，保留原網址和資料。
+雲端工具 0.1.74 內附看板 v0.2.141。先更新工具，僅在原看板版本較舊時才於下課後確認更新，保留原網址和資料。
 
 先在原 Windows 電腦開啟「軟體更新」，按「檢查更新」。若有工具更新，請先下載，通過驗證後於下課時確認安裝。重開工具，用原 Google 帳號核對原專案、部署 ID 和 /exec 網址，再檢查原看板的實際版本。
 
 以通過簽章驗證的更新清單為準。看板同版免部署，只有原看板較舊時才下載並驗證，於下課後按「結束授課並更新」。版本較新、無法讀取、網址不符或驗證失敗時請停止，勿降版、建立新部署或重跑首次設定。
 
-[線上更新操作](https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141.zip.sha256) · [修訂驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141-docs-r1-publication.json)
+[線上更新操作](https://github.com/coollinyoung/mypad/blob/main/docs/ONLINE-UPDATES.md) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141-docs-r2.zip) · [SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141-docs-r2.zip.sha256) · [修訂驗收](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141-docs-r2-publication.json)
 
 ## 教師管理學生貼文與討論
 
@@ -85,11 +91,11 @@
 
 已登入時，主動點選課程、開啟指定連結或重新整理課程，會保留原目的地。清單讀取失敗可在首頁按「重新讀取」。嵌入展示頁不顯示私人課程清單。
 
-雲端 v0.2.141（文件修訂 1），Windows 雲端工具 0.1.73：工具與看板共用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」流程，保留原網址、Google 授權、課程與附件。
+雲端 v0.2.141（文件修訂 2），Windows 雲端工具 0.1.74：工具與看板共用「檢查更新 → 下載更新 → 結束授課並更新 → 開啟看板」流程，保留原網址、Google 授權、課程與附件。
 
 選錯帳號、關閉 Google 分頁或登入沒有回應時，回到工具按「取消等待」或 Esc，再按「重新連接／切換帳號」。登入最長等待 2 分鐘，未完成時保留原帳號與看板設定。登入、檢查或下載期間可直接按右上角 ×。若已送出雲端部署變更，請選「保留進度並關閉」，下次先檢查更新。
 
-若工具顯示有舊工作，先核對原帳號與看板，再按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
+若更新中斷，先核對原帳號與看板，到「軟體更新」按「檢查更新」。工具比對原部署、網址、權限、正式程式及編輯器內容後，才會封存已失效的工作。加密備份仍保留。若有未發布的修改或權限差異，請先核對，勿強制覆寫或重跑首次設定。
 
 [學生首頁加入操作](TEACHER-HOME.md) · [2026-12-11 真人驗收](releases/v0.2.76-student-live.md) · [最新完整交付清單](FINAL-DELIVERY.md)
 
@@ -143,14 +149,14 @@ ilovecoollin 測試維持刪除／停止，不恢復。
 
 ## Windows 自動安裝與更新工具（正式版）
 
-[下載 0.1.73 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.73/MyPad-Cloud-Installer-0.1.73-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](releases/cloud-installer-v0.1.73-acceptance.md)
+[下載 0.1.74 安裝程式](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.74/MyPad-Cloud-Installer-0.1.74-x64.exe) · [完整 HTML 指引](https://coollinyoung.github.io/mypad/cloud-installer/) · [工具驗證紀錄](releases/cloud-installer-v0.1.74-acceptance.md)
 
 1. 安裝 EXE，從桌面開啟「MyPad 雲端安裝與更新」。
 2. 首次啟用個人 Apps Script API 存取及 Cloud 專案的 Apps Script／Drive API；建立電腦版 OAuth 用戶端，匯入 JSON 並完成 Google 授權。工具「首次 Google 設定」列有完整五項範圍，測試模式也須加入教師 Email。
 3. 新安裝：工具自動建立私人部署；依它提供的 URI 建立 Web OAuth 用戶端，匯入 Web JSON，再完成私人安裝頁授權。回條核對成功後，同網址自動發布正式看板。
 4. 已有看板：在「首次安裝／更換看板」選原專案與正式部署並記住，日後使用「軟體更新」。不重建資料夾、不重設登入設定與班級碼。
 
-目前工具 0.1.73 內附雲端 0.2.141；0.1.5 以上可在線上檢查更新，0.1.4 或更舊版先覆蓋安裝，日後統一從「軟體更新」操作。新安裝預設不啟用 Picker／Classroom，一般附件上傳不受影響；更新保留原設定。本機加密程式備份不等於完整課程備份，移機需重新授權。
+目前工具 0.1.74 內附雲端 0.2.141；0.1.5 以上可在線上檢查更新，0.1.4 或更舊版先覆蓋安裝，日後統一從「軟體更新」操作。新安裝預設不啟用 Picker／Classroom，一般附件上傳不受影響；更新保留原設定。本機加密程式備份不等於完整課程備份，移機需重新授權。
 
 2026-12-09 獨立 Google 專案已完成首次安裝、學生身分加入及投稿、雲端 0.2.70 → 0.2.71 更新與復原至 0.2.70。原網址及存取設定不變，師生重新整理後保留登入與權限；升級後新增貼文在復原後仍在，課程 JSON 與下載附件 SHA-256 比對一致。工具 29 項自動測試通過。本次使用兩個真實成人 Google 帳號分別擔任教師與學生角色，並非真實在學學生或所有版本遷移驗收。
 
@@ -215,7 +221,7 @@ Google 本人登入、權限授予、OAuth 安全設定與發布確認須由老�
 
 雲端程式自動測試使用模擬 Google 服務；Windows 工具另有上方所列的獨立專案真人驗收。此次工具發行未切換其他既有 PCPS 正式部署。Google 學校政策與 OAuth 正式發布／驗證要求仍適用，不能保證不需網域驗證。250 人負載測試本次略過，不承諾 5 秒同步。
 
-[本版驗證](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141-docs-r1-publication.json) · [歷史文字雲等待時間](WORD-CLOUD-RELIABILITY.md) · [教師操作手冊](TEACHER-GUIDE.md)
+[本版驗證](https://github.com/coollinyoung/mypad/blob/main/docs/releases/v0.2.141-docs-r2-publication.json) · [歷史文字雲等待時間](WORD-CLOUD-RELIABILITY.md) · [教師操作手冊](TEACHER-GUIDE.md)
 
 ## 官方資料
 

@@ -660,6 +660,7 @@ function boardRpc(boardId, name, args) {
         exportBoard,
         learningAssessment,
         getParticipation,
+      lessonControl,
         getLotteryState,
         saveLotterySettings,
         resetLotteryRound,

@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.143', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.144', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -1126,6 +1126,7 @@ function getBoard(token, knownVersion, deltaFrom) {
     // Keep display names separate from course files: reading a board must not
     // rewrite coursework, trigger a storage migration, or depend on Drive quota.
     if (teacher) rememberTeacherName_(identity);
+    else {try {cache_().put('lesson:'+storageBoardId_()+':'+identity.sub,'1',120)}catch(_){} }
     if (MyPadCore.boardUnchanged(board, knownVersion, identity.displayNames?.revision) && !join?.changed)
       return Object.assign(
         { notModified: true, version: board.version, serverNow: new Date().toISOString() },
@@ -1532,6 +1533,26 @@ function learningAssessment(token,input) {
       if(board.version!==version) writeBoard_(board);
       return value;
     });
+  });
+}
+function lessonControl(token,input) {
+  return rpc_(()=>{
+    const execute=()=>{
+      const who=session_(token), board=readBoard_(), version=board.version;
+      const online=new Set();
+      if(input?.action==='read' && MyPadCore.isTeacher(board,who)){
+        try {
+          const prefix='lesson:'+storageBoardId_()+':';
+          const keys=board.members.map(m=>prefix+m.sub);
+          const items=keys.length?cache_().getAll(keys):{};
+          board.members.forEach(m=>{if(items[prefix+m.sub])online.add(m.sub)});
+        } catch(_) { /* 快取不影響課程讀取 */ }
+      }
+      const result=MyPadCore.lessonControl(board,who,input,online);
+      if(version!==board.version) writeBoard_(board);
+      return result;
+    };
+    return ['read','history'].includes(input?.action)?execute():locked_(execute);
   });
 }
 function getParticipation(token) {

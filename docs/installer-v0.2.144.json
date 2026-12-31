@@ -1,0 +1,23 @@
+{
+  "appVersion": "0.2.144",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "教師可在「課堂教學」追蹤進度、設定作品公開時機、分組討論、切換教學階段、退回重交、同步倒數及收集離堂回饋。",
+  "cloudInstallerVersion": "0.1.77",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.77-validation.json",
+  "validationReport": "releases/v0.2.144-validation.json",
+  "automatedTests": {
+    "passed": 957,
+    "failed": 0,
+    "executedAt": "2026-12-31T16:10:49.875859+00:00",
+    "googleServices": "mocked"
+  },
+  "installerTests": 121
+}

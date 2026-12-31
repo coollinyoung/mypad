@@ -4,6 +4,9 @@ export function withTeacherGuide(html, guide, edition, lesson) {
   const sheet = readFileSync(new URL('../docs/WORKSHOP-B.html',import.meta.url),'utf8');
   const practice = '<details style="max-width:794px;margin:16px auto;padding:14px;background:white"><summary style="cursor:pointer;color:#075f60;font-weight:700">教師研習實作｜上課前檢查、備份、共作與 AI 連線</summary><iframe title="教師研習實作" style="border:none;width:100%;height:72vh" srcdoc="'+sheet.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"></iframe></details>';
   guide=guide.toString('utf8').replace('</nav>',()=>'</nav>'+practice);
+  const lessonSheet = readFileSync(new URL('../docs/WORKSHOP-C.html',import.meta.url),'utf8');
+  const lessonPractice = '<details style="max-width:794px;margin:16px auto;padding:14px;background:white"><summary style="cursor:pointer;color:#075f60;font-weight:700">教師研習實作｜日照觀察課的七個教學步驟</summary><iframe title="教師研習實作" style="border:none;width:100%;height:72vh" srcdoc="'+lessonSheet.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"></iframe></details>';
+  guide=guide.toString('utf8').replace('</nav>',()=>'</nav>'+lessonPractice);
   const helper = /<!--teacher-guide:start-->[\s\S]*?<!--teacher-guide:end-->/g;
   const clean = html.replace(helper, '');
   const wrap = part => '<!--teacher-guide:start-->' + part + '<!--teacher-guide:end-->';

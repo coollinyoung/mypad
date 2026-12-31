@@ -34,3 +34,4 @@ export * from './groups.js';
 export * from './peer-review.js';
 export { previewURL, hasPreviewLink, postPreviewLinks, parseLinkMetadata } from './link-preview.js';
 export * from './teacher-transfer.js';
+export {lessonControl} from './lesson.js';

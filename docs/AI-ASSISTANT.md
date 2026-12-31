@@ -4,7 +4,7 @@
 
 五年級自然課比較樹下與操場的氣溫。教師選用 OpenAI 或 Gemini，從設定金鑰、預覽三欄六篇，到改寫第一題並核對發布紀錄。沒有金鑰也能匯入範例練習。
 
-[下載 PowerPoint](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Teacher-Workshop.pptx) · [三欄六篇操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/AI-LESSON.md) · [霧藍簡報](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.74/MyPad-workshop-blue.html) · [森林綠簡報](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.74/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141-docs-r2.zip) · [部署包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.141/MyPad-Cloud-Offline-v0.2.141-docs-r2.zip.sha256)
+[下載 PowerPoint](https://github.com/coollinyoung/mypad/releases/download/v0.2.142/MyPad-Teacher-Workshop.pptx) · [三欄六篇操作說明](https://github.com/coollinyoung/mypad/blob/main/docs/AI-LESSON.md) · [霧藍簡報](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.75/MyPad-workshop-blue.html) · [森林綠簡報](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.75/MyPad-workshop-green.html) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.142/MyPad-Cloud-Offline-v0.2.142.zip) · [部署包 SHA-256](https://github.com/coollinyoung/mypad/releases/download/v0.2.142/MyPad-Cloud-Offline-v0.2.142.zip.sha256)
 
 PowerPoint 第 14～27 頁是五版共用課例。前 13 頁示範 Windows 免啟用碼版的登入操作。本版請先更新工具，再更新原部署，保留網址與資料。研習請使用成人教師練習板，範例畫面採模擬回覆。真實 API 可能收費。
 

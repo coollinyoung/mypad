@@ -272,6 +272,7 @@ export function setupMenu({
   $('settingRetry').onclick = commit;
   return {
     sync,
+    hasUnsaved: assistant.hasUnsaved,
     reset() {
       $('drawerCloudUpdate').hidden = true;
       $('cloudUpdateDialog').close();

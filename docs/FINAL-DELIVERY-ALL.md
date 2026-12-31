@@ -1,5 +1,15 @@
 # MyPad 四版本最終交付清單
 
+## MyPad 雲端版 v0.2.142（Windows 工具 v0.1.75）
+
+[安裝檔](https://github.com/coollinyoung/mypad/releases/download/cloud-installer-v0.1.75/MyPad-Cloud-Installer-0.1.75-x64.exe) · [完整離線部署包](https://github.com/coollinyoung/mypad/releases/download/v0.2.142/MyPad-Cloud-Offline-v0.2.142.zip) · [校驗檔](https://github.com/coollinyoung/mypad/releases/download/v0.2.142/MyPad-Cloud-Offline-v0.2.142.zip.sha256)
+
+便利貼和 AI 助教可保留草稿，評量區分繳交狀態、保護覆核與引導設定，貼文標題和內文一起檢查。大型課程可匯出 ZIP，複製看板可清除、沿用或平移時間。
+
+請先備份，在原電腦更新 Windows 雲端安裝工具至 v0.1.75。用原教師帳號核對部署 ID，下課後選「結束授課並更新」，重新整理原網址。實際 Google 部署與 250 人負載另測。
+
+## 歷次交付
+
 ## 側欄信箱 v0.2.141
 
 [教師側欄聯絡信箱](SDD-CLOUD-TOOLS.md) · [交付清單](FINAL-DELIVERY-v0.2.141.md) · [驗收報告](releases/v0.2.141-validation.json)

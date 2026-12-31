@@ -1,0 +1,25 @@
+{
+  "version": "0.2.142",
+  "edition": "雲端版",
+  "tests": {
+    "complete-cloud": 932,
+    "tool-again": 121
+  },
+  "passed": 1053,
+  "failed": 0,
+  "skipped": 0,
+  "iphoneWebKit": 15,
+  "requirements": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08"
+  ],
+  "notes": "自動測試 1053 項通過，另完成 15 次 iPhone WebKit 模擬。其中看板 932 項、Windows 雲端工具 121 項。Google 服務採模擬回應。",
+  "limitations": "真人登入、真實 Google Drive 備份還原、外部 AI 服務、校內網路、實體手機與多人負載仍待補測。自動測試採合成資料。 請先備份，在原電腦更新 Windows 雲端安裝工具至 v0.1.75。用原教師帳號核對部署 ID，下課後選「結束授課並更新」，重新整理原網址。實際 Google 部署與 250 人負載另測。",
+  "realWorldAcceptance": false
+}

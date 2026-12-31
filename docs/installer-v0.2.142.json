@@ -1,0 +1,23 @@
+{
+  "appVersion": "0.2.142",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "便利貼和 AI 助教可保留草稿，評量區分繳交狀態、保護覆核與引導設定，貼文標題和內文一起檢查。大型課程可匯出 ZIP，複製看板可清除、沿用或平移時間。",
+  "cloudInstallerVersion": "0.1.75",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.75-validation.json",
+  "validationReport": "releases/v0.2.142-validation.json",
+  "automatedTests": {
+    "passed": 932,
+    "failed": 0,
+    "executedAt": "2026-12-31T06:36:00.766842+00:00",
+    "googleServices": "mocked"
+  },
+  "installerTests": 121
+}

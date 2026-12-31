@@ -1,0 +1,23 @@
+{
+  "appVersion": "0.2.143",
+  "edition": "zh-TW-annotated",
+  "type": "teacher-installation-kit",
+  "entryMode": "google",
+  "runtimeHosting": "Apps Script + Drive",
+  "externalEntryRequired": false,
+  "setupFormatVersion": "0.2.69",
+  "fullLiveAcceptanceComplete": false,
+  "existingPCPSDeploymentChanged": false,
+  "releaseScope": "上課前可檢查連線、預演備份還原和測試 AI 模型。教師可收藏常用工具、合併共作筆畫並各自復原。文字雲會顯示待保存的作答數。",
+  "cloudInstallerVersion": "0.1.76",
+  "documentationRevision": 1,
+  "toolValidationReport": "releases/cloud-installer-v0.1.76-validation.json",
+  "validationReport": "releases/v0.2.143-validation.json",
+  "automatedTests": {
+    "passed": 942,
+    "failed": 0,
+    "executedAt": "2026-12-31T08:24:18.062103+00:00",
+    "googleServices": "mocked"
+  },
+  "installerTests": 121
+}

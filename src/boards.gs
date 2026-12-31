@@ -1008,7 +1008,7 @@ function boardBackup(token, input) {
     return locked_(() => {
       const props = PropertiesService.getScriptProperties();
       const host = input?.scope === 'host', restore = input?.action === 'restore';
-      if (!['board','host'].includes(input?.scope) || !['list','save','restore'].includes(input.action) ||
+      if (!['board','host'].includes(input?.scope) || !['list','save','restore','preview','check'].includes(input.action) ||
           typeof input.id !== 'string' || !/^[a-f0-9]{64}$/.test(input.id))
         MyPadCore.fail('INVALID_INPUT','備份項目錯誤。');
       const savingPad = !host && input.action === 'save';
@@ -1024,12 +1024,46 @@ function boardBackup(token, input) {
       if (host ? !deploymentOwner : savingPad ? !MyPadCore.isOwner(current, who) : !canImport())
         MyPadCore.fail('FORBIDDEN','請由擁有者管理備份。');
       const prefix = 'MYPAD_VAULT_' + input.scope + '_' + hash_(who.sub) + '_';
+      if(input.action==='check'){
+        const refDates=Object.entries(props.getProperties()).filter(([k])=>k.startsWith(prefix))
+          .map(([,raw])=>JSON.parse(raw)).filter(ref=>ref.ready).map(ref=>ref.date);
+        const file=storageMeta_(requireConfig_().MYPAD_DATA_ID);
+        return {at:Math.max(0,...refDates),drive:!!file?.id,version:MP.VERSION};
+      }
       if (input.action === 'list') {
         const all = props.getProperties();
         return {files: Object.keys(all).filter(k => k.startsWith(prefix)).map(k => {
           const ref = JSON.parse(all[k]);
           return ref.ready && {id:k.slice(prefix.length), name:ref.name, date:ref.date};
         }).filter(Boolean).sort((a,b) => b.date - a.date)};
+      }
+      // 預演只讀經簽入者本人索引的備份，不建立工作、看板或檔案。
+      if (input.action === 'preview') {
+        if (!/^[a-f0-9]{64}$/.test(input.source) || typeof input.source!=='string')
+          MyPadCore.fail('INVALID_INPUT','請選擇備份。');
+        const copy=vaultRead_(props,prefix+input.source);
+        if(!copy?.result || !copy.items.length || (!host && copy.items.length!==1))
+          MyPadCore.fail('NOT_FOUND','沒有已完成的備份。');
+        if(boardEntries_().length+copy.items.length>49)MyPadCore.fail('BOARD_LIMIT','看板容量不足，原資料保留。');
+        const {index,offset}=input;
+        if(!Number.isSafeInteger(index)||index<0||!copy.items[index]||!Number.isSafeInteger(offset)||offset<0)
+          MyPadCore.fail('INVALID_INPUT','無法核對備份進度。');
+        const item=copy.items[index], raw=storageRead_(item.targetDataId);
+        if(!item.digest||hash_(raw)!==item.digest)MyPadCore.fail('FILE_INTEGRITY','備份內容已變更。');
+        const board=MyPadCore.checkBoard(JSON.parse(raw));
+        if(!host&&!MyPadCore.isOwner(board,who))MyPadCore.fail('FORBIDDEN','限原擁有者使用。');
+        const files=board.assets||[], end=Math.min(offset+10,files.length);
+        if(offset>files.length)MyPadCore.fail('INVALID_INPUT','附件進度錯誤。');
+        for(let i=offset;i<end;i++){
+          const f=files[i], meta=f.fileId && storageMeta_(f.fileId,true);
+          if(!meta?.md5Checksum||Number(meta.size)!==f.size||!meta.parents?.includes(item.folderId)||
+             (f.md5&&meta.md5Checksum!==f.md5))
+            MyPadCore.fail('FILE_INTEGRITY','第 '+(index+1)+' 個看板的第 '+(i+1)+' 個附件缺漏或已變更。');
+        }
+        return {total:copy.items.length, checked:end,
+          summary:end===files.length?{boards:1,posts:board.posts.length,
+            comments:board.posts.reduce((n,p)=>n+(p.comments?.length||0),0),files:files.length}:null,
+          cursor:end<files.length?{index,offset:end}:index+1<copy.items.length?{index:index+1,offset:0}:null};
       }
       const label = host && !restore ? serverLabel_(input.label) : '';
       const key = (restore ? 'IMPORT_' : '') + prefix + input.id;

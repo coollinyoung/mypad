@@ -90,3 +90,14 @@ test("OPS-04 首頁與看板移除整機備份，保留單板與工具入口", a
   assert.match(js, /q?uery.get\(.view.\) === .home./);
   assert.match(js, /vaultLabelBox.*remove\(/);
 });
+
+test('B02 只讀預演不新增檔案、紀錄或看板，跨身份不得預演',()=>{
+  const {run,selected,data,folders}=setupVault();
+  run('teacher','save',{boardId:selected});
+  const source=run('teacher','list').files[0].id;
+  const before=JSON.stringify({data,folders});
+  const r=run('teacher','preview',{source,index:0,offset:0});
+  assert.equal(r.summary.boards,1);assert.equal(r.cursor,null);
+  assert.throws(()=>run('host','preview',{source,index:0,offset:0}));
+  assert.equal(before,JSON.stringify({data,folders}));
+});

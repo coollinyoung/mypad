@@ -1,3 +1,4 @@
+import {archiveScope,restorePreview} from './course-archive.js';
 /** 齒輪只處理單一看板。每次開啟重新取得清單，匯入一定另做確認。 */
 export function setupBoardBackup({ context, api, id, handle }) {
   const $ = key => document.getElementById(key);
@@ -75,7 +76,7 @@ export function setupBoardBackup({ context, api, id, handle }) {
     select.hidden = true;
     select.replaceChildren();
     start.hidden = load || !host;
-    start.textContent = load ? '確認匯入' : '開始備份';
+    start.textContent = load ? '檢查並預演' : '開始備份';
     msg('');
     dialog.showModal();
     const rpc = (action, extra = {}) => api('boardBackup', token, { action, scope, id: operation, ...extra });
@@ -85,11 +86,12 @@ export function setupBoardBackup({ context, api, id, handle }) {
       try { await fn(); }
       catch (e) {
         if (valid()) {
-          msg(e.message || '操作未完成，請重試。');
+          msg((load?'檢查或匯入失敗。':'備份失敗。')+(e.message || '操作未完成，請重試。'));
           if (e.code === 'LOGIN_REQUIRED') handle(e);
         }
       } finally { if (valid()) controls(false); }
     }
+    $('vaultHint').textContent += ' '+archiveScope;
     let files = [];
     if (!load && !host) await task(async () => {
       msg('正在核對可備份的看板…');
@@ -110,6 +112,20 @@ export function setupBoardBackup({ context, api, id, handle }) {
       msg(load ? '正在讀取及核對備份…' : '正在建立備份，請保持視窗開啟…');
       const item = files[select.selectedIndex];
       if ((load || !host) && !item) return;
+      if (load) {
+        const summary = {boards:0,posts:0,comments:0,files:0};
+        let cursor={index:0,offset:0}, step;
+        do {
+          step = await rpc('preview', {source:item.id,...cursor});
+          if (!valid()) return;
+          if(step.summary) for(const field of Object.keys(summary))summary[field]+=step.summary[field];
+          cursor=step.cursor;
+          msg('預演核對中 · 看板 '+summary.boards+' / '+step.total+'，已核對 '+step.checked+' 個附件');
+        } while(cursor);
+        const preview=restorePreview(summary);
+        msg(preview);
+        if(!confirm(preview+'\n確定匯入備份？') || !valid())return;
+      }
       const label = input?.value;
       if (input) input.disabled = true;
       let result;

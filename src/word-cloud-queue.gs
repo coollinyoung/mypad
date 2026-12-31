@@ -54,12 +54,16 @@ function pruneCloudReceipts_(props, values, needed) {
 }
 
 /** 回覆只含本人的狀態；統計仍來自已保存的看板，排隊答案不冒充已保存答案。 */
-function cloudJobReply_(job, activity) {
+// 依班級規模安排合併寫入時間。回傳的是下次查收據的建議間隔，並非已保存。
+function cloudBatchDelay_(count) {
+  return count<=15?800:count<=30?1300:count<=60?2300:count<=100?3500:CLOUD_BATCH_MS;
+}
+function cloudJobReply_(job, activity, delay=CLOUD_BATCH_MS) {
   if (job.status === 'rejected') MyPadCore.fail(job.error.code, job.error.message);
   if (job.status === 'saved' && job.input.answerEpoch !== activity.answerEpoch)
     MyPadCore.fail('CLOUD_RESET', '老師已清空結果，舊答案不會重新送出。');
   return { saved: job.status === 'saved', queued: job.status === 'queued',
-    retryAfterMs: 5000, activity };
+    retryAfterMs: delay, activity };
 }
 
 /**
@@ -74,7 +78,22 @@ function queueWordCloud(token, rawInput) {
     const identity = session_(token), input = cloudQueueInput_(rawInput), config = requireConfig_();
     const board = readWordCloudForSync_(input.activityId);
     let activity = MyPadCore.publicWordCloud(board, identity, input.activityId);
+    const delay=cloudBatchDelay_(board.members?.length??250);
     const key = cloudJobKey_(config, identity, input), signature = hash_(JSON.stringify(input));
+    // 同一操作查收據時，不爭用寫入鎖，也不新增工作。
+    const receipt = PropertiesService.getScriptProperties().getProperty(key);
+    if (receipt) {
+      const prior=JSON.parse(receipt);
+      if (prior.signature !== signature) MyPadCore.fail('OPERATION_CONFLICT','重試內容不同，請重新載入活動。');
+      if(prior.status==='queued'){
+        try{drainCloudBoard_(false,delay);}catch{}
+        const raw=PropertiesService.getScriptProperties().getProperty(key);
+        const latest=raw?JSON.parse(raw):prior;
+        if(latest.status==='saved')activity=MyPadCore.publicWordCloud(readWordCloudForSync_(input.activityId),identity,input.activityId);
+        return cloudJobReply_(latest,activity,delay);
+      }
+      return cloudJobReply_(prior,activity,delay);
+    }
     const lock = LockService.getScriptLock();
     if (!lock.tryLock(50)) MyPadCore.fail('BUSY', '正在批次保存，系統會自動重試。');
     let job;
@@ -107,11 +126,11 @@ function queueWordCloud(token, rawInput) {
     } finally { lock.releaseLock(); }
     // 讀取／重試可提前處理；即使所有學生關閉網頁，每分鐘工作仍會接續未完成的收件。
     if (job.status === 'queued') {
-      try { drainCloudBoard_(false); } catch (_) { /* 已收件，暫時服務錯誤交給背景工作與重試。 */ }
+      try { drainCloudBoard_(false,delay); } catch (_) { /* 已收件，暫時服務錯誤交給背景工作與重試。 */ }
       job = JSON.parse(PropertiesService.getScriptProperties().getProperty(key) || JSON.stringify(job));
       if (job.status === 'saved') activity = MyPadCore.publicWordCloud(readWordCloudForSync_(input.activityId), identity, input.activityId);
     }
-    return cloudJobReply_(job, activity);
+    return cloudJobReply_(job, activity,delay);
   });
 }
 
@@ -146,15 +165,15 @@ function drainCloudBoardLocked_(config, props, values) {
   return jobs.length;
 }
 
-/** 每個看板至少間隔 5 秒批次一次；讀取遇到鎖定就沿用已保存快照，不占用執行槽等待。 */
-function drainCloudBoard_(force) {
+/** 依班級規模控制每個看板的批次間隔；讀取遇到鎖定就沿用已保存快照，不占用執行槽等待。 */
+function drainCloudBoard_(force, delay=CLOUD_BATCH_MS) {
   const config = requireConfig_(), dueKey = 'cloud-drain:' + config.MYPAD_DATA_ID;
   if (!force && Number(cache_().get(dueKey) || 0) > Date.now()) return 0;
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(0)) return 0;
   try {
     if (!force && Number(cache_().get(dueKey) || 0) > Date.now()) return 0;
-    cache_().put(dueKey, String(Date.now() + CLOUD_BATCH_MS), 60);
+    cache_().put(dueKey, String(Date.now() + delay), 60);
     storageAssertWritable_();
     const props = PropertiesService.getScriptProperties();
     return drainCloudBoardLocked_(config, props, props.getProperties());
@@ -177,4 +196,16 @@ function flushWordCloudQueue_() {
       } catch (_) { /* 未完成日誌保留；暫時額度或看板刪除後還原，都能在下一輪重新處理。 */ }
     }
   } finally { MP_BOARD_CONTEXT = previous; }
+}
+
+// 僅回傳本看板、本活動、同一輪已收件但未寫入 Drive 的數量。
+function cloudWaiting_(dataId,activityId,epoch) {
+  let count=0;
+  for (const [key,value] of Object.entries(PropertiesService.getScriptProperties().getProperties())) {
+    if (!key.startsWith(CLOUD_QUEUE_PREFIX)) continue;
+    const job=JSON.parse(value);
+    if (job.status==='queued' && job.dataId===dataId && job.input.activityId===activityId &&
+        (job.input.answerEpoch??1)===epoch) count++;
+  }
+  return count;
 }

@@ -108,3 +108,38 @@ test('queue route requires valid login, membership, and cannot invoke the privat
  assert.equal(h.ctx.queueWordCloud('invalid',h.input()).error.code,'LOGIN_REQUIRED');assert.equal(h.jobs().length,0);
  assert.equal(h.ctx.boardRpc(id(42),'flushWordCloudQueue_',[]).ok,false);
 });
+
+for(const [count,target] of [[15,2000],[30,3000],[60,5000],[100,10000],[250,null]]){
+  test('B03 合成收件、教師進度與增量回應 '+count+' 人，不能視為 Google 實測',()=>{
+    const h=setup(count), times=[], before=h.board().version;
+    for(let i=0;i<count;i++){
+      const start=performance.now();
+      const reply=h.enqueue(i);
+      times.push(performance.now()-start);
+      assert.ok(reply.value?.queued&&!reply.value?.saved);
+      if(target)assert.ok(reply.value.retryAfterMs<target);
+    }
+    assert.ok(h.enqueue(0).value.queued);
+    assert.equal(h.jobs().length,count);
+    assert.equal(h.ctx.getWordCloud(h.token,id(1)).value.waitingCount,undefined);
+    h.session('teacher');
+    const pending=h.ctx.getWordCloud(h.token,id(1));
+    assert.equal(pending.value.waitingCount,count);
+    const unchanged=h.ctx.getWordCloud(h.token,id(1),pending.value.revision);
+    assert.ok(unchanged.value.notModified);assert.equal(unchanged.value.waitingCount,count);
+    h.cache.delete('cloud-drain:'+h.file);
+    h.ctx.flushWordCloudQueue_();
+    h.session('teacher');
+    const result=h.ctx.getWordCloud(h.token,id(1));
+    assert.equal(result.value.waitingCount,0);
+    assert.equal(result.value.participants,count);
+    const delta=h.ctx.getBoard(h.token,before,before).value;
+    assert.equal(delta.answerDelta,true);assert.equal(delta.posts,undefined);
+    assert.equal(delta.wordClouds[0].participants,count);
+    assert.ok(h.ctx.getBoard(h.token,before).value.posts);
+    times.sort((a,b)=>a-b);
+    const p95=times[Math.ceil(count*.95)-1];
+    console.log('模擬服務逐筆收件 P95 ms',count,p95.toFixed(2),'教室目標 ms',target||'分批');
+    assert.equal(h.jobs().filter(j=>j.status==='saved').length,count);
+  });
+}

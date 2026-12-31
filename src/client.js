@@ -869,10 +869,20 @@ async function readLatestBoard() {
     const readMethod = embedMode ? 'getEmbedBoard' : 'getBoard';
     const b = await (knownVersion === undefined
       ? api(readMethod, token)
-      : api(readMethod, token, knownVersion));
+      : readMethod==='getBoard' && !preview && !window.MYPAD_DEMO && Array.isArray(state.board?.posts)
+        ? api(readMethod, token, knownVersion, state.board.version)
+        : api(readMethod, token, knownVersion));
     if (!current()) return;
     syncActivityClock(b.serverNow);
-    if (!b.notModified) {
+    if (b.answerDelta) {
+      if (!state.board || b.version<=state.board.version || state.boardIdentity!==identity) return;
+      Object.assign(state.board, {wordClouds:b.wordClouds,version:b.version,serverNow:b.serverNow});
+      if (b.joinCode && state.board.role==='teacher') {
+        if (state.board.joinCode!==b.joinCode) state.renderedVersion=null;
+        Object.assign(state.board,{joinCode:b.joinCode,joinCodeRevision:b.joinCodeRevision});
+      }
+      wordCloudUI.sync();
+    } else if (!b.notModified) {
       if (
         !b.deleted &&
         !state.board?.deleted &&

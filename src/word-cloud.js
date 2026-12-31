@@ -227,7 +227,9 @@ export function submitWordCloud(b, identity, input, now) {
   receipt(next, input, signature);
   if (!answer) a.answers.push(next);
   a.revision++;
-  b.version++;
+  // 只有連續的文字雲作答才可省略整板下載。
+  if (b.answerLastVersion !== b.version) b.answerBaseVersion = b.version;
+  b.answerLastVersion = ++b.version;
   return { activity: a, changed: true };
 }
 /**

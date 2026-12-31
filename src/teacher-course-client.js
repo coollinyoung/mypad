@@ -1,3 +1,4 @@
+import {archiveScope,archivePreview} from './course-archive.js';
 /** 教師完整課程 ZIP：匯出單一看板；匯入先驗證再續傳，完成前不顯示半套課程。 */
 import {
   createCourseArchive,
@@ -77,7 +78,7 @@ export function setupTeacherCourse({
     revoke();
     $("teacherCourseFile").value = "";
     $("teacherCourseName").value = "";
-    $("teacherCourseSummary").textContent = "";
+    $("teacherCourseSummary").textContent = archiveScope;
     $("teacherCourseOpen").hidden = true;
     $("teacherCourseExportOptions").hidden = mode !== "export";
     $("teacherCourseImportOptions").hidden = mode !== "import";
@@ -153,6 +154,7 @@ export function setupTeacherCourse({
   $("teacherCourseFile").onchange = () => loadFile($("teacherCourseFile").files?.[0]);
   function loadFile(file) {
     archive = null;
+    $("teacherCourseSummary").textContent = archiveScope;
     if (!file) {
       controls();
       return;
@@ -165,7 +167,7 @@ export function setupTeacherCourse({
       });
       check();
       $("teacherCourseName").value = archive.manifest.title;
-      $("teacherCourseSummary").textContent = summary(archive.manifest);
+      $("teacherCourseSummary").textContent = summary(archive.manifest) + "。"+archivePreview(archive.manifest)+archiveScope;
       message(
         "ZIP 檢查完成。確認後建立您擁有的新看板；學生名單保留，協同教師管理權須重新授予。",
       );

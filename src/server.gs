@@ -5,7 +5,7 @@
  * 閱讀索引：README.md、docs/READING-GUIDE.md；文字雲批次保存另見 WORD-CLOUD-RELIABILITY.md。
  */
 /* MyPad first milestone. Functions ending in _ are not RPC entry points. */
-const MP = { VERSION: '0.2.142', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
+const MP = { VERSION: '0.2.143', SESSION_SECONDS: 7200, AUTH_SECONDS: 600, MAX_JSON: 4000000 };
 
 /**
  * rpc_ — 公開 RPC 的統一回傳包裝：成功是 {ok:true,value}，失敗是 {ok:false,error}。非預期例外不把 Google 內部細節直接暴露給學生。
@@ -661,13 +661,23 @@ function getWordCloud(token, activityId, knownRevision) {
   return rpc_(() => {
     const identity = session_(token);
     // 先核對閱讀權限，再嘗試批次保存。讀取失敗不刪除待辦，也不阻止查看既有結果。
-    MyPadCore.publicWordCloud(readWordCloudForSync_(activityId), identity, activityId);
-    try { drainCloudBoard_(false); } catch (_) {}
-    const a = MyPadCore.publicWordCloud(readWordCloudForSync_(activityId), identity, activityId);
+    let source = readWordCloudForSync_(activityId);
+    let a = MyPadCore.publicWordCloud(source, identity, activityId);
+    let written = 0;
+    try { written = drainCloudBoard_(false,cloudBatchDelay_(source.members?.length??250)); } catch (_) {}
+    if (written) {
+      source = readWordCloudForSync_(activityId);
+      a = MyPadCore.publicWordCloud(source, identity, activityId);
+    }
+    if (MyPadCore.isTeacher(source, identity)) {
+      try { a.waitingCount = cloudWaiting_(requireConfig_().MYPAD_DATA_ID,activityId,a.answerEpoch); }
+      catch (_) { a.waitingCount = null; }
+    }
     return knownRevision === a.revision
       ? {
           notModified: true,
           revision: a.revision,
+          ...(a.waitingCount !== undefined ? {waitingCount:a.waitingCount} : {}),
           serverNow: a.serverNow,
           timeWindow: a.timeWindow,
           open: a.open,
@@ -1104,7 +1114,7 @@ function logout(token) {
 /**
  * getBoard — 讀取此身分可見的看板。knownVersion 相同時可以回傳 notModified，省去重複傳輸與重畫，但仍須維持身分及班級碼狀態正確。
  */
-function getBoard(token, knownVersion) {
+function getBoard(token, knownVersion, deltaFrom) {
   // 可見內容也會受排程與改名影響。只比較資料檔內的 version 可能使已到期貼文留在學生畫面。
   return rpc_(() => {
     const identity = session_(token);
@@ -1121,6 +1131,14 @@ function getBoard(token, knownVersion) {
         { notModified: true, version: board.version, serverNow: new Date().toISOString() },
         teacher ? { joinCode: join.code, joinCodeRevision: join.revision } : {},
       );
+    if (Number.isSafeInteger(deltaFrom) && deltaFrom >= board.answerBaseVersion &&
+        deltaFrom < board.version && board.answerLastVersion === board.version &&
+        MyPadCore.boardUnchanged({...board,version:deltaFrom},knownVersion,identity.displayNames?.revision)) {
+      return { answerDelta:true, version:board.version, serverNow:new Date().toISOString(),
+        wordClouds:(board.wordClouds || []).map(a=>({id:a.id,title:a.title,open:a.open,
+          revision:a.revision,participants:a.answers.length})),
+        ...(teacher?{joinCode:join.code,joinCodeRevision:join.revision}:{}) };
+    }
     const view = MyPadCore.publicBoard(board, identity);
     if (teacher) {
       const p = requireConfig_();

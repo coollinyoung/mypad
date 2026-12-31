@@ -68,11 +68,14 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     retryTimer = null;
   }
   // 固定操作編號持續確認；不會因重試次數用完而丟棄未保存的答案。
-  function scheduleRetry(initial = false) {
+  function scheduleRetry(initial = false, receiptDelay) {
     // 全班可能同時遇到網路中斷。每次退避加入隨機時間，避免連線恢復後所有平板在同一秒重送。
     stopRetry();
     if (!pending || busy || retryPaused || !context().token || context().board?.studentView) return;
-    const delay = initial ? random() * 3000 :
+    const count=context().board?.memberCount??250;
+    const spread=count<=15?220:count<=30?420:count<=60?800:count<=100?1500:3000;
+    const delay = initial ? random() * spread :
+      Number.isFinite(receiptDelay) ? Math.max(800,Math.min(5000,receiptDelay))*(1+random()*0.25) :
       Math.min(60000, 5000 * 2 ** Math.min(retryFailures, 4)) * (0.7 + random() * 0.6);
     retryTimer = setRetryTimer(() => { retryTimer = null; void commit(); }, delay);
   }
@@ -192,6 +195,9 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
       : context().board?.studentView
         ? '學生檢視為唯讀；可查看文字雲與填答畫面。'
         : message;
+    if (teacher && current && current.waitingCount!==undefined)
+      $('cloudStatus').textContent += '　已保存 '+current.participants+' 人 · '+
+        (Number.isInteger(current.waitingCount)?'等待保存 '+current.waitingCount+' 筆':'排隊數量尚未確認');
     $('cloudContent').hidden = !current;
     $('cloudEmpty').hidden = !!current || !!(context().board?.wordClouds || []).length;
     $('cloudCode').textContent =
@@ -255,7 +261,17 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     }
     $('cloudTermCount').textContent = '完整詞彙統計（' + current.terms.length + ' 個詞）';
   }
-  async function load(force = false) {
+  let inFlight;
+  function load(force = false) {
+    const token=context().token;
+    if (inFlight && inFlight.token===token && inFlight.g===epoch &&
+        inFlight.activity===selected && (!force || inFlight.force)) return inFlight.promise;
+    const run={token,g:epoch,activity:selected,force};
+    inFlight=run;
+    run.promise=loadOnce(force).finally(()=>{ if (inFlight===run) inFlight=null; });
+    return run.promise;
+  }
+  async function loadOnce(force) {
     // 只有相同登入、同一次操作且仍選取該活動才可顯示回覆。強制讀取時不帶舊版本，讓服務端回傳完整狀態。
     if (!selected || !context().token) return;
     const token = context().token,
@@ -268,6 +284,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
       if (g !== epoch || token !== context().token || selection !== selected) return;
       syncFailures = 0;
       syncActivityClock(r.serverNow);
+      if (r.notModified && current && canManage()) current.waitingCount=r.waitingCount;
       if (r.notModified && current && r.timeWindow) {
         Object.assign(current, {
           timeWindow: r.timeWindow,
@@ -381,6 +398,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
     const token = context().token,
       g = epoch,
       job = pending;
+    let receiptDelay;
     const started = Date.now();
     busy = true;
     poll.stop();
@@ -390,6 +408,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
       const r = await api(job.method === 'submitWordCloud' ? 'queueWordCloud' : job.method, token, job.input);
       if (g !== epoch || token !== context().token) return;
       if (r.queued && !r.saved) {
+        receiptDelay=r.retryAfterMs;
         retryFailures = 0;
         if (r.activity) acceptActivity(r.activity);
         message = pending ? '答案已收到，正在等待存入 Drive；完成後會自動確認。' : message;
@@ -457,7 +476,7 @@ export function setupWordCloud({ api, context, id, store, refresh, handle, polli
         busy = false;
         controls();
         poll.schedule();
-        scheduleRetry();
+        scheduleRetry(false,receiptDelay);
       }
     }
   }
